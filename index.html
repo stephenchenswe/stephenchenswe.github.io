@@ -1,15 +1,553 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Stephen Chen — computer systems, storage engines, concurrency, and software reliability. Selected implementations and engineering case studies." name="description"/><meta content="light dark" name="color-scheme"/><link href="https://stephenchenswe.github.io/" rel="canonical"/><title>Stephen Chen | Computer Systems &amp; Software Engineering</title><link rel="stylesheet" href="site.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="#home"><span class="mark">SC /</span> Stephen Chen</a><nav aria-label="Main navigation" class="nav"><a href="#systems">Work</a><a href="#code-index">Code index</a><a href="#research">Research</a><a href="#impact">Engineering</a><a href="#resume">CV</a><a href="mailto:stephen.chenswe@gmail.com">Contact</a><button aria-label="Switch to dark theme" class="theme" id="theme" type="button">Dark</button></nav></div></header>
-<main id="main"><section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">Computer systems · Software engineering</div><h1>Stephen Chen</h1><p class="subtitle">Building reliable systems from first principles.</p><p class="lead">I build computer systems and reason about their correctness under concurrency and failure. My work spans algorithms, native systems programming, and persistent storage, alongside professional experience developing financial software and data-intensive applications.</p><div class="actions"><a class="primary" href="#systems">Selected work ↓</a><a href="#research">Research interests</a><a href="#resume">Technical CV</a></div><div class="hero-links"><a href="https://github.com/stepheneon?tab=repositories">GitHub repositories ↗</a><a href="mailto:stephen.chenswe@gmail.com">Email ↗</a></div></div><aside class="hero-proof"><div class="kicker">A question that shapes my work</div><h3>What happens when the log changes, but the live state cannot?</h3><p>VoltStore makes this intermediate failure state explicit: reject further access and reconstruct the recorded state through restart replay.</p><a href="#voltstore">Explore the design &amp; evidence →</a><div class="proof-bottom"><span>Operating systems</span><span>Storage engines</span><span>Concurrency</span></div></aside></div></section>
-<section class="section" id="systems"><div class="wrap"><div class="sectionhead"><div><div class="kicker">01 / Selected projects</div><h2>Selected systems work</h2></div><p>Algorithms, data structures, native systems programming, concurrency, and persistent storage.</p></div>
-<article class="card featured" id="voltstore"><div class="project-grid"><div><div class="kicker">Storage engine · C++20 / Linux</div><h3>VoltStore</h3><p class="desc">A concurrent, single-node key–value storage engine for Linux, implemented in C++20. Designed around ordered persistence, bounded concurrency, and recovery after process failure.</p><div class="tags"><span>C++20</span><span>Linux / POSIX</span><span>WAL</span><span>TCP</span><span>Concurrency</span></div><ul class="points"><li>Append mutations to a CRC32-checked WAL before updating the in-memory index.</li><li>Validate snapshots, replay complete records, repair incomplete tails, and reject corrupt complete records.</li><li>Enter a recovery-required state after post-WAL index-publication failure to avoid serving stale state.</li></ul><div class="links"><a href="https://github.com/stepheneon/voltstore">Source code ↗</a><a href="https://github.com/stepheneon/voltstore/blob/main/docs/architecture.md">Architecture ↗</a><a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">Recovery model ↗</a></div></div><div class="diagram"><div class="label">Write path / Failure boundary</div><svg aria-labelledby="vtitle" role="img" viewbox="0 0 420 224"><title id="vtitle">VoltStore mutation path from TCP through WAL to index publication, with a recovery-required branch on publication failure.</title><defs><marker id="arrow" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5"><path d="M0 0 L7 3.5 L0 7Z" fill="#9ccbc9"></path></marker></defs><g fill="#1d3b4c" stroke="#4c7684"><rect height="43" rx="5" width="108" x="8" y="7"></rect><rect height="43" rx="5" width="130" x="145" y="7"></rect><rect height="43" rx="5" width="108" x="304" y="7"></rect><rect height="54" rx="5" width="187" x="8" y="83"></rect><rect height="54" rx="5" width="187" x="225" y="83"></rect><rect fill="#174b4b" height="44" rx="5" width="187" x="8" y="169"></rect><rect fill="#493d32" height="44" rx="5" stroke="#ae8960" width="187" x="225" y="169"></rect></g><g fill="none" marker-end="url(#arrow)" stroke="#9ccbc9" stroke-width="1.5"><path d="M116 28H143"></path><path d="M275 28H302"></path><path d="M358 50V65H101V81"></path><path d="M195 110H223"></path><path d="M285 137V151H101V167"></path><path d="M350 137V167"></path></g><g fill="#e4f0f0" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle"><text x="62" y="25">TCP client</text><text font-size="10" x="62" y="39">PUT / DELETE</text><text x="210" y="25">Bounded workers</text><text font-size="10" x="210" y="39">Command parser</text><text x="358" y="25">Storage engine</text><text font-size="10" x="358" y="39">Mutation lock</text><text x="101" y="105">Append WAL record</text><text font-size="10" x="101" y="121">fsync when enabled</text><text x="318" y="105">Publish index state</text><text font-size="10" x="318" y="121">Exclusive index lock</text><text x="101" y="187">Success</text><text font-size="10" x="101" y="201">Acknowledge mutation</text><text x="318" y="187">Publication failure</text><text font-size="10" x="318" y="201">Recovery required</text></g></svg><p>If index publication fails after a successful WAL append, the engine suspends operations pending restart recovery.</p></div></div><div class="decision"><div class="kicker">Design question / correctness</div><h4>When a write succeeds at one layer but fails at another</h4><p>The central challenge is not merely recording a mutation, but preventing subsequent operations from observing a live index that no longer matches the log. I chose an explicit recovery-required state for the post-WAL publication failure path.</p><div class="links"><a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp">Read the failure test ↗</a><a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">Read the recovery contract ↗</a></div></div><div class="metrics"><div class="metric"><strong>3/3</strong><span>Release CTest targets · recorded verification</span></div><div class="metric"><strong>3/3</strong><span>ASan/UBSan and TSan, each in archived verification</span></div><div class="metric"><strong>9/9</strong><span>Implementation units analyzed; zero archived diagnostics</span></div></div><p class="note">Repository verification record: Linux x86-64, GCC 14.2.0, November 17, 2026. Debug, Release, ASan/UBSan, TSan and static-analysis results are documented separately. Process-restart checks do not establish power-loss durability, distributed consistency, or exhaustive race freedom.</p><details class="detail"><summary>Technical deep dive: why a successful WAL append is not enough</summary><div class="cols"><div class="mini"><h4>Problem &amp; design decision</h4><p>An append may succeed before in-memory publication fails. Continuing to serve requests could expose state inconsistent with the log. The engine marks itself recovery-required and rejects further access; restart replay restores the recorded mutation.</p></div><div class="mini"><h4>Discriminating experiment</h4><p>Inject an allocation failure immediately after WAL append, check that reads and writes are rejected, reopen the data directory, and verify the logged value is recovered. The test also checks that a later rejected mutation is absent.</p></div></div><div class="links"><a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp">Implementation ↗</a><a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp">Recovery tests ↗</a><a href="https://github.com/stepheneon/voltstore/blob/main/docs/verification-results.md">Verification record ↗</a><a href="https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md">Engineering design FAQ ↗</a></div><pre><code>cmake -S . -B build/Release -DCMAKE_BUILD_TYPE=Release -DVOLTSTORE_WARNINGS_AS_ERRORS=ON
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <meta content="Stephen Chen — computer systems, storage engines, concurrency, and software reliability. Selected implementations and engineering case studies." name="description"/>
+    <meta content="light dark" name="color-scheme"/>
+    <link href="https://stephenchenswe.github.io/" rel="canonical"/>
+    <title>Stephen Chen | Computer Systems &amp; Software Engineering</title>
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="#home"><span class="mark">SC /</span> Stephen Chen</a>
+        <nav aria-label="Main navigation" class="nav">
+          <a href="#systems">Work</a>
+          <a href="#code-index">Code index</a>
+          <a href="#research">Research</a>
+          <a href="#impact">Engineering</a>
+          <a href="#resume">CV</a>
+          <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
+          <button aria-label="Switch to dark theme" class="theme" id="theme" type="button">Dark</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="eyebrow">Computer systems · Software engineering</div>
+            <h1>Stephen Chen</h1>
+            <p class="subtitle">Building reliable systems from first principles.</p>
+            <p class="lead">I build computer systems and reason about their correctness under concurrency and failure. My work spans algorithms, native systems programming, and persistent storage, alongside professional experience developing financial software and data-intensive applications.</p>
+            <div class="actions">
+              <a class="primary" href="#systems">Selected work ↓</a>
+              <a href="#research">Research interests</a>
+              <a href="#resume">Technical CV</a>
+            </div>
+            <div class="hero-links"><a href="https://github.com/stepheneon?tab=repositories">GitHub repositories ↗</a><a href="mailto:stephen.chenswe@gmail.com">Email ↗</a></div>
+          </div>
+          <aside class="hero-proof">
+            <div class="kicker">A question that shapes my work</div>
+            <h3>What happens when the log changes, but the live state cannot?</h3>
+            <p>VoltStore makes this intermediate failure state explicit: reject further access and reconstruct the recorded state through restart replay.</p>
+            <a href="#voltstore">Explore the design &amp; evidence →</a>
+            <div class="proof-bottom"><span>Operating systems</span><span>Storage engines</span><span>Concurrency</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="systems">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <div class="kicker">01 / Selected projects</div>
+              <h2>Selected systems work</h2>
+            </div>
+            <p>Algorithms, data structures, native systems programming, concurrency, and persistent storage.</p>
+          </div>
+
+          <article class="card featured" id="voltstore">
+            <div class="project-grid">
+              <div>
+                <div class="kicker">Storage engine · C++20 / Linux</div>
+                <h3>VoltStore</h3>
+                <p class="desc">A concurrent, single-node key–value storage engine for Linux, implemented in C++20. Designed around ordered persistence, bounded concurrency, and recovery after process failure.</p>
+                <div class="tags">
+                  <span>C++20</span>
+                  <span>Linux / POSIX</span>
+                  <span>WAL</span>
+                  <span>TCP</span>
+                  <span>Concurrency</span>
+                </div>
+                <ul class="points">
+                  <li>Append mutations to a CRC32-checked WAL before updating the in-memory index.</li>
+                  <li>Validate snapshots, replay complete records, repair incomplete tails, and reject corrupt complete records.</li>
+                  <li>Enter a recovery-required state after post-WAL index-publication failure to avoid serving stale state.</li>
+                </ul>
+                <div class="links">
+                  <a href="https://github.com/stepheneon/voltstore">Source code ↗</a>
+                  <a href="https://github.com/stepheneon/voltstore/blob/main/docs/architecture.md">Architecture ↗</a>
+                  <a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">Recovery model ↗</a>
+                </div>
+              </div>
+              <div class="diagram">
+                <div class="label">Write path / Failure boundary</div>
+                <svg aria-labelledby="vtitle" role="img" viewbox="0 0 420 224">
+                  <title id="vtitle">VoltStore mutation path from TCP through WAL to index publication, with a recovery-required branch on publication failure.</title>
+                  <defs>
+                    <marker id="arrow" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+                      <path d="M0 0 L7 3.5 L0 7Z" fill="#9ccbc9"></path>
+                    </marker>
+                  </defs>
+                  <g fill="#1d3b4c" stroke="#4c7684">
+                    <rect height="43" rx="5" width="108" x="8" y="7"></rect>
+                    <rect height="43" rx="5" width="130" x="145" y="7"></rect>
+                    <rect height="43" rx="5" width="108" x="304" y="7"></rect>
+                    <rect height="54" rx="5" width="187" x="8" y="83"></rect>
+                    <rect height="54" rx="5" width="187" x="225" y="83"></rect>
+                    <rect fill="#174b4b" height="44" rx="5" width="187" x="8" y="169"></rect>
+                    <rect fill="#493d32" height="44" rx="5" stroke="#ae8960" width="187" x="225" y="169"></rect>
+                  </g>
+                  <g fill="none" marker-end="url(#arrow)" stroke="#9ccbc9" stroke-width="1.5">
+                    <path d="M116 28H143"></path>
+                    <path d="M275 28H302"></path>
+                    <path d="M358 50V65H101V81"></path>
+                    <path d="M195 110H223"></path>
+                    <path d="M285 137V151H101V167"></path>
+                    <path d="M350 137V167"></path>
+                  </g>
+                  <g fill="#e4f0f0" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle">
+                    <text x="62" y="25">TCP client</text>
+                    <text font-size="10" x="62" y="39">PUT / DELETE</text>
+                    <text x="210" y="25">Bounded workers</text>
+                    <text font-size="10" x="210" y="39">Command parser</text>
+                    <text x="358" y="25">Storage engine</text>
+                    <text font-size="10" x="358" y="39">Mutation lock</text>
+                    <text x="101" y="105">Append WAL record</text>
+                    <text font-size="10" x="101" y="121">fsync when enabled</text>
+                    <text x="318" y="105">Publish index state</text>
+                    <text font-size="10" x="318" y="121">Exclusive index lock</text>
+                    <text x="101" y="187">Success</text>
+                    <text font-size="10" x="101" y="201">Acknowledge mutation</text>
+                    <text x="318" y="187">Publication failure</text>
+                    <text font-size="10" x="318" y="201">Recovery required</text>
+                  </g>
+                </svg>
+                <p>If index publication fails after a successful WAL append, the engine suspends operations pending restart recovery.</p>
+              </div>
+            </div>
+            <div class="decision">
+              <div class="kicker">Design question / correctness</div>
+              <h4>When a write succeeds at one layer but fails at another</h4>
+              <p>The central challenge is not merely recording a mutation, but preventing subsequent operations from observing a live index that no longer matches the log. I chose an explicit recovery-required state for the post-WAL publication failure path.</p>
+              <div class="links">
+                <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp">Read the failure test ↗</a>
+                <a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">Read the recovery contract ↗</a>
+              </div>
+            </div>
+            <div class="metrics">
+              <div class="metric">
+                <strong>3/3</strong>
+                <span>Release CTest targets · recorded verification</span>
+              </div>
+              <div class="metric">
+                <strong>3/3</strong>
+                <span>ASan/UBSan and TSan, each in archived verification</span>
+              </div>
+              <div class="metric">
+                <strong>9/9</strong>
+                <span>Implementation units analyzed; zero archived diagnostics</span>
+              </div>
+            </div>
+            <p class="note">Repository verification record: Linux x86-64, GCC 14.2.0, November 17, 2026. Debug, Release, ASan/UBSan, TSan and static-analysis results are documented separately. Process-restart checks do not establish power-loss durability, distributed consistency, or exhaustive race freedom.</p>
+            <details class="detail">
+              <summary>Technical deep dive: why a successful WAL append is not enough</summary>
+              <div class="cols">
+                <div class="mini">
+                  <h4>Problem &amp; design decision</h4>
+                  <p>An append may succeed before in-memory publication fails. Continuing to serve requests could expose state inconsistent with the log. The engine marks itself recovery-required and rejects further access; restart replay restores the recorded mutation.</p>
+                </div>
+                <div class="mini">
+                  <h4>Discriminating experiment</h4>
+                  <p>Inject an allocation failure immediately after WAL append, check that reads and writes are rejected, reopen the data directory, and verify the logged value is recovered. The test also checks that a later rejected mutation is absent.</p>
+                </div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp">Implementation ↗</a>
+                <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp">Recovery tests ↗</a>
+                <a href="https://github.com/stepheneon/voltstore/blob/main/docs/verification-results.md">Verification record ↗</a>
+                <a href="https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md">Engineering design FAQ ↗</a>
+              </div>
+              <pre><code>cmake -S . -B build/Release -DCMAKE_BUILD_TYPE=Release -DVOLTSTORE_WARNINGS_AS_ERRORS=ON
 cmake --build build/Release --parallel 2
-ctest --test-dir build/Release --output-on-failure --timeout 120</code></pre></details><details class="detail"><summary>Design trade-offs: indexing, concurrency and persistence</summary><div class="cols"><div class="mini"><h4>Index: hash table vs. ordered traversal</h4><p>A hash index favors expected constant-time point lookup. Prefix scans traverse keys and retain bounded results with a heap; this is a deliberate cost of the point-operation focus.</p><p><a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp">Index implementation ↗</a></p><p><a href="https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-004-index.md">Index decision record ↗</a></p></div><div class="mini"><h4>Fixed workers vs. event-driven I/O</h4><p>Bounded workers and pending connections limit resource growth. Each connected client occupies a worker; event-driven I/O is an alternative for workloads dominated by idle connections.</p><p><a href="https://github.com/stepheneon/voltstore/blob/main/src/thread_pool.cpp">Worker pool implementation ↗</a></p><p><a href="https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-002-thread-pool.md">Concurrency decision record ↗</a></p></div></div></details><details class="detail"><summary>Experimental methodology: throughput and durability</summary><p class="muted">The benchmark harness measures write and warm-read phases with deterministic keys, configurable thread counts, and a separate temporary directory for each run. Per-write synchronization changes the workload's persistence semantics; compare results only under equivalent conditions.</p><pre><code>./build/Release/voltstore_bench --ops 50000 --threads 4
-./build/Release/voltstore_bench --ops 1000 --threads 4 --fsync</code></pre><p class="note">These are documented reproduction commands, not performance measurements. Report hardware, filesystem, compiler, operation counts, synchronization mode, and repeated-run distribution before drawing throughput conclusions.</p><div class="links"><a href="https://github.com/stepheneon/voltstore/blob/main/docs/benchmark-methodology.md">Benchmark methodology ↗</a><a href="https://github.com/stepheneon/voltstore/blob/main/benchmarks/engine_benchmark.cpp">Benchmark implementation ↗</a></div></details></article>
-<article class="card" id="circuit-to-kernel"><div class="project-grid"><div><div class="kicker">Algorithms · Data structures · Native systems</div><h3>CircuitToKernel</h3><p class="desc">A collection of algorithmic and systems implementations spanning data structures, native memory management, operating-system interfaces, and network programming.</p><div class="tags"><span>Python</span><span>C17 / C++20</span><span>Java</span><span>POSIX</span><span>x86-64</span></div><ul class="points"><li>Implemented data structures and graph, sorting, dynamic-programming, and string-matching algorithms with contract and edge-case tests.</li><li>Implemented C/C++ resource management, process and thread programs, synchronization, file-descriptor operations, and TCP/UDP communication.</li><li>Validated implementations through reference-model comparisons, regression checks, native build targets, and integration tests.</li></ul><div class="links"><a href="https://github.com/stepheneon/circuit-to-kernel">Source code ↗</a><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/foundations.md">Technical overview ↗</a><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/architecture.md">Architecture ↗</a></div></div><div class="diagram"><div class="label">Implementation domains</div><div class="path"><div class="stage"><b>01</b><div><strong>Algorithms &amp; data structures</strong><small>Invariants · complexity · reference models</small></div></div><div class="stage"><b>02</b><div><strong>Native code &amp; memory</strong><small>Pointers · RAII · object lifetime · ABI</small></div></div><div class="stage"><b>03</b><div><strong>OS interfaces</strong><small>Processes · threads · mutexes · file descriptors</small></div></div><div class="stage"><b>04</b><div><strong>Networking</strong><small>TCP/UDP · framing · loopback integration</small></div></div></div><p>Correctness is assessed through algorithmic invariants, reference-model comparisons, and executable systems tests.</p></div></div><div class="decision"><div class="kicker">Design question / algorithmic reasoning</div><h4>Algorithm verification through reference models</h4><p>Beyond fixed expected outputs, CircuitToKernel compares implementations with independent reference models. Its deterministic test suite checks KMP against Python string search, sorting against built-in sorting, and maximum-subarray results against exhaustive enumeration.</p><div class="links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py">Reference-model tests ↗</a><a href="https://github.com/stepheneon/circuit-to-kernel/tree/main/src/ctk_algorithms">Algorithm implementations ↗</a></div></div><div class="metrics"><div class="metric"><strong>204</strong><span>Python tests · recorded verification</span></div><div class="metric"><strong>7/7</strong><span>Native Debug and Release targets, each in archived record</span></div><div class="metric"><strong>5</strong><span>Implementation languages including assembly</span></div></div><p class="note">Repository verification record: Linux x86-64, Python 3.13.5, November 17, 2026. Includes Python tests, native Debug/Release targets, and standalone loopback networking checks.</p><details class="detail"><summary>Technical deep dive: contracts, invariants, and reproducibility</summary><div class="cols"><div class="mini"><h4>Algorithmic reasoning</h4><p>Tests cover sorted ordering, tree structure, shortest-path results, and boundary behavior, with separate reference implementations where available.</p></div><div class="mini"><h4>Systems interfaces</h4><p>Executable programs and tests cover process creation, synchronization, resource lifetime, file descriptors, and stream framing.</p></div></div><div class="links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py">Algorithm oracles ↗</a><a href="https://github.com/stepheneon/circuit-to-kernel/tree/main/os-lab">POSIX implementations ↗</a><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/verification-results.md">Verification record ↗</a><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md">Engineering design FAQ ↗</a></div><pre><code>python3 -m venv .venv
+ctest --test-dir build/Release --output-on-failure --timeout 120</code></pre>
+            </details>
+            <details class="detail">
+              <summary>Design trade-offs: indexing, concurrency and persistence</summary>
+              <div class="cols">
+                <div class="mini">
+                  <h4>Index: hash table vs. ordered traversal</h4>
+                  <p>A hash index favors expected constant-time point lookup. Prefix scans traverse keys and retain bounded results with a heap; this is a deliberate cost of the point-operation focus.</p>
+                  <p><a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp">Index implementation ↗</a></p>
+                  <p><a href="https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-004-index.md">Index decision record ↗</a></p>
+                </div>
+                <div class="mini">
+                  <h4>Fixed workers vs. event-driven I/O</h4>
+                  <p>Bounded workers and pending connections limit resource growth. Each connected client occupies a worker; event-driven I/O is an alternative for workloads dominated by idle connections.</p>
+                  <p><a href="https://github.com/stepheneon/voltstore/blob/main/src/thread_pool.cpp">Worker pool implementation ↗</a></p>
+                  <p><a href="https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-002-thread-pool.md">Concurrency decision record ↗</a></p>
+                </div>
+              </div>
+            </details>
+            <details class="detail">
+              <summary>Experimental methodology: throughput and durability</summary>
+              <p class="muted">The benchmark harness measures write and warm-read phases with deterministic keys, configurable thread counts, and a separate temporary directory for each run. Per-write synchronization changes the workload's persistence semantics; compare results only under equivalent conditions.</p>
+              <pre><code>./build/Release/voltstore_bench --ops 50000 --threads 4
+./build/Release/voltstore_bench --ops 1000 --threads 4 --fsync</code></pre>
+              <p class="note">These are documented reproduction commands, not performance measurements. Report hardware, filesystem, compiler, operation counts, synchronization mode, and repeated-run distribution before drawing throughput conclusions.</p>
+              <div class="links">
+                <a href="https://github.com/stepheneon/voltstore/blob/main/docs/benchmark-methodology.md">Benchmark methodology ↗</a>
+                <a href="https://github.com/stepheneon/voltstore/blob/main/benchmarks/engine_benchmark.cpp">Benchmark implementation ↗</a>
+              </div>
+            </details>
+          </article>
+
+          <article class="card" id="circuit-to-kernel">
+            <div class="project-grid">
+              <div>
+                <div class="kicker">Algorithms · Data structures · Native systems</div>
+                <h3>CircuitToKernel</h3>
+                <p class="desc">A collection of algorithmic and systems implementations spanning data structures, native memory management, operating-system interfaces, and network programming.</p>
+                <div class="tags">
+                  <span>Python</span>
+                  <span>C17 / C++20</span>
+                  <span>Java</span>
+                  <span>POSIX</span>
+                  <span>x86-64</span>
+                </div>
+                <ul class="points">
+                  <li>Implemented data structures and graph, sorting, dynamic-programming, and string-matching algorithms with contract and edge-case tests.</li>
+                  <li>Implemented C/C++ resource management, process and thread programs, synchronization, file-descriptor operations, and TCP/UDP communication.</li>
+                  <li>Validated implementations through reference-model comparisons, regression checks, native build targets, and integration tests.</li>
+                </ul>
+                <div class="links">
+                  <a href="https://github.com/stepheneon/circuit-to-kernel">Source code ↗</a>
+                  <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/foundations.md">Technical overview ↗</a>
+                  <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/architecture.md">Architecture ↗</a>
+                </div>
+              </div>
+              <div class="diagram">
+                <div class="label">Implementation domains</div>
+                <div class="path">
+                  <div class="stage">
+                    <b>01</b>
+                    <div><strong>Algorithms &amp; data structures</strong><small>Invariants · complexity · reference models</small></div>
+                  </div>
+                  <div class="stage">
+                    <b>02</b>
+                    <div><strong>Native code &amp; memory</strong><small>Pointers · RAII · object lifetime · ABI</small></div>
+                  </div>
+                  <div class="stage">
+                    <b>03</b>
+                    <div><strong>OS interfaces</strong><small>Processes · threads · mutexes · file descriptors</small></div>
+                  </div>
+                  <div class="stage">
+                    <b>04</b>
+                    <div><strong>Networking</strong><small>TCP/UDP · framing · loopback integration</small></div>
+                  </div>
+                </div>
+                <p>Correctness is assessed through algorithmic invariants, reference-model comparisons, and executable systems tests.</p>
+              </div>
+            </div>
+            <div class="decision">
+              <div class="kicker">Design question / algorithmic reasoning</div>
+              <h4>Algorithm verification through reference models</h4>
+              <p>Beyond fixed expected outputs, CircuitToKernel compares implementations with independent reference models. Its deterministic test suite checks KMP against Python string search, sorting against built-in sorting, and maximum-subarray results against exhaustive enumeration.</p>
+              <div class="links">
+                <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py">Reference-model tests ↗</a>
+                <a href="https://github.com/stepheneon/circuit-to-kernel/tree/main/src/ctk_algorithms">Algorithm implementations ↗</a>
+              </div>
+            </div>
+            <div class="metrics">
+              <div class="metric">
+                <strong>204</strong>
+                <span>Python tests · recorded verification</span>
+              </div>
+              <div class="metric">
+                <strong>7/7</strong>
+                <span>Native Debug and Release targets, each in archived record</span>
+              </div>
+              <div class="metric">
+                <strong>5</strong>
+                <span>Implementation languages including assembly</span>
+              </div>
+            </div>
+            <p class="note">Repository verification record: Linux x86-64, Python 3.13.5, November 17, 2026. Includes Python tests, native Debug/Release targets, and standalone loopback networking checks.</p>
+            <details class="detail">
+              <summary>Technical deep dive: contracts, invariants, and reproducibility</summary>
+              <div class="cols">
+                <div class="mini">
+                  <h4>Algorithmic reasoning</h4>
+                  <p>Tests cover sorted ordering, tree structure, shortest-path results, and boundary behavior, with separate reference implementations where available.</p>
+                </div>
+                <div class="mini">
+                  <h4>Systems interfaces</h4>
+                  <p>Executable programs and tests cover process creation, synchronization, resource lifetime, file descriptors, and stream framing.</p>
+                </div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py">Algorithm oracles ↗</a>
+                <a href="https://github.com/stepheneon/circuit-to-kernel/tree/main/os-lab">POSIX implementations ↗</a>
+                <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/verification-results.md">Verification record ↗</a>
+                <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md">Engineering design FAQ ↗</a>
+              </div>
+              <pre><code>python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[test]"
-python -m pytest -q</code></pre></details><details class="detail"><summary>Concrete algorithmic evidence: complexity and invariants</summary><div class="cols"><div class="mini"><h4>AVL tree</h4><p>Cached heights and rotations preserve tree balance; insertion is O(log n). Tests examine ordering, heights and rotation behavior.</p><p><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/avl_tree.py">AVL tree implementation ↗</a></p></div><div class="mini"><h4>Hash table</h4><p>Separate chaining and growth above load factor 0.75 support expected O(1) lookup under well-distributed hashing; worst-case lookup is O(n). Collision fixtures compare results against a reference dictionary.</p><p><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/hash_table.py">Hash table implementation ↗</a></p></div><div class="mini"><h4>Disjoint sets</h4><p>Path compression and union by rank support amortized O(α(n)) operations. Connectivity is checked against independent state models.</p><p><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/union_find.py">Union–find implementation ↗</a></p></div><div class="mini"><h4>Native execution</h4><p>C, C++, assembly and Java implementations cover resource ownership, object lifetime and system interfaces.</p><p><a href="https://github.com/stepheneon/circuit-to-kernel/tree/main/cpp/src">C++ implementations ↗</a></p></div></div><div class="links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/data-structures.md">Complexity and contracts ↗</a><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/native-interfaces.md">Native interfaces ↗</a></div></details></article><section aria-labelledby="index-title" class="card evidence-index" id="code-index"><div class="kicker">Implementation index</div><h3 id="index-title">Technical expertise &amp; selected code</h3><table class="evidence-table"><thead><tr><th scope="col">Domain</th><th scope="col">Selected work</th><th scope="col">Code &amp; evidence</th></tr></thead><tbody><tr><th scope="row">Algorithms &amp; data structures</th><td>Balanced trees, hashing, graph algorithms, string matching and reference-model checks</td><td class="evidence-links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/avl_tree.py">AVL tree</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py">Graph algorithms</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py">Tests</a></td></tr><tr><th scope="row">Native systems programming</th><td>C memory management and C++ resource ownership</td><td class="evidence-links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/c/src/02_dynamic_buffer.c">C memory</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/cpp/src/02_raii_resource.cpp">C++ RAII</a></td></tr><tr><th scope="row">Operating-system interfaces</th><td>Process lifecycle, file descriptors and thread synchronization</td><td class="evidence-links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/fork_wait_lab.c">Processes</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/file_descriptor_lab.c">File descriptors</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c">Mutexes</a></td></tr><tr><th scope="row">Concurrency &amp; networking</th><td>Bounded workers, TCP service and concurrent-client validation</td><td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/src/thread_pool.cpp">Worker pool</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/server.cpp">TCP server</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp">Tests</a></td></tr><tr><th scope="row">Storage &amp; recovery</th><td>Ordered WAL append, snapshot publication and replay</td><td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp">WAL</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/snapshot.cpp">Snapshots</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp">Engine</a></td></tr><tr><th scope="row">Correctness &amp; fault handling</th><td>Failure-state control, corruption checks and process restart</td><td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp">Recovery tests</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/crash_recovery.py">Crash/restart</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">Contract</a></td></tr><tr><th scope="row">Experimental evaluation</th><td>Benchmark harness, workload parameters and verification records</td><td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/benchmarks/engine_benchmark.cpp">Benchmark</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/benchmark-methodology.md">Methodology</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/verification-results.md">Results</a></td></tr></tbody></table></section></div></section>
-<section class="section" id="research"><div class="wrap"><div class="sectionhead"><div><div class="kicker">02 / Research interests</div><h2>Research direction</h2></div><p>Correctness, performance, and fault tolerance in operating systems, storage systems, and distributed systems.</p></div><div class="research-lead"><h3>Reliable, secure, and high-performance computer systems</h3><p>My research interests center on the relationship between system guarantees, architectural decisions, and performance. Building on my work in concurrent storage and transaction recovery, I am particularly interested in extending correctness reasoning from single-node systems to replicated services.</p></div><div class="research-grid research-four"><div class="mini"><h4>Operating systems &amp; concurrency</h4><p>Synchronization, scheduling, memory management, resource ownership, and the effects of contention on system behavior.</p></div><div class="mini"><h4>Storage systems &amp; crash consistency</h4><p>Persistence protocols, write-ahead logging, recovery guarantees, and trade-offs among durability, throughput, and latency.</p></div><div class="mini"><h4>Distributed systems &amp; fault tolerance</h4><p>Replication, consensus, consistency, and recovery under independent crashes and communication failures.</p></div><div class="mini"><h4>Systems correctness &amp; security</h4><p>Safety and liveness, system invariants, secure design, and how adversarial behavior changes system assumptions.</p></div></div><div class="decision research-question"><div class="kicker">Prospective research question</div><h4>Durable state-machine replication</h4><p>How can durable logging be integrated with state-machine replication while preserving correctness and controlling its impact on latency, throughput, and recovery time?</p></div><div class="card" style="margin-top:20px"><div class="kicker">Engineering method</div><h3 style="font-size:23px">From a question to a bounded claim</h3><div class="method"><div><b>01</b>Define the invariant</div><div><b>02</b>Evaluate design alternatives</div><div><b>03</b>Implement the design</div><div><b>04</b>Test failures and counterexamples</div><div><b>05</b>State the guarantee and its limits</div></div><p class="muted">I use explicit contracts, source documentation, targeted experiments, and reproducible tests to evaluate implementation behavior, from algorithmic invariants to persistent-state recovery.</p><div class="links"><a href="https://github.com/stepheneon/voltstore/tree/main/docs/adr">VoltStore design decisions ↗</a><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/data-structures.md">Data-structure invariants ↗</a></div></div></div></section><section class="section" id="impact"><div class="wrap"><div class="sectionhead"><div><div class="kicker">03 / Selected professional contributions</div><h2>Engineering in practice</h2></div><p>Financial software systems, transaction reliability, and quantitative computing.</p></div><div class="casegrid"><article class="card case"><div class="kicker">Reliability / Python · SQL</div><h3>Transaction reconciliation &amp; recovery</h3><div class="result">150 → 25 min</div><p>Routine reconciliation analysis per reporting cycle, approximately 83% less time.</p><div class="spacer"></div><p>Traced request identities, acknowledgments, confirmations, database records, and position calculations to diagnose duplicated application after retries.</p><div class="spacer"></div><details class="detail" open=""><summary>My contribution</summary><p>Implemented duplicate safeguards, explicit transaction-state handling, independent reconciliation, exception records, and recoverable processing. The incident involved a provisional reporting discrepancy, not a cash loss.</p></details><div class="readcase"><a href="transaction-reconciliation.html">Read technical case study →</a></div></article><article class="card case"><div class="kicker">Algorithms / Predictive evaluation</div><h3>Risk-aware fund evaluation</h3><div class="result">51% → 59%</div><p>Directional accuracy on 1,200 held-out fund-date observations; +8 percentage points.</p><div class="spacer"></div><p>Designed risk and benchmark features, chronological evaluation, reusable Python processing, and an integrated reporting interface.</p><div class="spacer"></div><details class="detail" open=""><summary>My contribution</summary><p>Reduced a 30-fund comparison from approximately 90 to 12 minutes. Both models were evaluated on the same held-out observations.</p></details><div class="readcase"><a href="fund-performance.html">Read technical case study →</a></div></article><article class="card case"><div class="kicker">Statistics / Backend integration</div><h3>Redemption-pressure early warning</h3><div class="result">40% → 70%</div><p>Event recall under the same budget of 25 alerts; precision increased from 32% to 56%.</p><div class="spacer"></div><p>Integrated rolling flows, performance and risk indicators into a chronological evaluation and interpretable backend warning workflow.</p><div class="spacer"></div><details class="detail" open=""><summary>My contribution</summary><p>On 400 held-out fund-periods with 20 predefined high-pressure events, detected 14 rather than eight. Channel-level observations do not establish fund-wide liquidity conditions.</p></details><div class="readcase"><a href="redemption-warning.html">Read technical case study →</a></div></article></div><div class="card" style="margin-top:20px"><div class="kicker">Cross-project engineering</div><h3 style="font-size:23px">Technical evidence across professional work</h3><div class="links"><a href="fund-performance.html#model">Running extrema &amp; predictive evaluation ↗</a><a href="transaction-reconciliation.html#model">Idempotency &amp; state transitions ↗</a><a href="redemption-warning.html#implementation">Fixed-window aggregation &amp; alert correctness ↗</a></div></div></div></section>
-<section class="section" id="resume"><div class="wrap"><div class="sectionhead"><div><div class="kicker">04 / Technical résumé</div><h2>Technical CV</h2></div><p>Software Engineering · Data Engineering · Applied Analytics</p></div><div class="card"><div class="resume-row"><h4>Software applications &amp; backend engineering</h4><p>Translated institutional requirements into software specifications, business rules, data mappings, API contracts, and acceptance criteria. Designed and implemented modular Python applications, backend services, SQL-backed computations, interactive reports, and internal tools for financial services and renewable-energy analytics.</p></div><div class="resume-row"><h4>Data engineering &amp; relational integrity</h4><p>Automated multi-source data ingestion, transformation, validation, and persistence. Used keyed data structures, SQL joins and aggregation to reconcile records, enforce identifier consistency, detect duplicates, and align observations across business dates, sources, and interfaces.</p></div><div class="resume-row"><h4>Algorithms &amp; quantitative analysis</h4><p>Developed feature-processing, regression, classification, decision-tree, gradient-boosting, and time-series workflows using Python, Pandas, and NumPy. Applied statistical anomaly detection to energy-generation data, classified fault events, and evaluated predictive models against baselines using chronological holdouts and statistical metrics.</p></div><div class="resume-row"><h4>Transaction reliability &amp; failure recovery</h4><p>Designed duplicate-processing safeguards, explicit transaction-state handling, reconciliation, exception reporting, and recoverable processing. Implemented idempotent retries for interrupted ingestion and handled missing or invalid inputs, asynchronous source failures, and inconsistent timestamps.</p></div><div class="resume-row"><h4>Computational efficiency &amp; numerical reasoning</h4><p>Analyzed time and space costs of data processing, used keyed lookups and vectorized arrays, and examined feature matrices, indexing, and NumPy view/copy and shared-buffer behavior. Developed reproducible calculations for financial risk indicators and energy-generation KPIs.</p></div><div class="resume-row"><h4>Testing, debugging &amp; integration</h4><p>Validated API responses, SQL operations, business rules, normal and invalid inputs, and recovery behavior. Traced defects across application logic, database records, and data mappings in Linux/Ubuntu; refined implementations through regression checks and coordination with institutional users and engineering colleagues.</p></div></div></div></section></main><footer class="footer"><div class="wrap"><span>Stephen Chen · Computer systems &amp; software engineering</span><span><a href="mailto:stephen.chenswe@gmail.com">Email</a> · <a href="#home">Back to top ↑</a></span></div></footer><script src="site.js" defer></script></body></html>
+python -m pytest -q</code></pre>
+            </details>
+            <details class="detail">
+              <summary>Concrete algorithmic evidence: complexity and invariants</summary>
+              <div class="cols">
+                <div class="mini">
+                  <h4>AVL tree</h4>
+                  <p>Cached heights and rotations preserve tree balance; insertion is O(log n). Tests examine ordering, heights and rotation behavior.</p>
+                  <p><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/avl_tree.py">AVL tree implementation ↗</a></p>
+                </div>
+                <div class="mini">
+                  <h4>Hash table</h4>
+                  <p>Separate chaining and growth above load factor 0.75 support expected O(1) lookup under well-distributed hashing; worst-case lookup is O(n). Collision fixtures compare results against a reference dictionary.</p>
+                  <p><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/hash_table.py">Hash table implementation ↗</a></p>
+                </div>
+                <div class="mini">
+                  <h4>Disjoint sets</h4>
+                  <p>Path compression and union by rank support amortized O(α(n)) operations. Connectivity is checked against independent state models.</p>
+                  <p><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/union_find.py">Union–find implementation ↗</a></p>
+                </div>
+                <div class="mini">
+                  <h4>Native execution</h4>
+                  <p>C, C++, assembly and Java implementations cover resource ownership, object lifetime and system interfaces.</p>
+                  <p><a href="https://github.com/stepheneon/circuit-to-kernel/tree/main/cpp/src">C++ implementations ↗</a></p>
+                </div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/data-structures.md">Complexity and contracts ↗</a>
+                <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/native-interfaces.md">Native interfaces ↗</a>
+              </div>
+            </details>
+          </article>
+          <section aria-labelledby="index-title" class="card evidence-index" id="code-index">
+            <div class="kicker">Implementation index</div>
+            <h3 id="index-title">Technical expertise &amp; selected code</h3>
+            <table class="evidence-table">
+              <thead>
+                <tr>
+                  <th scope="col">Domain</th>
+                  <th scope="col">Selected work</th>
+                  <th scope="col">Code &amp; evidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Algorithms &amp; data structures</th>
+                  <td>Balanced trees, hashing, graph algorithms, string matching and reference-model checks</td>
+                  <td class="evidence-links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/avl_tree.py">AVL tree</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py">Graph algorithms</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py">Tests</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Native systems programming</th>
+                  <td>C memory management and C++ resource ownership</td>
+                  <td class="evidence-links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/c/src/02_dynamic_buffer.c">C memory</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/cpp/src/02_raii_resource.cpp">C++ RAII</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Operating-system interfaces</th>
+                  <td>Process lifecycle, file descriptors and thread synchronization</td>
+                  <td class="evidence-links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/fork_wait_lab.c">Processes</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/file_descriptor_lab.c">File descriptors</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c">Mutexes</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Concurrency &amp; networking</th>
+                  <td>Bounded workers, TCP service and concurrent-client validation</td>
+                  <td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/src/thread_pool.cpp">Worker pool</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/server.cpp">TCP server</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp">Tests</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Storage &amp; recovery</th>
+                  <td>Ordered WAL append, snapshot publication and replay</td>
+                  <td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp">WAL</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/snapshot.cpp">Snapshots</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp">Engine</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Correctness &amp; fault handling</th>
+                  <td>Failure-state control, corruption checks and process restart</td>
+                  <td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp">Recovery tests</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/crash_recovery.py">Crash/restart</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">Contract</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Experimental evaluation</th>
+                  <td>Benchmark harness, workload parameters and verification records</td>
+                  <td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/benchmarks/engine_benchmark.cpp">Benchmark</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/benchmark-methodology.md">Methodology</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/verification-results.md">Results</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+
+      <section class="section" id="research">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <div class="kicker">02 / Research interests</div>
+              <h2>Research direction</h2>
+            </div>
+            <p>Correctness, performance, and fault tolerance in operating systems, storage systems, and distributed systems.</p>
+          </div>
+          <div class="research-lead">
+            <h3>Reliable, secure, and high-performance computer systems</h3>
+            <p>My research interests center on the relationship between system guarantees, architectural decisions, and performance. Building on my work in concurrent storage and transaction recovery, I am particularly interested in extending correctness reasoning from single-node systems to replicated services.</p>
+          </div>
+          <div class="research-grid research-four">
+            <div class="mini">
+              <h4>Operating systems &amp; concurrency</h4>
+              <p>Synchronization, scheduling, memory management, resource ownership, and the effects of contention on system behavior.</p>
+            </div>
+            <div class="mini">
+              <h4>Storage systems &amp; crash consistency</h4>
+              <p>Persistence protocols, write-ahead logging, recovery guarantees, and trade-offs among durability, throughput, and latency.</p>
+            </div>
+            <div class="mini">
+              <h4>Distributed systems &amp; fault tolerance</h4>
+              <p>Replication, consensus, consistency, and recovery under independent crashes and communication failures.</p>
+            </div>
+            <div class="mini">
+              <h4>Systems correctness &amp; security</h4>
+              <p>Safety and liveness, system invariants, secure design, and how adversarial behavior changes system assumptions.</p>
+            </div>
+          </div>
+          <div class="decision research-question">
+            <div class="kicker">Prospective research question</div>
+            <h4>Durable state-machine replication</h4>
+            <p>How can durable logging be integrated with state-machine replication while preserving correctness and controlling its impact on latency, throughput, and recovery time?</p>
+          </div>
+          <div class="card" style="margin-top:20px">
+            <div class="kicker">Engineering method</div>
+            <h3 style="font-size:23px">From a question to a bounded claim</h3>
+            <div class="method">
+              <div><b>01</b>Define the invariant</div>
+              <div><b>02</b>Evaluate design alternatives</div>
+              <div><b>03</b>Implement the design</div>
+              <div><b>04</b>Test failures and counterexamples</div>
+              <div><b>05</b>State the guarantee and its limits</div>
+            </div>
+            <p class="muted">I use explicit contracts, source documentation, targeted experiments, and reproducible tests to evaluate implementation behavior, from algorithmic invariants to persistent-state recovery.</p>
+            <div class="links">
+              <a href="https://github.com/stepheneon/voltstore/tree/main/docs/adr">VoltStore design decisions ↗</a>
+              <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/data-structures.md">Data-structure invariants ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="impact">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <div class="kicker">03 / Selected professional contributions</div>
+              <h2>Engineering in practice</h2>
+            </div>
+            <p>Financial software systems, transaction reliability, and quantitative computing.</p>
+          </div>
+          <div class="casegrid">
+            <article class="card case">
+              <div class="kicker">Reliability / Python · SQL</div>
+              <h3>Transaction reconciliation &amp; recovery</h3>
+              <div class="result">150 → 25 min</div>
+              <p>Routine reconciliation analysis per reporting cycle, approximately 83% less time.</p>
+              <div class="spacer"></div>
+              <p>Traced request identities, acknowledgments, confirmations, database records, and position calculations to diagnose duplicated application after retries.</p>
+              <div class="spacer"></div>
+              <details class="detail" open="">
+                <summary>My contribution</summary>
+                <p>Implemented duplicate safeguards, explicit transaction-state handling, independent reconciliation, exception records, and recoverable processing. The incident involved a provisional reporting discrepancy, not a cash loss.</p>
+              </details>
+              <div class="readcase"><a href="transaction-reconciliation.html">Read technical case study →</a></div>
+            </article>
+            <article class="card case">
+              <div class="kicker">Algorithms / Predictive evaluation</div>
+              <h3>Risk-aware fund evaluation</h3>
+              <div class="result">51% → 59%</div>
+              <p>Directional accuracy on 1,200 held-out fund-date observations; +8 percentage points.</p>
+              <div class="spacer"></div>
+              <p>Designed risk and benchmark features, chronological evaluation, reusable Python processing, and an integrated reporting interface.</p>
+              <div class="spacer"></div>
+              <details class="detail" open="">
+                <summary>My contribution</summary>
+                <p>Reduced a 30-fund comparison from approximately 90 to 12 minutes. Both models were evaluated on the same held-out observations.</p>
+              </details>
+              <div class="readcase"><a href="fund-performance.html">Read technical case study →</a></div>
+            </article>
+            <article class="card case">
+              <div class="kicker">Statistics / Backend integration</div>
+              <h3>Redemption-pressure early warning</h3>
+              <div class="result">40% → 70%</div>
+              <p>Event recall under the same budget of 25 alerts; precision increased from 32% to 56%.</p>
+              <div class="spacer"></div>
+              <p>Integrated rolling flows, performance and risk indicators into a chronological evaluation and interpretable backend warning workflow.</p>
+              <div class="spacer"></div>
+              <details class="detail" open="">
+                <summary>My contribution</summary>
+                <p>On 400 held-out fund-periods with 20 predefined high-pressure events, detected 14 rather than eight. Channel-level observations do not establish fund-wide liquidity conditions.</p>
+              </details>
+              <div class="readcase"><a href="redemption-warning.html">Read technical case study →</a></div>
+            </article>
+          </div>
+          <div class="card" style="margin-top:20px">
+            <div class="kicker">Cross-project engineering</div>
+            <h3 style="font-size:23px">Technical evidence across professional work</h3>
+            <div class="links">
+              <a href="fund-performance.html#model">Running extrema &amp; predictive evaluation ↗</a>
+              <a href="transaction-reconciliation.html#model">Idempotency &amp; state transitions ↗</a>
+              <a href="redemption-warning.html#implementation">Fixed-window aggregation &amp; alert correctness ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="resume">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <div class="kicker">04 / Technical résumé</div>
+              <h2>Technical CV</h2>
+            </div>
+            <p>Software Engineering · Data Engineering · Applied Analytics</p>
+          </div>
+          <div class="card">
+            <div class="resume-row">
+              <h4>Software applications &amp; backend engineering</h4>
+              <p>Translated institutional requirements into software specifications, business rules, data mappings, API contracts, and acceptance criteria. Designed and implemented modular Python applications, backend services, SQL-backed computations, interactive reports, and internal tools for financial services and renewable-energy analytics.</p>
+            </div>
+            <div class="resume-row">
+              <h4>Data engineering &amp; relational integrity</h4>
+              <p>Automated multi-source data ingestion, transformation, validation, and persistence. Used keyed data structures, SQL joins and aggregation to reconcile records, enforce identifier consistency, detect duplicates, and align observations across business dates, sources, and interfaces.</p>
+            </div>
+            <div class="resume-row">
+              <h4>Algorithms &amp; quantitative analysis</h4>
+              <p>Developed feature-processing, regression, classification, decision-tree, gradient-boosting, and time-series workflows using Python, Pandas, and NumPy. Applied statistical anomaly detection to energy-generation data, classified fault events, and evaluated predictive models against baselines using chronological holdouts and statistical metrics.</p>
+            </div>
+            <div class="resume-row">
+              <h4>Transaction reliability &amp; failure recovery</h4>
+              <p>Designed duplicate-processing safeguards, explicit transaction-state handling, reconciliation, exception reporting, and recoverable processing. Implemented idempotent retries for interrupted ingestion and handled missing or invalid inputs, asynchronous source failures, and inconsistent timestamps.</p>
+            </div>
+            <div class="resume-row">
+              <h4>Computational efficiency &amp; numerical reasoning</h4>
+              <p>Analyzed time and space costs of data processing, used keyed lookups and vectorized arrays, and examined feature matrices, indexing, and NumPy view/copy and shared-buffer behavior. Developed reproducible calculations for financial risk indicators and energy-generation KPIs.</p>
+            </div>
+            <div class="resume-row">
+              <h4>Testing, debugging &amp; integration</h4>
+              <p>Validated API responses, SQL operations, business rules, normal and invalid inputs, and recovery behavior. Traced defects across application logic, database records, and data mappings in Linux/Ubuntu; refined implementations through regression checks and coordination with institutional users and engineering colleagues.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <span>Stephen Chen · Computer systems &amp; software engineering</span>
+        <span><a href="mailto:stephen.chenswe@gmail.com">Email</a> · <a href="#home">Back to top ↑</a></span>
+      </div>
+    </footer>
+    <script src="site.js" defer></script>
+  </body>
+</html>

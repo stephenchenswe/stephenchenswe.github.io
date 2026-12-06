@@ -1,15 +1,258 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Redemption-Pressure Early Warning — Stephen Chen, professional engineering case study."><link rel="canonical" href="https://stephenchenswe.github.io/redemption-warning.html"><title>Redemption-Pressure Early Warning | Stephen Chen</title><link rel="stylesheet" href="site.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="index.html"><span class="mark">SC /</span> Stephen Chen</a><nav class="nav" aria-label="Main navigation"><a href="index.html#systems">Work</a><a href="index.html#code-index">Code index</a><a href="index.html#research">Research</a><a href="index.html#impact">Engineering</a><a href="index.html#resume">CV</a><a href="mailto:stephen.chenswe@gmail.com">Contact</a><button class="theme" id="theme" type="button" aria-label="Switch to dark theme">Dark</button></nav></div></header><main class="casepage" id="main"><div class="casehero"><div class="crumb"><a href="index.html#impact">Engineering in practice</a> / Case study</div><div class="eyebrow">STATISTICAL EVALUATION · STREAM PROCESSING · BACKEND ENGINEERING</div><h1>Redemption-Pressure Early Warning</h1><p class="lead">A version-aware risk signal that combines rolling flows and market indicators with a fixed-budget evaluation and interpretable warnings.</p><div class="metrics"><div class="metric"><strong>40% → 70%</strong><span>Event recall</span></div><div class="metric"><strong>32% → 56%</strong><span>Precision</span></div><div class="metric"><strong>25</strong><span>Alerts per model</span></div></div></div><div class="case-layout"><nav class="casenav" aria-label="Case study sections"><a href="#contribution">Problem &amp; contribution</a><a href="#reasoning">Engineering reasoning</a><a href="#model">Model &amp; algorithms</a><a href="#architecture">Architecture &amp; data</a><a href="#implementation">Implementation</a><a href="#validation">Validation</a><a href="#results">Results &amp; limits</a></nav><div class="casebody"><section id="contribution"><h2>01 / Problem and individual contribution</h2><p>Institutional analysts reviewed transaction activity, market data and fund performance separately. A motivating case showed five-business-day net outflows of approximately 7.6% of the monitored channel position base. The challenge was to combine heterogeneous data into a consistently defined signal and identify high-pressure periods without increasing analyst review volume.</p><p>I defined the prediction objective, built the Python/SQL feature and evaluation pipeline, and integrated risk indicators and interpretable warnings with backend reporting. The scope was authorized distributor data, not a fund’s complete liquidity position.</p><div class="contract"><strong>Engineering objective.</strong> Improve event prioritization at a fixed review budget while preserving data cutoff, scope and warning correctness.</div><div class="reasoning" id="reasoning"><div class="kicker">Engineering reasoning / decision traces</div><h3>A useful warning must be both statistically informative and operationally reliable.</h3><p class="trace-intro">The objective was to prioritize meaningful high-pressure events without increasing analyst review volume.</p><article class="trace-card"><h4><span>01</span>Accuracy conceals rare-event failures</h4><dl><div class="trace-step"><dt>Observed problem</dt><dd>The historical evaluation contained 20 high-pressure events among 400 observations.</dd></div><div class="trace-step"><dt>Analysis &amp; diagnosis</dt><dd>An always-negative classifier would achieve 95% accuracy but zero recall. Accuracy alone therefore does not express the review objective. Distinguish the event-label threshold from the alert policy.</dd></div><div class="trace-step"><dt>Decision &amp; trade-off</dt><dd>Compare the flow baseline and revised feature-based classifier at the same alert volume. Use recall, precision and F1; fix the policy before evaluating unseen outcomes. A fixed historical budget does not establish the behavior of a live threshold.</dd></div><div class="trace-step"><dt>Verification</dt><dd>The counts yield 25 alerts each: true positives rose from 8 to 14, false positives fell from 17 to 11, and recall and precision improved.</dd></div></dl></article><article class="trace-card"><h4><span>02</span>A rolling window with incorrect inputs</h4><dl><div class="trace-step"><dt>Observed problem</dt><dd>Delayed confirmations, missing business-day records or a mismatched opening position can distort intensity.</dd></div><div class="trace-step"><dt>Analysis &amp; diagnosis</dt><dd>Check dates, availability, channel identity, currency, revisions and the opening base. A missing day is not confirmed zero activity; a zero denominator is not zero risk.</dd></div><div class="trace-step"><dt>Decision &amp; trade-off</dt><dd>Validate the stream before using a five-observation queue. Add the incoming flow and subtract the expired one; maintain the invariant that the sum equals the contents of the queue. Return unavailable for an invalid base.</dd></div><div class="trace-step"><dt>Verification</dt><dd>The four rolling-window fixtures matched independent sums; a zero opening base returned unavailable.</dd></div></dl></article><article class="trace-card"><h4><span>03</span>Repeated or stale warning publication</h4><dl><div class="trace-step"><dt>Observed problem</dt><dd>A retried task or late assessment can produce duplicate warnings or overwrite a newer result.</dd></div><div class="trace-step"><dt>Analysis &amp; diagnosis</dt><dd>Separate execution identity from the logical assessment key. Compare versions of persisted assessments, the current pointer and pending notification intents.</dd></div><div class="trace-step"><dt>Decision &amp; trade-off</dt><dd>Persist assessment and eligible alert intent atomically; advance the current pointer only for newer revisions. Suppress superseded pending intents and require stable receiver-side deduplication and version checks. Already-delivered messages cannot simply be undone.</dd></div><div class="trace-step"><dt>Verification</dt><dd>The fixture rolled back a failed assessment and its outbox, rejected duplicate or late revisions, superseded pending revision 2 with revision 3, and rejected duplicate/stale delivery at the test receiver.</dd></div></dl></article><div class="trace-links"><a href="#model">Mathematical model →</a><a href="#implementation">Implementation →</a><a href="#validation">Validation details →</a></div></div></section><section id="model"><h2>02 / Mathematical formulation and statistical reasoning</h2><p>For fund f and channel c, D(t) and S(t) denote confirmed redemption and subscription amounts on business day t, in consistent currency and accounting scope. Pending requests remain separate. A(t−5) is the position-value reference at the beginning of the trailing five-day window.</p><div class="formula">Net outflow: O(t) = D(t) − S(t)<br>
-Five-day net outflow: F₅(t) = <math displaystyle="true"><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mn>4</mn></munderover></math> O(t−i)
-<br>Redemption intensity: I₅(t) = F₅(t) / A(t−5)<br>Rolling update: F₅(t) = F₅(t−1) + O(t) − O(t−5)</div><p>A positive net outflow denotes channel-level redemption pressure. An unavailable or nonpositive denominator prevents a valid intensity calculation. The supervised target for a positive reference A(t) is:</p><div class="formula">
-y(t) = 1 if <math displaystyle="true"><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>5</mn></munderover></math> O(t+i) / A(t) &gt; θ; otherwise 0
-<br>Standardization: z = (I − μ) / σ, for σ &gt; 0</div><p>The event threshold θ defines the target; the alert policy determines escalation. The baseline uses recent-flow thresholds; the revised classifier combines recent flows, intensity changes, returns, volatility and drawdown. Normalization must be fitted only to information available at the cutoff. A rolling sum requires O(1) arithmetic per update with a five-element buffer.</p><h3>Scenario analysis is not a prediction</h3><p>For a user-selected incremental redemption shock s, the conditional scenario amount is s × A. The documented 10% shock is a deterministic conditional calculation, not a forecast that 10% of investors will redeem or an instruction to liquidate assets.</p></section><section id="architecture"><h2>03 / Data pipeline and integration contract</h2><div class="pipeline" aria-label="Logical processing flow"><div class="pipe">Authorized flow / position / market data</div><span class="pipearrow" aria-hidden="true">→</span><div class="pipe">Python / SQL aggregation</div><span class="pipearrow" aria-hidden="true">→</span><div class="pipe">Risk features</div><span class="pipearrow" aria-hidden="true">→</span><div class="pipe">Classifier / alert policy</div><span class="pipearrow" aria-hidden="true">→</span><div class="pipe">Warning interface / analyst review</div></div><div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th scope="col">Relation / key</th><th scope="col">Essential data</th></tr></thead><tbody><tr><td>Confirmed flow / fund, channel, business date, revision</td><td>Subscription/redemption, available_at, quality status</td></tr><tr><td>Position snapshot / fund, channel, date, revision</td><td>Position value, currency, available_at, source</td></tr><tr><td>Pending request / source, request ID</td><td>Fund/channel, requested amount or quantity, status, updated_at</td></tr><tr><td>Risk feature / fund, channel, cutoff, version</td><td>Rolling flows, intensity, returns, volatility, drawdown, flags</td></tr><tr><td>Risk assessment / fund, channel, cutoff, model version</td><td>Score/class, horizon, threshold reference, quality status</td></tr><tr><td>Alert / alert ID</td><td>Assessment reference, generated time, indicators, review status</td></tr></tbody></table></div><div class="codebox"><div class="codebar"><span>End-to-end processing · TEXT</span><button type="button" class="copy-code">Copy</button></div><pre tabindex="0"><code>for each eligible fund/channel at cutoff t:
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Redemption-Pressure Early Warning — Stephen Chen, professional engineering case study.">
+    <link rel="canonical" href="https://stephenchenswe.github.io/redemption-warning.html">
+    <title>Redemption-Pressure Early Warning | Stephen Chen</title>
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="index.html"><span class="mark">SC /</span> Stephen Chen</a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html#systems">Work</a>
+          <a href="index.html#code-index">Code index</a>
+          <a href="index.html#research">Research</a>
+          <a href="index.html#impact">Engineering</a>
+          <a href="index.html#resume">CV</a>
+          <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
+          <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">Dark</button>
+        </nav>
+      </div>
+    </header>
+    <main class="casepage" id="main">
+      <div class="casehero">
+        <div class="crumb"><a href="index.html#impact">Engineering in practice</a> / Case study</div>
+        <div class="eyebrow">STATISTICAL EVALUATION · STREAM PROCESSING · BACKEND ENGINEERING</div>
+        <h1>Redemption-Pressure Early Warning</h1>
+        <p class="lead">A version-aware risk signal that combines rolling flows and market indicators with a fixed-budget evaluation and interpretable warnings.</p>
+        <div class="metrics">
+          <div class="metric">
+            <strong>40% → 70%</strong>
+            <span>Event recall</span>
+          </div>
+          <div class="metric">
+            <strong>32% → 56%</strong>
+            <span>Precision</span>
+          </div>
+          <div class="metric">
+            <strong>25</strong>
+            <span>Alerts per model</span>
+          </div>
+        </div>
+      </div>
+      <div class="case-layout">
+        <nav class="casenav" aria-label="Case study sections">
+          <a href="#contribution">Problem &amp; contribution</a>
+          <a href="#reasoning">Engineering reasoning</a>
+          <a href="#model">Model &amp; algorithms</a>
+          <a href="#architecture">Architecture &amp; data</a>
+          <a href="#implementation">Implementation</a>
+          <a href="#validation">Validation</a>
+          <a href="#results">Results &amp; limits</a>
+        </nav>
+        <div class="casebody">
+          <section id="contribution">
+            <h2>01 / Problem and individual contribution</h2>
+            <p>Institutional analysts reviewed transaction activity, market data and fund performance separately. A motivating case showed five-business-day net outflows of approximately 7.6% of the monitored channel position base. The challenge was to combine heterogeneous data into a consistently defined signal and identify high-pressure periods without increasing analyst review volume.</p>
+            <p>I defined the prediction objective, built the Python/SQL feature and evaluation pipeline, and integrated risk indicators and interpretable warnings with backend reporting. The scope was authorized distributor data, not a fund’s complete liquidity position.</p>
+            <div class="contract"><strong>Engineering objective.</strong> Improve event prioritization at a fixed review budget while preserving data cutoff, scope and warning correctness.</div>
+            <div class="reasoning" id="reasoning">
+              <div class="kicker">Engineering reasoning / decision traces</div>
+              <h3>A useful warning must be both statistically informative and operationally reliable.</h3>
+              <p class="trace-intro">The objective was to prioritize meaningful high-pressure events without increasing analyst review volume.</p>
+              <article class="trace-card">
+                <h4><span>01</span>Accuracy conceals rare-event failures</h4>
+                <dl>
+                  <div class="trace-step">
+                    <dt>Observed problem</dt>
+                    <dd>The historical evaluation contained 20 high-pressure events among 400 observations.</dd>
+                  </div>
+                  <div class="trace-step">
+                    <dt>Analysis &amp; diagnosis</dt>
+                    <dd>An always-negative classifier would achieve 95% accuracy but zero recall. Accuracy alone therefore does not express the review objective. Distinguish the event-label threshold from the alert policy.</dd>
+                  </div>
+                  <div class="trace-step">
+                    <dt>Decision &amp; trade-off</dt>
+                    <dd>Compare the flow baseline and revised feature-based classifier at the same alert volume. Use recall, precision and F1; fix the policy before evaluating unseen outcomes. A fixed historical budget does not establish the behavior of a live threshold.</dd>
+                  </div>
+                  <div class="trace-step">
+                    <dt>Verification</dt>
+                    <dd>The counts yield 25 alerts each: true positives rose from 8 to 14, false positives fell from 17 to 11, and recall and precision improved.</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="trace-card">
+                <h4><span>02</span>A rolling window with incorrect inputs</h4>
+                <dl>
+                  <div class="trace-step">
+                    <dt>Observed problem</dt>
+                    <dd>Delayed confirmations, missing business-day records or a mismatched opening position can distort intensity.</dd>
+                  </div>
+                  <div class="trace-step">
+                    <dt>Analysis &amp; diagnosis</dt>
+                    <dd>Check dates, availability, channel identity, currency, revisions and the opening base. A missing day is not confirmed zero activity; a zero denominator is not zero risk.</dd>
+                  </div>
+                  <div class="trace-step">
+                    <dt>Decision &amp; trade-off</dt>
+                    <dd>Validate the stream before using a five-observation queue. Add the incoming flow and subtract the expired one; maintain the invariant that the sum equals the contents of the queue. Return unavailable for an invalid base.</dd>
+                  </div>
+                  <div class="trace-step">
+                    <dt>Verification</dt>
+                    <dd>The four rolling-window fixtures matched independent sums; a zero opening base returned unavailable.</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="trace-card">
+                <h4><span>03</span>Repeated or stale warning publication</h4>
+                <dl>
+                  <div class="trace-step">
+                    <dt>Observed problem</dt>
+                    <dd>A retried task or late assessment can produce duplicate warnings or overwrite a newer result.</dd>
+                  </div>
+                  <div class="trace-step">
+                    <dt>Analysis &amp; diagnosis</dt>
+                    <dd>Separate execution identity from the logical assessment key. Compare versions of persisted assessments, the current pointer and pending notification intents.</dd>
+                  </div>
+                  <div class="trace-step">
+                    <dt>Decision &amp; trade-off</dt>
+                    <dd>Persist assessment and eligible alert intent atomically; advance the current pointer only for newer revisions. Suppress superseded pending intents and require stable receiver-side deduplication and version checks. Already-delivered messages cannot simply be undone.</dd>
+                  </div>
+                  <div class="trace-step">
+                    <dt>Verification</dt>
+                    <dd>The fixture rolled back a failed assessment and its outbox, rejected duplicate or late revisions, superseded pending revision 2 with revision 3, and rejected duplicate/stale delivery at the test receiver.</dd>
+                  </div>
+                </dl>
+              </article>
+              <div class="trace-links">
+                <a href="#model">Mathematical model →</a>
+                <a href="#implementation">Implementation →</a>
+                <a href="#validation">Validation details →</a>
+              </div>
+            </div>
+          </section>
+          <section id="model">
+            <h2>02 / Mathematical formulation and statistical reasoning</h2>
+            <p>For fund f and channel c, D(t) and S(t) denote confirmed redemption and subscription amounts on business day t, in consistent currency and accounting scope. Pending requests remain separate. A(t−5) is the position-value reference at the beginning of the trailing five-day window.</p>
+            <div class="formula">
+              Net outflow: O(t) = D(t) − S(t)<br>
+              Five-day net outflow: F₅(t) = 
+                <math displaystyle="true">
+                  <munderover>
+                    <mo movablelimits="false">∑</mo>
+                    <mrow>
+                      <mi>i</mi>
+                      <mo>=</mo>
+                      <mn>0</mn>
+                    </mrow>
+                    <mn>4</mn>
+                  </munderover>
+                </math>
+               O(t−i)<br>
+              Redemption intensity: I₅(t) = F₅(t) / A(t−5)<br>
+              Rolling update: F₅(t) = F₅(t−1) + O(t) − O(t−5)
+            </div>
+            <p>A positive net outflow denotes channel-level redemption pressure. An unavailable or nonpositive denominator prevents a valid intensity calculation. The supervised target for a positive reference A(t) is:</p>
+            <div class="formula">
+              y(t) = 1 if 
+                <math displaystyle="true">
+                  <munderover>
+                    <mo movablelimits="false">∑</mo>
+                    <mrow>
+                      <mi>i</mi>
+                      <mo>=</mo>
+                      <mn>1</mn>
+                    </mrow>
+                    <mn>5</mn>
+                  </munderover>
+                </math>
+               O(t+i) / A(t) &gt; θ; otherwise 0<br>
+              Standardization: z = (I − μ) / σ, for σ &gt; 0
+            </div>
+            <p>The event threshold θ defines the target; the alert policy determines escalation. The baseline uses recent-flow thresholds; the revised classifier combines recent flows, intensity changes, returns, volatility and drawdown. Normalization must be fitted only to information available at the cutoff. A rolling sum requires O(1) arithmetic per update with a five-element buffer.</p>
+            <h3>Scenario analysis is not a prediction</h3>
+            <p>For a user-selected incremental redemption shock s, the conditional scenario amount is s × A. The documented 10% shock is a deterministic conditional calculation, not a forecast that 10% of investors will redeem or an instruction to liquidate assets.</p>
+          </section>
+          <section id="architecture">
+            <h2>03 / Data pipeline and integration contract</h2>
+            <div class="pipeline" aria-label="Logical processing flow">
+              <div class="pipe">Authorized flow / position / market data</div>
+              <span class="pipearrow" aria-hidden="true">→</span>
+              <div class="pipe">Python / SQL aggregation</div>
+              <span class="pipearrow" aria-hidden="true">→</span>
+              <div class="pipe">Risk features</div>
+              <span class="pipearrow" aria-hidden="true">→</span>
+              <div class="pipe">Classifier / alert policy</div>
+              <span class="pipearrow" aria-hidden="true">→</span>
+              <div class="pipe">Warning interface / analyst review</div>
+            </div>
+            <div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable data table">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Relation / key</th>
+                    <th scope="col">Essential data</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Confirmed flow / fund, channel, business date, revision</td>
+                    <td>Subscription/redemption, available_at, quality status</td>
+                  </tr>
+                  <tr>
+                    <td>Position snapshot / fund, channel, date, revision</td>
+                    <td>Position value, currency, available_at, source</td>
+                  </tr>
+                  <tr>
+                    <td>Pending request / source, request ID</td>
+                    <td>Fund/channel, requested amount or quantity, status, updated_at</td>
+                  </tr>
+                  <tr>
+                    <td>Risk feature / fund, channel, cutoff, version</td>
+                    <td>Rolling flows, intensity, returns, volatility, drawdown, flags</td>
+                  </tr>
+                  <tr>
+                    <td>Risk assessment / fund, channel, cutoff, model version</td>
+                    <td>Score/class, horizon, threshold reference, quality status</td>
+                  </tr>
+                  <tr>
+                    <td>Alert / alert ID</td>
+                    <td>Assessment reference, generated time, indicators, review status</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="codebox">
+              <div class="codebar">
+                <span>End-to-end processing · TEXT</span>
+                <button type="button" class="copy-code">Copy</button>
+              </div>
+              <pre tabindex="0"><code>for each eligible fund/channel at cutoff t:
     retrieve available confirmed flows and position snapshots
     separate pending, cancelled and rejected requests
     align dates using the applicable business-day calendar
     validate scope, currency, completeness and denominators
     aggregate rolling flows and calculate market-risk features
     evaluate the risk score/class against the alert policy
-    expose indicators, classification and data-quality status</code></pre></div><p>Group by fund, channel and date; use a chronological array or fixed-length queue for aggregation. Keyed joins associate position snapshots and market series; versioned observations prevent duplicate aggregation. The API exposes assessment date, identity, indicators and completeness. For reliable publication, the logical assessment identity also includes data version; stable notification identifiers and version checks protect against retries.</p></section><section id="implementation"><h2>04 / Representative implementation</h2><h3>Fixed-window aggregation</h3><p>Inputs contain one fund/channel, Decimal amounts, and one confirmed-flow record per consecutive business day. Calendar, currency, completeness and version validation happen upstream. Each row carries the opening position reference for that day.</p><div class="codebox"><div class="codebar"><span>Python · rolling intensity · PYTHON</span><button type="button" class="copy-code">Copy</button></div><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+    expose indicators, classification and data-quality status</code></pre>
+            </div>
+            <p>Group by fund, channel and date; use a chronological array or fixed-length queue for aggregation. Keyed joins associate position snapshots and market series; versioned observations prevent duplicate aggregation. The API exposes assessment date, identity, indicators and completeness. For reliable publication, the logical assessment identity also includes data version; stable notification identifiers and version checks protect against retries.</p>
+          </section>
+          <section id="implementation">
+            <h2>04 / Representative implementation</h2>
+            <h3>Fixed-window aggregation</h3>
+            <p>Inputs contain one fund/channel, Decimal amounts, and one confirmed-flow record per consecutive business day. Calendar, currency, completeness and version validation happen upstream. Each row carries the opening position reference for that day.</p>
+            <div class="codebox">
+              <div class="codebar">
+                <span>Python · rolling intensity · PYTHON</span>
+                <button type="button" class="copy-code">Copy</button>
+              </div>
+              <pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
 
 
@@ -33,7 +276,16 @@ y(t) = 1 if <math displaystyle="true"><munderover><mo movablelimits="false">∑<
             <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">base</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="k">yield</span> <span class="n">row</span><span class="o">.</span><span class="n">date</span><span class="p">,</span> <span class="kc">None</span>  <span class="c1"># Unavailable, not zero risk.</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">yield</span> <span class="n">row</span><span class="o">.</span><span class="n">date</span><span class="p">,</span> <span class="n">total</span> <span class="o">/</span> <span class="n">base</span></code></pre></div><p>Invariant: total equals the sum of flows currently in the queue. Each update adds one observation and removes at most one. Time O(n), auxiliary space O(5), excluding output.</p><h3>Classification metrics</h3><div class="codebox"><div class="codebar"><span>Python · evaluation counts · PYTHON</span><button type="button" class="copy-code">Copy</button></div><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">metrics</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">tn</span><span class="p">):</span>
+                <span class="k">yield</span> <span class="n">row</span><span class="o">.</span><span class="n">date</span><span class="p">,</span> <span class="n">total</span> <span class="o">/</span> <span class="n">base</span></code></pre>
+            </div>
+            <p>Invariant: total equals the sum of flows currently in the queue. Each update adds one observation and removes at most one. Time O(n), auxiliary space O(5), excluding output.</p>
+            <h3>Classification metrics</h3>
+            <div class="codebox">
+              <div class="codebar">
+                <span>Python · evaluation counts · PYTHON</span>
+                <button type="button" class="copy-code">Copy</button>
+              </div>
+              <pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">metrics</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">tn</span><span class="p">):</span>
     <span class="k">return</span> <span class="p">{</span>
         <span class="s2">&quot;recall&quot;</span><span class="p">:</span> <span class="n">tp</span> <span class="o">/</span> <span class="p">(</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fn</span><span class="p">),</span>
         <span class="s2">&quot;precision&quot;</span><span class="p">:</span> <span class="n">tp</span> <span class="o">/</span> <span class="p">(</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fp</span><span class="p">),</span>
@@ -43,7 +295,17 @@ y(t) = 1 if <math displaystyle="true"><munderover><mo movablelimits="false">∑<
 
 
 <span class="n">baseline</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">363</span><span class="p">)</span>
-<span class="n">revised</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">369</span><span class="p">)</span></code></pre></div><p>The original metric function assumes nonzero denominators, as in the stated dataset. For generalized production use, define a zero-denominator policy explicitly. An always-negative classifier can have high accuracy yet fail the event-detection objective.</p><h3>Version-ordered publication</h3><p>The following control-flow excerpt is scoped to a single current pointer in the test environment. In a multi-fund or multi-channel implementation, scope the update and outbox operations to the logical assessment stream. The assessment and alert intent must be persisted together.</p><div class="codebox"><div class="codebar"><span>Python · publication contract · PYTHON</span><button type="button" class="copy-code">Copy</button></div><pre tabindex="0"><code><span class="c1"># In the same transaction as assessment/outbox insertion:</span>
+<span class="n">revised</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">369</span><span class="p">)</span></code></pre>
+            </div>
+            <p>The original metric function assumes nonzero denominators, as in the stated dataset. For generalized production use, define a zero-denominator policy explicitly. An always-negative classifier can have high accuracy yet fail the event-detection objective.</p>
+            <h3>Version-ordered publication</h3>
+            <p>The following control-flow excerpt is scoped to a single current pointer in the test environment. In a multi-fund or multi-channel implementation, scope the update and outbox operations to the logical assessment stream. The assessment and alert intent must be persisted together.</p>
+            <div class="codebox">
+              <div class="codebar">
+                <span>Python · publication contract · PYTHON</span>
+                <button type="button" class="copy-code">Copy</button>
+              </div>
+              <pre tabindex="0"><code><span class="c1"># In the same transaction as assessment/outbox insertion:</span>
 <span class="n">advanced</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
     <span class="s2">&quot;UPDATE current SET revision=? WHERE revision&lt;?&quot;</span><span class="p">,</span>
     <span class="p">(</span><span class="n">revision</span><span class="p">,</span> <span class="n">revision</span><span class="p">),</span>
@@ -51,4 +313,114 @@ y(t) = 1 if <math displaystyle="true"><munderover><mo movablelimits="false">∑<
 
 <span class="k">if</span> <span class="n">advanced</span><span class="p">:</span>
     <span class="n">suppress_older_pending_intents</span><span class="p">(</span><span class="n">revision</span><span class="p">)</span>
-    <span class="n">insert_alert_intent</span><span class="p">(</span><span class="n">revision</span><span class="p">)</span></code></pre></div><p>The helper calls represent outbox operations, not a complete notification service. Delivery retries need receiver-side deduplication and version checks; suppress stale and superseded pending intents.</p></section><section id="validation"><h2>05 / Validation and chronological evaluation</h2><div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th scope="col">Failure mechanism</th><th scope="col">Design response</th><th scope="col">Validation</th></tr></thead><tbody><tr><td>Accuracy obscures rare events</td><td>Compare confusion matrices at equal alert volume; fix the policy before testing.</td><td>Both matrices yield 25 alerts; recall 40% → 70%, precision 32% → 56%, F1 35.56% → 62.22%.</td></tr><tr><td>Calendar or position-reference mismatch</td><td>Validate consecutive days, opening base, identity, cutoff and versions; distinguish missing from confirmed zero.</td><td>Four rolling-window checks matched independent sums; zero base returned unavailable.</td></tr><tr><td>Retries create duplicate or stale warnings</td><td>Use versioned assessment keys, transactional outbox and receiver-side deduplication.</td><td>Failed assessment rolled back outbox; repeated/late revisions created no new alerts; revision 3 superseded pending revision 2; receiver rejected duplicate/stale versions.</td></tr></tbody></table></div><p>These checks use Python/SQLite inputs and a test notification receiver. Historical evaluation covered 400 held-out fund-periods, 20 predefined positives and 25 alerts per model. Use cutoff-eligible features, matured future labels, and exclude overlapping five-day label horizons across evaluation boundaries. The equal-alert comparison is not proof that a live threshold will generate exactly 25 warnings; fix the policy before unseen evaluation.</p></section><section id="results"><h2>06 / Outcomes and interpretation</h2><div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th scope="col">Metric</th><th scope="col">Flow-threshold baseline</th><th scope="col">Revised model</th></tr></thead><tbody><tr><td>True positives / false negatives</td><td>8 / 12</td><td>14 / 6</td></tr><tr><td>False positives / true negatives</td><td>17 / 363</td><td>11 / 369</td></tr><tr><td>Recall</td><td>40%</td><td>70%</td></tr><tr><td>Precision</td><td>32%</td><td>56%</td></tr><tr><td>F1</td><td>35.56%</td><td>62.22%</td></tr><tr><td>Accuracy</td><td>92.75%</td><td>95.75%</td></tr><tr><td>Alerts</td><td>25</td><td>25</td></tr></tbody></table></div><div class="formula">Recall = TP / (TP + FN)<br>Precision = TP / (TP + FP)<br>F1 = 2TP / (2TP + FP + FN)</div><p>The revised model detected six more positives and produced six fewer false alerts at the same review volume. An always-negative classifier would achieve 95% accuracy while identifying none of the 20 high-pressure observations. Recall, precision and review volume are therefore more informative for this operational objective.</p><p>The service preserves data-quality status, cutoff and stable warning identities. The signal concerns monitored-channel pressure, not the entire fund’s liquidity. Warning lead time is a distinct metric requiring dated alert and event records.</p></section><div class="case-next"><a href="index.html#impact">← All engineering work</a><a href="transaction-reconciliation.html">Transaction recovery →</a><a href="fund-performance.html">Fund performance →</a></div></div></div></main><footer class="footer"><div class="wrap"><span>Stephen Chen · Computer systems &amp; software engineering</span><a href="mailto:stephen.chenswe@gmail.com">Email</a></div></footer><script src="site.js" defer></script></body></html>
+    <span class="n">insert_alert_intent</span><span class="p">(</span><span class="n">revision</span><span class="p">)</span></code></pre>
+            </div>
+            <p>The helper calls represent outbox operations, not a complete notification service. Delivery retries need receiver-side deduplication and version checks; suppress stale and superseded pending intents.</p>
+          </section>
+          <section id="validation">
+            <h2>05 / Validation and chronological evaluation</h2>
+            <div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable data table">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Failure mechanism</th>
+                    <th scope="col">Design response</th>
+                    <th scope="col">Validation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Accuracy obscures rare events</td>
+                    <td>Compare confusion matrices at equal alert volume; fix the policy before testing.</td>
+                    <td>Both matrices yield 25 alerts; recall 40% → 70%, precision 32% → 56%, F1 35.56% → 62.22%.</td>
+                  </tr>
+                  <tr>
+                    <td>Calendar or position-reference mismatch</td>
+                    <td>Validate consecutive days, opening base, identity, cutoff and versions; distinguish missing from confirmed zero.</td>
+                    <td>Four rolling-window checks matched independent sums; zero base returned unavailable.</td>
+                  </tr>
+                  <tr>
+                    <td>Retries create duplicate or stale warnings</td>
+                    <td>Use versioned assessment keys, transactional outbox and receiver-side deduplication.</td>
+                    <td>Failed assessment rolled back outbox; repeated/late revisions created no new alerts; revision 3 superseded pending revision 2; receiver rejected duplicate/stale versions.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>These checks use Python/SQLite inputs and a test notification receiver. Historical evaluation covered 400 held-out fund-periods, 20 predefined positives and 25 alerts per model. Use cutoff-eligible features, matured future labels, and exclude overlapping five-day label horizons across evaluation boundaries. The equal-alert comparison is not proof that a live threshold will generate exactly 25 warnings; fix the policy before unseen evaluation.</p>
+          </section>
+          <section id="results">
+            <h2>06 / Outcomes and interpretation</h2>
+            <div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable data table">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Metric</th>
+                    <th scope="col">Flow-threshold baseline</th>
+                    <th scope="col">Revised model</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>True positives / false negatives</td>
+                    <td>8 / 12</td>
+                    <td>14 / 6</td>
+                  </tr>
+                  <tr>
+                    <td>False positives / true negatives</td>
+                    <td>17 / 363</td>
+                    <td>11 / 369</td>
+                  </tr>
+                  <tr>
+                    <td>Recall</td>
+                    <td>40%</td>
+                    <td>70%</td>
+                  </tr>
+                  <tr>
+                    <td>Precision</td>
+                    <td>32%</td>
+                    <td>56%</td>
+                  </tr>
+                  <tr>
+                    <td>F1</td>
+                    <td>35.56%</td>
+                    <td>62.22%</td>
+                  </tr>
+                  <tr>
+                    <td>Accuracy</td>
+                    <td>92.75%</td>
+                    <td>95.75%</td>
+                  </tr>
+                  <tr>
+                    <td>Alerts</td>
+                    <td>25</td>
+                    <td>25</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="formula">
+              Recall = TP / (TP + FN)<br>
+              Precision = TP / (TP + FP)<br>
+              F1 = 2TP / (2TP + FP + FN)
+            </div>
+            <p>The revised model detected six more positives and produced six fewer false alerts at the same review volume. An always-negative classifier would achieve 95% accuracy while identifying none of the 20 high-pressure observations. Recall, precision and review volume are therefore more informative for this operational objective.</p>
+            <p>The service preserves data-quality status, cutoff and stable warning identities. The signal concerns monitored-channel pressure, not the entire fund’s liquidity. Warning lead time is a distinct metric requiring dated alert and event records.</p>
+          </section>
+          <div class="case-next">
+            <a href="index.html#impact">← All engineering work</a>
+            <a href="transaction-reconciliation.html">Transaction recovery →</a>
+            <a href="fund-performance.html">Fund performance →</a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <span>Stephen Chen · Computer systems &amp; software engineering</span>
+        <a href="mailto:stephen.chenswe@gmail.com">Email</a>
+      </div>
+    </footer>
+    <script src="site.js" defer></script>
+  </body>
+</html>
