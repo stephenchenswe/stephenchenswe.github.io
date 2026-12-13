@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <meta content="light dark" name="color-scheme"/>
+    <meta content="VoltStore is a C++20 single-node key–value engine designed around the state that remains after interruption. It combines an in-memory hash index with a binary write-ahead log, synchronized snapshot publication, a bounded TCP service, and explicit recovery semantics. A central problem is the gap between a completed WAL append and publication in the live index: the engine enters a recovery-required state if this transition fails. Component tests, deterministic fault injection and real process-restart tests examine these transitions under a local Linux operating model." name="description"/>
+    <link href="https://stephenchenswe.github.io/voltstore.html" rel="canonical"/>
+    <title>VoltStore | Stephen Chen</title>
+    <link href="site.css" rel="stylesheet"/>
+    <style>
+   /* Continuous vector radical strokes; retain native MathML semantics and layout.
+         Print and forced-colors modes retain the native radical glyphs. */
+      @media screen and (forced-colors: none) {
+        msqrt.smooth-radical { color: transparent; background-repeat: no-repeat; background-size: 100% 100%; }
+        msqrt.smooth-radical > * { color: var(--ink); }
+        msqrt.radical-small { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%204%2062%20L%2015%2054%20L%2028%2096%20L%2043%207%20H%2098%22%20fill%3D%22none%22%20stroke%3D%22%23152435%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
+        html[data-theme=dark] msqrt.radical-small { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%204%2062%20L%2015%2054%20L%2028%2096%20L%2043%207%20H%2098%22%20fill%3D%22none%22%20stroke%3D%22%23e0e9ef%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
+        msqrt.radical-large { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%200.8%2057%20L%202.2%2055%20L%207.7%2098%20L%209.2%202%20H%2099.5%22%20fill%3D%22none%22%20stroke%3D%22%23152435%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
+        html[data-theme=dark] msqrt.radical-large { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%200.8%2057%20L%202.2%2055%20L%207.7%2098%20L%209.2%202%20H%2099.5%22%20fill%3D%22none%22%20stroke%3D%22%23e0e9ef%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
+      }
+  </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="index.html"><span class="mark"> SC / </span> Stephen Chen</a>
+        <nav aria-label="Main navigation" class="nav">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#systems">Work</a>
+          <a href="index.html#code-index">Code index</a>
+          <a href="index.html#research">Research</a>
+          <a href="index.html#impact">Engineering</a>
+          <a href="index.html#resume">CV</a>
+          <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
+          <button aria-label="Switch to dark theme" class="theme" id="theme" type="button">Dark</button>
+        </nav>
+      </div>
+    </header>
+    <main class="casepage" id="main">
+      <div class="casehero">
+        <div class="crumb"><a href="index.html#systems">Selected projects</a> / Case study</div>
+        <div class="eyebrow">STORAGE ENGINES · CONCURRENCY · RECOVERY</div>
+        <h1>VoltStore</h1>
+        <div class="abstract-kicker">Abstract</div>
+        <p class="lead">VoltStore is a C++20 single-node key–value engine designed around the state that remains after interruption. It combines an in-memory hash index with a binary write-ahead log, synchronized snapshot publication, a bounded TCP service, and explicit recovery semantics. A central problem is the gap between a completed WAL append and publication in the live index: the engine enters a recovery-required state if this transition fails. Component tests, deterministic fault injection and real process-restart tests examine these transitions under a local Linux operating model.</p>
+        <div class="links"><a href="https://github.com/stepheneon/voltstore">Source repository ↗</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/architecture.md">Architecture</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md">Design questions</a></div>
+        <div class="metrics">
+          <div class="metric">
+            <strong>3/3</strong>
+            <span>Debug and Release CTest, each</span>
+          </div>
+          <div class="metric">
+            <strong>3/3</strong>
+            <span>ASan/UBSan and TSan, each</span>
+          </div>
+          <div class="metric">
+            <strong>36</strong>
+            <span>Engineering design questions</span>
+          </div>
+        </div>
+      </div>
+      <div class="case-layout">
+        <nav aria-label="Sections" class="casenav">
+          <a href="#introduction">
+            <span class="nav-number">01</span>
+            <span>Introduction</span>
+          </a>
+          <a href="#model">
+            <span class="nav-number">02</span>
+            <span>System model</span>
+          </a>
+          <a href="#index">
+            <span class="nav-number">03</span>
+            <span>Index and cache</span>
+          </a>
+          <a href="#wal">
+            <span class="nav-number">04</span>
+            <span>Write-ahead log</span>
+          </a>
+          <a href="#replay">
+            <span class="nav-number">05</span>
+            <span>Restart recovery</span>
+          </a>
+          <a href="#snapshot">
+            <span class="nav-number">06</span>
+            <span>Checkpointing</span>
+          </a>
+          <a href="#concurrency">
+            <span class="nav-number">07</span>
+            <span>Concurrency</span>
+          </a>
+          <a href="#partial-failure">
+            <span class="nav-number">08</span>
+            <span>Post-WAL failure</span>
+          </a>
+          <a href="#service">
+            <span class="nav-number">09</span>
+            <span>TCP and workers</span>
+          </a>
+          <a href="#experiments">
+            <span class="nav-number">10</span>
+            <span>Experimental design</span>
+          </a>
+          <a href="#results">
+            <span class="nav-number">11</span>
+            <span>Results</span>
+          </a>
+          <a href="#reproduction">
+            <span class="nav-number">12</span>
+            <span>Reproduction</span>
+          </a>
+          <a href="#discussion">
+            <span class="nav-number">13</span>
+            <span>Discussion</span>
+          </a>
+          <a href="#references">
+            <span class="nav-number">14</span>
+            <span>References</span>
+          </a>
+        </nav>
+        <div class="casebody">
+          <section id="introduction">
+            <h2>01 / Introduction</h2>
+            <p>A failed request does not necessarily imply that its effects have been undone. In financial software, a request can report failure after an earlier processing stage has already changed persistent state. This creates an awkward question: what should happen when the request is retried, and what state should a subsequent reader see?</p>
+            <p>I built VoltStore to investigate a small version of this problem. The service supports key–value operations over an in-memory index, but must also be able to reconstruct that index after interruption. The important choices concern the order of log writes and index changes, the meaning of acknowledgment, and the behavior of the engine when it cannot complete an intermediate transition.</p>
+            <p>Rather than begin with replication or a distributed transaction protocol, I restrict the design to one active engine on a local Linux filesystem. This makes it possible to investigate persistence and concurrency without introducing agreement among replicas.</p>
+          </section>
+          <section id="model">
+            <h2>02 / System model and requirements</h2>
+            <p>Let M be the live mapping from keys to values and absolute expiration times; S be the most recently published snapshot; and L be the ordered sequence of complete, valid WAL records. On restart, the engine reconstructs its index by applying the records in order to the snapshot and removing expired entries.</p>
+            <div class="formula">M<sub>recovered</sub>(t) = expire<sub>t</sub>(fold(apply, S, L))</div>
+            <p>The operation model consists of assignments and deletions. Each PUT replaces a key’s value and absolute expiration; DELETE removes a key. Expiration is evaluated against the clock at observation time. This permits replay of stored mutations without granting a new relative TTL after downtime.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Requirement</th>
+                    <th scope="col">Design condition</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ordered mutations</td>
+                    <td>A mutation enters the WAL before publication in the live index.</td>
+                  </tr>
+                  <tr>
+                    <td>Visibility</td>
+                    <td>Readers synchronize with index publication and cache changes.</td>
+                  </tr>
+                  <tr>
+                    <td>Recovery</td>
+                    <td>A validated checkpoint and complete log records reconstruct the state.</td>
+                  </tr>
+                  <tr>
+                    <td>Integrity</td>
+                    <td>An incomplete final record can be repaired; a corrupt complete record is rejected.</td>
+                  </tr>
+                  <tr>
+                    <td>Ownership</td>
+                    <td>One active engine holds the data-directory lock.</td>
+                  </tr>
+                  <tr>
+                    <td>Failure handling</td>
+                    <td>If an appended mutation cannot be published, the current instance requires recovery.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The operating environment uses local storage, one active engine per data directory, and trusted local clients. A process can terminate without executing destructors; I/O can fail after partial progress; and threads may overlap operations.</p>
+            <p class="note"><a href="https://github.com/stepheneon/voltstore/blob/main/docs/architecture.md">docs/architecture.md</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">docs/recovery-model.md</a></p>
+          </section>
+          <section id="index">
+            <h2>03 / Choosing an index and defining expiration</h2>
+            <p>The primary workload is point access by key. A hash map offers expected constant-time lookup, while a tree offers ordered iteration and more natural prefix access at the cost of a different update path. I chose <code>std::unordered_map</code> and retained a bounded prefix result in a heap rather than building a second ordered index. This avoids sorting every matching key when a caller requests only a small result.</p>
+            <div class="formula">Prefix scan: O(n log(k+1) + k log(k+1)) time; O(k) auxiliary entries</div>
+            <p>Here n is the number of indexed keys and k is the requested result bound; copying key and value bytes adds work. The implementation also performs expiration cleanup. The bound on output size is therefore not a bound on the number of examined keys.</p>
+            <p>Expiration is stored as an absolute timestamp. If a key has five seconds remaining when the process stops and is reopened ten seconds later, restoring a new five-second timer would resurrect an expired key. Storing the deadline instead preserves its meaning across restart. A zero deadline denotes no expiration.</p>
+            <p>The LRU cache tracks recency with a list and hash lookup. Since the primary index is already in memory, the cache duplicates some values; its usefulness depends on the workload and contention. It must never become a separate authority for current state.</p>
+            <p class="note"><a href="https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-004-index.md">docs/adr/ADR-004-index.md</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp">src/storage_engine.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/lru_cache.cpp">src/lru_cache.cpp</a></p>
+          </section>
+          <section id="wal">
+            <h2>04 / Deriving the write-ahead log</h2>
+            <p>Updating the in-memory map first makes the new value observable before a subsequent process can reconstruct it. Reversing the order ensures that publication follows the log append, but introduces a new intermediate state: the log can contain the mutation while the index still contains the old value. A correct implementation must address this state explicitly.</p>
+            <div class="pipeline">
+              <div class="pipe">Validate key, value and TTL</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Serialize mutation</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Append WAL; fsync if enabled</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Publish index and cache</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Return success</div>
+            </div>
+            <p>A successful response follows the configured write path. With synchronization enabled, the append requests fsync before publication completes. Without per-write synchronization, acknowledgment follows a different persistence contract. Neither mode can make an error response equivalent to a known rollback if I/O has already made partial progress.</p>
+            <h3>Record representation</h3>
+            <p>The log parser must distinguish supported, complete operations from invalid bytes before allocating storage for a variable-length payload. The binary record contains a fixed little-endian header, variable payload and CRC32.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Field</th>
+                    <th scope="col">Size</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Magic VLT1</td>
+                    <td>4 bytes</td>
+                  </tr>
+                  <tr>
+                    <td>Version, operation, reserved</td>
+                    <td>2 + 1 + 1 bytes</td>
+                  </tr>
+                  <tr>
+                    <td>Key length, value length</td>
+                    <td>4 + 4 bytes</td>
+                  </tr>
+                  <tr>
+                    <td>Absolute expiration</td>
+                    <td>8 bytes</td>
+                  </tr>
+                  <tr>
+                    <td>Key and value</td>
+                    <td>Variable</td>
+                  </tr>
+                  <tr>
+                    <td>CRC32</td>
+                    <td>4 bytes</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="formula">Encoded record size = 28 + key_bytes + value_bytes</div>
+            <p>Bounds checks precede allocation. The write loop accounts for short writes and interruptions, and a failed writer cannot continue appending as though the record were atomic. CRC32 detects accidental corruption; authentication would require a different mechanism.</p>
+            <p class="note"><a href="https://github.com/stepheneon/voltstore/blob/main/docs/storage-format.md">docs/storage-format.md</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp">src/wal.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-003-wal.md">docs/adr/ADR-003-wal.md</a></p>
+          </section>
+          <section id="replay">
+            <h2>05 / Restart recovery and log integrity</h2>
+            <p>The replay algorithm starts from the checkpoint and walks the WAL from its first record. The critical distinction is between a record whose end is missing and a complete record whose content fails validation. The former may follow a valid prefix and can be removed at the last valid record boundary. The latter leaves the intended mutation ambiguous; silently skipping it could reconstruct a state that was never intended.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">State during replay</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Complete record with valid checksum</td>
+                    <td>Apply PUT or DELETE</td>
+                  </tr>
+                  <tr>
+                    <td>Incomplete final record</td>
+                    <td>Truncate incomplete suffix and synchronize the repair</td>
+                  </tr>
+                  <tr>
+                    <td>Complete record with checksum mismatch</td>
+                    <td>Fail startup with an integrity error</td>
+                  </tr>
+                  <tr>
+                    <td>Invalid or truncated snapshot</td>
+                    <td>Reject checkpoint</td>
+                  </tr>
+                  <tr>
+                    <td>Unreadable WAL</td>
+                    <td>Fail startup; retain persistent files</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Reconstruction applies stored assignments and deletions in their original order. Expiration uses absolute deadlines, and expired entries are removed when loading and replaying state. With B bytes of WAL, parsing and validation are linear in B, in addition to checkpoint loading and in-memory operations.</p>
+            <p class="note"><a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">docs/recovery-model.md</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/storage-format.md">docs/storage-format.md</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp">src/wal.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp">tests/test_recovery.cpp</a></p>
+          </section>
+          <section id="snapshot">
+            <h2>06 / Checkpointing without losing recoverable state</h2>
+            <p>Replaying an indefinitely growing log makes startup cost depend on the entire mutation history. A snapshot reduces that history to an image of the current state. The straightforward design—overwrite the checkpoint and truncate the log—has a failure window: the old recovery base may disappear before the new one is usable.</p>
+            <p>VoltStore serializes checkpoint creation with mutations. It writes a temporary snapshot, synchronizes the file, replaces the checkpoint pathname, synchronizes the parent directory, and only then truncates and synchronizes the WAL.</p>
+            <div class="pipeline">
+              <div class="pipe">Capture index</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Write temporary snapshot</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Synchronize and rename</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Synchronize directory</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Truncate WAL</div>
+            </div>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Interruption point</th>
+                    <th scope="col">Recovery artifacts</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Before snapshot publication</td>
+                    <td>Previous snapshot and retained WAL</td>
+                  </tr>
+                  <tr>
+                    <td>After checkpoint publication, before WAL truncation</td>
+                    <td>New checkpoint and retained WAL</td>
+                  </tr>
+                  <tr>
+                    <td>After WAL truncation completes</td>
+                    <td>New checkpoint and subsequent log records</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Why can a retained log coexist with a newer checkpoint? In this model each log record is an assignment of a particular value and deadline or a deletion. Reapplying an ordered prefix whose final state is already represented in the snapshot restores that final state, subject to the expiration rules. An increment or another non-idempotent operation would need a different replay protocol. The ordering also depends on the file and directory synchronization behavior of the filesystem.</p>
+            <p class="note"><a href="https://github.com/stepheneon/voltstore/blob/main/src/snapshot.cpp">src/snapshot.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp">src/storage_engine.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/wal-recovery.md">docs/wal-recovery.md</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp">tests/test_recovery.cpp</a></p>
+          </section>
+          <section id="concurrency">
+            <h2>07 / Concurrency and the stale-cache race</h2>
+            <p>Serializing log appends establishes an order among writers, but it does not by itself establish consistency between readers and the cache. Suppose a reader obtains an old index value, a writer installs a new value, and the reader subsequently caches its old copy. A cache protected by its own mutex can still contain stale data: the race concerns the relationship between two structures.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Step</th>
+                    <th scope="col">Reader</th>
+                    <th scope="col">Writer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Read k=v₀ from index</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td></td>
+                    <td>Publish k=v₁ and update cache</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Insert cached v₀</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Later read sees v₀</td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The read path therefore retains the shared data lock through cache lookup and population. A writer takes the exclusive data lock for index publication and cache coordination. It first holds the mutation mutex, which serializes the log order and checkpoints. Cache operations occur beneath the data lock, rather than acquiring the data lock while holding the cache mutex.</p>
+            <div class="formula">Writer: mutation lock → exclusive data lock → cache lock<br/>Reader: shared data lock → cache lock</div>
+            <p>The WAL append takes place outside the index lock while the mutation mutex remains held. This permits readers to observe the previous state while a write is in progress. The operation completes only after publication. Readers also check engine health after acquiring the data lock, so a failure flag set during publication is visible at that boundary.</p>
+            <p class="note"><a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp">src/storage_engine.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/lru_cache.cpp">src/lru_cache.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp">tests/test_concurrency.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/architecture.md">docs/architecture.md</a></p>
+          </section>
+          <section id="partial-failure">
+            <h2>08 / When the WAL succeeds and index publication fails</h2>
+            <p>The most interesting failure is not an incomplete write, but a completed append followed by an exception during index publication. Consider a key with value v₀. The WAL now contains PUT(k,v₁), but the live map may still expose v₀. Catching the exception and returning an error would allow subsequent operations to proceed against an inconsistent working state.</p>
+            <p>I treat this as a transition of the engine, not merely of the request. When publication throws after the append, the engine sets its recovery-required flag before leaving the exclusive index-lock region. Normal operations check this flag and reject further access. Reopening reconstructs the index using the checkpoint and WAL.</p>
+            <div class="codebox">
+              <div class="codebar">
+                <span>Algorithm sketch · mutation path</span>
+                <button class="copy-code" type="button">Copy</button>
+              </div>
+              <pre><code>validate request
+acquire mutation lock
+require healthy engine
+append record to WAL
+try:
+    acquire exclusive data lock
+    invoke optional post-append failure hook
+    publish index and coordinate cache
+except publication failure:
+    mark recovery_required before releasing the data lock
+    propagate error
+return success</code></pre>
+            </div>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Failure boundary</th>
+                    <th scope="col">Consequent behavior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Invalid input</td>
+                    <td>Reject before logging or mutation</td>
+                  </tr>
+                  <tr>
+                    <td>WAL I/O failure</td>
+                    <td>Propagate error; failed writer blocks further append; reopen and validate files</td>
+                  </tr>
+                  <tr>
+                    <td>Append completes, publication fails</td>
+                    <td>Enter recovery-required state; reject normal operations</td>
+                  </tr>
+                  <tr>
+                    <td>Successful publication</td>
+                    <td>Return through configured acknowledgment path</td>
+                  </tr>
+                  <tr>
+                    <td>Restart</td>
+                    <td>Reconstruct state from validated snapshot and complete records</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The <code>after_wal_append_hook</code> creates this exact intermediate condition for PUT and DELETE. The regression checks the immediate failure response, subsequent access and the recovered state after restart. A response lost after a successful mutation remains a separate client-side ambiguity; the protocol has no durable request-ID ledger for exactly-once execution.</p>
+            <p class="note"><a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp">src/storage_engine.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp">tests/test_recovery.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp">tests/test_concurrency.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">docs/recovery-model.md</a></p>
+          </section>
+          <section id="service">
+            <h2>09 / TCP service and bounded execution</h2>
+            <p>Persistence is only one part of a network service. A client can send a partial line, pause indefinitely, or disconnect while a response is being written. A thread per connection also makes the number of live threads depend on demand. I use a fixed worker pool with a bounded pending queue, making admission and resource use explicit.</p>
+            <div class="pipeline">
+              <div class="pipe">TCP listener</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Bounded queue</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Worker</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Parser</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Storage engine</div>
+            </div>
+            <p>The protocol uses newline-delimited commands, bounds request lines to 64 KiB, and escapes tabs, backslashes and control characters in SCAN responses. Connections use scoped descriptor cleanup and timeouts. The default listener is loopback; the service assumes trusted local clients rather than implementing a general Internet-facing security protocol.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Component</th>
+                    <th scope="col">Responsibility</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>StorageEngine</td>
+                    <td>Operation semantics and index synchronization</td>
+                  </tr>
+                  <tr>
+                    <td>Wal / Snapshot</td>
+                    <td>Persistent records and checkpoint publication</td>
+                  </tr>
+                  <tr>
+                    <td>LruCache</td>
+                    <td>Bounded recency tracking</td>
+                  </tr>
+                  <tr>
+                    <td>Protocol</td>
+                    <td>Parsing and response formatting</td>
+                  </tr>
+                  <tr>
+                    <td>TcpServer / ThreadPool</td>
+                    <td>Connection lifetime and bounded scheduling</td>
+                  </tr>
+                  <tr>
+                    <td>DataDirectoryLock</td>
+                    <td>Exclusive ownership of persistent files</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note"><a href="https://github.com/stepheneon/voltstore/blob/main/src/server.cpp">src/server.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/thread_pool.cpp">src/thread_pool.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/protocol.md">docs/protocol.md</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/architecture.md">docs/architecture.md</a></p>
+          </section>
+          <section id="experiments">
+            <h2>10 / Experimental design</h2>
+            <p>The experiments distinguish errors in individual components from errors that appear only across an operating-system process boundary. Unit tests create precise malformed records, invalid parameters and interrupted state transitions. Integration tests start a server, perform operations, terminate it, and reopen the same data directory.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Experiment</th>
+                    <th scope="col">Expected observation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Post-WAL injection for PUT and DELETE</td>
+                    <td>The affected instance rejects normal operations; reopening replays the mutation.</td>
+                  </tr>
+                  <tr>
+                    <td>Synchronized PUT followed by SIGKILL</td>
+                    <td>A fresh process opens the same directory and recovers the acknowledged value.</td>
+                  </tr>
+                  <tr>
+                    <td>Incomplete WAL tail</td>
+                    <td>Valid prefix remains; subsequent writes can proceed after repair.</td>
+                  </tr>
+                  <tr>
+                    <td>Checksum mismatch in complete record</td>
+                    <td>Startup reports an integrity error.</td>
+                  </tr>
+                  <tr>
+                    <td>Snapshot creation failure</td>
+                    <td>Previously committed snapshot and WAL remain.</td>
+                  </tr>
+                  <tr>
+                    <td>Concurrent readers and writers</td>
+                    <td>The cache does not expose a superseded value after a completed update.</td>
+                  </tr>
+                  <tr>
+                    <td>Concurrent opening of a directory</td>
+                    <td>Exclusive ownership is enforced.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>These experiments exercise different parts of the design. For process termination, the test waits for readiness and acknowledgment, kills the process, waits for its exit, then starts another process with the same files. Sanitizer builds explore memory, undefined-behavior and race diagnostics along the executed paths. Static analysis examines the implementation translation units.</p>
+            <p class="note"><a href="https://github.com/stepheneon/voltstore/blob/main/tests/crash_recovery.py">tests/crash_recovery.py</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp">tests/test_recovery.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp">tests/test_concurrency.cpp</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">docs/recovery-model.md</a></p>
+          </section>
+          <section id="results">
+            <h2>11 / Results and performance analysis</h2>
+            <p>The published runs used Linux x86-64 with GCC/G++ 14.2, CMake and Python 3.13.5. The three CTest targets cover component behavior, TCP integration and process-restart recovery.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Configuration</th>
+                    <th scope="col">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Debug CTest</td>
+                    <td>3/3 passed</td>
+                  </tr>
+                  <tr>
+                    <td>Release CTest</td>
+                    <td>3/3 passed</td>
+                  </tr>
+                  <tr>
+                    <td>ASan + UBSan</td>
+                    <td>3/3 passed; no sanitizer reports</td>
+                  </tr>
+                  <tr>
+                    <td>ThreadSanitizer</td>
+                    <td>3/3 passed; no race reports during the run</td>
+                  </tr>
+                  <tr>
+                    <td>Clang Static Analyzer</td>
+                    <td>9/9 implementation translation units; no diagnostics</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Performance questions</h3>
+            <p>The benchmark runs a write phase followed by warm reads on a populated in-memory index, using deterministic keys, short values and a fresh temporary directory for each run. Per-write synchronization changes the completion semantics and can dominate write latency. I therefore compare workloads only with matching operation counts, key/value sizes, thread counts, hardware, build configuration and fsync mode. An unsynchronized write rate and a synchronized write rate describe different operating points, not interchangeable measurements.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Operation</th>
+                    <th scope="col">Cost model</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>GET / EXISTS</td>
+                    <td>Expected O(1) hash lookup; value-copy cost</td>
+                  </tr>
+                  <tr>
+                    <td>PUT / DELETE</td>
+                    <td>Expected O(1) index work plus encoding, I/O and optional synchronization</td>
+                  </tr>
+                  <tr>
+                    <td>SCAN</td>
+                    <td>O(n log(k+1) + k log(k+1)) plus cleanup and copies</td>
+                  </tr>
+                  <tr>
+                    <td>Snapshot</td>
+                    <td>O(n + serialized bytes)</td>
+                  </tr>
+                  <tr>
+                    <td>WAL replay</td>
+                    <td>Linear in WAL bytes for parsing and validation</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note"><a href="https://github.com/stepheneon/voltstore/blob/main/docs/verification-results.md">docs/verification-results.md</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/benchmark-methodology.md">docs/benchmark-methodology.md</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/architecture.md">docs/architecture.md</a></p>
+          </section>
+          <section id="reproduction">
+            <h2>12 / Reproducing the experiments</h2>
+            <p>On Linux, use a C++20 compiler, CMake 3.20 or later, Ninja, POSIX threads and Python 3. Run the tests from a fresh repository checkout; the integration suite manages disposable data directories.</p>
+            <div class="codebox">
+              <div class="codebar">
+                <span>Shell · build and test</span>
+                <button class="copy-code" type="button">Copy</button>
+              </div>
+              <pre><code>git clone https://github.com/stepheneon/voltstore.git
+cd voltstore
+cmake -S . -B build/Debug -G Ninja \
+  -DCMAKE_BUILD_TYPE=Debug -DVOLTSTORE_WARNINGS_AS_ERRORS=ON
+cmake --build build/Debug --parallel 2
+ctest --test-dir build/Debug --output-on-failure --timeout 120
+cmake -S . -B build/Release -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DVOLTSTORE_WARNINGS_AS_ERRORS=ON
+cmake --build build/Release --parallel 2
+ctest --test-dir build/Release --output-on-failure --timeout 120
+cmake -S . -B build/Asan -G Ninja \
+  -DCMAKE_BUILD_TYPE=Debug -DVOLTSTORE_ENABLE_SANITIZERS=ON \
+  -DVOLTSTORE_WARNINGS_AS_ERRORS=ON
+cmake --build build/Asan --parallel 2
+ASAN_OPTIONS=detect_leaks=1 \
+  ctest --test-dir build/Asan --output-on-failure --timeout 120</code></pre>
+            </div>
+            <p>For a local interactive session, use a new data directory and a free loopback port.</p>
+            <div class="codebox">
+              <div class="codebar">
+                <span>Shell · local service</span>
+                <button class="copy-code" type="button">Copy</button>
+              </div>
+              <pre><code>./build/Release/voltstore_server \
+  --data-dir ./voltstore-case-study-data --bind 127.0.0.1 \
+  --port 7379 --threads 4
+# In another terminal, from the repository root:
+python3 tools/volt_cli.py --host 127.0.0.1 --port 7379</code></pre>
+            </div>
+            <div class="codebox">
+              <div class="codebar">
+                <span>Protocol · example commands</span>
+                <button class="copy-code" type="button">Copy</button>
+              </div>
+              <pre><code>PING
+PUT sensor:1 0 22.7C
+GET sensor:1
+EXISTS sensor:1
+SCAN sensor: 20
+SNAPSHOT
+QUIT</code></pre>
+            </div>
+            <p>For a matched benchmark workload, use the same operation count and thread count in both modes; record each run’s persistence setting.</p>
+            <div class="codebox">
+              <div class="codebar">
+                <span>Shell · benchmark configurations</span>
+                <button class="copy-code" type="button">Copy</button>
+              </div>
+              <pre><code>./build/Release/voltstore_bench --ops 1000 --threads 4
+./build/Release/voltstore_bench --ops 1000 --threads 4 --fsync</code></pre>
+            </div>
+            <p class="note"><a href="https://github.com/stepheneon/voltstore">README and build instructions</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/benchmark-methodology.md">docs/benchmark-methodology.md</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/verification-results.md">docs/verification-results.md</a></p>
+          </section>
+          <section id="discussion">
+            <h2>13 / Discussion and future work</h2>
+            <p>The recovery-required state is a consequence of separating persistent history from its live representation. Continuing to serve a potentially inconsistent map would make the meaning of a later read depend on the failed transition. Stopping normal operations until replay restores a coherent working state is a simpler response for a single-node engine.</p>
+            <p>The current recovery model addresses process interruption on local Linux storage. Hardware power loss, controller caches and filesystem-specific persistence behavior motivate additional crash-consistency experiments. Similarly, the reader/writer lock structure establishes an ordering for the index and cache, but systematic exploration of additional schedules would extend the concurrency tests. Prefix-heavy workloads may justify a different indexing structure, and representative measurements would help determine whether the LRU cache pays for its copying and synchronization overhead.</p>
+            <p>A larger service would need explicit request identity and acknowledgment recovery, and replication would introduce a new ordering and ownership problem across nodes. These are natural extensions of the present design rather than properties that follow automatically from a local WAL.</p>
+          </section>
+          <section id="references">
+            <h2>14 / Implementation and technical reading</h2>
+            <p>The repository describes the storage format, recovery protocol, public interfaces and experiments in more detail.</p>
+            <ul>
+              <li><a href="https://github.com/stepheneon/voltstore/blob/main/docs/architecture.md">Architecture and locking</a></li>
+              <li><a href="https://github.com/stepheneon/voltstore/blob/main/docs/storage-format.md">Binary storage format</a></li>
+              <li><a href="https://github.com/stepheneon/voltstore/blob/main/docs/wal-recovery.md">WAL and restart recovery</a></li>
+              <li><a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">Recovery model</a></li>
+              <li><a href="https://github.com/stepheneon/voltstore/blob/main/docs/protocol.md">TCP protocol</a></li>
+              <li><a href="https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md">Engineering design questions (36)</a></li>
+              <li><a href="https://github.com/stepheneon/voltstore/blob/main/docs/benchmark-methodology.md">Benchmark methodology</a></li>
+              <li><a href="https://github.com/stepheneon/voltstore/blob/main/docs/verification-results.md">Test results</a></li>
+            </ul>
+          </section>
+          <div class="case-next">
+            <a href="index.html#systems">← Selected projects</a>
+            <a href="circuit-to-kernel.html">CircuitToKernel →</a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <span>Stephen Chen · Computer systems &amp; software engineering</span>
+        <a href="mailto:stephen.chenswe@gmail.com">Email</a>
+      </div>
+    </footer>
+    <script defer="" src="site.js">
+</script>
+  </body>
+</html>

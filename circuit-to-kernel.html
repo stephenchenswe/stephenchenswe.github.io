@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <meta content="light dark" name="color-scheme"/>
+    <meta content="CircuitToKernel examines how correctness requirements change as programs move from abstract algorithms to mutable data structures, native memory, operating-system interfaces and network communication. The implementations expose input assumptions, representation invariants and resource lifetimes, and the experiments compare algorithmic results with independent reference models. The published suite reports 204 Python tests and seven native and Java test targets in each of two build configurations. The project provides the computational foundations for VoltStore." name="description"/>
+    <link href="https://stephenchenswe.github.io/circuit-to-kernel.html" rel="canonical"/>
+    <title>CircuitToKernel | Stephen Chen</title>
+    <link href="site.css" rel="stylesheet"/>
+    <style>
+   /* Continuous vector radical strokes; retain native MathML semantics and layout.
+         Print and forced-colors modes retain the native radical glyphs. */
+      @media screen and (forced-colors: none) {
+        msqrt.smooth-radical { color: transparent; background-repeat: no-repeat; background-size: 100% 100%; }
+        msqrt.smooth-radical > * { color: var(--ink); }
+        msqrt.radical-small { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%204%2062%20L%2015%2054%20L%2028%2096%20L%2043%207%20H%2098%22%20fill%3D%22none%22%20stroke%3D%22%23152435%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
+        html[data-theme=dark] msqrt.radical-small { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%204%2062%20L%2015%2054%20L%2028%2096%20L%2043%207%20H%2098%22%20fill%3D%22none%22%20stroke%3D%22%23e0e9ef%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
+        msqrt.radical-large { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%200.8%2057%20L%202.2%2055%20L%207.7%2098%20L%209.2%202%20H%2099.5%22%20fill%3D%22none%22%20stroke%3D%22%23152435%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
+        html[data-theme=dark] msqrt.radical-large { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%200.8%2057%20L%202.2%2055%20L%207.7%2098%20L%209.2%202%20H%2099.5%22%20fill%3D%22none%22%20stroke%3D%22%23e0e9ef%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
+      }
+  </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="index.html"><span class="mark"> SC / </span> Stephen Chen</a>
+        <nav aria-label="Main navigation" class="nav">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#systems">Work</a>
+          <a href="index.html#code-index">Code index</a>
+          <a href="index.html#research">Research</a>
+          <a href="index.html#impact">Engineering</a>
+          <a href="index.html#resume">CV</a>
+          <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
+          <button aria-label="Switch to dark theme" class="theme" id="theme" type="button">Dark</button>
+        </nav>
+      </div>
+    </header>
+    <main class="casepage" id="main">
+      <div class="casehero">
+        <div class="crumb"><a href="index.html#systems">Selected projects</a> / Case study</div>
+        <div class="eyebrow">ALGORITHMS · NATIVE EXECUTION · SYSTEMS INTERFACES</div>
+        <h1>CircuitToKernel</h1>
+        <div class="abstract-kicker">Abstract</div>
+        <p class="lead">CircuitToKernel examines how correctness requirements change as programs move from abstract algorithms to mutable data structures, native memory, operating-system interfaces and network communication. The implementations expose input assumptions, representation invariants and resource lifetimes, and the experiments compare algorithmic results with independent reference models. The published suite reports 204 Python tests and seven native and Java test targets in each of two build configurations. The project provides the computational foundations for VoltStore.</p>
+        <div class="links"><a href="https://github.com/stepheneon/circuit-to-kernel">Source repository ↗</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/architecture.md">Architecture</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md">Design questions</a></div>
+        <div class="metrics">
+          <div class="metric">
+            <strong>204</strong>
+            <span>Python tests passed</span>
+          </div>
+          <div class="metric">
+            <strong>7/7</strong>
+            <span>Debug and Release CTest, each</span>
+          </div>
+          <div class="metric">
+            <strong>33</strong>
+            <span>Engineering design questions</span>
+          </div>
+        </div>
+      </div>
+      <div class="case-layout">
+        <nav aria-label="Sections" class="casenav">
+          <a href="#introduction">
+            <span class="nav-number">01</span>
+            <span>Introduction</span>
+          </a>
+          <a href="#model">
+            <span class="nav-number">02</span>
+            <span>Model and assumptions</span>
+          </a>
+          <a href="#search-sort">
+            <span class="nav-number">03</span>
+            <span>Searching and sorting</span>
+          </a>
+          <a href="#containers">
+            <span class="nav-number">04</span>
+            <span>Data structures</span>
+          </a>
+          <a href="#graphs">
+            <span class="nav-number">05</span>
+            <span>Graph algorithms</span>
+          </a>
+          <a href="#algorithm-choice">
+            <span class="nav-number">06</span>
+            <span>Algorithm choice</span>
+          </a>
+          <a href="#native">
+            <span class="nav-number">07</span>
+            <span>Native execution</span>
+          </a>
+          <a href="#os-network">
+            <span class="nav-number">08</span>
+            <span>OS and networking</span>
+          </a>
+          <a href="#architecture">
+            <span class="nav-number">09</span>
+            <span>Implementation</span>
+          </a>
+          <a href="#evaluation">
+            <span class="nav-number">10</span>
+            <span>Experimental design</span>
+          </a>
+          <a href="#results">
+            <span class="nav-number">11</span>
+            <span>Results</span>
+          </a>
+          <a href="#reproduction">
+            <span class="nav-number">12</span>
+            <span>Reproduction</span>
+          </a>
+          <a href="#discussion">
+            <span class="nav-number">13</span>
+            <span>Discussion</span>
+          </a>
+          <a href="#references">
+            <span class="nav-number">14</span>
+            <span>References</span>
+          </a>
+        </nav>
+        <div class="casebody">
+          <section id="introduction">
+            <h2>01 / Introduction</h2>
+            <p>A program can produce the expected output while leaving its internal state invalid. A binary search can succeed on an unsorted input by accident; a heap can return its minimum after a failed insertion has damaged its ordering; a network program can work on loopback until a request arrives in two fragments. These failures have a common cause: the implementation relies on conditions that its interface has not made explicit.</p>
+            <p>I developed CircuitToKernel to examine these conditions at successive computing layers. The immediate question is how to specify an operation well enough that a separate test can distinguish a correct implementation from a plausible but incorrect one. As the representation moves from Python objects to native buffers, processes, threads, and sockets, the conditions on correctness change. The project therefore separates the layers rather than placing all examples behind a common execution model.</p>
+            <div class="pipeline">
+              <div class="pipe">Algorithmic contract</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Representation invariant</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Resource lifetime</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Execution and I/O</div>
+              <span aria-hidden="true" class="pipearrow">→</span>
+              <div class="pipe">Communication</div>
+            </div>
+          </section>
+          <section id="model">
+            <h2>02 / Model and assumptions</h2>
+            <p>Let an operation transform state S and input x into a result r and state S′. Its precondition P(S,x) defines legal input, while its postcondition Q(S,x,r,S′) describes the outcome. For a mutable structure, I(S) denotes the representation invariant. A useful specification distinguishes successful transitions from rejection and exceptional transitions.</p>
+            <div class="formula">I(S) ∧ P(S,x) ⇒ I(S′) ∧ Q(S,x,r,S′)</div>
+            <p>For operations designed to leave the structure unchanged on a failed comparison or hash calculation, S′ must retain the old logical contents and invariant. This property is stronger than a test of the returned result. The Python implementations assume stable hashing and equality for stored keys and comparison functions without side effects. Compound access to shared Python containers requires caller-managed synchronization.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Layer</th>
+                    <th scope="col">Principal assumption</th>
+                    <th scope="col">Property of interest</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Algorithms</td>
+                    <td>Ordered inputs or valid graph weights, as appropriate</td>
+                    <td>Correct result and termination</td>
+                  </tr>
+                  <tr>
+                    <td>Containers</td>
+                    <td>Consistent comparison and hashing</td>
+                    <td>Representation invariants across updates</td>
+                  </tr>
+                  <tr>
+                    <td>Native code</td>
+                    <td>Valid lifetimes, lengths and ownership</td>
+                    <td>Defined access and cleanup</td>
+                  </tr>
+                  <tr>
+                    <td>POSIX execution</td>
+                    <td>Explicit process/thread lifecycle</td>
+                    <td>Synchronization and resource release</td>
+                  </tr>
+                  <tr>
+                    <td>Networking</td>
+                    <td>Stream fragmentation and partial I/O</td>
+                    <td>Framing and bounded lifecycle</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/architecture.md">docs/architecture.md</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md">docs/engineering-faq.md</a></p>
+          </section>
+          <section id="search-sort">
+            <h2>03 / Searching and sorting</h2>
+            <p>Linear search provides a useful reference because its decision does not depend on ordering. Binary search reduces the candidate interval only after establishing that the sequence is sorted. If the target exists, at least one occurrence must remain in the active interval until a match is found. Comparing a midpoint against the target justifies discarding one half; without ordering the implication fails.</p>
+            <div class="formula">Candidate interval: [lo, hi]; after a nonmatching comparison, its length decreases.</div>
+            <p>Consider the sequence [1, 9, 3] and target 3. Comparing 9 with 3 may eliminate the suffix that contains 3. The issue is not the comparison itself but the absent ordering assumption. Sorting first would change both the cost and, in a search returning an index, the meaning of the result.</p>
+            <p>For sorting, the project uses sorted-copy semantics. The output must be ordered, contain the same multiset of values, and leave the original sequence unchanged. Merge sort retains order among equal elements by taking from the left half first; its merging step is linear. The partitioning approach in quicksort uses separate lower, equal and higher groups, which simplifies handling duplicate values but can produce unbalanced recursive subproblems.</p>
+            <div class="formula">Merge sort: T(n) = 2T(n/2) + Θ(n) = Θ(n log n)</div>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Approach</th>
+                    <th scope="col">Time</th>
+                    <th scope="col">Design consequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Linear search</td>
+                    <td>O(n)</td>
+                    <td>No ordering prerequisite</td>
+                  </tr>
+                  <tr>
+                    <td>Binary search</td>
+                    <td>O(log n)</td>
+                    <td>Requires sorted input</td>
+                  </tr>
+                  <tr>
+                    <td>Merge sort</td>
+                    <td>O(n log n)</td>
+                    <td>Auxiliary storage; stable merging</td>
+                  </tr>
+                  <tr>
+                    <td>Quicksort</td>
+                    <td>O(n²) worst case</td>
+                    <td>Partition balance determines cost</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/searching.py">src/ctk_algorithms/searching.py</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/sorting.py">src/ctk_algorithms/sorting.py</a></p>
+          </section>
+          <section id="containers">
+            <h2>04 / Data representation and exception safety</h2>
+            <p>An array-backed container needs two different quantities: logical size and allocated capacity. Geometric growth allows an occasional linear copy while keeping total copying over a sequence of insertions linear. For a doubling strategy, the preceding capacities form a geometric series. Thus the cost of n appends is O(n), although a single append can cost O(n).</p>
+            <div class="formula">1 + 2 + 4 + ⋯ + 2ʲ = 2ʲ⁺¹ − 1; 0 ≤ size ≤ capacity</div>
+            <p>The Python dynamic array uses a list as its underlying storage; capacity is explicit so that growth behavior can be studied separately from the runtime allocator. Linked lists pose another problem: the contents may be correct while a head, tail, or predecessor pointer is wrong. Empty-to-nonempty and nonempty-to-empty transitions are particularly important.</p>
+            <h3>Hash tables and heaps</h3>
+            <p>The hash table resolves collisions by chaining and grows above a load factor of 0.75. Rebuilding the buckets in place would make an exception during hashing capable of losing entries. Instead, the implementation constructs replacement buckets before installing them. A heap has a similar problem when comparisons can raise: the comparison path is determined before committing changes. A priority queue adds a sequence number to equal priorities, so payloads do not have to be mutually comparable.</p>
+            <h3>Balanced trees and disjoint sets</h3>
+            <p>An ordinary search tree may degenerate into a chain while still returning a sorted traversal. AVL insertion maintains cached heights and restores balance through rotations. A structural test must recompute the heights from children, not simply trust the cached fields. Union–Find represents disjoint components by parent links; path compression and union by rank reduce the cost of a sequence of operations.</p>
+            <div class="formula">AVL: h(v) = 1 + max(h(left), h(right)); |h(left) − h(right)| ≤ 1</div>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Structure</th>
+                    <th scope="col">Invariant or policy</th>
+                    <th scope="col">Operation cost</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Dynamic array</td>
+                    <td>Size within capacity; valid logical indices</td>
+                    <td>O(1) amortized append</td>
+                  </tr>
+                  <tr>
+                    <td>Hash table</td>
+                    <td>Every key resides in its hash bucket</td>
+                    <td>Expected O(1) lookup; O(n) worst case</td>
+                  </tr>
+                  <tr>
+                    <td>AVL tree</td>
+                    <td>BST ordering, correct heights, balance</td>
+                    <td>O(log n) insertion</td>
+                  </tr>
+                  <tr>
+                    <td>Union–Find</td>
+                    <td>Parent links terminate at a component root</td>
+                    <td>Amortized O(α(n))</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/dynamic_array.py">src/ctk_structures/dynamic_array.py</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/hash_table.py">src/ctk_structures/hash_table.py</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/avl_tree.py">src/ctk_structures/avl_tree.py</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/union_find.py">src/ctk_structures/union_find.py</a></p>
+          </section>
+          <section id="graphs">
+            <h2>05 / Graph algorithms and independent references</h2>
+            <p>Traversal is determined by the worklist. BFS schedules a vertex once, marking it when enqueued; FIFO order then explores vertices by distance in edges. DFS uses a stack to pursue a branch, with reversed neighbor insertion providing predictable iterative traversal. For a topological order, traversal alone is insufficient: the emitted order must satisfy every dependency, and failure to emit all vertices identifies a cycle.</p>
+            <h3>Shortest paths</h3>
+            <p>For G=(V,E), a path cost is the sum of its edge weights. Dijkstra’s choice of the smallest tentative distance relies on the fact that no later edge can decrease that distance below the chosen minimum. I validate finite, nonnegative weights across the supplied graph before starting the algorithm, including unreachable components. A sequence counter breaks equal-distance ties without comparing vertex labels; entries superseded by a shorter path are discarded.</p>
+            <div class="formula">d(s) = 0; d(v) ← min(d(v), d(u) + w(u,v)), w(u,v) ≥ 0</div>
+            <div class="codebox">
+              <div class="codebar">
+                <span>Algorithm sketch · Dijkstra</span>
+                <button class="copy-code" type="button">Copy</button>
+              </div>
+              <pre><code>validate all supplied edge weights
+initialize distances and a min-heap with the start vertex
+while the heap is nonempty:
+    remove (distance, sequence, vertex)
+    if distance is obsolete: continue
+    for each outgoing edge:
+        relax the destination distance
+        enqueue an improvement with a fresh sequence</code></pre>
+            </div>
+            <p>For the graph s→a (2), s→b (5), a→b (1), the distances from s are 0, 2 and 3. This small example illustrates why an older heap entry for b at distance 5 must be ignored. In the regression suite, repeated edge relaxation supplies a separate reference for shortest distances.</p>
+            <h3>Minimum spanning trees</h3>
+            <p>Kruskal’s algorithm considers edges in weight order and uses component representatives to reject edges that would close a cycle. A spanning tree on n vertices contains n−1 edges; a disconnected graph must therefore be rejected rather than returned as a tree. Exhaustive enumeration of small edge subsets provides an independent minimum-cost comparison.</p>
+            <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/graph_traversal.py">src/ctk_algorithms/graph_traversal.py</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py">src/ctk_algorithms/weighted_graphs.py</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py">tests/test_algorithm_oracles.py</a></p>
+          </section>
+          <section id="algorithm-choice">
+            <h2>06 / Greedy decisions, dynamic programming and string matching</h2>
+            <p>The choice of an algorithm depends on the structure of the objective. Earliest-finish activity selection admits an exchange argument: replacing the first selected interval in an optimal schedule with the earliest-finishing compatible interval cannot reduce the time available to later intervals. The same argument does not apply to arbitrary coin denominations. With coins {1,3,4} and target 6, taking the largest coin first yields 4+1+1, whereas 3+3 is optimal.</p>
+            <div class="formula">D(0)=0; D(a)=min{1+D(a−c) : c≤a}, with unreachable states assigned ∞</div>
+            <p>The dynamic-programming recurrence retains the optimal solution for smaller amounts. A breadth-first search over reachable amounts supplies a different reference model for small test inputs. The maximum-subarray algorithm likewise has a simple exhaustive reference over all contiguous nonempty intervals.</p>
+            <p>String matching poses a different kind of repeated work. KMP stores, for each prefix of the pattern, the length of its longest proper prefix that is also a suffix. After a mismatch this table determines where matching can resume without discarding previously established information. Building the table and scanning the text require O(m+n) time.</p>
+            <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/optimization.py">src/ctk_algorithms/optimization.py</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/string_matching.py">src/ctk_algorithms/string_matching.py</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py">tests/test_algorithm_oracles.py</a></p>
+          </section>
+          <section id="native">
+            <h2>07 / Native execution and resource ownership</h2>
+            <p>Python containers hide allocation and object lifetime behind their runtime interfaces. The native modules expose these obligations. In C, an address is useful only while the corresponding storage remains valid, and buffer access requires a length. A growing buffer must preserve its existing allocation if replacement fails. In C++, RAII ties ownership to object lifetime so that an exception does not bypass cleanup. A parser must separately determine whether text has valid syntax and whether its numeric value lies within range.</p>
+            <p>The x86-64 assembly examples place another interface beneath the language: the calling convention specifies how arguments, return values and preserved registers cross function boundaries. Java offers a contrasting object and runtime model. Keeping these modules separately buildable makes it possible to test each public interface independently.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Module</th>
+                    <th scope="col">Question</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>C</td>
+                    <td>What storage is valid, who owns it, and how does a failed allocation affect the caller?</td>
+                  </tr>
+                  <tr>
+                    <td>C++</td>
+                    <td>Which object owns a resource, and when is cleanup invoked?</td>
+                  </tr>
+                  <tr>
+                    <td>Assembly</td>
+                    <td>What state must be preserved across a function call?</td>
+                  </tr>
+                  <tr>
+                    <td>Java</td>
+                    <td>How do object and interface contracts behave under its runtime model?</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/native-interfaces.md">docs/native-interfaces.md</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/c/src/02_dynamic_buffer.c">c/src/02_dynamic_buffer.c</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/cpp/src/02_raii_resource.cpp">cpp/src/02_raii_resource.cpp</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/CMakeLists.txt">CMakeLists.txt</a></p>
+          </section>
+          <section id="os-network">
+            <h2>08 / Processes, threads and stream communication</h2>
+            <p>The transition from a function to a process introduces independent lifetimes, exit status and operating-system resources. The process example uses fork and wait to make child termination observable. File-descriptor examples separate the integer handle from the resource it refers to. Threads share memory, so an expression such as counter++ represents a read, modification and write that can interleave with another thread.</p>
+            <div class="formula">Example: expected counter = Σ increments by all threads</div>
+            <p>A mutex protects the entire read–modify–write transition; a lock order prevents two operations from holding resources while each waits for the other. These examples motivate the distinction between protecting an individual operation and protecting an invariant that spans several objects.</p>
+            <p>TCP exposes a byte stream, not an application-message sequence. The receiver must retain incomplete data between reads and extract complete frames even when several messages arrive together. A sender must also account for partial progress. The networking modules include local TCP/UDP, DNS and HTTP examples; loopback integration tests exercise process lifetime and stream behavior rather than assuming that one receive call corresponds to one request.</p>
+            <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/fork_wait_lab.c">os-lab/fork_wait_lab.c</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c">os-lab/thread_mutex_lab.c</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/file_descriptor_lab.c">os-lab/file_descriptor_lab.c</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/architecture.md">docs/architecture.md</a></p>
+          </section>
+          <section id="architecture">
+            <h2>09 / Module organization and implementation</h2>
+            <p>The public Python entry points expose the algorithm and container packages. The C and C++ components are compiled as separate libraries and tested through their public headers. Standalone execution examples retain their own process and I/O interfaces.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Repository location</th>
+                    <th scope="col">Responsibility</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>src/ctk_algorithms/</code></td>
+                    <td>Seven algorithm groups</td>
+                  </tr>
+                  <tr>
+                    <td><code>src/ctk_structures/</code></td>
+                    <td>Thirteen structure modules</td>
+                  </tr>
+                  <tr>
+                    <td><code>c/</code>, <code>cpp/</code></td>
+                    <td>Native libraries, headers and behavior tests</td>
+                  </tr>
+                  <tr>
+                    <td><code>java/</code>, <code>assembly/</code></td>
+                    <td>Runtime and ABI examples</td>
+                  </tr>
+                  <tr>
+                    <td><code>os-lab/</code>, <code>networking/</code></td>
+                    <td>Operating-system and network interfaces</td>
+                  </tr>
+                  <tr>
+                    <td><code>tests/</code>, <code>CMakeLists.txt</code></td>
+                    <td>Regression and build targets</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/architecture.md">docs/architecture.md</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/build-and-test.md">docs/build-and-test.md</a></p>
+          </section>
+          <section id="evaluation">
+            <h2>10 / Experimental design</h2>
+            <p>A useful reference implementation should fail for different reasons than the algorithm under examination. The Python suite uses deterministic random inputs, simpler reference algorithms, and structural checks. The reference for an AVL tree recursively computes heights rather than reading the cached height fields; for minimum spanning trees, it enumerates candidate subsets rather than running another greedy algorithm.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Experiment</th>
+                    <th scope="col">Comparison or invariant</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sorting, search, subarrays</td>
+                    <td>Built-in sorting; membership and index checks; exhaustive interval sums</td>
+                  </tr>
+                  <tr>
+                    <td>KMP</td>
+                    <td>600 generated text/pattern pairs compared with built-in string search</td>
+                  </tr>
+                  <tr>
+                    <td>Shortest paths</td>
+                    <td>25 generated graphs at each size from 1 through 7; repeated relaxation</td>
+                  </tr>
+                  <tr>
+                    <td>Minimum spanning trees</td>
+                    <td>15 generated graphs at each size from 1 through 5; exhaustive candidate trees</td>
+                  </tr>
+                  <tr>
+                    <td>Containers</td>
+                    <td>List/dictionary/heap references, deliberate collisions, AVL heights and Union–Find component sets</td>
+                  </tr>
+                  <tr>
+                    <td>Native and networking</td>
+                    <td>Compiled behavior tests and real loopback process lifecycle</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Exceptions and malformed inputs deserve their own cases. A test that exercises an invalid graph weight in an unreachable component distinguishes validation of the whole graph from validation only along the explored path. A comparator that raises during a heap operation distinguishes a prepared mutation from an implementation that modifies storage during comparison.</p>
+            <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py">tests/test_algorithm_oracles.py</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/verification-results.md">docs/verification-results.md</a></p>
+          </section>
+          <section id="results">
+            <h2>11 / Results</h2>
+            <p>The published test runs used Linux x86-64, GCC/G++ 14.2, Python 3.13.5 and OpenJDK 21. The Python suite includes algorithms, containers, boundary cases and network behavior. CTest exercises the C, C++, assembly and Java targets in both build configurations.</p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Test configuration</th>
+                    <th scope="col">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Python / pytest</td>
+                    <td>204 passed</td>
+                  </tr>
+                  <tr>
+                    <td>Native and Java / Debug CTest</td>
+                    <td>7/7 passed</td>
+                  </tr>
+                  <tr>
+                    <td>Native and Java / Release CTest</td>
+                    <td>7/7 passed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The tests complement the algorithmic complexity arguments. For example, checking minimum spanning trees against exhaustive enumeration examines optimality on small inputs; the sorting and Union–Find analysis explains why the implementation avoids exhaustive enumeration on larger inputs.</p>
+            <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/verification-results.md">docs/verification-results.md</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md">docs/engineering-faq.md</a></p>
+          </section>
+          <section id="reproduction">
+            <h2>12 / Reproducing the experiments</h2>
+            <p>Build on Linux x86-64 with a C17/C++20 compiler, CMake, Python and JDK 21. Run the commands from the root of a fresh checkout.</p>
+            <div class="codebox">
+              <div class="codebar">
+                <span>Shell · build and test</span>
+                <button class="copy-code" type="button">Copy</button>
+              </div>
+              <pre><code>git clone https://github.com/stepheneon/circuit-to-kernel.git
+cd circuit-to-kernel
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[test]"
+python -m pytest -q
+python -m pytest tests/test_algorithm_oracles.py -q
+
+cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release
+cmake --build build/release --parallel 2
+ctest --test-dir build/release --output-on-failure
+cmake -S . -B build/debug -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/debug --parallel 2
+ctest --test-dir build/debug --output-on-failure
+bash tests/test_native.sh
+bash tests/test_networking.sh</code></pre>
+            </div>
+            <p>Begin with the algorithm oracles and container contracts, then inspect the public headers and native tests. Finally, run the standalone networking checks in an environment where local sockets are available.</p>
+            <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/build-and-test.md">docs/build-and-test.md</a></p>
+          </section>
+          <section id="discussion">
+            <h2>13 / Discussion and future work</h2>
+            <p>The same reasoning pattern appears at each layer, but the failure model becomes richer. A precondition determines whether a search is meaningful; a representation invariant governs the consistency of a mutable structure; a resource lifetime governs legal native memory access; synchronization governs the states visible to other threads. The network layer adds the possibility that an operation and its acknowledgment can have different outcomes.</p>
+            <p>The current modules are deliberately small. Extending the tests with property-based generation, systematic schedule exploration, and additional platform configurations would expose interactions that fixed seeds and local runs may miss. The Python container model assumes well-behaved user-defined hashing and comparison functions; shared compound operations need explicit synchronization. These questions lead naturally to a storage system in which ordered mutations must remain meaningful after a process exits.</p>
+            <p>The next project, <a href="voltstore.html">VoltStore</a>, examines precisely that transition: from correctness of a live state to reconstruction of state after interruption.</p>
+          </section>
+          <section id="references">
+            <h2>14 / Implementation and technical reading</h2>
+            <p>The following repository chapters give the full algorithms, interfaces and test procedures underlying the examples above.</p>
+            <ul>
+              <li><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/foundations.md">Computing foundations</a></li>
+              <li><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/data-structures.md">Data structures and operation contracts</a></li>
+              <li><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/native-interfaces.md">Native interfaces</a></li>
+              <li><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/architecture.md">Architecture and module boundaries</a></li>
+              <li><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md">Engineering design questions (33)</a></li>
+              <li><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/build-and-test.md">Build and test</a></li>
+              <li><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/verification-results.md">Test results</a></li>
+            </ul>
+          </section>
+          <div class="case-next">
+            <a href="index.html#systems">← Selected projects</a>
+            <a href="voltstore.html">VoltStore →</a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <span>Stephen Chen · Computer systems &amp; software engineering</span>
+        <a href="mailto:stephen.chenswe@gmail.com">Email</a>
+      </div>
+    </footer>
+    <script defer="" src="site.js">
+</script>
+  </body>
+</html>
