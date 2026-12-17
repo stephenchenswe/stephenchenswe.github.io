@@ -36,9 +36,10 @@ function sprite(index) {
   return c;
 }
 
-export function makeField(layer, texture) {
+export function makeField(layer, texture, software = false) {
   const ctx = layer.getContext('2d', {
-      alpha: true
+      alpha: true,
+      willReadFrequently: software
     }),
     sprites = [sprite(0), sprite(1), sprite(2)];
   // Mip levels keep small soft layers inexpensive, with the 2K source available at large zoom.

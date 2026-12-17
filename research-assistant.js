@@ -26,7 +26,7 @@
       const script = document.createElement('script');
       if (file.endsWith('catalog.js')) script.type = 'module';
       const url = new URL(file, document.baseURI);
-      url.searchParams.set('v', '142');
+      url.searchParams.set('v', '143');
       if (attempt) url.searchParams.set('retry', String(attempt));
       script.src = url.href;
       script.async = true;

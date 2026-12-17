@@ -7,26 +7,40 @@ export function assetBytes(input, expected = 0, priority = 'auto') {
   if (url.origin !== location.origin) throw new Error('A local asset is required.');
   const key = url.href;
   if (!files.has(key)) {
-    const pending = fetch(key, {
-      credentials: 'omit',
-      priority,
-      redirect: 'error'
-    })
-      .then(async response => {
-        if (!response.ok || /text\/html/i.test(response.headers.get('content-type') || ''))
-          throw new Error('Unavailable asset ' + url.pathname + ' (' + response.status + ')');
-        const bytes = await response.arrayBuffer();
-        if (!bytes.byteLength || (expected && bytes.byteLength !== expected))
-          throw new Error('Invalid size for ' + url.pathname);
-        return bytes;
-      })
-      .catch(error => {
-        files.delete(key);
-        throw error;
-      });
+    const pending = download(url, expected, priority).catch(error => {
+      files.delete(key);
+      throw error;
+    });
     files.set(key, pending);
   }
   return files.get(key);
+}
+
+// A temporary network error or truncated cached response merits one fresh
+// request. Consumers still share the entire attempt, including its retry.
+async function download(url, expected, priority) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(url.href, {
+        credentials: 'omit',
+        cache: attempt ? 'reload' : 'default',
+        priority,
+        redirect: 'error'
+      });
+      if (!response.ok || /text\/html/i.test(response.headers.get('content-type') || '')) {
+        throw new Error('Unavailable asset ' + url.pathname + ' (' + response.status + ')');
+      }
+      const data = await response.arrayBuffer();
+      if (!data.byteLength || (expected && data.byteLength !== expected)) {
+        throw new Error('Invalid size for ' + url.pathname);
+      }
+      if (/\.json$/i.test(url.pathname)) JSON.parse(new TextDecoder().decode(data));
+      return data;
+    } catch (error) {
+      if (attempt) throw error;
+      await new Promise(resolve => setTimeout(resolve, 450));
+    }
+  }
 }
 
 export async function assetJSON(input) {

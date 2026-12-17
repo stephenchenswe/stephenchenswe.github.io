@@ -33,7 +33,7 @@ export async function prepare(canvas) {
   const layer = document.createElement('canvas');
   layer.className = 'starlight-field';
   layer.ariaHidden = 'true';
-  const g = layer.getContext('2d');
+  const g = layer.getContext('2d', { willReadFrequently: canvas.dataset.renderer === 'software' });
   if (!g) throw Error('Canvas unavailable');
   canvas.closest('#portfolio-overlays').append(layer);
   return {

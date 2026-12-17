@@ -259,7 +259,7 @@ export function academicPassage(id) {
 
   async function prepare(canvas) {
     const layer = document.createElement('canvas'),
-      c = layer.getContext('2d');
+      c = layer.getContext('2d', { willReadFrequently: canvas.dataset.renderer === 'software' });
     if (!c) throw Error('Canvas unavailable');
     layer.className = 'starlight-field';
     layer.setAttribute('aria-hidden', 'true');

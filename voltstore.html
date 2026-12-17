@@ -10,9 +10,15 @@
     <title>VoltStore | Stephen Chen</title>
 
     <link rel="preload" as="image" href="assets/loba-expression-sprite.webp" fetchpriority="high"/>
-    <link rel="preload" as="script" href="portfolio.js?v=142"/>
-    <link rel="stylesheet" href="portfolio.css?v=142"/>
-    <link rel="stylesheet" href="assets/character/controls.css?v=142"/>
+    <link rel="preload" as="script" href="portfolio.js?v=143"/>
+    <link rel="preload" as="script" href="pages-data.js?v=143"/>
+    <script>
+      if ('noModule' in document.createElement('script')) {
+        document.documentElement.classList.add('avatar-room');
+      }
+    </script>
+    <link rel="stylesheet" href="portfolio.css?v=143"/>
+    <link rel="stylesheet" href="assets/character/controls.css?v=143"/>
   </head>
   <body data-portfolio-page="voltstore.html">
 
@@ -29,7 +35,14 @@
           <a href="index.html#resume">CV</a>
           <span class="nav-tail">
             <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
-            <span class="top-tools" aria-label="Site controls"><span class="utility-dock" aria-label="Research guide"><span class="utility-controls"><button type="button" class="guide-launcher" id="research-guide-launcher" aria-label="Ask Stephen a question" aria-controls="research-guide-panel" aria-expanded="false" title="Ask me anything"><span class="assistant-avatar loba-avatar" aria-hidden="true"><span class="loba-face"></span></span></button></span></span></span>
+            <span class="top-tools" aria-label="Site controls"><span class="utility-dock" aria-label="Research guide"><span class="utility-controls"><button
+              type="button"
+              class="guide-launcher"
+              id="research-guide-launcher"
+              aria-label="Ask Stephen a question"
+              aria-controls="research-guide-panel"
+              aria-expanded="false"
+            ><span class="assistant-avatar loba-avatar" aria-hidden="true"><span class="loba-face"></span></span></button></span></span></span>
           </span>
         </nav>
       </div>
@@ -775,7 +788,13 @@ QUIT</code></pre>
     <footer class="footer">
       <div class="wrap">
         <span>Stephen Chen · Computer systems &amp; software engineering</span>
-        <span class="footer-tools"><button aria-label="Switch to dark theme" class="theme theme-icon" id="theme" type="button" hidden><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A9 9 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><span><a href="mailto:stephen.chenswe@gmail.com">Email</a></span></span>
+        <span class="footer-tools"><button
+              aria-label="Switch to dark theme"
+              class="theme theme-icon"
+              id="theme"
+              type="button"
+              hidden
+            ><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A9 9 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><span><a href="mailto:stephen.chenswe@gmail.com">Email</a></span></span>
       </div>
     </footer>
     <audio id="background-music" preload="none" hidden></audio>
@@ -875,7 +894,6 @@ QUIT</code></pre>
           entry.type = 'button';
           entry.className = 'scholar-restore';
           entry.textContent = 'Show avatar';
-          entry.title = '3D preview information';
           var note = document.createElement('aside');
           note.className = 'scholar-compatibility';
           note.hidden = true;
@@ -967,7 +985,7 @@ QUIT</code></pre>
             return;
           }
           loadScript(
-            './portfolio.js?v=142',
+            './portfolio.js?v=143',
             null,
             function () {
               if (window.console)

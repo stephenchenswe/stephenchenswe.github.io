@@ -14,7 +14,6 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
         button.textContent = nextTheme === 'dark' ? 'Dark' : 'Light';
       button.setAttribute('aria-pressed', String(theme === 'dark'));
       button.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
-      button.setAttribute('title', `Switch to ${nextTheme} theme`);
     }
   }
   applyTheme();
@@ -35,7 +34,20 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
   root.dataset.headerReady = 'true';
   measureHeader();
 
+  // Direct documents retain their hrefs with scripts disabled. After startup,
+  // destinations are activated by the shared router. Keep the exact target,
+  // keyboard focus, modifier clicks and native link menu available.
+  function prepareLinks(container) {
+    for (const link of container.querySelectorAll('a[href]')) {
+      link.dataset.destination = link.getAttribute('href');
+      link.setAttribute('role', 'link');
+      if (!link.hasAttribute('tabindex')) link.tabIndex = 0;
+      link.removeAttribute('href');
+    }
+  }
+
   function initPage(pageName) {
+    prepareLinks(document);
     const controller = new AbortController(),
       signal = controller.signal,
       cleanup = [];
@@ -125,8 +137,8 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
         }, 3000);
       });
     });
-    const toc = [...document.querySelectorAll('.casenav a[href^="#"]')];
-    const targets = toc.map(a => document.getElementById(a.hash.slice(1)));
+    const toc = [...document.querySelectorAll('.casenav a[data-destination^="#"]')];
+    const targets = toc.map(a => document.getElementById(a.dataset.destination.slice(1)));
     let pending = false;
 
     function updateLocation() {
@@ -227,7 +239,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
   }
 
   function routeForLink(link) {
-    const href = link.getAttribute('href');
+    const href = link.dataset.destination;
     if (!href || !activePage) return null;
     if (href.startsWith('#'))
       return {
@@ -394,31 +406,69 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
       moveTo(initial, undefined, false);
     } else if (virtual && location.hash.startsWith('#page=')) moveTo(initial, undefined, false);
     activeURL = location.href;
-    document.addEventListener('click', event => {
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      )
-        return;
-      const link = event.target.closest?.('a[href]');
-      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
-      const route = routeForLink(link);
-      if (route && navigate(route)) event.preventDefault();
-    });
     window.addEventListener('popstate', restoreRoute);
     window.addEventListener('hashchange', restoreRoute);
   }
+  const destinationSelector = 'a[data-destination]';
+
+  function activateLink(event) {
+    if (event.defaultPrevented) return;
+    if (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0) return;
+    const link = event.target.closest?.(destinationSelector);
+    if (!link) return;
+    event.preventDefault();
+    const newTab = event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1;
+    if (
+      !newTab &&
+      !event.altKey &&
+      (!link.target || link.target === '_self') &&
+      !link.hasAttribute('download') &&
+      routingInstalled
+    ) {
+      const route = routeForLink(link);
+      if (route && navigate(route)) return;
+    }
+
+    // Activate an ordinary link only as the result of the user's action.
+    const target = document.createElement('a');
+    for (const key of ['rel', 'download', 'referrerpolicy', 'target']) {
+      if (link.hasAttribute(key)) target.setAttribute(key, link.getAttribute(key));
+    }
+    target.href = link.dataset.destination;
+    if (newTab) target.target = '_blank';
+    if (target.target === '_blank') target.relList.add('noopener');
+    target.click();
+  }
+
+  document.addEventListener('click', activateLink);
+  document.addEventListener('auxclick', activateLink);
+  document.addEventListener('keydown', event => {
+    const link = event.target.closest?.(destinationSelector);
+    if (!link || event.key !== 'Enter' || event.defaultPrevented || event.repeat) return;
+    event.preventDefault();
+    link.dispatchEvent(new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      ctrlKey: event.ctrlKey,
+      metaKey: event.metaKey,
+      shiftKey: event.shiftKey,
+      altKey: event.altKey
+    }));
+  });
+  document.addEventListener('contextmenu', event => {
+    const link = event.target.closest?.(destinationSelector);
+    if (!link) return;
+    link.setAttribute('href', link.dataset.destination);
+    setTimeout(() => link.removeAttribute('href'), 0);
+  });
+
   installRoutingWhenReady();
   window.addEventListener('portfolio-pages-ready', installRoutingWhenReady);
 
   // Start the independent, same-origin assistant after the document is interactive.
   const controller = document.createElement('script');
   controller.type = 'module';
-  controller.src = new URL('assets/character/Algorithms/controller.js?v=142', portfolioAssetRoot).href;
+  controller.src = new URL('assets/character/Algorithms/controller.js?v=143', portfolioAssetRoot).href;
   document.head.append(controller);
 })();
 // Persistent music player. User-initiated only; playlist comes from the deployment inventory.
@@ -443,7 +493,14 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
   panel.className = 'music-player';
   panel.hidden = true;
   panel.setAttribute('aria-label', 'Music player');
-  panel.innerHTML = `<div class="music-player-head"><span>Music</span><button class="music-player-close" type="button" aria-label="Close music player">×</button></div><div class="music-current"></div><div class="music-state" role="status"></div><div class="music-transport"><button class="music-prev" type="button" aria-label="Previous track" title="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zm14 0L8 12l11 7z"/></svg></button><button class="music-main" type="button" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-shape" d="M8 5l12 7-12 7z"/><path class="pause-shape" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button><button class="music-next" type="button" aria-label="Next track" title="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button></div><div class="music-list-head"><span>Playlist</span><button class="music-shuffle" type="button" aria-pressed="true" title="Toggle shuffle">Shuffle</button></div><ol class="music-track-list"></ol>`;
+  panel.innerHTML =
+    `<div class="music-player-head"><span>Music</span><button class="music-player-close" type="button" aria-label="Close music player">×</button></div>` +
+    `<div class="music-current"></div>` +
+    `<div class="music-state" role="status"></div>` +
+    `<div class="music-transport"><button class="music-prev" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zm14 0L8 12l11 7z"/></svg></button>` +
+    `<button class="music-main" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-shape" d="M8 5l12 7-12 7z"/><path class="pause-shape" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>` +
+    `<button class="music-next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button></div>` +
+    `<div class="music-list-head"><span>Playlist</span><button class="music-shuffle" type="button" aria-pressed="true">Shuffle</button></div><ol class="music-track-list"></ol>`;
   document.body.append(panel);
   const main = panel.querySelector('.music-main'),
     prev = panel.querySelector('.music-prev'),
@@ -494,9 +551,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
     button.setAttribute('aria-pressed', String(playing));
     main.setAttribute('aria-pressed', String(playing));
     button.setAttribute('aria-label', wanted ? 'Pause background music' : 'Play background music');
-    button.title = wanted ? 'Pause background music' : 'Play background music';
     main.setAttribute('aria-label', wanted ? 'Pause' : 'Play');
-    main.title = wanted ? 'Pause' : 'Play';
     currentLabel.textContent =
       current >= 0 ? title(tracks[current]) : tracks.length ? 'Choose a track' : 'No music files';
     state.textContent =

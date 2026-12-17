@@ -1,6 +1,6 @@
 // Hand targets in the torso's local frame. The arm solver resolves elbow and wrist
 // rotations, including midway through an interruption. No phoneme animation.
-import { duration as spans } from './actions.js?v=142';
+import { duration as spans } from './actions.js?v=143';
 import { presentation } from './presentation.js';
 
 const { sin, cos, PI } = Math;
