@@ -586,6 +586,8 @@ function initResearchGuide() {
       const gl = target.getContext('webgl2', {
         alpha: true,
         antialias: true,
+        precision: 'highp',
+        powerPreference: 'high-performance',
         failIfMajorPerformanceCaveat: false
       });
       if (!gl || gl.isContextLost())
@@ -595,6 +597,10 @@ function initResearchGuide() {
         };
       const maxTextureSize = Number(gl.getParameter(gl.MAX_TEXTURE_SIZE) || 0),
         maxRenderbufferSize = Number(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || 0);
+      // Screen resolution is not a WebGL capability requirement. Let the
+      // renderer size its framebuffer to the device's reported limits.
+      if (!maxTextureSize || !maxRenderbufferSize)
+        return { supported: false, reason: 'WebGL 2 did not report usable graphics limits.' };
       return {
         supported: true,
         maxTextureSize,
@@ -1248,7 +1254,7 @@ function initResearchGuide() {
     scholar.hidden = !show3D;
     restore.hidden = !showRestore;
     restore.setAttribute('aria-label', 'Show avatar');
-    restore.removeAttribute('title');
+    restore.title = webglAvailable ? 'Show avatar' : '3D preview information';
     if (show3D) compatibilityNotice.hidden = true;
   }
 
@@ -1393,7 +1399,7 @@ function initResearchGuide() {
     modelReady = false;
     webglStatus = {
       supported: false,
-      reason: 'The WebGL 2 graphics context was lost. Refresh the page to retry 3D rendering.'
+      reason: 'The graphics connection was interrupted. The avatar will retry when the browser restores WebGL 2; the rest of the site remains available.'
     };
     try {
       runtime?.dispose?.();
