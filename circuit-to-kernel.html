@@ -6,39 +6,54 @@
     <meta content="light dark" name="color-scheme"/>
     <meta content="CircuitToKernel examines how correctness requirements change as programs move from abstract algorithms to mutable data structures, native memory, operating-system interfaces and network communication. The implementations expose input assumptions, representation invariants and resource lifetimes, and the experiments compare algorithmic results with independent reference models. The published suite reports 204 Python tests and seven native and Java test targets in each of two build configurations. The project provides the computational foundations for VoltStore." name="description"/>
     <link href="https://stephenchenswe.github.io/circuit-to-kernel.html" rel="canonical"/>
+    <link rel="icon" href="data:,"/>
     <title>CircuitToKernel | Stephen Chen</title>
-    <link href="site.css" rel="stylesheet"/>
-    <style>
-   /* Continuous vector radical strokes; retain native MathML semantics and layout.
-         Print and forced-colors modes retain the native radical glyphs. */
-      @media screen and (forced-colors: none) {
-        msqrt.smooth-radical { color: transparent; background-repeat: no-repeat; background-size: 100% 100%; }
-        msqrt.smooth-radical > * { color: var(--ink); }
-        msqrt.radical-small { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%204%2062%20L%2015%2054%20L%2028%2096%20L%2043%207%20H%2098%22%20fill%3D%22none%22%20stroke%3D%22%23152435%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
-        html[data-theme=dark] msqrt.radical-small { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%204%2062%20L%2015%2054%20L%2028%2096%20L%2043%207%20H%2098%22%20fill%3D%22none%22%20stroke%3D%22%23e0e9ef%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
-        msqrt.radical-large { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%200.8%2057%20L%202.2%2055%20L%207.7%2098%20L%209.2%202%20H%2099.5%22%20fill%3D%22none%22%20stroke%3D%22%23152435%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
-        html[data-theme=dark] msqrt.radical-large { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M%200.8%2057%20L%202.2%2055%20L%207.7%2098%20L%209.2%202%20H%2099.5%22%20fill%3D%22none%22%20stroke%3D%22%23e0e9ef%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"); }
-      }
-  </style>
+
+    <link rel="preload" as="image" href="assets/loba-expression-sprite.webp" fetchpriority="high"/>
+    <link rel="preload" as="script" href="portfolio.js?v=142"/>
+    <link rel="stylesheet" href="portfolio.css?v=142"/>
+    <link rel="stylesheet" href="assets/character/controls.css?v=142"/>
   </head>
-  <body>
+  <body data-portfolio-page="circuit-to-kernel.html">
+
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="index.html"><span class="mark"> SC / </span> Stephen Chen</a>
-        <nav aria-label="Main navigation" class="nav">
+        <a class="brand" href="index.html#home"><span class="mark">SC /</span> Stephen Chen</a>
+        <nav aria-label="Main navigation" class="nav" id="main-navigation">
           <a href="index.html#home">Home</a>
           <a href="index.html#systems">Work</a>
-          <a href="index.html#code-index">Code index</a>
-          <a href="index.html#research">Research</a>
           <a href="index.html#impact">Engineering</a>
+          <a href="index.html#research">Research</a>
+          <a href="index.html#code-index">Code index</a>
           <a href="index.html#resume">CV</a>
-          <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
-          <button aria-label="Switch to dark theme" class="theme" id="theme" type="button">Dark</button>
+          <span class="nav-tail">
+            <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
+            <span class="top-tools" aria-label="Site controls"><span class="utility-dock" aria-label="Research guide"><span class="utility-controls"><button type="button" class="guide-launcher" id="research-guide-launcher" aria-label="Ask Stephen a question" aria-controls="research-guide-panel" aria-expanded="false" title="Ask me anything"><span class="assistant-avatar loba-avatar" aria-hidden="true"><span class="loba-face"></span></span></button></span></span></span>
+          </span>
         </nav>
       </div>
     </header>
-    <main class="casepage" id="main">
+    <template id="music-controls-template">
+      <button
+        class="music-toggle top-tool"
+        id="music-toggle"
+        type="button"
+        aria-label="Play background music"
+        aria-pressed="false"
+        hidden
+      >Music</button>
+      <button
+        class="music-menu-toggle top-tool"
+        id="music-menu-toggle"
+        type="button"
+        aria-label="Show music playlist"
+        aria-controls="music-player"
+        aria-expanded="false"
+        hidden
+      >Playlist</button>
+    </template>
+    <main class="casepage" id="main" tabindex="-1">
       <div class="casehero">
         <div class="crumb"><a href="index.html#systems">Selected projects</a> / Case study</div>
         <div class="eyebrow">ALGORITHMS · NATIVE EXECUTION · SYSTEMS INTERFACES</div>
@@ -140,9 +155,21 @@
           <section id="model">
             <h2>02 / Model and assumptions</h2>
             <p>Let an operation transform state S and input x into a result r and state S′. Its precondition P(S,x) defines legal input, while its postcondition Q(S,x,r,S′) describes the outcome. For a mutable structure, I(S) denotes the representation invariant. A useful specification distinguishes successful transitions from rejection and exceptional transitions.</p>
-            <div class="formula">I(S) ∧ P(S,x) ⇒ I(S′) ∧ Q(S,x,r,S′)</div>
+            <div
+              class="formula"
+              role="region"
+              aria-label="02 / Model and assumptions — Formula"
+              tabindex="0"
+              data-scroll-region
+            >I(S) ∧ P(S,x) ⇒ I(S′) ∧ Q(S,x,r,S′)</div>
             <p>For operations designed to leave the structure unchanged on a failed comparison or hash calculation, S′ must retain the old logical contents and invariant. This property is stronger than a test of the returned result. The Python implementations assume stable hashing and equality for stored keys and comparison functions without side effects. Compound access to shared Python containers requires caller-managed synchronization.</p>
-            <div class="tablewrap">
+            <div
+              class="tablewrap"
+              role="region"
+              aria-label="02 / Model and assumptions — Data table: Layer, Principal assumption, Property of interest"
+              tabindex="0"
+              data-scroll-region
+            >
               <table>
                 <thead>
                   <tr>
@@ -185,11 +212,29 @@
           <section id="search-sort">
             <h2>03 / Searching and sorting</h2>
             <p>Linear search provides a useful reference because its decision does not depend on ordering. Binary search reduces the candidate interval only after establishing that the sequence is sorted. If the target exists, at least one occurrence must remain in the active interval until a match is found. Comparing a midpoint against the target justifies discarding one half; without ordering the implication fails.</p>
-            <div class="formula">Candidate interval: [lo, hi]; after a nonmatching comparison, its length decreases.</div>
+            <div
+              class="formula"
+              role="region"
+              aria-label="03 / Searching and sorting — Formula"
+              tabindex="0"
+              data-scroll-region
+            >Candidate interval: [lo, hi]; after a nonmatching comparison, its length decreases.</div>
             <p>Consider the sequence [1, 9, 3] and target 3. Comparing 9 with 3 may eliminate the suffix that contains 3. The issue is not the comparison itself but the absent ordering assumption. Sorting first would change both the cost and, in a search returning an index, the meaning of the result.</p>
             <p>For sorting, the project uses sorted-copy semantics. The output must be ordered, contain the same multiset of values, and leave the original sequence unchanged. Merge sort retains order among equal elements by taking from the left half first; its merging step is linear. The partitioning approach in quicksort uses separate lower, equal and higher groups, which simplifies handling duplicate values but can produce unbalanced recursive subproblems.</p>
-            <div class="formula">Merge sort: T(n) = 2T(n/2) + Θ(n) = Θ(n log n)</div>
-            <div class="tablewrap">
+            <div
+              class="formula"
+              role="region"
+              aria-label="03 / Searching and sorting — Formula 2"
+              tabindex="0"
+              data-scroll-region
+            >Merge sort: T(n) = 2T(n/2) + Θ(n) = Θ(n log n)</div>
+            <div
+              class="tablewrap"
+              role="region"
+              aria-label="03 / Searching and sorting — Data table: Approach, Time, Design consequence"
+              tabindex="0"
+              data-scroll-region
+            >
               <table>
                 <thead>
                   <tr>
@@ -227,14 +272,32 @@
           <section id="containers">
             <h2>04 / Data representation and exception safety</h2>
             <p>An array-backed container needs two different quantities: logical size and allocated capacity. Geometric growth allows an occasional linear copy while keeping total copying over a sequence of insertions linear. For a doubling strategy, the preceding capacities form a geometric series. Thus the cost of n appends is O(n), although a single append can cost O(n).</p>
-            <div class="formula">1 + 2 + 4 + ⋯ + 2ʲ = 2ʲ⁺¹ − 1; 0 ≤ size ≤ capacity</div>
+            <div
+              class="formula"
+              role="region"
+              aria-label="04 / Data representation and exception safety — Formula"
+              tabindex="0"
+              data-scroll-region
+            >1 + 2 + 4 + ⋯ + 2ʲ = 2ʲ⁺¹ − 1; 0 ≤ size ≤ capacity</div>
             <p>The Python dynamic array uses a list as its underlying storage; capacity is explicit so that growth behavior can be studied separately from the runtime allocator. Linked lists pose another problem: the contents may be correct while a head, tail, or predecessor pointer is wrong. Empty-to-nonempty and nonempty-to-empty transitions are particularly important.</p>
             <h3>Hash tables and heaps</h3>
             <p>The hash table resolves collisions by chaining and grows above a load factor of 0.75. Rebuilding the buckets in place would make an exception during hashing capable of losing entries. Instead, the implementation constructs replacement buckets before installing them. A heap has a similar problem when comparisons can raise: the comparison path is determined before committing changes. A priority queue adds a sequence number to equal priorities, so payloads do not have to be mutually comparable.</p>
             <h3>Balanced trees and disjoint sets</h3>
             <p>An ordinary search tree may degenerate into a chain while still returning a sorted traversal. AVL insertion maintains cached heights and restores balance through rotations. A structural test must recompute the heights from children, not simply trust the cached fields. Union–Find represents disjoint components by parent links; path compression and union by rank reduce the cost of a sequence of operations.</p>
-            <div class="formula">AVL: h(v) = 1 + max(h(left), h(right)); |h(left) − h(right)| ≤ 1</div>
-            <div class="tablewrap">
+            <div
+              class="formula"
+              role="region"
+              aria-label="04 / Data representation and exception safety — Formula 2"
+              tabindex="0"
+              data-scroll-region
+            >AVL: h(v) = 1 + max(h(left), h(right)); |h(left) − h(right)| ≤ 1</div>
+            <div
+              class="tablewrap"
+              role="region"
+              aria-label="04 / Data representation and exception safety — Data table: Structure, Invariant or policy, Operation cost"
+              tabindex="0"
+              data-scroll-region
+            >
               <table>
                 <thead>
                   <tr>
@@ -274,13 +337,19 @@
             <p>Traversal is determined by the worklist. BFS schedules a vertex once, marking it when enqueued; FIFO order then explores vertices by distance in edges. DFS uses a stack to pursue a branch, with reversed neighbor insertion providing predictable iterative traversal. For a topological order, traversal alone is insufficient: the emitted order must satisfy every dependency, and failure to emit all vertices identifies a cycle.</p>
             <h3>Shortest paths</h3>
             <p>For G=(V,E), a path cost is the sum of its edge weights. Dijkstra’s choice of the smallest tentative distance relies on the fact that no later edge can decrease that distance below the chosen minimum. I validate finite, nonnegative weights across the supplied graph before starting the algorithm, including unreachable components. A sequence counter breaks equal-distance ties without comparing vertex labels; entries superseded by a shorter path are discarded.</p>
-            <div class="formula">d(s) = 0; d(v) ← min(d(v), d(u) + w(u,v)), w(u,v) ≥ 0</div>
+            <div
+              class="formula"
+              role="region"
+              aria-label="05 / Graph algorithms and independent references — Formula"
+              tabindex="0"
+              data-scroll-region
+            >d(s) = 0; d(v) ← min(d(v), d(u) + w(u,v)), w(u,v) ≥ 0</div>
             <div class="codebox">
               <div class="codebar">
                 <span>Algorithm sketch · Dijkstra</span>
-                <button class="copy-code" type="button">Copy</button>
+                <button class="copy-code" type="button" hidden>Copy</button>
               </div>
-              <pre><code>validate all supplied edge weights
+              <pre role="region" aria-label="05 / Graph algorithms and independent references — Algorithm sketch · Dijkstra" tabindex="0" data-scroll-region><code>validate all supplied edge weights
 initialize distances and a min-heap with the start vertex
 while the heap is nonempty:
     remove (distance, sequence, vertex)
@@ -297,7 +366,13 @@ while the heap is nonempty:
           <section id="algorithm-choice">
             <h2>06 / Greedy decisions, dynamic programming and string matching</h2>
             <p>The choice of an algorithm depends on the structure of the objective. Earliest-finish activity selection admits an exchange argument: replacing the first selected interval in an optimal schedule with the earliest-finishing compatible interval cannot reduce the time available to later intervals. The same argument does not apply to arbitrary coin denominations. With coins {1,3,4} and target 6, taking the largest coin first yields 4+1+1, whereas 3+3 is optimal.</p>
-            <div class="formula">D(0)=0; D(a)=min{1+D(a−c) : c≤a}, with unreachable states assigned ∞</div>
+            <div
+              class="formula"
+              role="region"
+              aria-label="06 / Greedy decisions, dynamic programming and string matching — Formula"
+              tabindex="0"
+              data-scroll-region
+            >D(0)=0; D(a)=min{1+D(a−c) : c≤a}, with unreachable states assigned ∞</div>
             <p>The dynamic-programming recurrence retains the optimal solution for smaller amounts. A breadth-first search over reachable amounts supplies a different reference model for small test inputs. The maximum-subarray algorithm likewise has a simple exhaustive reference over all contiguous nonempty intervals.</p>
             <p>String matching poses a different kind of repeated work. KMP stores, for each prefix of the pattern, the length of its longest proper prefix that is also a suffix. After a mismatch this table determines where matching can resume without discarding previously established information. Building the table and scanning the text require O(m+n) time.</p>
             <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/optimization.py">src/ctk_algorithms/optimization.py</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/string_matching.py">src/ctk_algorithms/string_matching.py</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py">tests/test_algorithm_oracles.py</a></p>
@@ -306,7 +381,13 @@ while the heap is nonempty:
             <h2>07 / Native execution and resource ownership</h2>
             <p>Python containers hide allocation and object lifetime behind their runtime interfaces. The native modules expose these obligations. In C, an address is useful only while the corresponding storage remains valid, and buffer access requires a length. A growing buffer must preserve its existing allocation if replacement fails. In C++, RAII ties ownership to object lifetime so that an exception does not bypass cleanup. A parser must separately determine whether text has valid syntax and whether its numeric value lies within range.</p>
             <p>The x86-64 assembly examples place another interface beneath the language: the calling convention specifies how arguments, return values and preserved registers cross function boundaries. Java offers a contrasting object and runtime model. Keeping these modules separately buildable makes it possible to test each public interface independently.</p>
-            <div class="tablewrap">
+            <div
+              class="tablewrap"
+              role="region"
+              aria-label="07 / Native execution and resource ownership — Data table: Module, Question"
+              tabindex="0"
+              data-scroll-region
+            >
               <table>
                 <thead>
                   <tr>
@@ -339,7 +420,13 @@ while the heap is nonempty:
           <section id="os-network">
             <h2>08 / Processes, threads and stream communication</h2>
             <p>The transition from a function to a process introduces independent lifetimes, exit status and operating-system resources. The process example uses fork and wait to make child termination observable. File-descriptor examples separate the integer handle from the resource it refers to. Threads share memory, so an expression such as counter++ represents a read, modification and write that can interleave with another thread.</p>
-            <div class="formula">Example: expected counter = Σ increments by all threads</div>
+            <div
+              class="formula"
+              role="region"
+              aria-label="08 / Processes, threads and stream communication — Formula"
+              tabindex="0"
+              data-scroll-region
+            >Example: expected counter = Σ increments by all threads</div>
             <p>A mutex protects the entire read–modify–write transition; a lock order prevents two operations from holding resources while each waits for the other. These examples motivate the distinction between protecting an individual operation and protecting an invariant that spans several objects.</p>
             <p>TCP exposes a byte stream, not an application-message sequence. The receiver must retain incomplete data between reads and extract complete frames even when several messages arrive together. A sender must also account for partial progress. The networking modules include local TCP/UDP, DNS and HTTP examples; loopback integration tests exercise process lifetime and stream behavior rather than assuming that one receive call corresponds to one request.</p>
             <p class="note"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/fork_wait_lab.c">os-lab/fork_wait_lab.c</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c">os-lab/thread_mutex_lab.c</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/file_descriptor_lab.c">os-lab/file_descriptor_lab.c</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/architecture.md">docs/architecture.md</a></p>
@@ -347,7 +434,13 @@ while the heap is nonempty:
           <section id="architecture">
             <h2>09 / Module organization and implementation</h2>
             <p>The public Python entry points expose the algorithm and container packages. The C and C++ components are compiled as separate libraries and tested through their public headers. Standalone execution examples retain their own process and I/O interfaces.</p>
-            <div class="tablewrap">
+            <div
+              class="tablewrap"
+              role="region"
+              aria-label="09 / Module organization and implementation — Data table: Repository location, Responsibility"
+              tabindex="0"
+              data-scroll-region
+            >
               <table>
                 <thead>
                   <tr>
@@ -388,7 +481,13 @@ while the heap is nonempty:
           <section id="evaluation">
             <h2>10 / Experimental design</h2>
             <p>A useful reference implementation should fail for different reasons than the algorithm under examination. The Python suite uses deterministic random inputs, simpler reference algorithms, and structural checks. The reference for an AVL tree recursively computes heights rather than reading the cached height fields; for minimum spanning trees, it enumerates candidate subsets rather than running another greedy algorithm.</p>
-            <div class="tablewrap">
+            <div
+              class="tablewrap"
+              role="region"
+              aria-label="10 / Experimental design — Data table: Experiment, Comparison or invariant"
+              tabindex="0"
+              data-scroll-region
+            >
               <table>
                 <thead>
                   <tr>
@@ -430,7 +529,13 @@ while the heap is nonempty:
           <section id="results">
             <h2>11 / Results</h2>
             <p>The published test runs used Linux x86-64, GCC/G++ 14.2, Python 3.13.5 and OpenJDK 21. The Python suite includes algorithms, containers, boundary cases and network behavior. CTest exercises the C, C++, assembly and Java targets in both build configurations.</p>
-            <div class="tablewrap">
+            <div
+              class="tablewrap"
+              role="region"
+              aria-label="11 / Results — Data table: Test configuration, Result"
+              tabindex="0"
+              data-scroll-region
+            >
               <table>
                 <thead>
                   <tr>
@@ -463,9 +568,9 @@ while the heap is nonempty:
             <div class="codebox">
               <div class="codebar">
                 <span>Shell · build and test</span>
-                <button class="copy-code" type="button">Copy</button>
+                <button class="copy-code" type="button" hidden>Copy</button>
               </div>
-              <pre><code>git clone https://github.com/stepheneon/circuit-to-kernel.git
+              <pre role="region" aria-label="12 / Reproducing the experiments — Shell · build and test" tabindex="0" data-scroll-region><code>git clone https://github.com/stepheneon/circuit-to-kernel.git
 cd circuit-to-kernel
 python3 -m venv .venv
 source .venv/bin/activate
@@ -514,10 +619,219 @@ bash tests/test_networking.sh</code></pre>
     <footer class="footer">
       <div class="wrap">
         <span>Stephen Chen · Computer systems &amp; software engineering</span>
-        <a href="mailto:stephen.chenswe@gmail.com">Email</a>
+        <span class="footer-tools"><button aria-label="Switch to dark theme" class="theme theme-icon" id="theme" type="button" hidden><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A9 9 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><span><a href="mailto:stephen.chenswe@gmail.com">Email</a></span></span>
       </div>
     </footer>
-    <script defer="" src="site.js">
-</script>
-  </body>
+    <audio id="background-music" preload="none" hidden></audio>
+    <span class="copy-status" id="music-status" role="status"></span>
+    <script>
+      /* Load the static page first, followed by local enhancements. */
+      (function () {
+        var staticAiLauncher = document.getElementById('research-guide-launcher');
+        if (staticAiLauncher)
+          staticAiLauncher.addEventListener(
+            'click',
+            function () {
+              if (!window.__portfolioReady) window.__portfolioQuestionRequested = true;
+            },
+            false
+          );
+
+        function parseVersion(value) {
+          var n = parseFloat(value);
+          return isNaN(n) ? 0 : n;
+        }
+
+        function browserInfo() {
+          var ua = navigator.userAgent || '',
+            m;
+          if (/iPhone|iPad|iPod/.test(ua)) {
+            m = ua.match(/OS ([0-9_]+)/);
+            return {
+              name: 'iOS/iPadOS',
+              version: m ? parseFloat(m[1].replace(/_/g, '.')) : 0,
+              syntaxMinimum: 13.4,
+              target: 'iOS/iPadOS 13.4 or later'
+            };
+          }
+          if ((m = ua.match(/EdgA?\/(\d+)/)) || (m = ua.match(/Edge\/(\d+)/)))
+            return {
+              name: 'Microsoft Edge',
+              version: parseInt(m[1], 10),
+              syntaxMinimum: 80,
+              target: 'Microsoft Edge 80 or later'
+            };
+          if ((m = ua.match(/Chrome\/(\d+)/)))
+            return {
+              name: 'Google Chrome',
+              version: parseInt(m[1], 10),
+              syntaxMinimum: 80,
+              target: 'Google Chrome 80 or later'
+            };
+          if ((m = ua.match(/Firefox\/(\d+)/)))
+            return {
+              name: 'Mozilla Firefox',
+              version: parseInt(m[1], 10),
+              syntaxMinimum: 74,
+              target: 'Mozilla Firefox 74 or later'
+            };
+          if ((m = ua.match(/Version\/([\d.]+).*Safari/)))
+            return {
+              name: 'Safari',
+              version: parseVersion(m[1]),
+              syntaxMinimum: 13.1,
+              target: 'Safari 13.1 or later'
+            };
+          return null;
+        }
+
+        function detected() {
+          var ua = navigator.userAgent || '',
+            m;
+          if ((m = ua.match(/EdgiOS\/([\d.]+)/))) return 'Microsoft Edge for iOS ' + m[1];
+          if ((m = ua.match(/EdgA?\/([\d.]+)/))) return 'Microsoft Edge ' + m[1];
+          if ((m = ua.match(/Edge\/([\d.]+)/))) return 'Microsoft Edge ' + m[1];
+          if ((m = ua.match(/FxiOS\/([\d.]+)/))) return 'Firefox for iOS ' + m[1];
+          if ((m = ua.match(/Firefox\/([\d.]+)/))) return 'Firefox ' + m[1];
+          if ((m = ua.match(/CriOS\/([\d.]+)/))) return 'Chrome for iOS ' + m[1];
+          if ((m = ua.match(/Chrome\/([\d.]+)/))) return 'Chrome ' + m[1];
+          if ((m = ua.match(/Version\/([\d.]+).*Safari/))) return 'Safari ' + m[1];
+          return 'Browser version unavailable';
+        }
+
+        function loadScript(src, done, failed, priority) {
+          var script = document.createElement('script');
+          script.src = src;
+          script.async = true;
+          if (priority) script.fetchPriority = priority;
+          script.onload = function () {
+            if (done) done();
+          };
+          script.onerror = function () {
+            if (failed) failed();
+          };
+          document.getElementsByTagName('head')[0].appendChild(script);
+        }
+
+        function showLegacyEntry(info) {
+          if (window.__portfolioFallback) return;
+          var entry = document.createElement('button');
+          entry.type = 'button';
+          entry.className = 'scholar-restore';
+          entry.textContent = 'Show avatar';
+          entry.title = '3D preview information';
+          var note = document.createElement('aside');
+          note.className = 'scholar-compatibility';
+          note.hidden = true;
+          note.setAttribute('role', 'status');
+          note.setAttribute('aria-live', 'polite');
+          var head = document.createElement('div');
+          head.className = 'scholar-compatibility-head';
+          var strong = document.createElement('strong');
+          strong.appendChild(document.createTextNode('3D preview unavailable'));
+          var close = document.createElement('button');
+          close.type = 'button';
+          close.className = 'scholar-compatibility-close';
+          close.setAttribute('aria-label', 'Dismiss compatibility information');
+          close.appendChild(document.createTextNode('×'));
+          head.appendChild(strong);
+          head.appendChild(close);
+          var copy = document.createElement('p');
+          copy.appendChild(
+            document.createTextNode(
+              'This browser is below the JavaScript baseline for interactive enhancements. The complete static Portfolio remains available.'
+            )
+          );
+          var meta = document.createElement('small');
+          meta.className = 'scholar-compatibility-browser';
+          meta.appendChild(document.createTextNode('Browser detected: ' + detected()));
+          note.appendChild(head);
+          note.appendChild(copy);
+          note.appendChild(meta);
+          document.body.appendChild(entry);
+          document.body.appendChild(note);
+
+          function place(anchor) {
+            var rect = (anchor || entry).getBoundingClientRect(),
+              width = Math.min(320, Math.max(220, document.documentElement.clientWidth - 24));
+            note.style.width = width + 'px';
+            var height = note.getBoundingClientRect().height,
+              left = Math.max(
+                12,
+                Math.min(rect.right - width, document.documentElement.clientWidth - width - 12)
+              );
+            var top = rect.top - height - 10;
+            if (top < 12) top = Math.min(window.innerHeight - height - 12, rect.bottom + 10);
+            note.style.left = left + 'px';
+            note.style.top = Math.max(12, top) + 'px';
+          }
+          entry.addEventListener('click', function () {
+            strong.textContent = '3D preview unavailable';
+            copy.textContent =
+              'This browser is below the JavaScript baseline required by the interactive 3D preview. The Portfolio remains available.';
+            note.hidden = false;
+            place(entry);
+          });
+          close.addEventListener('click', function () {
+            note.hidden = true;
+          });
+          var ai = document.getElementById('research-guide-launcher');
+          if (ai)
+            ai.addEventListener('click', function () {
+              strong.textContent = 'Research assistant unavailable';
+              copy.textContent =
+                'This browser is too old to run the local research assistant. The Portfolio remains available.';
+              note.hidden = false;
+              place(ai);
+            });
+          window.addEventListener('resize', function () {
+            if (!note.hidden) place();
+          });
+          window.__portfolioFallback = true;
+          window.__portfolioBrowserInfo = info;
+        }
+
+        function afterFirstPaint(callback) {
+          var raf =
+            window.requestAnimationFrame ||
+            function (fn) {
+              return window.setTimeout(fn, 16);
+            };
+          raf(function () {
+            raf(function () {
+              window.setTimeout(callback, 0);
+            });
+          });
+        }
+
+        function start() {
+          var info = browserInfo();
+          if (info && info.version && info.version < info.syntaxMinimum) {
+            showLegacyEntry(info);
+            return;
+          }
+          loadScript(
+            './portfolio.js?v=142',
+            null,
+            function () {
+              if (window.console)
+                console.warn(
+                  'Interactive enhancements unavailable; the complete static Portfolio remains usable.'
+                );
+            },
+            'high'
+          );
+        }
+        if (document.readyState === 'loading')
+          document.addEventListener(
+            'DOMContentLoaded',
+            function () {
+              afterFirstPaint(start);
+            },
+            false
+          );
+        else afterFirstPaint(start);
+      })();
+    </script>
+</body>
 </html>

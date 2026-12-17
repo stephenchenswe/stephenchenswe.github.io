@@ -6,142 +6,664 @@
     <meta content="Stephen Chen — computer systems, storage engines, concurrency, and software reliability. Selected systems projects and professional engineering case studies." name="description"/>
     <meta content="light dark" name="color-scheme"/>
     <link href="https://stephenchenswe.github.io/" rel="canonical"/>
+    <link rel="icon" href="data:,"/>
     <title>Stephen Chen | Computer Systems &amp; Software Engineering</title>
-    <link href="site.css" rel="stylesheet"/>
-    <style>
-    /* Homepage only; the shared case-study styles remain unchanged. */
-    .overview .hero {padding:46px 0 44px}
-    .overview .hero .subtitle {max-width:650px;font-size:clamp(25px,3.4vw,37px)}
-    .overview .hero-proof h2 {color:var(--hero-ink,#f3f8fa);font-size:25px;line-height:1.3}
-    .overview .section {padding:34px 0}
-    .overview .sectionhead {margin-bottom:19px}
-    .overview .sectionhead p {max-width:440px}
-    .overview .systems-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .overview .preview {display:flex;flex-direction:column;min-width:0;margin:0;padding:23px;border-top:3px solid var(--accent)}
-    .overview .preview h3 {font-size:24px;margin:5px 0 10px}
-    .overview .preview h3 a {color:var(--ink);text-decoration:none}
-    .overview .preview h3 a:hover {color:var(--accent);text-decoration:underline}
-    .overview .preview .desc {font-size:15px;line-height:1.65;margin:0 0 12px}
-    .overview .preview .metrics {grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 0;gap:16px}
-    .overview .preview .metric strong {font-size:25px}
-    .overview .preview .metric span {line-height:1.5}
-    .overview .preview .result-context {margin:12px 0 0;font-size:13px;color:var(--muted)}
-    .overview .preview .links {margin-top:auto;padding-top:17px;gap:8px 18px}
-    .overview .preview .primary-link {font-weight:700}
-    .overview .casegrid .preview {padding:20px;border-top:1px solid var(--line)}
-    .overview .casegrid .preview h3 {font-size:20px;line-height:1.3}
-    .overview .casegrid .preview .desc {font-size:14px}
-    .overview .casegrid .preview .metric strong {font-size:22px}
-    .overview .casegrid .preview .metrics {gap:12px}
-    .overview .outlook {padding:22px 24px}
-    .overview .outlook h3 {font-size:22px}
-    .overview .outlook p {max-width:85ch;color:var(--muted);font-size:15px;margin-top:10px}
-    .overview .outlook .topics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:17px;margin-top:18px}
-    .overview .outlook .topics h4 {font-size:15px}
-    .overview .outlook .topics p {font-size:13px;margin-top:5px}
-    .overview .compact-index {padding:0 22px}
-    .overview .compact-index .resume-row:first-child,.overview .cv .resume-row:first-child {border-top:0}
-    .overview .compact-index p a {white-space:normal}
-    .overview .cv {padding:4px 22px}
-    @media(max-width:800px){.overview .hero{padding:32px 0}.overview .systems-grid,.overview .outlook .topics{grid-template-columns:1fr}.overview .section{padding:28px 0}.overview .preview{padding:20px}.overview .outlook{padding:20px}.overview .compact-index,.overview .cv{padding:0 18px}}
-    @media(max-width:420px){.overview .preview .metric strong,.overview .casegrid .preview .metric strong{font-size:21px}.overview .hero-proof h2{font-size:22px}}
-  
-    .overview .project-figure {margin:12px 0 14px;min-width:0;padding:12px 11px 10px;background:var(--bg);border:1px solid var(--line);border-radius:7px}
-    .overview .project-schematic {display:block;width:100%;height:auto;overflow:visible;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-    .project-schematic .node {fill:var(--paper);stroke:var(--line);stroke-width:1.3}
-    .project-schematic .accent-node {fill:var(--soft);stroke:var(--accent)}
-    .project-schematic .failure-node {fill:#fae7d7;stroke:#a9633a}
-    .project-schematic .failure-node + text {fill:#633818}
-    .project-schematic .f-text {font-size:14px;font-weight:600;fill:var(--ink)}
-    .project-schematic .f-small {font-size:12px;fill:var(--muted)}
-    .project-schematic .edge,.project-schematic .dash-edge {stroke:var(--muted);stroke-width:1.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
-    .project-schematic .dash-edge {stroke-dasharray:4 4}
-    .project-schematic .arrowhead {fill:var(--muted)}
-    .project-schematic .divider-line {stroke:var(--line);stroke-width:1}
-    .project-schematic .dash-box {fill:none;stroke:var(--accent);stroke-dasharray:4 4;stroke-width:1.4}
-    .project-schematic .cutoff-line {stroke:var(--accent);stroke-width:2;stroke-dasharray:4 3}
-    .project-schematic .region-past {fill:var(--soft);stroke:var(--line)}
-    .project-schematic .region-future {fill:var(--paper);stroke:var(--line);stroke-dasharray:3 3}
-    .project-schematic .bar-hit {fill:#146c70}
-    .project-schematic .bar-other {fill:var(--line)}
-    .project-schematic .f-bar {font-size:14px;font-weight:650;fill:white}
-    .overview .project-figure figcaption {font-size:12px;line-height:1.5;color:var(--muted);margin:7px 3px 0}
-    .overview #impact .casegrid {grid-template-columns:1fr;gap:14px}
-    .overview #impact .preview {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:22px 24px}
-    .overview #impact .preview-copy {display:flex;flex-direction:column;min-width:0}
-    .overview #impact .project-figure {margin:0}
-    .overview #research .research-four {gap:14px}
-    .overview #research .mini {padding:18px 20px}
-    .overview #research .research-question p {font-size:14px;max-width:100ch}
-    @media(max-width:800px){.overview #impact .preview{grid-template-columns:1fr;gap:15px;padding:20px}.overview .project-figure{padding:9px}.overview #research .research-four{grid-template-columns:1fr}}
-    @media print{.overview .project-figure{break-inside:avoid}.overview #impact .preview{display:block}.overview #impact .project-figure{max-width:450px;margin-top:12px}}
 
-    /* Academic editorial composition: a full, uncropped portrait on the left. */
-    .overview .hero {padding:clamp(32px,3.6vw,44px) 0}
-    .overview .hero-grid {grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(32px,5vw,58px);align-items:center}
-    .overview .hero-portrait {width:100%;margin:0;align-self:center;justify-self:center}
-    .overview .hero-portrait img {display:block;width:100%;height:auto;aspect-ratio:9 / 16;object-fit:contain;border-radius:6px;outline:1px solid #ffffff24;outline-offset:-1px}
-    .overview .hero-copy {min-width:0}
-    .overview .hero-identity .eyebrow {margin-bottom:9px}
-    .overview .hero-identity h1 {font-size:clamp(42px,5.2vw,64px);line-height:1.08}
-    .overview .hero .subtitle {max-width:none;font-size:clamp(25px,2.45vw,30px);margin:10px 0 14px;line-height:1.22}
-    .overview .hero .lead {line-height:1.6;max-width:none}
-    .overview .hero .actions {gap:8px 10px;margin-top:18px}
-    .overview .hero-links {margin-top:12px;gap:8px 18px}
-    .overview .hero-proof {margin-top:20px;padding:16px 0 0;display:block;border:0;border-top:1px solid #476273;border-radius:0;background:transparent}
-    .overview .hero-proof .kicker {margin-bottom:7px}
-    .overview .hero-proof h2 {font-size:clamp(21px,2.1vw,24px);line-height:1.3;max-width:none}
-    .overview .hero-proof .philosophy-body p {margin:10px 0 8px;line-height:1.6;max-width:none}
-    .overview .hero-proof .proof-bottom {margin-top:12px;padding-top:0;border:0;gap:6px}
-    @media(max-width:1000px){
-      .overview .hero-grid {grid-template-columns:minmax(0,clamp(200px,28vw,280px)) minmax(0,1fr);gap:32px}
-      .overview .hero-identity h1 {font-size:clamp(38px,5.6vw,56px)}
-    }
-    @media(max-width:800px){
-      .overview .hero {padding:32px 0 36px}
-      .overview .hero-grid {grid-template-columns:minmax(0,1fr);gap:24px;max-width:680px}
-      .overview .hero-portrait {width:clamp(150px,34vw,190px)}
-      .overview .hero-identity {text-align:center}
-      .overview .hero-identity h1 {font-size:clamp(36px,7.5vw,52px)}
-      .overview .hero .subtitle {text-align:center;margin:12px auto 20px;max-width:28ch;font-size:clamp(24px,4.8vw,30px)}
-      .overview .hero .lead {max-width:none}
-      .overview .hero .actions,.overview .hero-links {justify-content:center}
-      .overview .hero-proof {margin-top:24px}
-    }
-    @media(max-width:420px){
-      .overview .hero-grid {padding-inline:20px;gap:22px}
-      .overview .hero-identity .eyebrow {font-size:10px;letter-spacing:.09em}
-      .overview .hero .actions a {font-size:13px;padding:8px 11px}
-      .overview .hero .lead {font-size:15px}
-    }
-    @media print {
-      .overview .hero-grid {display:block}
-      .overview .hero-portrait,.overview .hero-proof {display:none}
-    }
-</style>
+    <link rel="preload" as="image" href="assets/loba-expression-sprite.webp" fetchpriority="high"/>
+    <link rel="modulepreload" href="assets/campus/start.js?v=142"/>
+    <link rel="modulepreload" href="assets/campus/campus.js?v=142"/>
+    <link rel="modulepreload" href="assets/character/Algorithms/settings.js?v=142"/>
+    <link rel="preload" as="script" href="portfolio.js?v=142"/>
+    <link rel="stylesheet" href="portfolio.css?v=142"/>
+    <link rel="stylesheet" href="assets/character/controls.css?v=142"/>
+    <style id="portfolio-page-style">
+      /* Homepage only; the shared case-study styles remain unchanged. */
+      .overview .hero {
+        padding: 46px 0 44px;
+      }
+
+      .overview .hero .subtitle {
+        max-width: 650px;
+        font-size: clamp(25px, 3.4vw, 37px);
+      }
+
+      .overview .hero-proof h2 {
+        color: var(--hero-ink, #f3f8fa);
+        font-size: 25px;
+        line-height: 1.3;
+      }
+
+      .overview .section {
+        padding: 34px 0;
+      }
+
+      .overview .sectionhead {
+        margin-bottom: 19px;
+      }
+
+      .overview .sectionhead p {
+        max-width: 440px;
+      }
+
+      .overview .systems-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .overview .preview {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        margin: 0;
+        padding: 23px;
+        border-top: 3px solid var(--accent);
+      }
+
+      .overview .preview h3 {
+        font-size: 24px;
+        margin: 5px 0 10px;
+      }
+
+      .overview .preview h3 a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .overview .preview h3 a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+
+      .overview .preview .desc {
+        font-size: 15px;
+        line-height: 1.65;
+        margin: 0 0 12px;
+      }
+
+      .overview .preview .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 6px 0 0;
+        gap: 16px;
+      }
+
+      .overview .preview .metric strong {
+        font-size: 25px;
+      }
+
+      .overview .preview .metric span {
+        line-height: 1.5;
+      }
+
+      .overview .preview .result-context {
+        margin: 12px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .overview .preview .links {
+        margin-top: auto;
+        padding-top: 17px;
+        gap: 8px 18px;
+      }
+
+      .overview .preview .primary-link {
+        font-weight: 700;
+      }
+
+      .overview .casegrid .preview {
+        padding: 20px;
+        border-top: 1px solid var(--line);
+      }
+
+      .overview .casegrid .preview h3 {
+        font-size: 20px;
+        line-height: 1.3;
+      }
+
+      .overview .casegrid .preview .desc {
+        font-size: 14px;
+      }
+
+      .overview .casegrid .preview .metric strong {
+        font-size: 22px;
+      }
+
+      .overview .casegrid .preview .metrics {
+        gap: 12px;
+      }
+
+      .overview .outlook {
+        padding: 22px 24px;
+      }
+
+      .overview .outlook h3 {
+        font-size: 22px;
+      }
+
+      .overview .outlook p {
+        max-width: 85ch;
+        color: var(--muted);
+        font-size: 15px;
+        margin-top: 10px;
+      }
+
+      .overview .outlook .topics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        border-top: 1px solid var(--line);
+        padding-top: 17px;
+        margin-top: 18px;
+      }
+
+      .overview .outlook .topics h4 {
+        font-size: 15px;
+      }
+
+      .overview .outlook .topics p {
+        font-size: 13px;
+        margin-top: 5px;
+      }
+
+      .overview .compact-index {
+        padding: 0 22px;
+      }
+
+      .overview .compact-index .resume-row:first-child,
+      .overview .cv .resume-row:first-child {
+        border-top: 0;
+      }
+
+      .overview .compact-index p a {
+        white-space: normal;
+      }
+
+      .overview .cv {
+        padding: 4px 22px;
+      }
+
+      @media (max-width: 800px) {
+        .overview .hero {
+          padding: 32px 0;
+        }
+
+        .overview .systems-grid,
+        .overview .outlook .topics {
+          grid-template-columns: 1fr;
+        }
+
+        .overview .section {
+          padding: 28px 0;
+        }
+
+        .overview .preview {
+          padding: 20px;
+        }
+
+        .overview .outlook {
+          padding: 20px;
+        }
+
+        .overview .compact-index,
+        .overview .cv {
+          padding: 0 18px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .overview .preview .metric strong,
+        .overview .casegrid .preview .metric strong {
+          font-size: 21px;
+        }
+
+        .overview .hero-proof h2 {
+          font-size: 22px;
+        }
+      }
+
+      .overview .project-figure {
+        margin: 12px 0 14px;
+        min-width: 0;
+        padding: 12px 11px 10px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+      }
+
+      .overview .project-schematic {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+
+      .project-schematic .node {
+        fill: var(--paper);
+        stroke: var(--line);
+        stroke-width: 1.3;
+      }
+
+      .project-schematic .accent-node {
+        fill: var(--soft);
+        stroke: var(--accent);
+      }
+
+      .project-schematic .failure-node {
+        fill: #fae7d7;
+        stroke: #a9633a;
+      }
+
+      .project-schematic .failure-node + text {
+        fill: #633818;
+      }
+
+      .project-schematic .f-text {
+        font-size: 14px;
+        font-weight: 600;
+        fill: var(--ink);
+      }
+
+      .project-schematic .f-small {
+        font-size: 12px;
+        fill: var(--muted);
+      }
+
+      .project-schematic .edge,
+      .project-schematic .dash-edge {
+        stroke: var(--muted);
+        stroke-width: 1.5;
+        fill: none;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+
+      .project-schematic .dash-edge {
+        stroke-dasharray: 4 4;
+      }
+
+      .project-schematic .arrowhead {
+        fill: var(--muted);
+      }
+
+      .project-schematic .divider-line {
+        stroke: var(--line);
+        stroke-width: 1;
+      }
+
+      .project-schematic .dash-box {
+        fill: none;
+        stroke: var(--accent);
+        stroke-dasharray: 4 4;
+        stroke-width: 1.4;
+      }
+
+      .project-schematic .cutoff-line {
+        stroke: var(--accent);
+        stroke-width: 2;
+        stroke-dasharray: 4 3;
+      }
+
+      .project-schematic .region-past {
+        fill: var(--soft);
+        stroke: var(--line);
+      }
+
+      .project-schematic .region-future {
+        fill: var(--paper);
+        stroke: var(--line);
+        stroke-dasharray: 3 3;
+      }
+
+      .project-schematic .bar-hit {
+        fill: #146c70;
+      }
+
+      .project-schematic .bar-other {
+        fill: var(--line);
+      }
+
+      .project-schematic .f-bar {
+        font-size: 14px;
+        font-weight: 650;
+        fill: white;
+      }
+
+      .overview .project-figure figcaption {
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--muted);
+        margin: 7px 3px 0;
+      }
+
+      .overview #impact .casegrid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .overview #impact .preview {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 24px;
+        align-items: center;
+        padding: 22px 24px;
+      }
+
+      .overview #impact .preview-copy {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .overview #impact .project-figure {
+        margin: 0;
+      }
+
+      .overview #research .research-four {
+        gap: 14px;
+      }
+
+      .overview #research .mini {
+        padding: 18px 20px;
+      }
+
+      .overview #research .research-question p {
+        font-size: 14px;
+        max-width: 100ch;
+      }
+
+      @media (max-width: 800px) {
+        .overview #impact .preview {
+          padding: 20px;
+        }
+
+        .overview .project-figure {
+          padding: 9px;
+        }
+
+        .overview #research .research-four {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Only narrow screens use the systems-project visual reading order. */
+      @media screen and (max-width: 800px) {
+        .overview #impact .preview {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+        }
+
+        .overview #impact .preview-copy {
+          display: contents;
+        }
+
+        .overview #impact .project-figure {
+          order: 1;
+          margin: 12px 0 14px;
+        }
+
+        .overview #impact .metrics,
+        .overview #impact .result-context,
+        .overview #impact .links {
+          order: 2;
+        }
+      }
+
+      @media print {
+        .overview .project-figure {
+          break-inside: avoid;
+        }
+
+        .overview #impact .preview {
+          display: block;
+        }
+
+        .overview #impact .project-figure {
+          max-width: 450px;
+          margin-top: 12px;
+        }
+      }
+
+      /* Academic editorial composition: a full, uncropped portrait on the left. */
+      .overview .hero {
+        padding: clamp(32px, 3.6vw, 44px) 0;
+      }
+
+      .overview .hero-grid {
+        grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 58px);
+        align-items: center;
+      }
+
+      .overview .hero-portrait {
+        width: 100%;
+        margin: 0;
+        align-self: center;
+        justify-self: center;
+      }
+
+      .overview .hero-portrait img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 9 / 16;
+        object-fit: contain;
+        border-radius: 6px;
+        outline: 1px solid #ffffff24;
+        outline-offset: -1px;
+      }
+
+      .overview .hero-copy {
+        min-width: 0;
+      }
+
+      .overview .hero-identity .eyebrow {
+        margin-bottom: 9px;
+      }
+
+      .overview .hero-identity h1 {
+        font-size: clamp(42px, 5.2vw, 64px);
+        line-height: 1.08;
+      }
+
+      .overview .hero .subtitle {
+        max-width: none;
+        font-size: clamp(25px, 2.45vw, 30px);
+        margin: 10px 0 14px;
+        line-height: 1.22;
+      }
+
+      .overview .hero .lead {
+        line-height: 1.6;
+        max-width: none;
+      }
+
+      .overview .hero .actions {
+        gap: 8px 10px;
+        margin-top: 18px;
+      }
+
+      .overview .hero-links {
+        margin-top: 12px;
+        gap: 8px 18px;
+      }
+
+      .overview .hero-proof {
+        margin-top: 20px;
+        padding: 16px 0 0;
+        display: block;
+        border: 0;
+        border-top: 1px solid #476273;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .overview .hero-proof .kicker {
+        margin-bottom: 7px;
+      }
+
+      .overview .hero-proof h2 {
+        font-size: clamp(21px, 2.1vw, 24px);
+        line-height: 1.3;
+        max-width: none;
+      }
+
+      .overview .hero-proof .philosophy-body p {
+        margin: 10px 0 8px;
+        line-height: 1.6;
+        max-width: none;
+      }
+
+      .overview .hero-proof .proof-bottom {
+        margin-top: 12px;
+        padding-top: 0;
+        border: 0;
+        gap: 6px;
+      }
+
+      @media (max-width: 1000px) {
+        .overview .hero-grid {
+          grid-template-columns: minmax(0, clamp(200px, 28vw, 280px)) minmax(0, 1fr);
+          gap: 32px;
+        }
+
+        .overview .hero-identity h1 {
+          font-size: clamp(38px, 5.6vw, 56px);
+        }
+      }
+
+      @media (max-width: 800px) {
+        .overview .hero {
+          padding: 32px 0 36px;
+        }
+
+        .overview .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+          max-width: 680px;
+        }
+
+        .overview .hero-portrait {
+          width: clamp(150px, 34vw, 190px);
+        }
+
+        .overview .hero-identity {
+          text-align: center;
+        }
+
+        .overview .hero-identity h1 {
+          font-size: clamp(36px, 7.5vw, 52px);
+        }
+
+        .overview .hero .subtitle {
+          text-align: center;
+          margin: 12px auto 20px;
+          max-width: 28ch;
+          font-size: clamp(24px, 4.8vw, 30px);
+        }
+
+        .overview .hero .lead {
+          max-width: none;
+        }
+
+        .overview .hero .actions,
+        .overview .hero-links {
+          justify-content: center;
+        }
+
+        .overview .hero-proof {
+          margin-top: 24px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .overview .hero-grid {
+          padding-inline: 20px;
+          gap: 22px;
+        }
+
+        .overview .hero-identity .eyebrow {
+          font-size: 10px;
+          letter-spacing: 0.09em;
+        }
+
+        .overview .hero .actions a {
+          font-size: 13px;
+          padding: 8px 11px;
+        }
+
+        .overview .hero .lead {
+          font-size: 15px;
+        }
+      }
+
+      @media print {
+        .overview .hero-grid {
+          display: block;
+        }
+
+        .overview .hero-portrait,
+        .overview .hero-proof {
+          display: none;
+        }
+      }
+    </style>
   </head>
-  <body class="overview">
+  <body class="overview" data-portfolio-page="index.html">
+
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="#home"><span class="mark">SC /</span> Stephen Chen</a>
-        <nav aria-label="Main navigation" class="nav">
-          <a href="#home">Home</a>
-          <a href="#systems">Work</a>
-          <a href="#impact">Engineering</a>
-          <a href="#research">Research</a>
-          <a href="#code-index">Code index</a>
-          <a href="#resume">CV</a>
-          <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
-          <button aria-label="Switch to dark theme" class="theme" id="theme" type="button">Dark</button>
+        <a class="brand" href="index.html#home"><span class="mark">SC /</span> Stephen Chen</a>
+        <nav aria-label="Main navigation" class="nav" id="main-navigation">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#systems">Work</a>
+          <a href="index.html#impact">Engineering</a>
+          <a href="index.html#research">Research</a>
+          <a href="index.html#code-index">Code index</a>
+          <a href="index.html#resume">CV</a>
+          <span class="nav-tail">
+            <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
+            <span class="top-tools" aria-label="Site controls"><span class="utility-dock" aria-label="Research guide"><span class="utility-controls"><button type="button" class="guide-launcher" id="research-guide-launcher" aria-label="Ask Stephen a question" aria-controls="research-guide-panel" aria-expanded="false" title="Ask me anything"><span class="assistant-avatar loba-avatar" aria-hidden="true"><span class="loba-face"></span></span></button></span></span></span>
+          </span>
         </nav>
       </div>
     </header>
-    <main id="main">
+    <template id="music-controls-template">
+      <button
+        class="music-toggle top-tool"
+        id="music-toggle"
+        type="button"
+        aria-label="Play background music"
+        aria-pressed="false"
+        hidden
+      >Music</button>
+      <button
+        class="music-menu-toggle top-tool"
+        id="music-menu-toggle"
+        type="button"
+        aria-label="Show music playlist"
+        aria-controls="music-player"
+        aria-expanded="false"
+        hidden
+      >Playlist</button>
+    </template>
+    <audio id="background-music" preload="none" hidden></audio>
+    <span class="copy-status" id="music-status" role="status"></span>
+    <main id="main" tabindex="-1">
       <section class="hero" id="home">
         <div class="wrap hero-grid">
           <figure class="hero-portrait">
-            <img src="assets/stephen-chen.webp" alt="Portrait of Stephen Chen" width="1152" height="2048" fetchpriority="high"/>
+            <img
+              src="assets/stephen-chen.webp"
+              alt="Portrait of Stephen Chen"
+              width="1152"
+              height="2048"
+              fetchpriority="high"
+            />
           </figure>
           <div class="hero-copy">
             <div class="hero-identity">
@@ -194,7 +716,13 @@
               <h3><a href="circuit-to-kernel.html">CircuitToKernel</a></h3>
               <p class="desc">A program may produce the expected output while violating a representation invariant or resource-lifetime contract. CircuitToKernel examines these distinctions through algorithm implementations, independent reference models, and executable C/C++, operating-system, and networking experiments.</p>
               <figure class="project-figure">
-                <svg aria-labelledby="ctk-fig-title ctk-fig-desc" class="project-schematic" role="img" viewbox="0 0 480 238" xmlns="http://www.w3.org/2000/svg">
+                <svg
+                  aria-labelledby="ctk-fig-title ctk-fig-desc"
+                  class="project-schematic"
+                  role="img"
+                  viewbox="0 0 480 238"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <title id="ctk-fig-title">Algorithmic contracts and independent reference models</title>
                   <desc id="ctk-fig-desc">A shared input is processed by an implementation and independent reference. Their results are compared; representation and resource contracts extend the reasoning to native programs.</desc>
                   <defs>
@@ -243,7 +771,13 @@
               <h3><a href="voltstore.html">VoltStore</a></h3>
               <p class="desc">A single-node key–value engine that orders mutations through a write-ahead log before publishing them in memory. If publication fails after the log append, the engine enters a recovery-required state; restart replay reconstructs the recorded state.</p>
               <figure class="project-figure">
-                <svg aria-labelledby="volt-fig-title volt-fig-desc" class="project-schematic" role="img" viewbox="0 0 480 238" xmlns="http://www.w3.org/2000/svg">
+                <svg
+                  aria-labelledby="volt-fig-title volt-fig-desc"
+                  class="project-schematic"
+                  role="img"
+                  viewbox="0 0 480 238"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <title id="volt-fig-title">Mutation ordering and restart recovery</title>
                   <desc id="volt-fig-desc">A mutation is appended to the WAL, with synchronization when enabled, then published in the live index. A publication failure requires restart and replay rather than further access.</desc>
                   <defs>
@@ -325,7 +859,13 @@
                 </div>
               </div>
               <figure class="project-figure">
-                <svg aria-labelledby="txn-fig-title txn-fig-desc" class="project-schematic" role="img" viewbox="0 0 480 238" xmlns="http://www.w3.org/2000/svg">
+                <svg
+                  aria-labelledby="txn-fig-title txn-fig-desc"
+                  class="project-schematic"
+                  role="img"
+                  viewbox="0 0 480 238"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <title id="txn-fig-title">Transaction identity and atomic local updates</title>
                   <desc id="txn-fig-desc">Two deliveries may refer to one confirmed effect. A durable unique identity gates the local transaction; an independent reconstruction from confirmations checks the derived position.</desc>
                   <defs>
@@ -379,7 +919,13 @@
                 </div>
               </div>
               <figure class="project-figure">
-                <svg aria-labelledby="fund-fig-title fund-fig-desc" class="project-schematic" role="img" viewbox="0 0 480 238" xmlns="http://www.w3.org/2000/svg">
+                <svg
+                  aria-labelledby="fund-fig-title fund-fig-desc"
+                  class="project-schematic"
+                  role="img"
+                  viewbox="0 0 480 238"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <title id="fund-fig-title">Point-in-time feature construction and chronological evaluation</title>
                   <desc id="fund-fig-desc">Historical observations available at the cutoff feed risk features and the directional prediction. Future outcomes are reserved for evaluation.</desc>
                   <defs>
@@ -432,7 +978,13 @@
                 </div>
               </div>
               <figure class="project-figure">
-                <svg aria-labelledby="warn-fig-title warn-fig-desc" class="project-schematic" role="img" viewbox="0 0 480 238" xmlns="http://www.w3.org/2000/svg">
+                <svg
+                  aria-labelledby="warn-fig-title warn-fig-desc"
+                  class="project-schematic"
+                  role="img"
+                  viewbox="0 0 480 238"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <title id="warn-fig-title">Five-day flow signal and equal-alert evaluation</title>
                   <desc id="warn-fig-desc">Five consecutive confirmed-flow observations are summed and normalized by an opening channel position. At 25 alerts each, the baseline detects 8 high-pressure periods and the revised model detects 14.</desc>
                   <defs>
@@ -618,9 +1170,218 @@
     <footer class="footer">
       <div class="wrap">
         <span>Stephen Chen · Computer systems &amp; software engineering</span>
-        <span><a href="mailto:stephen.chenswe@gmail.com">Email</a> · <a href="#home">Back to top ↑</a></span>
+        <span class="footer-tools"><button aria-label="Switch to dark theme" class="theme theme-icon" id="theme" type="button" hidden><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A9 9 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><span><a href="mailto:stephen.chenswe@gmail.com">Email</a> · <a href="#home">Back to top ↑</a></span></span>
       </div>
     </footer>
-    <script defer="" src="site.js"></script>
-  </body>
+    <script type="module" async src="assets/campus/start.js?v=142" fetchpriority="high"></script>
+    <script>
+      /* Load the static page first, followed by local enhancements. */
+      (function () {
+        var staticAiLauncher = document.getElementById('research-guide-launcher');
+        if (staticAiLauncher)
+          staticAiLauncher.addEventListener(
+            'click',
+            function () {
+              if (!window.__portfolioReady) window.__portfolioQuestionRequested = true;
+            },
+            false
+          );
+
+        function parseVersion(value) {
+          var n = parseFloat(value);
+          return isNaN(n) ? 0 : n;
+        }
+
+        function browserInfo() {
+          var ua = navigator.userAgent || '',
+            m;
+          if (/iPhone|iPad|iPod/.test(ua)) {
+            m = ua.match(/OS ([0-9_]+)/);
+            return {
+              name: 'iOS/iPadOS',
+              version: m ? parseFloat(m[1].replace(/_/g, '.')) : 0,
+              syntaxMinimum: 13.4,
+              target: 'iOS/iPadOS 13.4 or later'
+            };
+          }
+          if ((m = ua.match(/EdgA?\/(\d+)/)) || (m = ua.match(/Edge\/(\d+)/)))
+            return {
+              name: 'Microsoft Edge',
+              version: parseInt(m[1], 10),
+              syntaxMinimum: 80,
+              target: 'Microsoft Edge 80 or later'
+            };
+          if ((m = ua.match(/Chrome\/(\d+)/)))
+            return {
+              name: 'Google Chrome',
+              version: parseInt(m[1], 10),
+              syntaxMinimum: 80,
+              target: 'Google Chrome 80 or later'
+            };
+          if ((m = ua.match(/Firefox\/(\d+)/)))
+            return {
+              name: 'Mozilla Firefox',
+              version: parseInt(m[1], 10),
+              syntaxMinimum: 74,
+              target: 'Mozilla Firefox 74 or later'
+            };
+          if ((m = ua.match(/Version\/([\d.]+).*Safari/)))
+            return {
+              name: 'Safari',
+              version: parseVersion(m[1]),
+              syntaxMinimum: 13.1,
+              target: 'Safari 13.1 or later'
+            };
+          return null;
+        }
+
+        function detected() {
+          var ua = navigator.userAgent || '',
+            m;
+          if ((m = ua.match(/EdgiOS\/([\d.]+)/))) return 'Microsoft Edge for iOS ' + m[1];
+          if ((m = ua.match(/EdgA?\/([\d.]+)/))) return 'Microsoft Edge ' + m[1];
+          if ((m = ua.match(/Edge\/([\d.]+)/))) return 'Microsoft Edge ' + m[1];
+          if ((m = ua.match(/FxiOS\/([\d.]+)/))) return 'Firefox for iOS ' + m[1];
+          if ((m = ua.match(/Firefox\/([\d.]+)/))) return 'Firefox ' + m[1];
+          if ((m = ua.match(/CriOS\/([\d.]+)/))) return 'Chrome for iOS ' + m[1];
+          if ((m = ua.match(/Chrome\/([\d.]+)/))) return 'Chrome ' + m[1];
+          if ((m = ua.match(/Version\/([\d.]+).*Safari/))) return 'Safari ' + m[1];
+          return 'Browser version unavailable';
+        }
+
+        function loadScript(src, done, failed, priority) {
+          var script = document.createElement('script');
+          script.src = src;
+          script.async = true;
+          if (priority) script.fetchPriority = priority;
+          script.onload = function () {
+            if (done) done();
+          };
+          script.onerror = function () {
+            if (failed) failed();
+          };
+          document.getElementsByTagName('head')[0].appendChild(script);
+        }
+
+        function showLegacyEntry(info) {
+          if (window.__portfolioFallback) return;
+          var entry = document.createElement('button');
+          entry.type = 'button';
+          entry.className = 'scholar-restore';
+          entry.textContent = 'Show avatar';
+          entry.title = '3D preview information';
+          var note = document.createElement('aside');
+          note.className = 'scholar-compatibility';
+          note.hidden = true;
+          note.setAttribute('role', 'status');
+          note.setAttribute('aria-live', 'polite');
+          var head = document.createElement('div');
+          head.className = 'scholar-compatibility-head';
+          var strong = document.createElement('strong');
+          strong.appendChild(document.createTextNode('3D preview unavailable'));
+          var close = document.createElement('button');
+          close.type = 'button';
+          close.className = 'scholar-compatibility-close';
+          close.setAttribute('aria-label', 'Dismiss compatibility information');
+          close.appendChild(document.createTextNode('×'));
+          head.appendChild(strong);
+          head.appendChild(close);
+          var copy = document.createElement('p');
+          copy.appendChild(
+            document.createTextNode(
+              'This browser is below the JavaScript baseline for interactive enhancements. The complete static Portfolio remains available.'
+            )
+          );
+          var meta = document.createElement('small');
+          meta.className = 'scholar-compatibility-browser';
+          meta.appendChild(document.createTextNode('Browser detected: ' + detected()));
+          note.appendChild(head);
+          note.appendChild(copy);
+          note.appendChild(meta);
+          document.body.appendChild(entry);
+          document.body.appendChild(note);
+
+          function place(anchor) {
+            var rect = (anchor || entry).getBoundingClientRect(),
+              width = Math.min(320, Math.max(220, document.documentElement.clientWidth - 24));
+            note.style.width = width + 'px';
+            var height = note.getBoundingClientRect().height,
+              left = Math.max(
+                12,
+                Math.min(rect.right - width, document.documentElement.clientWidth - width - 12)
+              );
+            var top = rect.top - height - 10;
+            if (top < 12) top = Math.min(window.innerHeight - height - 12, rect.bottom + 10);
+            note.style.left = left + 'px';
+            note.style.top = Math.max(12, top) + 'px';
+          }
+          entry.addEventListener('click', function () {
+            strong.textContent = '3D preview unavailable';
+            copy.textContent =
+              'This browser is below the JavaScript baseline required by the interactive 3D preview. The Portfolio remains available.';
+            note.hidden = false;
+            place(entry);
+          });
+          close.addEventListener('click', function () {
+            note.hidden = true;
+          });
+          var ai = document.getElementById('research-guide-launcher');
+          if (ai)
+            ai.addEventListener('click', function () {
+              strong.textContent = 'Research assistant unavailable';
+              copy.textContent =
+                'This browser is too old to run the local research assistant. The Portfolio remains available.';
+              note.hidden = false;
+              place(ai);
+            });
+          window.addEventListener('resize', function () {
+            if (!note.hidden) place();
+          });
+          window.__portfolioFallback = true;
+          window.__portfolioBrowserInfo = info;
+        }
+
+        function afterFirstPaint(callback) {
+          var raf =
+            window.requestAnimationFrame ||
+            function (fn) {
+              return window.setTimeout(fn, 16);
+            };
+          raf(function () {
+            raf(function () {
+              window.setTimeout(callback, 0);
+            });
+          });
+        }
+
+        function start() {
+          var info = browserInfo();
+          if (info && info.version && info.version < info.syntaxMinimum) {
+            showLegacyEntry(info);
+            return;
+          }
+          loadScript(
+            './portfolio.js?v=142',
+            null,
+            function () {
+              if (window.console)
+                console.warn(
+                  'Interactive enhancements unavailable; the complete static Portfolio remains usable.'
+                );
+            },
+            'high'
+          );
+        }
+        if (document.readyState === 'loading')
+          document.addEventListener(
+            'DOMContentLoaded',
+            function () {
+              afterFirstPaint(start);
+            },
+            false
+          );
+        else afterFirstPaint(start);
+      })();
+    </script>
+</body>
 </html>
