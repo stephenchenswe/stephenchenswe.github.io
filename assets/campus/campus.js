@@ -560,6 +560,7 @@ function button(name, icon, cls) {
   const el = document.createElement('button');
   el.type = 'button';
   el.className = cls;
+  el.title = name;
   el.setAttribute('aria-label', name);
   el.innerHTML =
     '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">' +
@@ -1617,14 +1618,9 @@ export function campusSettings(tools) {
       if (clip) clip.style.objectPosition = art.style.objectPosition;
     }
     if (fade) position(fade.image, fade.state);
-    const dpi = Math.min(
-      1.65,
-      window.devicePixelRatio || 1,
-      Math.sqrt(2800000 / (w * h))
-    );
+    onst dpi = Math.min(1.65, window.devicePixelRatio || 1, Math.sqrt(2800000 / (w * h)));
     const width = Math.max(1, Math.round(w * dpi));
     const height = Math.max(1, Math.round(h * dpi));
-      
     if (air.width !== width || air.height !== height) {
       air.width = width;
       air.height = height;
