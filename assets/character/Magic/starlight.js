@@ -102,7 +102,7 @@ export function pose(t, dir) {
 }
 let ready;
 
-export async function prepare(canvas, scene, hidden = false) {
+export async function prepare(canvas, scene) {
   if (!ready)
     ready = (async () => {
       const img = new Image();
@@ -116,7 +116,6 @@ export async function prepare(canvas, scene, hidden = false) {
   const img = await ready;
   const layer = document.createElement('canvas');
   layer.className = 'starlight-field';
-  if (hidden) layer.style.visibility = 'hidden';
   layer.setAttribute('aria-hidden', 'true');
   (canvas.closest('#portfolio-overlays') || document.body).append(layer);
   let field;
@@ -152,13 +151,6 @@ export async function prepare(canvas, scene, hidden = false) {
   part(new T.OctahedronGeometry(0.011), 0.292, 0xeaffff);
   scene.add(wand);
   return {
-    conceal() {
-      layer.style.visibility = 'hidden';
-      wand.visible = false;
-    },
-    reveal() {
-      layer.style.visibility = 'visible';
-    },
     draw(t, s, view) {
       wand.position.copy(view.worldGrip);
       aim.set(view.direction * cos(s.angle), sin(s.angle), 0.075).normalize();

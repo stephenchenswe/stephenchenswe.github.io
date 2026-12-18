@@ -7,37 +7,26 @@ export function assetBytes(input, expected = 0, priority = 'auto') {
   if (url.origin !== location.origin) throw new Error('A local asset is required.');
   const key = url.href;
   if (!files.has(key)) {
-    const pending = download(url, expected, priority).catch(error => {
-      files.delete(key);
-      throw error;
-    });
+    const pending = fetch(key, {
+      credentials: 'omit',
+      priority,
+      redirect: 'error'
+    })
+      .then(async response => {
+        if (!response.ok || /text\/html/i.test(response.headers.get('content-type') || ''))
+          throw new Error('Unavailable asset ' + url.pathname + ' (' + response.status + ')');
+        const bytes = await response.arrayBuffer();
+        if (!bytes.byteLength || (expected && bytes.byteLength !== expected))
+          throw new Error('Invalid size for ' + url.pathname);
+        return bytes;
+      })
+      .catch(error => {
+        files.delete(key);
+        throw error;
+      });
     files.set(key, pending);
   }
   return files.get(key);
-}
-
-async function download(url, expected, priority, fresh = false) {
-  try {
-    const response = await fetch(url.href, {
-      credentials: 'omit',
-      priority,
-      redirect: 'error',
-      cache: fresh ? 'reload' : 'default'
-    });
-    if (!response.ok || /text\/html/i.test(response.headers.get('content-type') || '')) {
-      throw new Error('Unavailable asset ' + url.pathname + ' (' + response.status + ')');
-    }
-    const bytes = await response.arrayBuffer();
-    if (!bytes.byteLength || (expected && bytes.byteLength !== expected)) {
-      throw new Error('Invalid size for ' + url.pathname);
-    }
-    if (url.pathname.endsWith('.json')) JSON.parse(new TextDecoder().decode(bytes));
-    return bytes;
-  } catch (error) {
-    if (fresh) throw error;
-    await new Promise(resolve => setTimeout(resolve, 450));
-    return download(url, expected, priority, true);
-  }
 }
 
 export async function assetJSON(input) {

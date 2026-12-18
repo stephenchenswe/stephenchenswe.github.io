@@ -3,12 +3,12 @@ export const spells = Object.freeze([
   {
     id: 'starlight',
     label: 'Starlight Passage',
-    load: () => import('./starlight.js?v=144')
+    load: () => import('./starlight.js?v=142')
   },
   {
     id: 'folio',
     label: 'Gilded Pages',
-    load: () => import('./folio.js?v=144')
+    load: () => import('./folio.js?v=142')
   },
   ...[
     ['quill', 'Illuminated Quill'],
@@ -19,7 +19,7 @@ export const spells = Object.freeze([
   ].map(([id, label]) => ({
     id,
     label,
-    load: async () => (await import('./scholar.js?v=144')).academicPassage(id)
+    load: async () => (await import('./scholar.js?v=142')).academicPassage(id)
   }))
 ]);
 let last = '';

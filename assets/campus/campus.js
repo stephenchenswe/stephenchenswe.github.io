@@ -560,6 +560,7 @@ function button(name, icon, cls) {
   const el = document.createElement('button');
   el.type = 'button';
   el.className = cls;
+  el.title = name;
   el.setAttribute('aria-label', name);
   el.innerHTML =
     '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">' +
@@ -1342,26 +1343,6 @@ export function campusSettings(tools) {
     shown,
     weatherFade = null;
 
-  // Keep the matching still and live effects while the first character frame
-  // is prepared. On Windows, stagger high-resolution video decoder startup.
-  const windows =
-    /^Win/i.test(navigator.userAgentData?.platform || '') ||
-    /^Win/i.test(navigator.platform || '') ||
-    /Windows NT/i.test(navigator.userAgent);
-  let videoReady = !windows;
-  let startTimer = 0;
-  let deadline = 0;
-
-  function startMotion() {
-    if (videoReady || startTimer) return;
-    clearTimeout(deadline);
-    startTimer = setTimeout(() => {
-      videoReady = true;
-      animateScene();
-    }, 450);
-  }
-  if (windows) deadline = setTimeout(startMotion, 10000);
-
   let clip = null;
   let rejected = '';
   let bayClock = 0;
@@ -1379,7 +1360,6 @@ export function campusSettings(tools) {
   // Only one decoder is active. Keep the matching still underneath until
   // playback starts. Aborted play promises from an old scene have no effect.
   function animateScene() {
-    if (!videoReady) return;
     if (!art || !shown || !enabled.checked || reduced.matches || navigator.connection?.saveData) {
       releaseClip();
       return;
@@ -1727,7 +1707,6 @@ export function campusSettings(tools) {
   mount();
   return {
     ready,
-    startMotion,
     reset,
     fallback(active, fallback) {
       if (active) fallback.append(section);

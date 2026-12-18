@@ -37,7 +37,6 @@ body {
 
 a {
   color: var(--accent);
-  text-decoration-line: underline;
   text-underline-offset: 3px;
 }
 
@@ -3559,44 +3558,18 @@ html[data-theme='dark'] .footer .theme-icon .theme-sun {
   }
 }
 
-/* Keep two short, left-aligned groups on phones. Link widths follow the
-   actual words rather than the longest word in the other row. */
 @media screen and (max-width: 480px) {
-  .top .wrap {
-    gap: 0;
-    padding: 5px 14px;
-  }
-
   .top .nav {
-    --link-gap: clamp(12px, 4.6vw, 20px);
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: flex-start;
-    column-gap: var(--link-gap);
-    row-gap: 0;
-  }
-
-  .top .nav > a:nth-child(-n + 4) {
-    order: -1;
-  }
-
-  .top .nav::before {
-    content: '';
-    flex: 0 0 100%;
-    height: 0;
-  }
-
-  .top .nav a {
-    min-height: 32px;
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    justify-content: space-between;
+    gap: 0 6px;
   }
 
   .top .nav-tail {
-    gap: var(--link-gap);
-  }
-
-  .top .utility-dock {
-    --utility-icon-size: 33px;
-    --utility-hit-size: 38px;
+    grid-column: span 2;
+    justify-self: end;
+    gap: 10px;
   }
 }
 
@@ -5032,9 +5005,4 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
 
 .overview #home ::selection {
   background: transparent;
-}
-
-/* Routed controls retain the pointer affordance and native focus indicator. */
-a[data-destination] {
-  cursor: pointer;
 }
