@@ -537,7 +537,7 @@ function initResearchGuide() {
   compatibilityNotice.setAttribute('role', 'status');
   compatibilityNotice.setAttribute('aria-live', 'polite');
   compatibilityNotice.innerHTML =
-    '<div class="scholar-compatibility-head"><strong>3D preview unavailable</strong><button type="button" class="scholar-compatibility-close" aria-label="Dismiss compatibility information">×</button></div><p></p><small class="scholar-compatibility-browser"></small><button type="button" class="scholar-retry-avatar">Retry 3D avatar</button>';
+    '<div class="scholar-compatibility-head"><strong>3D preview unavailable</strong><button type="button" class="scholar-compatibility-close" aria-label="Dismiss compatibility information">×</button></div><p></p><small class="scholar-compatibility-browser"></small>';
   overlayRoot.append(scholar, restore, compatibilityNotice);
   const character = scholar.querySelector('.scholar-character'),
     bubble = scholar.querySelector('.scholar-bubble'),
@@ -620,6 +620,20 @@ function initResearchGuide() {
   let preflightComplete = false,
     modelReady = false,
     compatibilityEntryAvailable = false;
+  // V147: explicit lifecycle, bounded retries, and timestamped diagnostics.
+  let avatarState = 'idle';
+  let initializationPromise = null;
+  let recoveryGeneration = 0;
+  let contextLost = false;
+  const avatarSleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  function avatarLog(stage, details = {}) {
+    avatarState = stage;
+    scholar.dataset.avatarState = stage;
+    console.info('[Avatar V147]', new Date().toISOString(), stage, details);
+  }
+  function isTransientAvatarError(error) {
+    return /network|fetch|timeout|context|temporar|failed to fetch|load failed/i.test(String(error?.message || error));
+  }
 
   function detectedBrowser() {
     const ua = navigator.userAgent || '';
@@ -1277,7 +1291,7 @@ function initResearchGuide() {
     viewTools.hidden = true;
     delete scholar.dataset.error;
     scholar.dataset.fallbackReason = String(reason || 'WebGL 2 unavailable');
-    compatibilityCopy.textContent = String(reason || webglCompatibilityNotice());
+    compatibilityCopy.textContent = webglCompatibilityNotice();
     compatibilityBrowser.textContent = 'Browser detected: ' + detectedBrowser();
     compatibilityNotice.hidden = true;
     syncAvatarVisibility();
@@ -1285,24 +1299,21 @@ function initResearchGuide() {
   }
 
   function hideIncompleteCharacter(error) {
-    // A failed model download or Windows graphics initialization must not
-    // silently remove both the avatar and its recovery control.
     if (arriving) finishArrival();
     modelReady = false;
+    compatibilityEntryAvailable = false;
+    fallbackMode = false;
+    scholar.hidden = true;
+    restore.hidden = true;
     canvas.hidden = true;
     viewTools.hidden = true;
-    scholar.hidden = true;
+    delete scholar.dataset.error;
     scholar.dataset.model = 'unavailable';
-    compatibilityEntryAvailable = true;
-    fallbackMode = true;
-    dismissed = true;
-    const message = String(error?.message || error || 'Unknown model initialization failure');
-    scholar.dataset.fallbackReason = message.slice(0, 400);
-    compatibilityCopy.textContent = 'Avatar initialization failed: ' + message + '. Select Retry 3D avatar to try again.';
-    compatibilityBrowser.textContent = 'Browser detected: ' + detectedBrowser();
-    compatibilityNotice.hidden = true;
-    syncAvatarVisibility();
-    console.warn('3D avatar initialization failed:', error);
+    if (error)
+      console.warn(
+        'The 3D character was not displayed because its initial load did not complete.',
+        error
+      );
   }
 
   function clearCharacterFallback() {
@@ -1397,37 +1408,24 @@ function initResearchGuide() {
   }
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
+    contextLost = true;
+    ++recoveryGeneration;
+    avatarLog('context-lost', { reason: 'Browser reported WebGL context loss' });
     webglAvailable = false;
     modelReady = false;
-    webglStatus = {
-      supported: false,
-      reason: 'The WebGL 2 graphics context was lost. Refresh the page to retry 3D rendering.'
-    };
-    try {
-      runtime?.dispose?.();
-    } catch (_) {}
+    // Keep this separate from permanent compatibility fallback.
+    syncAvatarVisibility();
+    try { runtime?.dispose?.(); } catch (error) {
+      avatarLog('dispose-error', { message: String(error) });
+    }
     runtime = null;
-    showCharacterFallback(
-      catalog.find(x => x.id === selected),
-      webglStatus.reason
-    );
   });
   canvas.addEventListener('webglcontextrestored', () => {
-    webglStatus = detectWebGL2(canvas);
-    webglAvailable = webglStatus.supported;
-    modelReady = false;
-    compatibilityEntryAvailable = false;
-    if (webglAvailable) {
-      fallbackMode = false;
-      dismissed = false;
-      compatibilityNotice.hidden = true;
-      syncAvatarVisibility();
-      initializeWardrobe();
-    } else
-      showCharacterFallback(
-        catalog.find(x => x.id === selected),
-        webglStatus.reason
-      );
+    contextLost = false;
+    ++recoveryGeneration;
+    avatarLog('context-restored');
+    // Do not initialize twice; a prior in-flight attempt may still be settling.
+    void initializeWardrobe();
   });
 
   function nextAction() {
@@ -1460,7 +1458,7 @@ function initResearchGuide() {
   });
 
   function getCharacterModule() {
-    return import('../runtime.js?v=145');
+    return import('../runtime.js?v=147');
   }
 
   async function selectModel(id, preferred = '') {
@@ -1516,6 +1514,7 @@ function initResearchGuide() {
       }
       idle.reset();
     } catch (error) {
+      avatarLog('model-error', { message: String(error) });
       console.warn('Character unavailable', error);
       if (!runtime?.ready) {
         if (/WEBGL2_UNAVAILABLE|WebGL 2 is unavailable/i.test(String(error)))
@@ -1525,6 +1524,7 @@ function initResearchGuide() {
         modelInput.value = currentModel.id;
         modelError = true;
       }
+      throw error;
     } finally {
       loading = false;
       markSelection();
@@ -1533,38 +1533,58 @@ function initResearchGuide() {
   }
 
   async function initializeWardrobe() {
-    if (runtime || loading || dismissed) return;
-    try {
-      [modelList, clothesList] = await Promise.all(
-        ['Model/models.json?v=145', 'Clothing/outfits.json?v=145'].map(path =>
-          assetJSON(new URL(path, characterBase))
-        )
-      );
-      if (!modelList.models.some(m => m.id === modelList.default)) throw Error('Missing default model');
-      await selectModel(currentModel?.id || modelList.default, selected);
-    } catch (e) {
-      hideIncompleteCharacter(e);
-    }
+    if (initializationPromise) return initializationPromise;
+    if (runtime?.ready || dismissed || contextLost) return;
+    const generation = recoveryGeneration;
+    initializationPromise = (async () => {
+      for (let attempt = 1; attempt <= 4; attempt++) {
+        if (contextLost || generation !== recoveryGeneration) return;
+        try {
+          avatarLog('checking-webgl', { attempt });
+          webglStatus = detectWebGL2(canvas);
+          webglAvailable = webglStatus.supported;
+          preflightComplete = true;
+          if (!webglAvailable) throw Error(webglStatus.reason);
+          avatarLog('loading-manifest', { attempt });
+          [modelList, clothesList] = await Promise.all(
+            ['Model/models.json?v=145', 'Clothing/outfits.json?v=145'].map(path =>
+              assetJSON(new URL(path, characterBase))
+            )
+          );
+          if (!modelList.models.some(m => m.id === modelList.default))
+            throw Error('Missing default model');
+          if (contextLost || generation !== recoveryGeneration) return;
+          avatarLog('loading-model-and-materials', { attempt });
+          await selectModel(currentModel?.id || modelList.default, selected);
+          if (contextLost || generation !== recoveryGeneration) return;
+          if (!runtime?.ready) throw Error('Runtime did not report ready');
+          avatarLog('ready', { attempt });
+          return;
+        } catch (error) {
+          avatarLog('retryable-failure', { attempt, message: String(error) });
+          if (contextLost || generation !== recoveryGeneration) return;
+          if (runtime?.ready) return;
+          if (attempt < 4) {
+            // Allow slow resource initialization without a fixed 12-second startup penalty.
+            await avatarSleep(Math.min(1000 * 2 ** (attempt - 1), 5000));
+            continue;
+          }
+          avatarLog('failed', { message: String(error) });
+          if (!webglAvailable) showCharacterFallback(null, String(error));
+          else hideIncompleteCharacter(error);
+        }
+      }
+    })().finally(() => { initializationPromise = null; });
+    return initializationPromise;
   }
   scholar.dataset.model = 'poster';
 
   async function loadAvatarLast() {
     await basePainted;
     await Promise.all([loadPages(), warmResearchIndex()]);
-    // Give newly available navigation and the guide a frame before WebGL work.
+    // No arbitrary 12-second delay. Readiness follows actual model/material/runtime work.
     await new Promise(resolve => requestAnimationFrame(resolve));
-    webglStatus = /^https?:$/.test(location.protocol)
-      ? detectWebGL2(canvas)
-      : {
-          supported: false,
-          reason: 'Open the local preview through the supplied preview server.'
-        };
-    webglAvailable = webglStatus.supported;
-    preflightComplete = true;
-    if (!webglAvailable) {
-      showCharacterFallback(null, webglStatus.reason);
-      return;
-    }
+    avatarLog('starting');
     await initializeWardrobe();
   }
   scholar.querySelector('.scholar-close').addEventListener('click', () => {
@@ -1584,9 +1604,7 @@ function initResearchGuide() {
   });
   restore.addEventListener('click', () => {
     if (!webglAvailable || fallbackMode) {
-      compatibilityCopy.textContent = scholar.dataset.fallbackReason
-        ? 'Avatar unavailable: ' + scholar.dataset.fallbackReason + '. Use Retry 3D avatar to try again.'
-        : webglCompatibilityNotice();
+      compatibilityCopy.textContent = webglCompatibilityNotice();
       compatibilityBrowser.textContent = 'Browser detected: ' + detectedBrowser();
       compatibilityNotice.hidden = false;
       placeCompatibilityNotice();
@@ -1611,26 +1629,6 @@ function initResearchGuide() {
     }
     idle.reset();
     if (panel.hidden) say(lines.return, 'welcome');
-  });
-  compatibilityNotice.querySelector('.scholar-retry-avatar').addEventListener('click', async () => {
-    if (loading) return;
-    compatibilityNotice.hidden = true;
-    const status = detectWebGL2(canvas);
-    webglStatus = status;
-    webglAvailable = status.supported;
-    if (!status.supported) {
-      showCharacterFallback(null, status.reason);
-      compatibilityCopy.textContent = status.reason;
-      compatibilityNotice.hidden = false;
-      placeCompatibilityNotice();
-      return;
-    }
-    fallbackMode = false;
-    dismissed = false;
-    compatibilityEntryAvailable = false;
-    delete scholar.dataset.fallbackReason;
-    syncAvatarVisibility();
-    await initializeWardrobe();
   });
   compatibilityNotice.querySelector('.scholar-compatibility-close').addEventListener('click', () => {
     compatibilityNotice.hidden = true;

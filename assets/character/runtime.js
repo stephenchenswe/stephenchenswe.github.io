@@ -1,5 +1,3 @@
-import { currentDpr } from './canvas-sizing.js';
-import { watchDpr } from './dpr-watch.js';
 import * as T from './vendor/three/build/three.module.js';
 import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from './vendor/three-vrm/three-vrm.module.js';
@@ -71,6 +69,8 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     makeRegalia(turn, renderer),
     assetBytes(new URL('./Clothing/' + chosen.file, import.meta.url), chosen.bytes, 'high')
   ]);
+  // Prepare GPU shader programs after model and wardrobe assembly.
+  renderer.compile(scene, camera);
   const rig = createPose(vrm, turn),
     seminar = makeSeminar(turn, wardrobe),
     smile = [];
@@ -190,10 +190,10 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     );
   // A wide transparent stage gives hands clearance without expanding the hit target.
   function resize(w, h) {
-    const key = [w, h, currentDpr(), quality, !!cast].join('/');
+    const key = [w, h, devicePixelRatio, quality, !!cast].join('/');
     if (lastSize === key) return;
     lastSize = key;
-    const dpr = currentDpr();
+    const dpr = Math.max(1, devicePixelRatio || 1);
     const edge =
       quality === 'native'
         ? h * dpr
@@ -208,12 +208,7 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
       limit / h,
       Math.sqrt((quality === '4k' ? 12582912 : 6291456) / (w * h))
     );
-    // CSS footprint follows the actual container; renderer resolution is independent.
-    // Three.js uses the drawing-buffer dimensions here; CSS layout remains
-    // controlled exclusively by .scholar-canvas and its containing element.
-    renderer.setPixelRatio(1);
-    renderer.setSize(Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)), false);
-    renderer.setViewport(0, 0, canvas.width, canvas.height);
+    renderer.setSize(Math.round(w * scale), Math.round(h * scale), false);
     canvas.dataset.quality = quality;
     dirty = true;
   }
@@ -262,9 +257,8 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
       previous = 0;
       return;
     }
-    const bounds = canvas.getBoundingClientRect();
-    const w = bounds.width,
-      h = bounds.height;
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
     if (!w || !h) return;
     clock += Math.max(0, dt);
     const t = clock - start;
@@ -366,15 +360,6 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     canvas.dataset.complete = 'true';
     canvas.style.visibility = 'visible';
   }
-  // Observe the rendered element, not the physical monitor dimensions.
-  const sizeObserver = typeof ResizeObserver === 'function'
-    ? new ResizeObserver(() => { lastSize = ''; dirty = true; })
-    : null;
-  sizeObserver?.observe(canvas);
-  const parent = canvas.parentElement;
-  if (parent) sizeObserver?.observe(parent);
-
-  const stopDprWatch = watchDpr(() => { lastSize = ''; dirty = true; });
   const api = {
     get ready() {
       return !disposed;
@@ -427,8 +412,6 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     dispose() {
       disposed = true;
       cancelAnimationFrame(raf);
-      sizeObserver?.disconnect();
-      stopDprWatch();
       cancelCast();
       wardrobe.dispose();
       academic.dispose();
