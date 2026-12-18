@@ -465,6 +465,8 @@ const header = document.querySelector('.top');
 const portfolioAssetRoot = new URL('../../../', import.meta.url);
 const characterBase = new URL('../', import.meta.url);
 const { lines } = language;
+// Windows visitors keep the research guide, but never initialize the 3D character.
+const disableCharacterOnWindows = /Windows/i.test(navigator.userAgent || "") || /Win/i.test(navigator.platform || "");
 
 function initResearchGuide() {
   // The portfolio and local guide work even when the WebGL renderer is unavailable.
@@ -1245,10 +1247,10 @@ function initResearchGuide() {
     // VRM is still downloading/initializing. The 3D stage becomes visible only
     // after createCharacter() has returned a ready runtime.
     const show3D = Boolean(
-      preflightComplete && webglAvailable && modelReady && runtime?.ready && !dismissed && !fallbackMode
+      !disableCharacterOnWindows && preflightComplete && webglAvailable && modelReady && runtime?.ready && !dismissed && !fallbackMode
     );
     const showRestore = Boolean(
-      preflightComplete && (compatibilityEntryAvailable || (webglAvailable && modelReady && dismissed))
+      !disableCharacterOnWindows && preflightComplete && (compatibilityEntryAvailable || (webglAvailable && modelReady && dismissed))
     );
     document.documentElement.classList.toggle('avatar-room', show3D);
     scholar.hidden = !show3D;
@@ -2382,7 +2384,7 @@ function initResearchGuide() {
   });
   panel.querySelector('.guide-close').addEventListener('click', () => open(false, true));
   launcher.addEventListener('click', e => open(panel.hidden, e.detail === 0));
-  void loadAvatarLast().catch(hideIncompleteCharacter);
+  if (!disableCharacterOnWindows) void loadAvatarLast().catch(hideIncompleteCharacter);
   window.__portfolioReady = true;
   if (window.__portfolioQuestionRequested) {
     delete window.__portfolioQuestionRequested;

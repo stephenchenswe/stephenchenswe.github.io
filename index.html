@@ -1267,6 +1267,7 @@
         }
 
         function showLegacyEntry(info) {
+          if (/Windows/i.test(navigator.userAgent || "") || /Win/i.test(navigator.platform || "")) return;
           if (window.__portfolioFallback) return;
           var entry = document.createElement('button');
           entry.type = 'button';
