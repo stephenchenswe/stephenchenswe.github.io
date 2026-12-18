@@ -1618,14 +1618,23 @@ export function campusSettings(tools) {
       if (clip) clip.style.objectPosition = art.style.objectPosition;
     }
     if (fade) position(fade.image, fade.state);
-    const dpi = Math.min(1.65, devicePixelRatio || 1, Math.sqrt(2800000 / (w * h)));
-    const width = Math.round(w * dpi),
-      height = Math.round(h * dpi);
+    const dpi = Math.min(
+      1.65,
+      window.devicePixelRatio || 1,
+      Math.sqrt(2800000 / (w * h))
+    );
+    const width = Math.max(1, Math.round(w * dpi));
+    const height = Math.max(1, Math.round(h * dpi));
+      
     if (air.width !== width || air.height !== height) {
       air.width = width;
       air.height = height;
     }
-    ctx?.setTransform(dpi, 0, 0, dpi, 0, 0);
+    ctx?.setTransform(
+       width / w, 0,
+       0, height / h,
+       0, 0
+    );
     request(state);
     if (reduced.matches) {
       settle();
