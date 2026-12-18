@@ -1,5 +1,5 @@
 // Begin the scene independently of the guide, then reuse its controls in Settings.
-import { campusSettings } from './campus.js?v=146';
+import { campusSettings } from './campus.js?v=142';
 import { makeSettings } from '../character/Algorithms/settings.js?v=142';
 
 export const viewTools = makeSettings(document.createDocumentFragment());
@@ -34,7 +34,7 @@ export function loadPages() {
   return new Promise(resolve => {
     function requestPages(attempt) {
       const pages = document.createElement('script');
-      pages.src = new URL('../../pages-data.js?v=145', import.meta.url).href;
+      pages.src = new URL('../../pages-data.js?v=142', import.meta.url).href;
       pages.fetchPriority = 'high';
 
       function retry() {
