@@ -1549,9 +1549,15 @@ function initResearchGuide() {
   scholar.dataset.model = 'poster';
 
   async function loadAvatarLast() {
+    // The avatar must not depend on the research index or secondary pages.
+    // A blocked/slow script on Windows previously prevented WebGL startup.
+    void Promise.resolve().then(loadPages).catch(error =>
+      console.warn('Secondary pages unavailable; avatar startup continues.', error));
+    void Promise.resolve().then(warmResearchIndex).catch(error =>
+      console.warn('Research index unavailable; avatar startup continues.', error));
+    // Wait only for the first page layout/paint, not unrelated downloads.
     await basePainted;
-    await Promise.all([loadPages(), warmResearchIndex()]);
-    // Give newly available navigation and the guide a frame before WebGL work.
+    // Give the layout a frame before WebGL work.
     await new Promise(resolve => requestAnimationFrame(resolve));
     webglStatus = /^https?:$/.test(location.protocol)
       ? detectWebGL2(canvas)
