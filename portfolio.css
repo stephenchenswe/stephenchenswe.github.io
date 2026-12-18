@@ -37,7 +37,6 @@ body {
 
 a {
   color: var(--accent);
-  text-decoration-line: underline;
   text-underline-offset: 3px;
 }
 
@@ -5006,9 +5005,4 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
 
 .overview #home ::selection {
   background: transparent;
-}
-
-/* Routed controls retain the pointer affordance and native focus indicator. */
-a[data-destination] {
-  cursor: pointer;
 }

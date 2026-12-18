@@ -1,7 +1,7 @@
 // The reference contains 12 poses spaced 480 ms apart, including the final rest.
 import { fade } from '../Animation/pose.js';
 import * as T from '../vendor/three/build/three.module.js';
-import { makeField } from './field.js?v=143';
+import { makeField } from './field.js';
 
 export const duration = 5.76,
   transfer = 3.16;
@@ -120,7 +120,7 @@ export async function prepare(canvas, scene) {
   (canvas.closest('#portfolio-overlays') || document.body).append(layer);
   let field;
   try {
-    field = makeField(layer, img, canvas.dataset.renderer === 'software');
+    field = makeField(layer, img);
   } catch (e) {
     layer.remove();
     throw e;

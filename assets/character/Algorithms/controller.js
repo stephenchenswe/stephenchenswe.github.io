@@ -454,12 +454,12 @@ function attachZoom(target, read, write, cancelDrag = () => {}) {
   return { wheelFactor, attachZoom };
 })();
 
-import { campus, viewTools, basePainted, loadPages } from '../../campus/start.js?v=143';
-import { createDeck } from '../Content/en-US/notebook.js?v=143';
-import { assetJSON } from './assets.js?v=143';
-import * as language from '../Content/en-US/dialogue.js?v=143';
-import * as actions from '../Animation/actions.js?v=143';
-import { spells, chooseSpell } from '../Magic/index.js?v=143';
+import { campus, viewTools, basePainted, loadPages } from '../../campus/start.js?v=142';
+import { createDeck } from '../Content/en-US/notebook.js?v=142';
+import { assetJSON } from './assets.js';
+import * as language from '../Content/en-US/dialogue.js?v=142';
+import * as actions from '../Animation/actions.js?v=142';
+import { spells, chooseSpell } from '../Magic/index.js?v=142';
 
 const header = document.querySelector('.top');
 const portfolioAssetRoot = new URL('../../../', import.meta.url);
@@ -479,6 +479,7 @@ function initResearchGuide() {
   launcher.setAttribute('aria-label', 'Ask Stephen a question');
   launcher.setAttribute('aria-controls', 'research-guide-panel');
   launcher.setAttribute('aria-expanded', 'false');
+  launcher.title = 'Ask me anything';
   if (!launcher.querySelector('.assistant-avatar')) launcher.innerHTML = avatar();
   const guide = document.createElement('span');
   guide.className = 'research-guide';
@@ -495,7 +496,7 @@ function initResearchGuide() {
   panel.innerHTML = `
         <div class="guide-head"><span class="assistant-heading">${avatar()}<span class="assistant-title">Library Engine<small class="assistant-state">Here to help</small></span></span><button class="guide-close" type="button" aria-label="Close questions">×</button></div>
         <div class="guide-body" tabindex="0" role="region" aria-label="Scrollable conversation"><div class="guide-history" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"><div class="guide-message guide-incoming"><div class="guide-chat-bubble">${lines.intro.replace('\n\n', '<br><br>')}</div></div><details class="guide-examples"><summary>Sample questions</summary><div class="guide-suggestions" aria-label="Suggested questions"></div></details></div></div>
-        <form class="guide-form"><label for="research-guide-query" class="guide-sr">Enter a question or keywords</label><input id="research-guide-query" type="text" maxlength="320" placeholder="Type a message…" autocomplete="off" aria-required="true"><button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 9-18 9 4-9-4-9zM7 12h14"/></svg></button></form>`;
+        <form class="guide-form"><label for="research-guide-query" class="guide-sr">Enter a question or keywords</label><input id="research-guide-query" type="text" maxlength="320" placeholder="Type a message…" autocomplete="off" required><button type="submit" aria-label="Send message" title="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 9-18 9 4-9-4-9zM7 12h14"/></svg></button></form>`;
   guide.append(panel);
   while (controls.firstChild) controls.removeChild(controls.firstChild);
   controls.appendChild(guide);
@@ -518,12 +519,7 @@ function initResearchGuide() {
   scholar.className = 'floating-scholar';
   scholar.dataset.frame = '0';
   scholar.setAttribute('aria-label', 'Stephen’s digital avatar');
-  scholar.innerHTML =
-    `<button class="scholar-character" type="button" aria-label="Interact with Stephen’s website character; left-drag to move; right-drag to rotate; Option-right-drag to tilt; mouse wheel to resize"><span class="scholar-figure" aria-hidden="true"><canvas class="scholar-canvas" hidden></canvas></span></button>` +
-    `<div class="scholar-controls" hidden><button type="button" class="scholar-talk" aria-label="Open research conversation"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-5 3v-6a7.5 7.5 0 0 1-1-4.5A7.5 7.5 0 0 1 9.5 4h3a7.5 7.5 0 0 1 7.5 7.5Z"/><path d="M7 11h.01M11 11h.01M15 11h.01" stroke-width="2.6"/></g></svg></button>` +
-    `<button type="button" class="scholar-action" aria-label="Character settings and wardrobe" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="M9.26 4.48L9.82 1.73L14.18 1.73L14.74 4.48L15.38 4.75L17.72 3.19L20.81 6.28L19.25 8.62L19.52 9.26L22.27 9.82L22.27 14.18L19.52 14.74L19.25 15.38L20.81 17.72L17.72 20.81L15.38 19.25L14.74 19.52L14.18 22.27L9.82 22.27L9.26 19.52L8.62 19.25L6.28 20.81L3.19 17.72L4.75 15.38L4.48 14.74L1.73 14.18L1.73 9.82L4.48 9.26L4.75 8.62L3.19 6.28L6.28 3.19L8.62 4.75Z M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7Z" fill="currentColor" fill-rule="evenodd" stroke="none"/></g></svg></button>` +
-    `<button type="button" class="scholar-close" aria-label="Hide character"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="m5.5 5.5 13 13M18.5 5.5 5.5 18.5" stroke-width="2.6"/></g></svg></button></div>` +
-    `<div class="scholar-bubble" hidden><div class="scholar-bubble-copy" role="status" aria-live="polite"></div></div>`;
+  scholar.innerHTML = `<button class="scholar-character" type="button" aria-label="Interact with Stephen’s website character; left-drag to move; right-drag to rotate; Option-right-drag to tilt; mouse wheel to resize"><span class="scholar-figure" aria-hidden="true"><canvas class="scholar-canvas" hidden></canvas></span></button><div class="scholar-controls" hidden><button type="button" class="scholar-talk" aria-label="Open research conversation" title="Open research conversation"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-5 3v-6a7.5 7.5 0 0 1-1-4.5A7.5 7.5 0 0 1 9.5 4h3a7.5 7.5 0 0 1 7.5 7.5Z"/><path d="M7 11h.01M11 11h.01M15 11h.01" stroke-width="2.6"/></g></svg></button><button type="button" class="scholar-action" aria-label="Character settings and wardrobe" title="Character settings and wardrobe" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="M9.26 4.48L9.82 1.73L14.18 1.73L14.74 4.48L15.38 4.75L17.72 3.19L20.81 6.28L19.25 8.62L19.52 9.26L22.27 9.82L22.27 14.18L19.52 14.74L19.25 15.38L20.81 17.72L17.72 20.81L15.38 19.25L14.74 19.52L14.18 22.27L9.82 22.27L9.26 19.52L8.62 19.25L6.28 20.81L3.19 17.72L4.75 15.38L4.48 14.74L1.73 14.18L1.73 9.82L4.48 9.26L4.75 8.62L3.19 6.28L6.28 3.19L8.62 4.75Z M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7Z" fill="currentColor" fill-rule="evenodd" stroke="none"/></g></svg></button><button type="button" class="scholar-close" aria-label="Hide character" title="Hide character"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="m5.5 5.5 13 13M18.5 5.5 5.5 18.5" stroke-width="2.6"/></g></svg></button></div><div class="scholar-bubble" hidden><div class="scholar-bubble-copy" role="status" aria-live="polite"></div></div>`;
   const wardrobe = document.createElement('section');
   wardrobe.className = 'scholar-wardrobe';
   wardrobe.hidden = true;
@@ -536,7 +532,14 @@ function initResearchGuide() {
   restore.className = 'scholar-restore';
   restore.textContent = 'Show avatar';
   restore.hidden = true;
-  overlayRoot.append(scholar, restore);
+  const compatibilityNotice = document.createElement('aside');
+  compatibilityNotice.className = 'scholar-compatibility';
+  compatibilityNotice.hidden = true;
+  compatibilityNotice.setAttribute('role', 'status');
+  compatibilityNotice.setAttribute('aria-live', 'polite');
+  compatibilityNotice.innerHTML =
+    '<div class="scholar-compatibility-head"><strong>3D preview unavailable</strong><button type="button" class="scholar-compatibility-close" aria-label="Dismiss compatibility information">×</button></div><p></p><small class="scholar-compatibility-browser"></small>';
+  overlayRoot.append(scholar, restore, compatibilityNotice);
   const character = scholar.querySelector('.scholar-character'),
     bubble = scholar.querySelector('.scholar-bubble'),
     bubbleCopy = scholar.querySelector('.scholar-bubble-copy');
@@ -568,12 +571,79 @@ function initResearchGuide() {
       else sessionStorage.removeItem('stephen.hideOnPhone');
     } catch {}
   }
-  const menu = scholar.querySelector('.scholar-controls');
-  let canvas = scholar.querySelector('canvas');
-  let modelReady = false;
-  let retryAvailable = false;
-  let moduleRetry = 0;
+  const menu = scholar.querySelector('.scholar-controls'),
+    canvas = scholar.querySelector('canvas');
 
+  function detectWebGL2(target) {
+    try {
+      const moduleProbe = document.createElement('script');
+      if (!('noModule' in moduleProbe))
+        return {
+          supported: false,
+          reason:
+            'This browser is too old to load the native JavaScript modules required by the 3D avatar.'
+        };
+      const gl = target.getContext('webgl2', {
+        alpha: true,
+        antialias: true,
+        precision: 'highp',
+        powerPreference: 'high-performance',
+        failIfMajorPerformanceCaveat: false
+      });
+      if (!gl || gl.isContextLost())
+        return {
+          supported: false,
+          reason: 'WebGL 2 is unavailable or disabled by this browser, device, or school policy.'
+        };
+      const maxTextureSize = Number(gl.getParameter(gl.MAX_TEXTURE_SIZE) || 0),
+        maxRenderbufferSize = Number(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || 0);
+      if (maxTextureSize < 2048 || maxRenderbufferSize < 1024)
+        return {
+          supported: false,
+          reason: 'The available WebGL 2 graphics limits are below the minimum required by the 3D model.'
+        };
+      return {
+        supported: true,
+        maxTextureSize,
+        maxRenderbufferSize,
+        tier: maxTextureSize >= 4096 ? 'high' : 'compatible'
+      };
+    } catch (error) {
+      return {
+        supported: false,
+        reason: 'WebGL 2 could not be initialized: ' + String(error?.message || error)
+      };
+    }
+  }
+  let webglStatus = null,
+    webglAvailable = false,
+    fallbackMode = false;
+  let preflightComplete = false,
+    modelReady = false,
+    compatibilityEntryAvailable = false;
+
+  function detectedBrowser() {
+    const ua = navigator.userAgent || '';
+    const tests = [
+      [/EdgiOS\/([\d.]+)/, 'Microsoft Edge (iOS)'],
+      [/EdgA?\/([\d.]+)/, 'Microsoft Edge'],
+      [/OPR\/([\d.]+)/, 'Opera'],
+      [/FxiOS\/([\d.]+)/, 'Firefox (iOS)'],
+      [/Firefox\/([\d.]+)/, 'Firefox'],
+      [/CriOS\/([\d.]+)/, 'Chrome (iOS)'],
+      [/Chrome\/([\d.]+)/, 'Chrome'],
+      [/Version\/([\d.]+).*Safari/, 'Safari']
+    ];
+    for (const [pattern, name] of tests) {
+      const match = ua.match(pattern);
+      if (match) return name + ' ' + match[1];
+    }
+    return 'Browser version unavailable';
+  }
+
+  function webglCompatibilityNotice() {
+    return 'The 3D character needs WebGL 2. You can still explore the portfolio and ask questions here.';
+  }
   const defaultZoom = Number(viewTools.querySelector('.scholar-size').defaultValue) / 100;
   let zoom = defaultZoom;
   scholar.style.setProperty('--scholar-zoom', String(defaultZoom));
@@ -789,12 +859,27 @@ function initResearchGuide() {
     return Math.max(min, Math.min(Math.max(min, max), n));
   }
   // Position UI in the visual viewport, including after pinch zoom.
+  function placeCompatibilityNotice() {
+    if (compatibilityNotice.hidden) return;
+    const v = viewport(),
+      r = restore.getBoundingClientRect(),
+      width = Math.min(320, Math.max(220, v.w - 24));
+    compatibilityNotice.style.width = width + 'px';
+    const h = compatibilityNotice.getBoundingClientRect().height;
+    let left = clamp(r.right - width, v.x + 12, v.x + v.w - width - 12);
+    let top = r.top - h - 10;
+    if (top < v.y + 12) top = clamp(r.bottom + 10, v.y + 12, v.y + v.h - h - 12);
+    compatibilityNotice.style.left = left + 'px';
+    compatibilityNotice.style.top = top + 'px';
+  }
+
   function placeScholar() {
     const v = viewport(),
       gap = 8;
     syncAvatarVisibility();
     if (scholar.hidden) {
       toggleMenu(false);
+      placeCompatibilityNotice();
       return;
     }
     if (!transferring) {
@@ -811,6 +896,7 @@ function initResearchGuide() {
     }
     placeBubble();
     placeWardrobe();
+    placeCompatibilityNotice();
   }
 
   function boxOf(r) {
@@ -1148,52 +1234,83 @@ function initResearchGuide() {
   let loading = false,
     welcomedModel = false,
     modelError = false;
-  // Keep the stage hidden until the model and wardrobe are ready.
+  // keep all lower-right UI hidden until a complete VRM or confirmed fallback is ready.
+
   canvas.hidden = true;
   scholar.dataset.renderMode = 'loading';
+  const compatibilityCopy = compatibilityNotice.querySelector('p');
+  const compatibilityBrowser = compatibilityNotice.querySelector('.scholar-compatibility-browser');
+
   function syncAvatarVisibility() {
-    const ready = Boolean(modelReady && runtime?.ready);
-    const show = ready && !dismissed;
-    const loadingStage = !ready && !retryAvailable && !dismissed;
-    document.documentElement.classList.toggle('avatar-room', show || loadingStage);
-    scholar.hidden = !show;
-    restore.hidden = !(retryAvailable || (ready && dismissed));
-    restore.setAttribute('aria-label', retryAvailable ? 'Retry avatar' : 'Show avatar');
-    restore.textContent = retryAvailable ? 'Retry avatar' : 'Show avatar';
+    // Never reveal a poster, launcher, canvas, or loading shell while the default
+    // VRM is still downloading/initializing. The 3D stage becomes visible only
+    // after createCharacter() has returned a ready runtime.
+    const show3D = Boolean(
+      preflightComplete && webglAvailable && modelReady && runtime?.ready && !dismissed && !fallbackMode
+    );
+    const showRestore = Boolean(
+      preflightComplete && (compatibilityEntryAvailable || (webglAvailable && modelReady && dismissed))
+    );
+    document.documentElement.classList.toggle('avatar-room', show3D);
+    scholar.hidden = !show3D;
+    restore.hidden = !showRestore;
+    restore.setAttribute('aria-label', 'Show avatar');
+    restore.title = webglAvailable ? 'Show avatar' : '3D preview information';
+    if (show3D) compatibilityNotice.hidden = true;
   }
 
-  function retryCharacter(error) {
-    moduleRetry++;
-    if (arriving) finishArrival();
+  function showCharacterFallback(item, reason) {
+    ++transferEpoch;
     if (transferring) releasePassage();
-    try {
-      runtime?.dispose();
-    } catch {}
-    runtime = null;
-    const next = document.createElement('canvas');
-    next.className = 'scholar-canvas';
-    next.hidden = true;
-    canvas.replaceWith(next);
-    canvas = next;
+    if (arriving) finishArrival();
+    // This entry is reserved for a confirmed capability failure (for example,
+    // no WebGL 2). It is not a loading placeholder and is never shown merely
+    // because the VRM or its module is still downloading.
+    campus.fallback(true, compatibilityNotice);
+    fallbackMode = true;
+    webglAvailable = false;
     modelReady = false;
-    retryAvailable = true;
-    scholar.dataset.renderMode = 'unavailable';
+    dismissed = true;
+    compatibilityEntryAvailable = true;
+    scholar.dataset.renderMode = 'fallback';
+    scholar.dataset.model = 'fallback';
+    scholar.dataset.outfit = item?.id || selected;
+    canvas.hidden = true;
+    viewTools.hidden = true;
+    delete scholar.dataset.error;
+    scholar.dataset.fallbackReason = String(reason || 'WebGL 2 unavailable');
+    compatibilityCopy.textContent = webglCompatibilityNotice();
+    compatibilityBrowser.textContent = 'Browser detected: ' + detectedBrowser();
+    compatibilityNotice.hidden = true;
     syncAvatarVisibility();
-    console.warn('Avatar resources could not be loaded.', error);
+    markSelection();
   }
 
-  function rendererChanged(surface, error) {
-    canvas = surface;
-    if (error) {
-      retryCharacter(error);
-      return;
-    }
-    scholar.dataset.renderMode = canvas.dataset.renderer;
+  function hideIncompleteCharacter(error) {
+    if (arriving) finishArrival();
+    modelReady = false;
+    compatibilityEntryAvailable = false;
+    fallbackMode = false;
+    scholar.hidden = true;
+    restore.hidden = true;
+    canvas.hidden = true;
+    viewTools.hidden = true;
+    delete scholar.dataset.error;
+    scholar.dataset.model = 'unavailable';
+    if (error)
+      console.warn(
+        'The 3D character was not displayed because its initial load did not complete.',
+        error
+      );
   }
 
-  function revealCharacter() {
-    retryAvailable = false;
+  function clearCharacterFallback() {
+    campus.fallback(false);
+    fallbackMode = false;
+    compatibilityEntryAvailable = false;
     modelReady = Boolean(runtime?.ready);
+    delete scholar.dataset.renderMode;
+    delete scholar.dataset.fallbackReason;
     canvas.hidden = false;
     viewTools.hidden = false;
     syncAvatarVisibility();
@@ -1277,6 +1394,41 @@ function initResearchGuide() {
       console.warn('Outfit kept unchanged', error);
     }
   }
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    webglAvailable = false;
+    modelReady = false;
+    webglStatus = {
+      supported: false,
+      reason: 'The WebGL 2 graphics context was lost. Refresh the page to retry 3D rendering.'
+    };
+    try {
+      runtime?.dispose?.();
+    } catch (_) {}
+    runtime = null;
+    showCharacterFallback(
+      catalog.find(x => x.id === selected),
+      webglStatus.reason
+    );
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    webglStatus = detectWebGL2(canvas);
+    webglAvailable = webglStatus.supported;
+    modelReady = false;
+    compatibilityEntryAvailable = false;
+    if (webglAvailable) {
+      fallbackMode = false;
+      dismissed = false;
+      compatibilityNotice.hidden = true;
+      syncAvatarVisibility();
+      initializeWardrobe();
+    } else
+      showCharacterFallback(
+        catalog.find(x => x.id === selected),
+        webglStatus.reason
+      );
+  });
+
   function nextAction() {
     if (arriving || transferring) return;
     toggleMenu(menu.hidden);
@@ -1307,8 +1459,7 @@ function initResearchGuide() {
   });
 
   function getCharacterModule() {
-    if (!moduleRetry) return import('../runtime.js?v=143');
-    return import('../runtime.js?v=143&retry=' + moduleRetry);
+    return import('../runtime.js?v=142');
   }
 
   async function selectModel(id, preferred = '') {
@@ -1330,7 +1481,7 @@ function initResearchGuide() {
           canvas,
           url,
           () => !scholar.hidden,
-          rendererChanged,
+          () => {},
           model.bytes,
           chosen,
           model.rig
@@ -1354,7 +1505,7 @@ function initResearchGuide() {
         dismissed = true;
         welcomed = true;
       }
-      revealCharacter();
+      clearCharacterFallback();
       placePanel();
       placeScholar();
       scheduleAvoid();
@@ -1366,7 +1517,9 @@ function initResearchGuide() {
     } catch (error) {
       console.warn('Character unavailable', error);
       if (!runtime?.ready) {
-        retryCharacter(error);
+        if (/WEBGL2_UNAVAILABLE|WebGL 2 is unavailable/i.test(String(error)))
+          showCharacterFallback(null, String(error));
+        else hideIncompleteCharacter(error);
       } else {
         modelInput.value = currentModel.id;
         modelError = true;
@@ -1389,20 +1542,28 @@ function initResearchGuide() {
       if (!modelList.models.some(m => m.id === modelList.default)) throw Error('Missing default model');
       await selectModel(currentModel?.id || modelList.default, selected);
     } catch (e) {
-      retryCharacter(e);
+      hideIncompleteCharacter(e);
     }
   }
   scholar.dataset.model = 'poster';
 
   async function loadAvatarLast() {
-    // Neither a slow background nor the search index should block the model.
-    if (!window.PORTFOLIO_PAGES) void loadPages();
-    void warmResearchIndex().catch(error => console.warn('Search will load on demand', error));
-    await Promise.race([
-      basePainted.catch(() => {}),
-      new Promise(resolve => setTimeout(resolve, 900))
-    ]);
+    await basePainted;
+    await Promise.all([loadPages(), warmResearchIndex()]);
+    // Give newly available navigation and the guide a frame before WebGL work.
     await new Promise(resolve => requestAnimationFrame(resolve));
+    webglStatus = /^https?:$/.test(location.protocol)
+      ? detectWebGL2(canvas)
+      : {
+          supported: false,
+          reason: 'Open the local preview through the supplied preview server.'
+        };
+    webglAvailable = webglStatus.supported;
+    preflightComplete = true;
+    if (!webglAvailable) {
+      showCharacterFallback(null, webglStatus.reason);
+      return;
+    }
     await initializeWardrobe();
   }
   scholar.querySelector('.scholar-close').addEventListener('click', () => {
@@ -1410,6 +1571,7 @@ function initResearchGuide() {
     if (isPhone()) rememberPhone(true);
     dismissed = true;
     idle.cancel();
+    compatibilityNotice.hidden = true;
     runtime?.play('idle');
     hideBubble();
     syncAvatarVisibility();
@@ -1420,11 +1582,11 @@ function initResearchGuide() {
     });
   });
   restore.addEventListener('click', () => {
-    if (retryAvailable) {
-      retryAvailable = false;
-      dismissed = false;
-      syncAvatarVisibility();
-      void initializeWardrobe();
+    if (!webglAvailable || fallbackMode) {
+      compatibilityCopy.textContent = webglCompatibilityNotice();
+      compatibilityBrowser.textContent = 'Browser detected: ' + detectedBrowser();
+      compatibilityNotice.hidden = false;
+      placeCompatibilityNotice();
       return;
     }
     if (isPhone() && !panel.hidden) open(false);
@@ -1433,6 +1595,7 @@ function initResearchGuide() {
     customPosition = null;
     rememberPhone(false);
     dismissed = false;
+    compatibilityNotice.hidden = true;
     syncAvatarVisibility();
     placePanel();
     placeScholar();
@@ -1445,6 +1608,9 @@ function initResearchGuide() {
     }
     idle.reset();
     if (panel.hidden) say(lines.return, 'welcome');
+  });
+  compatibilityNotice.querySelector('.scholar-compatibility-close').addEventListener('click', () => {
+    compatibilityNotice.hidden = true;
   });
   attachZoom(menu, () => (runtime?.ready ? zoom : 0), setZoom);
   const zooming = attachZoom(
@@ -2056,12 +2222,6 @@ function initResearchGuide() {
     for (const b of history.querySelectorAll('.guide-action:not(:disabled)')) b.disabled = true;
   }
 
-  function makeLink(link, destination) {
-    link.dataset.destination = destination;
-    link.setAttribute('role', 'link');
-    link.tabIndex = 0;
-  }
-
   function showAnswer(item, parent) {
     if (item.publication) {
       node('strong', item.title, parent, 'guide-publication-title');
@@ -2087,7 +2247,7 @@ function initResearchGuide() {
           )
             continue;
           const reference = node('a', source.hostname, parent, 'guide-note');
-          makeLink(reference, source.href);
+          reference.href = source.href;
           reference.target = '_blank';
           reference.rel = 'noopener noreferrer';
         } catch {
@@ -2106,7 +2266,7 @@ function initResearchGuide() {
           label = decodeURIComponent(label);
         } catch {}
         const a = node('a', label, refs);
-        makeLink(a, url);
+        a.href = url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
       }
@@ -2152,7 +2312,7 @@ function initResearchGuide() {
     if (!assistantEnginePromise) {
       assistantEnginePromise = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = new URL('research-assistant.js?v=143', portfolioAssetRoot).href;
+        script.src = new URL('research-assistant.js?v=142', portfolioAssetRoot).href;
         script.async = true;
         script.fetchPriority = 'high';
         script.onload = () => {
@@ -2224,7 +2384,7 @@ function initResearchGuide() {
   });
   panel.querySelector('.guide-close').addEventListener('click', () => open(false, true));
   launcher.addEventListener('click', e => open(panel.hidden, e.detail === 0));
-  void loadAvatarLast().catch(retryCharacter);
+  void loadAvatarLast().catch(hideIncompleteCharacter);
   window.__portfolioReady = true;
   if (window.__portfolioQuestionRequested) {
     delete window.__portfolioQuestionRequested;
@@ -2248,13 +2408,13 @@ function initResearchGuide() {
   });
   // Preserve the guide across same-document navigation, but close its bubble after a result is selected.
   panel.addEventListener('click', e => {
-    const link = e.target.closest('a[href], a[data-destination]');
-    if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) open(false);
+    if (e.target.closest('a[href]') && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) open(false);
   });
   function reposition() {
     placePanel();
     if (!transferring) placeScholar();
     placeWardrobe();
+    placeCompatibilityNotice();
     scheduleAvoid();
   }
   window.addEventListener('resize', reposition, {

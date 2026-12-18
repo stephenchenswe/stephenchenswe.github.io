@@ -30,7 +30,7 @@ function enhanceDoctorDetails(materials, modelUrl) {
 import * as THREE from '../vendor/three/build/three.module.js';
 import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMSpringBoneManager } from '../vendor/three-vrm/three-vrm.module.js';
-import { assetBytes, releaseBytes } from './assets.js?v=143';
+import { assetBytes, releaseBytes } from './assets.js';
 import { setClothingEdges } from './view.js';
 const mats = m => (Array.isArray(m) ? m : [m]);
 const textureSlots = [
@@ -144,7 +144,7 @@ function release(set) {
   for (const image of images) image.close?.();
 }
 
-export function wardrobeFor(vrm, renderer, getCanvas, profile) {
+export function wardrobeFor(vrm, renderer, canvas, profile) {
   let body = null,
     active = null,
     epoch = 0,
@@ -279,7 +279,6 @@ export function wardrobeFor(vrm, renderer, getCanvas, profile) {
     }
     active = next;
     release(old);
-    const canvas = getCanvas();
     canvas.dataset.outfit = next.id;
     canvas.dataset.detailMaterials = String(next.details);
     canvas.dataset.clothingOutlines = String(next.outlines);

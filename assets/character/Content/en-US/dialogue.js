@@ -1,4 +1,4 @@
-import { pick } from './greetings.js?v=143';
+import { pick } from './greetings.js?v=142';
 
 export { pick };
 export const lines = Object.freeze({
