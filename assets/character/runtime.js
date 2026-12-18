@@ -19,7 +19,7 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     powerPreference: 'high-performance',
     failIfMajorPerformanceCaveat: false
   });
-  if (!gl) throw Error('WEBGL2_UNAVAILABLE');
+  if (!gl || gl.isContextLost()) throw Error('WEBGL2_UNAVAILABLE');
   const renderer = new T.WebGLRenderer({
     canvas,
     context: gl,
@@ -64,9 +64,28 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
       wardrobe
     };
   };
-  const [{ vrm, wardrobe }, academic] = await Promise.all([
+  // A separate outfit's 4K fabric and book must never block the default avatar.
+  let academic = null, pendingRegalia = null, selection = 0;
+  let disposed = false;
+  async function prepareRegalia() {
+    if (!pendingRegalia) {
+      pendingRegalia = makeRegalia(turn, renderer).then(layer => {
+        if (disposed) {
+          layer.dispose();
+          return;
+        }
+        layer.set.visible = false;
+        academic = layer;
+      }).catch(error => {
+        pendingRegalia = null;
+        throw error;
+      });
+    }
+    await pendingRegalia;
+  }
+  const [{ vrm, wardrobe }] = await Promise.all([
     model(),
-    makeRegalia(turn, renderer),
+    chosen.id === 'doctoral' ? prepareRegalia() : null,
     assetBytes(new URL('./Clothing/' + chosen.file, import.meta.url), chosen.bytes, 'high')
   ]);
   const rig = createPose(vrm, turn),
@@ -76,8 +95,7 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     const i = o.morphTargetDictionary?.Fcl_MTH_Fun;
     if (Number.isInteger(i)) smile.push([o, i]);
   });
-  let disposed = false,
-    dirty = true,
+  let dirty = true,
     raf = 0,
     previous = 0,
     clock = 0,
@@ -179,13 +197,72 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
       if (id === castId) loadingSpell = false;
     }
   }
-  const vp = gl.getParameter(gl.MAX_VIEWPORT_DIMS),
-    limit = Math.min(
-      renderer.capabilities.maxTextureSize,
-      gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),
-      vp[0],
-      vp[1]
-    );
+  // Read GPU limits only on a live context, including after an asynchronous
+  // download. A lost context may return null instead of viewport dimensions.
+  let limit = 0;
+  function measureLimit() {
+    const vp = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+    if (!vp || gl.isContextLost()) return 0;
+    return Math.min(renderer.capabilities.maxTextureSize,
+      gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), vp[0], vp[1]);
+  }
+
+  // A transparent copy of a fully drawn resting pose covers brief GPU outages.
+  // Never read pixels back every frame or enable preserveDrawingBuffer.
+  let still = null, stillKey = '', pendingKey = '', stableAt = 0;
+  let suspended = false, failures = 0;
+  function rememberPose(now) {
+    if (cast || loadingSpell || lastAlpha !== 1 || blink > 0.01 || action !== 'idle') return;
+    const key = [wardrobe.current, yaw, pitch, roll, soft.intensity, lastSize].join('/');
+    if (key === stillKey) return;
+    if (pendingKey !== key) {
+      pendingKey = key;
+      stableAt = now + 250;
+    }
+    if (still && stillKey.startsWith(wardrobe.current + '/') && now < stableAt) return;
+    try {
+      const next = document.createElement('canvas');
+      next.className = 'scholar-still';
+      next.hidden = true;
+      next.setAttribute('aria-hidden', 'true');
+      const scale = Math.min(1, 1024 / Math.max(canvas.width, canvas.height));
+      next.width = Math.max(1, Math.round(canvas.width * scale));
+      next.height = Math.max(1, Math.round(canvas.height * scale));
+      const copy = next.getContext('2d');
+      if (!copy) return;
+      copy.drawImage(canvas, 0, 0, next.width, next.height);
+      if (gl.isContextLost()) return;
+      still?.remove();
+      still = next;
+      canvas.after(still);
+      stillKey = key;
+    } catch {
+      // Snapshot support is optional. Keep the live renderer running.
+      stillKey = key;
+    }
+  }
+
+  function pause() {
+    suspended = true;
+    previous = 0;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    if (still) {
+      canvas.style.visibility = 'hidden';
+      still.style.opacity = String(lastAlpha);
+      still.hidden = false;
+    }
+  }
+
+  function resume() {
+    if (disposed || gl.isContextLost()) return;
+    suspended = false;
+    previous = failures = limit = 0;
+    lastSize = '';
+    dirty = true;
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
   // A wide transparent stage gives hands clearance without expanding the hit target.
   function resize(w, h) {
     const key = [w, h, devicePixelRatio, quality, !!cast].join('/');
@@ -206,7 +283,10 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
       limit / h,
       Math.sqrt((quality === '4k' ? 12582912 : 6291456) / (w * h))
     );
-    renderer.setSize(Math.round(w * scale), Math.round(h * scale), false);
+    const width = Math.round(w * scale), height = Math.round(h * scale);
+    if (canvas.width !== width || canvas.height !== height)
+      renderer.setSize(width, height, false);
+    else renderer.setViewport(0, 0, width, height);
     canvas.dataset.quality = quality;
     dirty = true;
   }
@@ -214,14 +294,10 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     worldGrip = new T.Vector3();
 
   function render(now) {
-    if (disposed) return;
-    raf = requestAnimationFrame(tick);
-    // Do not advance the entrance effect or issue GPU calls while the context
-    // is lost. Resume from the same animation phase after restoration.
-    if (gl.isContextLost()) {
-      previous = 0;
-      return;
-    }
+    if (disposed || suspended) return;
+    if (gl.isContextLost()) return pause();
+    if (!limit) limit = measureLimit();
+    if (!limit) return;
     const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
     previous = now;
     if (document.hidden || !visible()) {
@@ -287,7 +363,7 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
       turn.rotation.y = body.yaw + (T.MathUtils.euclideanModulo(yaw + 180, 360) - 180) * degrees * view;
       turn.position.y = body.lift;
       seminar.update(body, wardrobe.current === 'seminar', state?.book ?? 1);
-      academic.update(body, wardrobe.current === 'doctoral', state?.book ?? 1);
+      academic?.update(body, wardrobe.current === 'doctoral', state?.book ?? 1);
       const hh = 0.984 + Math.abs(Math.sin(roll * view * degrees)) * 0.03;
       camera.left = (-hh * w) / h;
       camera.right = (hh * w) / h;
@@ -324,9 +400,13 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     vrm.expressionManager?.update();
     for (const [o, i] of smile) o.morphTargetInfluences[i] = 0.68;
     renderer.render(scene, camera);
+    if (gl.isContextLost()) return pause();
+    failures = 0;
     dirty = false;
-    canvas.dataset.complete = 'true';
-    canvas.style.visibility = 'visible';
+    rememberPose(now);
+    if (still && !still.hidden) still.hidden = true;
+    if (canvas.dataset.complete !== 'true') canvas.dataset.complete = 'true';
+    if (canvas.style.visibility !== 'visible') canvas.style.visibility = 'visible';
   }
   const api = {
     get ready() {
@@ -349,12 +429,11 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     },
     setGaze,
     setLighting,
-    onContextRestored() {
-      previous = 0;
-      lastSize = '';
-      dirty = true;
-      canvas.style.visibility = 'hidden';
+    get hasStill() {
+      return Boolean(still);
     },
+    onContextLost: pause,
+    onContextRestored: resume,
     setRotation,
     setViewTilt: updateView,
     setQuality(mode) {
@@ -379,6 +458,9 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     play,
     cast: performCast,
     async wear(item) {
+      const order = ++selection;
+      if (item.id === 'doctoral') await prepareRegalia();
+      if (disposed || order !== selection) return false;
       const ok = await wardrobe.wear(item);
       dirty = true;
       return ok;
@@ -388,7 +470,8 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
       cancelAnimationFrame(raf);
       cancelCast();
       wardrobe.dispose();
-      academic.dispose();
+      academic?.dispose();
+      still?.remove();
       seminar.dispose();
       VRMUtils.deepDispose(vrm.scene);
       renderer.dispose();
@@ -396,18 +479,26 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
   };
 
   function tick(now) {
+    raf = 0;
     try {
       render(now);
     } catch (e) {
+      if (gl.isContextLost()) return pause();
+      previous = 0;
+      dirty = true;
       if (cast) {
         const finish = cast.events.finish;
         cancelCast();
         finish();
         console.warn('Effect ended early', e);
-      } else {
-        cancelAnimationFrame(raf);
+      } else if (++failures >= 3) {
+        // Bound non-context failures. A later real restore can restart this loop.
+        pause();
         console.error('Avatar rendering failed', e);
+        report(e);
       }
+    } finally {
+      if (!disposed && !suspended && !raf) raf = requestAnimationFrame(tick);
     }
   }
   raf = requestAnimationFrame(tick);

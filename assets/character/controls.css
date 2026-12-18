@@ -315,7 +315,12 @@
   overflow: visible;
 }
 
-.scholar-character .scholar-canvas {
+.scholar-character .scholar-still {
+  object-fit: fill;
+}
+
+.scholar-character .scholar-canvas,
+.scholar-character .scholar-still {
   position: absolute;
   left: -50%;
   top: 0;
@@ -628,10 +633,6 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
   object-fit: cover;
   opacity: 1;
   filter: none;
-}
-
-.overview #home .campus-motion {
-  transition: opacity 800ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
