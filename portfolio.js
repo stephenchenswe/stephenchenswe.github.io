@@ -377,9 +377,8 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
 
   // Use the page router for pointer navigation. Keep the source anchors in
   // the HTML for touch, no-script reading, and pages whose bundle failed.
-  const hoverLinks = window.matchMedia('(any-hover: hover)');
   function prepareLinks(scope) {
-    if (!routingInstalled || !hoverLinks.matches) return;
+    if (!routingInstalled) return;
     for (const link of scope.querySelectorAll('a[href]:not([download])')) {
       const href = link.getAttribute('href');
       if (!routeForLink(link) && !/^(https:\/\/|mailto:)/i.test(href)) continue;
@@ -431,30 +430,26 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
       if (event.key === 'Enter' && !event.repeat && event.target.closest?.('a[data-destination]'))
         activateLink(event);
     });
-    // Give the native context menu the original address for Copy Link and
-    // Open Link in New Tab. Touch-only devices use normal anchors throughout.
-    document.addEventListener('contextmenu', event => {
-      const link = event.target.closest?.('a[data-destination]');
-      if (!link) return;
-      restoreLink(link);
-      const reset = () => {
-        if (link.parentElement) prepareLinks(link.parentElement);
-      };
-      link.addEventListener('pointerleave', reset, { once: true });
-      link.addEventListener('blur', reset, { once: true });
+    // Keep V145's data-destination routing active across pointer-capable OSes,
+    // including Windows. Never restore href on hover or contextmenu: doing so
+    // causes Chromium's native bottom-left URL status preview to reappear.
+    prepareLinks(document);
+    // Dynamic page content, assistant results and navigation are enhanced too.
+    // Observe added nodes and href mutations without rewriting the router.
+    new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === 'attributes') {
+          const node = record.target;
+          if (node.matches?.('a[href]')) prepareLinks(node.parentElement || document);
+        } else {
+          for (const node of record.addedNodes) {
+            if (node.nodeType === 1) prepareLinks(node.matches?.('a[href]') ? node.parentElement : node);
+          }
+        }
+      }
+    }).observe(document.documentElement, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['href']
     });
-    const update = () => {
-      if (hoverLinks.matches) prepareLinks(document);
-      else document.querySelectorAll('a[data-destination]').forEach(restoreLink);
-    };
-    hoverLinks.addEventListener?.('change', update);
-    update();
-    const historyBox = document.querySelector('.guide-history');
-    if (historyBox) {
-      new MutationObserver(() => prepareLinks(historyBox)).observe(historyBox, {
-        childList: true, subtree: true
-      });
-    }
   }
 
   function installRoutingWhenReady() {
@@ -487,7 +482,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
   // Start the independent, same-origin assistant after the document is interactive.
   const controller = document.createElement('script');
   controller.type = 'module';
-  controller.src = new URL('assets/character/Algorithms/controller.js?v=142', portfolioAssetRoot).href;
+  controller.src = new URL('assets/character/Algorithms/controller.js?v=147', portfolioAssetRoot).href;
   document.head.append(controller);
 })();
 // Persistent music player. User-initiated only; playlist comes from the deployment inventory.
