@@ -560,6 +560,7 @@ function button(name, icon, cls) {
   const el = document.createElement('button');
   el.type = 'button';
   el.className = cls;
+  el.title = name;
   el.setAttribute('aria-label', name);
   el.innerHTML =
     '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">' +
