@@ -377,21 +377,24 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
 
   // Use the page router for pointer navigation. Keep the source anchors in
   // the HTML for touch, no-script reading, and pages whose bundle failed.
-  // V145 destination-routing mechanism, applied to every platform and every
-  // dynamically inserted page link.  No native href remains to preview on hover.
+  const hoverLinks = window.matchMedia('(any-hover: hover)');
   function prepareLinks(scope) {
-    if (!routingInstalled) return;
-    const links = [];
-    if (scope.nodeType === 1 && scope.matches?.('a[href]:not([download])')) links.push(scope);
-    scope.querySelectorAll?.('a[href]:not([download])').forEach(link => links.push(link));
-    for (const link of links) {
+    if (!routingInstalled || !hoverLinks.matches) return;
+    for (const link of scope.querySelectorAll('a[href]:not([download])')) {
       const href = link.getAttribute('href');
-      if (!href || /^\s*(?:javascript:|data:|blob:)\s*/i.test(href)) continue;
+      if (!routeForLink(link) && !/^(https:\/\/|mailto:)/i.test(href)) continue;
       link.dataset.destination = href;
       link.setAttribute('role', 'link');
-      if (!link.hasAttribute('tabindex')) link.tabIndex = 0;
+      link.tabIndex = 0;
       link.removeAttribute('href');
     }
+  }
+
+  function restoreLink(link) {
+    link.setAttribute('href', link.dataset.destination);
+    delete link.dataset.destination;
+    link.removeAttribute('role');
+    link.removeAttribute('tabindex');
   }
 
   function activateLink(event) {
@@ -428,19 +431,30 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
       if (event.key === 'Enter' && !event.repeat && event.target.closest?.('a[data-destination]'))
         activateLink(event);
     });
-    // Monitor the whole document: page content, assistant results, and navigation
-    // can be replaced after initial route installation.
-    prepareLinks(document);
-    new MutationObserver(records => {
-      for (const record of records) {
-        if (record.type === 'attributes') prepareLinks(record.target);
-        else for (const node of record.addedNodes) {
-          if (node.nodeType === 1) prepareLinks(node);
-        }
-      }
-    }).observe(document.documentElement, {
-      subtree: true, childList: true, attributes: true, attributeFilter: ['href']
+    // Give the native context menu the original address for Copy Link and
+    // Open Link in New Tab. Touch-only devices use normal anchors throughout.
+    document.addEventListener('contextmenu', event => {
+      const link = event.target.closest?.('a[data-destination]');
+      if (!link) return;
+      restoreLink(link);
+      const reset = () => {
+        if (link.parentElement) prepareLinks(link.parentElement);
+      };
+      link.addEventListener('pointerleave', reset, { once: true });
+      link.addEventListener('blur', reset, { once: true });
     });
+    const update = () => {
+      if (hoverLinks.matches) prepareLinks(document);
+      else document.querySelectorAll('a[data-destination]').forEach(restoreLink);
+    };
+    hoverLinks.addEventListener?.('change', update);
+    update();
+    const historyBox = document.querySelector('.guide-history');
+    if (historyBox) {
+      new MutationObserver(() => prepareLinks(historyBox)).observe(historyBox, {
+        childList: true, subtree: true
+      });
+    }
   }
 
   function installRoutingWhenReady() {

@@ -963,5 +963,3 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     min-height: 0;
   }
 }
-
-.scholar-compatibility.windows-weather-only { box-sizing: border-box; min-height: 0; overflow: auto; }

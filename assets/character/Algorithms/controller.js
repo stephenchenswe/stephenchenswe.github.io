@@ -863,23 +863,29 @@ function initResearchGuide() {
     if (compatibilityNotice.hidden) return;
     const v = viewport();
     if (windowsWeatherOnly) {
-      // One viewport-based geometry for every route, independent of page content.
-      const margin = 12;
-      const ratio = (1 + Math.sqrt(5)) / 2;
-      const width = Math.max(0, Math.min(480, v.w - margin * 2, (v.h - margin * 2) * ratio));
-      const height = width / ratio;
-      compatibilityNotice.style.width = width + 'px';
-      compatibilityNotice.style.height = height + 'px';
-      compatibilityNotice.style.left = (v.x + v.w - width - margin) + 'px';
-      compatibilityNotice.style.top = (v.y + v.h - height - margin) + 'px';
+      // Shared homepage/subpage geometry; Windows alone replaces the avatar with Weather.
+      const phone = isPhone();
+      const sheet = panelGeometry(v, header.getBoundingClientRect().bottom, phone);
+      const gap = phone ? 10 : Math.min(24, Math.round(v.w * 0.025));
+      const width = Math.max(1, Math.min(sheet.w, v.w - 2 * gap));
+      const height = width / 1.61803398875;
+      const top = clamp(sheet.y, v.y + gap, v.y + v.h - Math.min(height, v.h - 2 * gap) - gap);
+      Object.assign(compatibilityNotice.style, {
+        width: width + 'px',
+        height: height + 'px',
+        maxHeight: Math.max(1, v.h - 2 * gap) + 'px',
+        left: sheet.x + 'px',
+        top: top + 'px',
+        bottom: 'auto',
+        overflowY: 'auto'
+      });
       return;
     }
-    const r = restore.getBoundingClientRect();
-    const width = Math.min(320, Math.max(220, v.w - 24));
+    const r = restore.getBoundingClientRect(),
+      width = Math.min(320, Math.max(220, v.w - 24));
     compatibilityNotice.style.width = width + 'px';
-    compatibilityNotice.style.height = '';
     const h = compatibilityNotice.getBoundingClientRect().height;
-    const left = clamp(r.right - width, v.x + 12, v.x + v.w - width - 12);
+    let left = clamp(r.right - width, v.x + 12, v.x + v.w - width - 12);
     let top = r.top - h - 10;
     if (top < v.y + 12) top = clamp(r.bottom + 10, v.y + 12, v.y + v.h - h - 12);
     compatibilityNotice.style.left = left + 'px';
