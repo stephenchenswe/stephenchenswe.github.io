@@ -5,11 +5,9 @@
       "id": "seminar",
       "label": "PhD student \u00b7 Seminar jacket",
       "rig": "savi-54-v1",
-      "file": "doctor.glb",
-      "bytes": 3809916,
-      "sha256": "250b52c070326ce09e8333b36b94a524e6e840078e8215ada77cba4cf53ce015",
-      "sourceImagesVerified": 13,
-      "base": "doctor",
+      "file": "seminar.glb",
+      "bytes": 4678372,
+      "sha256": "6803f60a7155043f4595d2efe66d25eddda698ee8e3fbb5da4e958e1564d9ff2",
       "layer": "seminar.js"
     },
     {

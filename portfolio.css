@@ -35,6 +35,11 @@ body {
     sans-serif;
 }
 
+a:where([data-destination]) {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 a {
   color: var(--accent);
   text-underline-offset: 3px;
@@ -5005,4 +5010,157 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
 
 .overview #home ::selection {
   background: transparent;
+}
+
+/* The phone disclosure controls the same navigation used at desktop sizes. */
+.top #phone-menu {
+  display: none;
+}
+
+@media screen {
+  .top.phone-layout .wrap {
+    position: relative;
+    min-height: 48px;
+    padding: 2px clamp(12px, 4vw, 22px);
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .top.phone-layout .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 15px;
+    min-height: 44px;
+    min-width: max-content;
+  }
+
+  .top.phone-layout .brand .mark {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .top.phone-layout #phone-menu {
+    display: inline-flex;
+    order: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: none;
+    min-height: 44px;
+    padding: 0 6px;
+    margin-right: -6px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--accent);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  #phone-menu svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    fill: none;
+  }
+
+  #phone-menu[aria-expanded='false'] .close-icon,
+  #phone-menu[aria-expanded='true'] .menu-icon,
+  .top.phone-layout #phone-menu[aria-expanded='false'] + .nav {
+    display: none;
+  }
+
+  .top.phone-layout .nav {
+    display: grid;
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 6px);
+    inset-inline-end: clamp(8px, 3vw, 20px);
+    width: min(336px, calc(100% - 16px));
+    max-height: calc(100vh - 68px);
+    max-height: calc(100dvh - 68px - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 4px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 32px rgb(12 32 46 / 16%);
+  }
+
+  .top.phone-layout .nav-tail {
+    display: contents;
+  }
+
+  .top.phone-layout .nav a {
+    min-height: 44px;
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    color: var(--ink);
+    white-space: normal;
+  }
+
+  .top.phone-layout .nav a:is(:focus-visible, :hover, :active),
+  .top.phone-layout .guide-launcher:is(:focus-visible, :hover, :active) {
+    background: var(--soft);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .top.phone-layout :is(#phone-menu, .nav a, .guide-launcher):focus-visible {
+    outline-offset: -2px;
+  }
+
+  .top.phone-layout :is(.top-tools, .utility-dock, .utility-controls, .research-guide) {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .top.phone-layout .utility-dock .guide-launcher {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    gap: 6px;
+    padding: 0 6px;
+    border-radius: 7px;
+    color: var(--accent);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .top.phone-layout .guide-launcher::after {
+    content: "Ask Stephen";
+  }
+
+  .top.phone-layout .guide-launcher .assistant-avatar {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media screen and (max-width: 365px) {
+  .top.phone-layout .wrap:has(.campus-restore:not([hidden])) .brand .mark {
+    display: none;
+  }
+
+  .top.phone-layout .nav a {
+    font-size: 14px;
+    padding-inline: 9px;
+  }
+
+  .top.phone-layout .guide-launcher::after {
+    font-size: 13px;
+  }
 }
