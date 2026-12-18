@@ -5159,8 +5159,3 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
     font-size: 13px;
   }
 }
-
-a:where([data-destination]) {
-  text-decoration: underline;
-  cursor: pointer;
-}
