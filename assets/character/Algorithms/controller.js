@@ -861,28 +861,9 @@ function initResearchGuide() {
   // Position UI in the visual viewport, including after pinch zoom.
   function placeCompatibilityNotice() {
     if (compatibilityNotice.hidden) return;
-    const v = viewport();
-    if (windowsWeatherOnly) {
-      // Shared homepage/subpage geometry; Windows alone replaces the avatar with Weather.
-      const phone = isPhone();
-      const sheet = panelGeometry(v, header.getBoundingClientRect().bottom, phone);
-      const gap = phone ? 10 : Math.min(24, Math.round(v.w * 0.025));
-      const width = Math.max(1, Math.min(sheet.w, v.w - 2 * gap));
-      const height = width / 1.61803398875;
-      const top = clamp(sheet.y, v.y + gap, v.y + v.h - Math.min(height, v.h - 2 * gap) - gap);
-      Object.assign(compatibilityNotice.style, {
-        width: width + 'px',
-        height: height + 'px',
-        maxHeight: Math.max(1, v.h - 2 * gap) + 'px',
-        left: sheet.x + 'px',
-        top: top + 'px',
-        bottom: 'auto',
-        overflowY: 'auto'
-      });
-      return;
-    }
-    const r = restore.getBoundingClientRect(),
-      width = Math.min(320, Math.max(220, v.w - 24));
+    const v = viewport(),
+      r = restore.getBoundingClientRect(),
+      width = windowsWeatherOnly ? Math.min(480, v.w - 24) : Math.min(320, Math.max(220, v.w - 24));
     compatibilityNotice.style.width = width + 'px';
     const h = compatibilityNotice.getBoundingClientRect().height;
     let left = clamp(r.right - width, v.x + 12, v.x + v.w - width - 12);
