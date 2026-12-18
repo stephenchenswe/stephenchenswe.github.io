@@ -15,17 +15,16 @@ import { duration as durations } from './Animation/actions.js?v=142';
 export async function createCharacter(canvas, source, visible, report, bytes, chosen, profile) {
   const gl = canvas.getContext('webgl2', {
     alpha: true,
-    antialias: false,
-    powerPreference: 'default',
+    antialias: true,
+    powerPreference: 'high-performance',
     failIfMajorPerformanceCaveat: false
   });
-  if (!gl || gl.isContextLost()) throw Error('WEBGL2_UNAVAILABLE');
-  console.info('[Avatar V148]', new Date().toISOString(), 'gpu-context', { attributes: gl.getContextAttributes(), renderer: gl.getParameter(gl.RENDERER) });
+  if (!gl) throw Error('WEBGL2_UNAVAILABLE');
   const renderer = new T.WebGLRenderer({
     canvas,
     context: gl,
     alpha: true,
-    antialias: false
+    antialias: true
   });
   canvas.style.visibility = 'hidden';
   renderer.setClearColor(0, 0);
@@ -70,8 +69,6 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     makeRegalia(turn, renderer),
     assetBytes(new URL('./Clothing/' + chosen.file, import.meta.url), chosen.bytes, 'high')
   ]);
-  // Prepare GPU shader programs after model and wardrobe assembly.
-  renderer.compile(scene, camera);
   const rig = createPose(vrm, turn),
     seminar = makeSeminar(turn, wardrobe),
     smile = [];

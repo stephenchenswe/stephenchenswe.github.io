@@ -487,7 +487,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
   // Start the independent, same-origin assistant after the document is interactive.
   const controller = document.createElement('script');
   controller.type = 'module';
-  controller.src = new URL('assets/character/Algorithms/controller.js?v=148', portfolioAssetRoot).href;
+  controller.src = new URL('assets/character/Algorithms/controller.js?v=145', portfolioAssetRoot).href;
   document.head.append(controller);
 })();
 // Persistent music player. User-initiated only; playlist comes from the deployment inventory.

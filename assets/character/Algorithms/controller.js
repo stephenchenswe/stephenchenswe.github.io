@@ -574,7 +574,6 @@ function initResearchGuide() {
     canvas = scholar.querySelector('canvas');
 
   function detectWebGL2(target) {
-    console.info('[Avatar V148]', new Date().toISOString(), 'gpu-probe', { powerPreference: 'default', antialias: false });
     try {
       const moduleProbe = document.createElement('script');
       if (!('noModule' in moduleProbe))
@@ -585,9 +584,9 @@ function initResearchGuide() {
         };
       const gl = target.getContext('webgl2', {
         alpha: true,
-        antialias: false,
+        antialias: true,
         precision: 'highp',
-        powerPreference: 'default',
+        powerPreference: 'high-performance',
         failIfMajorPerformanceCaveat: false
       });
       if (!gl || gl.isContextLost())
@@ -621,20 +620,6 @@ function initResearchGuide() {
   let preflightComplete = false,
     modelReady = false,
     compatibilityEntryAvailable = false;
-  // V147: explicit lifecycle, bounded retries, and timestamped diagnostics.
-  let avatarState = 'idle';
-  let initializationPromise = null;
-  let recoveryGeneration = 0;
-  let contextLost = false;
-  const avatarSleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-  function avatarLog(stage, details = {}) {
-    avatarState = stage;
-    scholar.dataset.avatarState = stage;
-    console.info('[Avatar V148]', new Date().toISOString(), stage, details);
-  }
-  function isTransientAvatarError(error) {
-    return /network|fetch|timeout|context|temporar|failed to fetch|load failed/i.test(String(error?.message || error));
-  }
 
   function detectedBrowser() {
     const ua = navigator.userAgent || '';
@@ -1409,24 +1394,37 @@ function initResearchGuide() {
   }
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
-    contextLost = true;
-    ++recoveryGeneration;
-    avatarLog('context-lost', { reason: 'Browser reported WebGL context loss' });
     webglAvailable = false;
     modelReady = false;
-    // Keep this separate from permanent compatibility fallback.
-    syncAvatarVisibility();
-    try { runtime?.dispose?.(); } catch (error) {
-      avatarLog('dispose-error', { message: String(error) });
-    }
+    webglStatus = {
+      supported: false,
+      reason: 'The WebGL 2 graphics context was lost. Refresh the page to retry 3D rendering.'
+    };
+    try {
+      runtime?.dispose?.();
+    } catch (_) {}
     runtime = null;
+    showCharacterFallback(
+      catalog.find(x => x.id === selected),
+      webglStatus.reason
+    );
   });
   canvas.addEventListener('webglcontextrestored', () => {
-    contextLost = false;
-    ++recoveryGeneration;
-    avatarLog('context-restored');
-    // Do not initialize twice; a prior in-flight attempt may still be settling.
-    void initializeWardrobe();
+    webglStatus = detectWebGL2(canvas);
+    webglAvailable = webglStatus.supported;
+    modelReady = false;
+    compatibilityEntryAvailable = false;
+    if (webglAvailable) {
+      fallbackMode = false;
+      dismissed = false;
+      compatibilityNotice.hidden = true;
+      syncAvatarVisibility();
+      initializeWardrobe();
+    } else
+      showCharacterFallback(
+        catalog.find(x => x.id === selected),
+        webglStatus.reason
+      );
   });
 
   function nextAction() {
@@ -1459,7 +1457,7 @@ function initResearchGuide() {
   });
 
   function getCharacterModule() {
-    return import('../runtime.js?v=148');
+    return import('../runtime.js?v=145');
   }
 
   async function selectModel(id, preferred = '') {
@@ -1515,7 +1513,6 @@ function initResearchGuide() {
       }
       idle.reset();
     } catch (error) {
-      avatarLog('model-error', { message: String(error) });
       console.warn('Character unavailable', error);
       if (!runtime?.ready) {
         if (/WEBGL2_UNAVAILABLE|WebGL 2 is unavailable/i.test(String(error)))
@@ -1525,7 +1522,6 @@ function initResearchGuide() {
         modelInput.value = currentModel.id;
         modelError = true;
       }
-      throw error;
     } finally {
       loading = false;
       markSelection();
@@ -1534,58 +1530,38 @@ function initResearchGuide() {
   }
 
   async function initializeWardrobe() {
-    if (initializationPromise) return initializationPromise;
-    if (runtime?.ready || dismissed || contextLost) return;
-    const generation = recoveryGeneration;
-    initializationPromise = (async () => {
-      for (let attempt = 1; attempt <= 4; attempt++) {
-        if (contextLost || generation !== recoveryGeneration) return;
-        try {
-          avatarLog('checking-webgl', { attempt });
-          webglStatus = detectWebGL2(canvas);
-          webglAvailable = webglStatus.supported;
-          preflightComplete = true;
-          if (!webglAvailable) throw Error(webglStatus.reason);
-          avatarLog('loading-manifest', { attempt });
-          [modelList, clothesList] = await Promise.all(
-            ['Model/models.json?v=145', 'Clothing/outfits.json?v=145'].map(path =>
-              assetJSON(new URL(path, characterBase))
-            )
-          );
-          if (!modelList.models.some(m => m.id === modelList.default))
-            throw Error('Missing default model');
-          if (contextLost || generation !== recoveryGeneration) return;
-          avatarLog('loading-model-and-materials', { attempt });
-          await selectModel(currentModel?.id || modelList.default, selected);
-          if (contextLost || generation !== recoveryGeneration) return;
-          if (!runtime?.ready) throw Error('Runtime did not report ready');
-          avatarLog('ready', { attempt });
-          return;
-        } catch (error) {
-          avatarLog('retryable-failure', { attempt, message: String(error) });
-          if (contextLost || generation !== recoveryGeneration) return;
-          if (runtime?.ready) return;
-          if (attempt < 4) {
-            // Allow slow resource initialization without a fixed 12-second startup penalty.
-            await avatarSleep(Math.min(1000 * 2 ** (attempt - 1), 5000));
-            continue;
-          }
-          avatarLog('failed', { message: String(error) });
-          if (!webglAvailable) showCharacterFallback(null, String(error));
-          else hideIncompleteCharacter(error);
-        }
-      }
-    })().finally(() => { initializationPromise = null; });
-    return initializationPromise;
+    if (runtime || loading || dismissed) return;
+    try {
+      [modelList, clothesList] = await Promise.all(
+        ['Model/models.json?v=145', 'Clothing/outfits.json?v=145'].map(path =>
+          assetJSON(new URL(path, characterBase))
+        )
+      );
+      if (!modelList.models.some(m => m.id === modelList.default)) throw Error('Missing default model');
+      await selectModel(currentModel?.id || modelList.default, selected);
+    } catch (e) {
+      hideIncompleteCharacter(e);
+    }
   }
   scholar.dataset.model = 'poster';
 
   async function loadAvatarLast() {
     await basePainted;
     await Promise.all([loadPages(), warmResearchIndex()]);
-    // No arbitrary 12-second delay. Readiness follows actual model/material/runtime work.
+    // Give newly available navigation and the guide a frame before WebGL work.
     await new Promise(resolve => requestAnimationFrame(resolve));
-    avatarLog('starting');
+    webglStatus = /^https?:$/.test(location.protocol)
+      ? detectWebGL2(canvas)
+      : {
+          supported: false,
+          reason: 'Open the local preview through the supplied preview server.'
+        };
+    webglAvailable = webglStatus.supported;
+    preflightComplete = true;
+    if (!webglAvailable) {
+      showCharacterFallback(null, webglStatus.reason);
+      return;
+    }
     await initializeWardrobe();
   }
   scholar.querySelector('.scholar-close').addEventListener('click', () => {
