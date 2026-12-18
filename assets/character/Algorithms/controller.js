@@ -861,13 +861,25 @@ function initResearchGuide() {
   // Position UI in the visual viewport, including after pinch zoom.
   function placeCompatibilityNotice() {
     if (compatibilityNotice.hidden) return;
-    const v = viewport(),
-      r = restore.getBoundingClientRect(),
-      width = windowsWeatherOnly ? Math.min(480, Math.max(0, v.w - 24), Math.max(0, (v.h - 24) * 1.61803398875)) : Math.min(320, Math.max(220, v.w - 24));
+    const v = viewport();
+    if (windowsWeatherOnly) {
+      // One viewport-based geometry for every route, independent of page content.
+      const margin = 12;
+      const ratio = (1 + Math.sqrt(5)) / 2;
+      const width = Math.max(0, Math.min(480, v.w - margin * 2, (v.h - margin * 2) * ratio));
+      const height = width / ratio;
+      compatibilityNotice.style.width = width + 'px';
+      compatibilityNotice.style.height = height + 'px';
+      compatibilityNotice.style.left = (v.x + v.w - width - margin) + 'px';
+      compatibilityNotice.style.top = (v.y + v.h - height - margin) + 'px';
+      return;
+    }
+    const r = restore.getBoundingClientRect();
+    const width = Math.min(320, Math.max(220, v.w - 24));
     compatibilityNotice.style.width = width + 'px';
-    const h = windowsWeatherOnly ? width / 1.61803398875 : compatibilityNotice.getBoundingClientRect().height;
-    if (windowsWeatherOnly) compatibilityNotice.style.height = h + 'px';
-    let left = clamp(r.right - width, v.x + 12, v.x + v.w - width - 12);
+    compatibilityNotice.style.height = '';
+    const h = compatibilityNotice.getBoundingClientRect().height;
+    const left = clamp(r.right - width, v.x + 12, v.x + v.w - width - 12);
     let top = r.top - h - 10;
     if (top < v.y + 12) top = clamp(r.bottom + 10, v.y + 12, v.y + v.h - h - 12);
     compatibilityNotice.style.left = left + 'px';
@@ -1561,7 +1573,7 @@ function initResearchGuide() {
     canvas.hidden = true;
     restore.hidden = false;
     restore.textContent = 'Systems';
-    restore.setAttribute('aria-label', 'Systems weather controls');
+    restore.setAttribute('aria-label', 'Weather');
     restore.removeAttribute('title');
     restore.addEventListener('click', () => {
       compatibilityNotice.hidden = !compatibilityNotice.hidden;

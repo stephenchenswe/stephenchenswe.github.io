@@ -964,12 +964,4 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
   }
 }
 
-/* Keep the Windows-only Systems window identical across all routed pages. */
-#portfolio-overlays > .scholar-compatibility.windows-weather-only {
-  box-sizing: border-box;
-  aspect-ratio: 1.61803398875 / 1;
-  min-height: 0;
-  max-width: calc(100vw - 24px);
-  max-height: calc(100dvh - 24px);
-  overflow: auto;
-}
+.scholar-compatibility.windows-weather-only { box-sizing: border-box; min-height: 0; overflow: auto; }

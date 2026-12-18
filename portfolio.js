@@ -377,23 +377,21 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
 
   // Use the page router for pointer navigation. Keep the source anchors in
   // the HTML for touch, no-script reading, and pages whose bundle failed.
+  // V145 destination-routing mechanism, applied to every platform and every
+  // dynamically inserted page link.  No native href remains to preview on hover.
   function prepareLinks(scope) {
     if (!routingInstalled) return;
-    for (const link of scope.querySelectorAll('a[href]:not([download])')) {
+    const links = [];
+    if (scope.nodeType === 1 && scope.matches?.('a[href]:not([download])')) links.push(scope);
+    scope.querySelectorAll?.('a[href]:not([download])').forEach(link => links.push(link));
+    for (const link of links) {
       const href = link.getAttribute('href');
-      if (!routeForLink(link) && !/^(https:\/\/|mailto:)/i.test(href)) continue;
+      if (!href || /^\s*(?:javascript:|data:|blob:)\s*/i.test(href)) continue;
       link.dataset.destination = href;
       link.setAttribute('role', 'link');
-      link.tabIndex = 0;
+      if (!link.hasAttribute('tabindex')) link.tabIndex = 0;
       link.removeAttribute('href');
     }
-  }
-
-  function restoreLink(link) {
-    link.setAttribute('href', link.dataset.destination);
-    delete link.dataset.destination;
-    link.removeAttribute('role');
-    link.removeAttribute('tabindex');
   }
 
   function activateLink(event) {
@@ -430,25 +428,18 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
       if (event.key === 'Enter' && !event.repeat && event.target.closest?.('a[data-destination]'))
         activateLink(event);
     });
-    // Keep V145's data-destination routing active across pointer-capable OSes,
-    // including Windows. Never restore href on hover or contextmenu: doing so
-    // causes Chromium's native bottom-left URL status preview to reappear.
+    // Monitor the whole document: page content, assistant results, and navigation
+    // can be replaced after initial route installation.
     prepareLinks(document);
-    // Dynamic page content, assistant results and navigation are enhanced too.
-    // Observe added nodes and href mutations without rewriting the router.
     new MutationObserver(records => {
       for (const record of records) {
-        if (record.type === 'attributes') {
-          const node = record.target;
-          if (node.matches?.('a[href]')) prepareLinks(node.parentElement || document);
-        } else {
-          for (const node of record.addedNodes) {
-            if (node.nodeType === 1) prepareLinks(node.matches?.('a[href]') ? node.parentElement : node);
-          }
+        if (record.type === 'attributes') prepareLinks(record.target);
+        else for (const node of record.addedNodes) {
+          if (node.nodeType === 1) prepareLinks(node);
         }
       }
     }).observe(document.documentElement, {
-      childList: true, subtree: true, attributes: true, attributeFilter: ['href']
+      subtree: true, childList: true, attributes: true, attributeFilter: ['href']
     });
   }
 
