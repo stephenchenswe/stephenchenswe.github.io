@@ -1,13 +1,11 @@
-import { currentDpr } from './canvas-sizing.js';
-import { watchDpr } from './dpr-watch.js';
 import * as T from './vendor/three/build/three.module.js';
 import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from './vendor/three-vrm/three-vrm.module.js';
 import { createPose, fade } from './Animation/pose.js?v=142';
-import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=145';
+import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=142';
 import { assetBytes, releaseBytes } from './Algorithms/assets.js';
 import { clampViewTilt, orbitPosition, orbitUp } from './Algorithms/view.js';
-import { makeSeminar } from './Clothing/seminar.js?v=145';
+import { makeSeminar } from './Clothing/seminar.js';
 import { makeRegalia } from './Clothing/regalia.js';
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
@@ -72,7 +70,7 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     assetBytes(new URL('./Clothing/' + chosen.file, import.meta.url), chosen.bytes, 'high')
   ]);
   const rig = createPose(vrm, turn),
-    seminar = makeSeminar(turn, wardrobe),
+    seminar = makeSeminar(turn),
     smile = [];
   vrm.scene.traverse(o => {
     const i = o.morphTargetDictionary?.Fcl_MTH_Fun;
@@ -190,10 +188,10 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     );
   // A wide transparent stage gives hands clearance without expanding the hit target.
   function resize(w, h) {
-    const key = [w, h, currentDpr(), quality, !!cast].join('/');
+    const key = [w, h, devicePixelRatio, quality, !!cast].join('/');
     if (lastSize === key) return;
     lastSize = key;
-    const dpr = currentDpr();
+    const dpr = Math.max(1, devicePixelRatio || 1);
     const edge =
       quality === 'native'
         ? h * dpr
@@ -208,47 +206,9 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
       limit / h,
       Math.sqrt((quality === '4k' ? 12582912 : 6291456) / (w * h))
     );
-    // CSS footprint follows the actual container; renderer resolution is independent.
-    // Three.js uses the drawing-buffer dimensions here; CSS layout remains
-    // controlled exclusively by .scholar-canvas and its containing element.
-    renderer.setPixelRatio(1);
-    renderer.setSize(Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)), false);
-    renderer.setViewport(0, 0, canvas.width, canvas.height);
+    renderer.setSize(Math.round(w * scale), Math.round(h * scale), false);
     canvas.dataset.quality = quality;
     dirty = true;
-  }
-  let settleUntil = 0, hairInitialized = false, hairElapsed = 0;
-  const hair = vrm.springBoneManager;
-  const hairLimits = [];
-  for (const joint of hair?.joints || []) {
-    const node = joint.bone;
-    if (!node || !/^J_Sec_(Hair|Fringe|Temple|Side|Nape)/.test(node.name)) continue;
-    const limit = node.name.includes('Nape') ? .088 : node.name.includes('Fringe') ? .15 : .165;
-    hairLimits.push({ node, bind: node.quaternion.clone(), limit });
-  }
-  function moveHair(dt) {
-    if (!hair) return;
-    if (!hairInitialized || !(dt > 0)) {
-      hair.reset();
-      hairInitialized = true;
-      hairElapsed = 0;
-      return;
-    }
-    // Solve at a stable cadence independent of the display refresh rate.
-    const step = 1/60;
-    hairElapsed = Math.min(hairElapsed + dt, .1);
-    while (hairElapsed + 1e-8 >= step) {
-      hair.update(step);
-      hairElapsed -= step;
-      // Keep the original silhouette under fast changes of viewing direction.
-      for (const { node, bind, limit } of hairLimits) {
-        const turnAngle = node.quaternion.angleTo(bind);
-        if (turnAngle > limit) {
-          node.quaternion.slerp(bind, 1 - limit / turnAngle);
-          node.updateMatrix();
-        }
-      }
-    }
   }
   const point = new T.Vector3(),
     worldGrip = new T.Vector3();
@@ -262,9 +222,8 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
       previous = 0;
       return;
     }
-    const bounds = canvas.getBoundingClientRect();
-    const w = bounds.width,
-      h = bounds.height;
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
     if (!w || !h) return;
     clock += Math.max(0, dt);
     const t = clock - start;
@@ -279,8 +238,7 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
       dirty = true;
     }
     resize(w, h);
-    if (dirty || cast || action !== 'idle') settleUntil = clock + 1.0;
-    if (!dirty && !cast && action === 'idle' && lid === blink && clock >= settleUntil) return;
+    if (!dirty && !cast && action === 'idle' && lid === blink) return;
     let state = null,
       age = 0,
       view = 1;
@@ -354,8 +312,6 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
         alpha(state.opacity);
       }
     }
-    moveHair(dt);
-    seminar.flex(dt, turn.rotation.y, turn.position.y, dt <= 0);
     blink = lid;
     vrm.expressionManager?.setValue('blink', Math.max(lid, state?.eyes || 0));
     vrm.expressionManager?.setValue('relaxed', 0.14);
@@ -366,15 +322,6 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     canvas.dataset.complete = 'true';
     canvas.style.visibility = 'visible';
   }
-  // Observe the rendered element, not the physical monitor dimensions.
-  const sizeObserver = typeof ResizeObserver === 'function'
-    ? new ResizeObserver(() => { lastSize = ''; dirty = true; })
-    : null;
-  sizeObserver?.observe(canvas);
-  const parent = canvas.parentElement;
-  if (parent) sizeObserver?.observe(parent);
-
-  const stopDprWatch = watchDpr(() => { lastSize = ''; dirty = true; });
   const api = {
     get ready() {
       return !disposed;
@@ -427,8 +374,6 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     dispose() {
       disposed = true;
       cancelAnimationFrame(raf);
-      sizeObserver?.disconnect();
-      stopDprWatch();
       cancelCast();
       wardrobe.dispose();
       academic.dispose();

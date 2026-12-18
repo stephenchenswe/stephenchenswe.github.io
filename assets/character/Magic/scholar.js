@@ -1,4 +1,3 @@
-import { fitBackingStore } from '../canvas-sizing.js';
 // Optional academic passages. The hand and the drawing share the same phase.
 // All effects disappear fully before the controller changes the figure's location.
 import { fade } from '../Animation/pose.js';
@@ -267,15 +266,20 @@ export function academicPassage(id) {
     canvas.closest('#portfolio-overlays').append(layer);
     return {
       draw(t, state, { x, y, H, grip, direction }) {
-        const size = 1.56 * H;
-        const { scaleX, scaleY } = fitBackingStore(layer, size, size);
+        const scale = Math.min(2.2, devicePixelRatio || 1.5, 1700 / H),
+          size = 1.56 * H,
+          pixels = Math.round(size * scale);
+        if (layer.width !== pixels) {
+          layer.width = layer.height = pixels;
+          layer.style.width = layer.style.height = size + 'px';
+        }
         layer.style.left = x - 0.78 * H + 'px';
         layer.style.top = y - 1.27 * H + 'px';
         c.resetTransform();
-        c.clearRect(0, 0, layer.width, layer.height);
+        c.clearRect(0, 0, pixels, pixels);
         const dir = state.start ? direction : -direction,
           u = state.u;
-        c.setTransform(dir * scaleX * H, 0, 0, scaleY * H, 0.78 * H * scaleX, 1.27 * H * scaleY);
+        c.setTransform(dir * scale * H, 0, 0, scale * H, 0.78 * H * scale, 1.27 * H * scale);
         c.globalAlpha = fade(u, 0.05, 0.24) * (1 - fade(u, 0.77, 0.995));
         paint(c, u, ((grip[0] - x) * dir) / H, (grip[1] - y) / H, p);
         for (let i = 0; i < 85; i++) {

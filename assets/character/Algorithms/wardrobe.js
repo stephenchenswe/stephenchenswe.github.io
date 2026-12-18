@@ -227,13 +227,7 @@ export function wardrobeFor(vrm, renderer, canvas, profile) {
       set.springs = gltf.userData.vrmSpringBoneManager;
       set.outlines = setClothingEdges(resources.materials, 'smooth');
       set.details = enhanceDoctorDetails(resources.materials, entry.id);
-      if (entry.id === 'seminar') {
-        group.traverse(o => {
-          if (o.isSkinnedMesh && o.morphTargetDictionary?.TurnLeft === 0 &&
-              o.morphTargetDictionary.TurnRight === 1) set.seminar = o;
-        });
-      }
-      if (entry.id === 'doctoral') {
+      if (['doctoral', 'seminar'].includes(entry.id)) {
         group.traverse(o => {
           if (o.isSkinnedMesh) o.visible = /_([2378])$/.test(o.name);
         });
@@ -291,9 +285,6 @@ export function wardrobeFor(vrm, renderer, canvas, profile) {
     canvas.dataset.skinTriangles = String(count / 3);
   }
   return {
-    get seminar() {
-      return active?.seminar ?? null;
-    },
     get current() {
       return active?.id;
     },
