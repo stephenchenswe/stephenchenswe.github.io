@@ -2,10 +2,10 @@ import * as T from './vendor/three/build/three.module.js';
 import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from './vendor/three-vrm/three-vrm.module.js';
 import { createPose, fade } from './Animation/pose.js?v=142';
-import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=142';
+import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=145';
 import { assetBytes, releaseBytes } from './Algorithms/assets.js';
 import { clampViewTilt, orbitPosition, orbitUp } from './Algorithms/view.js';
-import { makeSeminar } from './Clothing/seminar.js';
+import { makeSeminar } from './Clothing/seminar.js?v=145';
 import { makeRegalia } from './Clothing/regalia.js';
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
@@ -70,7 +70,7 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     assetBytes(new URL('./Clothing/' + chosen.file, import.meta.url), chosen.bytes, 'high')
   ]);
   const rig = createPose(vrm, turn),
-    seminar = makeSeminar(turn),
+    seminar = makeSeminar(turn, wardrobe),
     smile = [];
   vrm.scene.traverse(o => {
     const i = o.morphTargetDictionary?.Fcl_MTH_Fun;
@@ -210,18 +210,45 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     canvas.dataset.quality = quality;
     dirty = true;
   }
+  let settleUntil = 0, hairInitialized = false, hairElapsed = 0;
+  const hair = vrm.springBoneManager;
+  const hairLimits = [];
+  for (const joint of hair?.joints || []) {
+    const node = joint.bone;
+    if (!node || !/^J_Sec_(Hair|Fringe|Temple|Side|Nape)/.test(node.name)) continue;
+    const limit = node.name.includes('Nape') ? .088 : node.name.includes('Fringe') ? .15 : .165;
+    hairLimits.push({ node, bind: node.quaternion.clone(), limit });
+  }
+  function moveHair(dt) {
+    if (!hair) return;
+    if (!hairInitialized || !(dt > 0)) {
+      hair.reset();
+      hairInitialized = true;
+      hairElapsed = 0;
+      return;
+    }
+    // Solve at a stable cadence independent of the display refresh rate.
+    const step = 1/60;
+    hairElapsed = Math.min(hairElapsed + dt, .1);
+    while (hairElapsed + 1e-8 >= step) {
+      hair.update(step);
+      hairElapsed -= step;
+      // Keep the original silhouette under fast changes of viewing direction.
+      for (const { node, bind, limit } of hairLimits) {
+        const turnAngle = node.quaternion.angleTo(bind);
+        if (turnAngle > limit) {
+          node.quaternion.slerp(bind, 1 - limit / turnAngle);
+          node.updateMatrix();
+        }
+      }
+    }
+  }
   const point = new T.Vector3(),
     worldGrip = new T.Vector3();
 
   function render(now) {
     if (disposed) return;
     raf = requestAnimationFrame(tick);
-    // Do not advance the entrance effect or issue GPU calls while the context
-    // is lost. Resume from the same animation phase after restoration.
-    if (gl.isContextLost()) {
-      previous = 0;
-      return;
-    }
     const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
     previous = now;
     if (document.hidden || !visible()) {
@@ -244,7 +271,8 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
       dirty = true;
     }
     resize(w, h);
-    if (!dirty && !cast && action === 'idle' && lid === blink) return;
+    if (dirty || cast || action !== 'idle') settleUntil = clock + 1.0;
+    if (!dirty && !cast && action === 'idle' && lid === blink && clock >= settleUntil) return;
     let state = null,
       age = 0,
       view = 1;
@@ -318,6 +346,8 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
         alpha(state.opacity);
       }
     }
+    moveHair(dt);
+    seminar.flex(dt, turn.rotation.y, turn.position.y, dt <= 0);
     blink = lid;
     vrm.expressionManager?.setValue('blink', Math.max(lid, state?.eyes || 0));
     vrm.expressionManager?.setValue('relaxed', 0.14);
@@ -349,12 +379,6 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     },
     setGaze,
     setLighting,
-    onContextRestored() {
-      previous = 0;
-      lastSize = '';
-      dirty = true;
-      canvas.style.visibility = 'hidden';
-    },
     setRotation,
     setViewTilt: updateView,
     setQuality(mode) {

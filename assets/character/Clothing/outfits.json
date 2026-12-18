@@ -3,14 +3,129 @@
   "outfits": [
     {
       "id": "seminar",
-      "label": "PhD student · Seminar jacket",
+      "label": "PhD student \u00b7 Seminar jacket",
+      "rig": "savi-54-v1",
+      "file": "seminar.glb",
+      "bytes": 4678372,
+      "sha256": "6803f60a7155043f4595d2efe66d25eddda698ee8e3fbb5da4e958e1564d9ff2",
+      "layer": "seminar.js"
+    },
+    {
+      "id": "doctor",
+      "label": "Doctor's coat",
       "rig": "savi-54-v1",
       "file": "doctor.glb",
       "bytes": 3809916,
       "sha256": "250b52c070326ce09e8333b36b94a524e6e840078e8215ada77cba4cf53ce015",
-      "sourceImagesVerified": 13,
-      "base": "doctor",
-      "layer": "seminar.js"
+      "sourceImagesVerified": 13
+    },
+    {
+      "id": "werewolf",
+      "label": "Werewolf style",
+      "rig": "savi-54-v1",
+      "file": "werewolf.glb",
+      "bytes": 6477780,
+      "sha256": "2b35d067a4bf3e3c93f3014a83c07ea198bdde056bfaf13dcd0700ab52070dc1",
+      "sourceImagesVerified": 18
+    },
+    {
+      "id": "space",
+      "label": "Space suit",
+      "rig": "savi-54-v1",
+      "file": "space.glb",
+      "bytes": 4143272,
+      "sha256": "1e61bea18de5a27a7e01b86027d2757bccce6ce7e557b74c6a7b9d794e21a114",
+      "sourceImagesVerified": 12
+    },
+    {
+      "id": "formal",
+      "label": "Fantasy formal",
+      "rig": "savi-54-v1",
+      "file": "formal.glb",
+      "bytes": 4594452,
+      "sha256": "a6807fb5ddbbb519f49664cb30ef8d58a102eff530a62fc9417fc7dc923cda86",
+      "sourceImagesVerified": 9
+    },
+    {
+      "id": "school-a",
+      "label": "School uniform A",
+      "rig": "savi-54-v1",
+      "file": "school-a.glb",
+      "bytes": 2260120,
+      "sha256": "ac42d4469f0008044386830775033614bcd3012d1cd6c50234a483c029af2c36",
+      "sourceImagesVerified": 6
+    },
+    {
+      "id": "chinese",
+      "label": "Chinese dress",
+      "rig": "savi-54-v1",
+      "file": "chinese.glb",
+      "bytes": 5773056,
+      "sha256": "f73889fd2ed097cd63d87e39b5a8e9c2086f1d02e761a1247d3e05425117f946",
+      "sourceImagesVerified": 12
+    },
+    {
+      "id": "combat",
+      "label": "Combat uniform",
+      "rig": "savi-54-v1",
+      "file": "combat.glb",
+      "bytes": 4335152,
+      "sha256": "902d2b1d453f23ca36c38e5d36eb898cc93a42c1407a8bd47644139956f87ae5",
+      "sourceImagesVerified": 7
+    },
+    {
+      "id": "butler",
+      "label": "Butler",
+      "rig": "savi-54-v1",
+      "file": "butler.glb",
+      "bytes": 3006872,
+      "sha256": "84e169b81d6f0423adc28e7ff7cf3fc3275df868be457a84db9e104190c5c1d4",
+      "sourceImagesVerified": 15
+    },
+    {
+      "id": "kimono",
+      "label": "Kimono",
+      "rig": "savi-54-v1",
+      "file": "kimono.glb",
+      "bytes": 4665960,
+      "sha256": "9a5ea1c68d4623c28b99a4e175e2b1fefc1ef94dcb6d71040e0ccfdfeff43e29",
+      "sourceImagesVerified": 10
+    },
+    {
+      "id": "school-b",
+      "label": "School uniform B",
+      "rig": "savi-54-v1",
+      "file": "school-b.glb",
+      "bytes": 2272004,
+      "sha256": "f3c8ba36e375d65a8ffa468c5ff0ae10d0fef3fd93af1ac5ca2da669defd5211",
+      "sourceImagesVerified": 6
+    },
+    {
+      "id": "black",
+      "label": "Black clothes",
+      "rig": "savi-54-v1",
+      "file": "black.glb",
+      "bytes": 4272200,
+      "sha256": "a12e4c882c079c57031039bb53691b1332e4a72afc639899ebd38d78be5ac051",
+      "sourceImagesVerified": 8
+    },
+    {
+      "id": "gray",
+      "label": "Gray clothes",
+      "rig": "savi-54-v1",
+      "file": "gray.glb",
+      "bytes": 3071540,
+      "sha256": "c31bfea1f4272ccdfde36f15e8a4c4b2c39f7be0b48868fd0cfc541fc0de6263",
+      "sourceImagesVerified": 7
+    },
+    {
+      "id": "free",
+      "label": "Free clothes",
+      "rig": "savi-54-v1",
+      "file": "free.glb",
+      "bytes": 4297696,
+      "sha256": "e9c0a4fd72888c5cc6f3f3564521e82cfb4674d33248bf43368a0364b4d855e1",
+      "sourceImagesVerified": 8
     },
     {
       "id": "doctoral",
