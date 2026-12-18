@@ -1,0 +1,17 @@
+{
+  "default": "scholar",
+  "models": [
+    {
+      "id": "scholar",
+      "label": "Scholar",
+      "rig": "savi-54-v1",
+      "humanBones": 54,
+      "source": "doctor",
+      "skinVertices": 11033,
+      "file": "scholar.vrm",
+      "bytes": 17673520,
+      "sha256": "8bbb293ebbcda3ee2275ac054cb017fd5ea21cef8ed562027c66b044a5998ebe",
+      "sourceImagesVerified": 23
+    }
+  ]
+}
