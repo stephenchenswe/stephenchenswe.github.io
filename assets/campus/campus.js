@@ -396,33 +396,17 @@ function dolphin(c, age, ox, level, size, night) {
 }
 
 // Small moving specular highlights also run on devices with no video decoder.
-// Precompute constants once. The 130 overlay ripples remain at full strength.
-// The other 740 take over the water motion only when the video is absent.
-const waves = Array.from({ length: 870 }, (_, i) => ({
-  speed: 0.31 + 0.29 * sample(i + 88),
-  phase: sample(i + 1),
-  depth: sample(i + 90),
-  x0: 80 + 1430 * sample(i + 20)
-}));
-const glints = Array.from({ length: 215 }, (_, i) => ({
-  depth: sample(i + 770),
-  speed: 0.52 + 0.83 * sample(i + 730),
-  phase: sample(i + 521),
-  offset: sample(i + 34) + sample(i + 71) - 1
-}));
-
 function ripples(c, t, night, movie, sunlight) {
   c.save();
   c.globalCompositeOperation = 'screen';
-  for (let i = 0; i < (movie >= 1 ? 130 : waves.length); i++) {
-    const { speed, phase, depth, x0 } = waves[i];
-    const q = fraction(t * speed + phase);
-    const x = x0 + q * 22;
+  for (let i = 0; i < (movie ? 130 : 870); i++) {
+    const q = fraction(t * (0.31 + 0.29 * sample(i + 88)) + sample(i + 1));
+    const depth = sample(i + 90);
+    const x = 80 + 1430 * sample(i + 20) + q * 22;
     const y = 552 + depth * (176 - 47 * ((x - 740) / 730) ** 2) + q * 11;
     const lamp = night && (x < 940 || Math.abs(x - 1228) < 36);
     const sun = !night && Math.abs(x - (1562 - 0.73 * (y - 495))) < 92;
-    const weight = i < 130 ? 1 : 1 - movie;
-    c.globalAlpha = weight * (sun ? 0.86 : lamp ? 0.53 : 0.33) * sin(PI * q) ** 3;
+    c.globalAlpha = (sun ? 0.86 : lamp ? 0.53 : 0.33) * sin(PI * q) ** 3;
     c.strokeStyle = sun ? '#fffbd7' : lamp ? '#ffd18c' : '#a6defa';
     c.lineWidth = 0.65 + depth * 0.95;
     const len = 3 + depth * 15;
@@ -432,12 +416,12 @@ function ripples(c, t, night, movie, sunlight) {
     c.stroke();
   }
   if (!night) {
-    for (let i = 0; i < glints.length; i++) {
-      const { depth, speed, phase, offset } = glints[i];
-      const q = fraction(t * speed + phase);
+    for (let i = 0; i < 215; i++) {
+      const depth = sample(i + 770);
+      const q = fraction(t * (0.52 + 0.83 * sample(i + 730)) + sample(i + 521));
       const y = 510 + 188 * depth + q * 7;
       const x =
-        1562 - 0.73 * (y - 495) + offset * (97 + depth * 62) + q * 13;
+        1562 - 0.73 * (y - 495) + (sample(i + 34) + sample(i + 71) - 1) * (97 + depth * 62) + q * 13;
       if (x > 1590) continue;
       const intensity = sin(q * PI) ** 5 * (0.27 + 0.73 * sunlight);
       c.globalAlpha = intensity;
@@ -445,10 +429,7 @@ function ripples(c, t, night, movie, sunlight) {
       c.beginPath();
       c.ellipse(x, y, 1.5 + depth * 4, 0.6 + depth * 0.82, -0.06, 0, PI * 2);
       c.fill();
-      if (i % 6 === 0 && intensity > 0.28) {
-        const glow = min(1, (intensity - 0.28) / 0.16);
-        light(c, x, y, 10 + depth * 5, '255,238,155', intensity * glow * glow * (3 - 2 * glow));
-      }
+      if (i % 6 === 0 && intensity > 0.36) light(c, x, y, 10 + depth * 5, '255,238,155', intensity);
     }
   }
   c.restore();
@@ -579,6 +560,7 @@ function button(name, icon, cls) {
   const el = document.createElement('button');
   el.type = 'button';
   el.className = cls;
+  el.title = name;
   el.setAttribute('aria-label', name);
   el.innerHTML =
     '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">' +
@@ -1353,7 +1335,6 @@ export function campusSettings(tools) {
     elapsed = 0,
     frame = 0,
     last = 0,
-    nextPaint = 0,
     ticket = 0,
     target = '',
     pending = null,
@@ -1362,15 +1343,13 @@ export function campusSettings(tools) {
     shown,
     weatherFade = null;
 
-  let clip = null, clipReady = false, mixAge = 0, movieMix = 0;
+  let clip = null;
   let rejected = '';
   let bayClock = 0;
 
   function releaseClip() {
     const old = clip;
     clip = null;
-    clipReady = false;
-    movieMix = mixAge = 0;
     if (!old) return;
     old.pause();
     old.remove();
@@ -1410,22 +1389,13 @@ export function campusSettings(tools) {
       video.disablePictureInPicture = true;
       video.setAttribute('playsinline', '');
       video.setAttribute('aria-hidden', 'true');
-      // 'playing' may precede the first composited video frame. Keep the still
-      // under the video and wait for an actual frame before starting the blend.
-      const decoded = () => {
-        if (clip === video && video.readyState >= 2) clipReady = true;
-      };
       video.addEventListener('playing', () => {
         if (clip !== video) return;
-        if (!playing()) video.pause();
-        else if (!clipReady) {
-          if (typeof video.requestVideoFrameCallback === 'function')
-            video.requestVideoFrameCallback(decoded);
-          else decoded();
+        if (!playing()) {
+          video.pause();
+          return;
         }
-      });
-      video.addEventListener('timeupdate', () => {
-        if (!clipReady && !video.paused && video.currentTime > 0) decoded();
+        video.style.opacity = '1';
       });
       video.addEventListener('error', () => {
         if (clip !== video) return;
@@ -1453,7 +1423,7 @@ export function campusSettings(tools) {
   function stop() {
     if (document.hidden) clip?.pause();
     cancelAnimationFrame(frame);
-    nextPaint = last = frame = 0;
+    last = frame = 0;
   }
 
   function playing() {
@@ -1577,7 +1547,7 @@ export function campusSettings(tools) {
           bayClock,
           night,
           shown.weather,
-          movieMix
+          clip?.style.opacity === '1'
         );
       }
       garden(ctx, w, h, shown.season === 'summer' ? bayClock : elapsed, shown, true);
@@ -1592,18 +1562,9 @@ export function campusSettings(tools) {
       else clip?.pause();
       return;
     }
-    // Preserve fractional refresh time on 60/90/120 Hz displays. Skip missed
-    // deadlines instead of painting a burst of frames after an expensive load.
-    if (!nextPaint || now + 0.2 >= nextPaint) {
-      const interval = 1000 / 24;
-      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
-      nextPaint = (nextPaint && now - nextPaint < interval ? nextPaint : now) + interval;
+    if (!last || now - last >= 1000 / 24) {
+      const dt = last ? Math.min(0.25, (now - last) / 1000) : 0;
       last = now;
-      if (clip && clipReady && !clip.paused && movieMix < 1) {
-        mixAge = Math.min(0.8, mixAge + dt);
-        movieMix = smooth(mixAge / 0.8);
-        clip.style.opacity = String(movieMix);
-      }
       elapsed += dt;
       if (shown?.season === 'summer') bayClock += dt;
       const next = clock.advance(dt, ...inputs());
@@ -1624,7 +1585,7 @@ export function campusSettings(tools) {
         if (p >= 0.5 && shown !== weatherFade.state) activate(weatherFade.state);
         if (p === 1) weatherFade = null;
       }
-      if (air.style.opacity !== String(strength)) air.style.opacity = String(strength);
+      air.style.opacity = String(strength);
       draw();
     }
     frame = requestAnimationFrame(tick);

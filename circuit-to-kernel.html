@@ -10,10 +10,9 @@
     <title>CircuitToKernel | Stephen Chen</title>
 
     <link rel="preload" as="image" href="assets/loba-expression-sprite.webp" fetchpriority="high"/>
-    <script defer src="assets/navigation.js?v=143"></script>
-    <link rel="preload" as="script" href="portfolio.js?v=143"/>
-    <link rel="stylesheet" href="portfolio.css?v=143"/>
-    <link rel="stylesheet" href="assets/character/controls.css?v=143"/>
+    <link rel="preload" as="script" href="portfolio.js?v=142"/>
+    <link rel="stylesheet" href="portfolio.css?v=142"/>
+    <link rel="stylesheet" href="assets/character/controls.css?v=142"/>
   </head>
   <body data-portfolio-page="circuit-to-kernel.html">
 
@@ -21,13 +20,6 @@
     <header class="top">
       <div class="wrap">
         <a class="brand" href="index.html#home"><span class="mark">SC /</span> Stephen Chen</a>
-        <button type="button" id="phone-menu" aria-expanded="false" aria-controls="main-navigation">
-          Menu
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path class="menu-icon" d="M2 5h16M2 10h16M2 15h16"/>
-            <path class="close-icon" d="m4 4 12 12M4 16 16 4"/>
-          </svg>
-        </button>
         <nav aria-label="Main navigation" class="nav" id="main-navigation">
           <a href="index.html#home">Home</a>
           <a href="index.html#systems">Work</a>
@@ -37,7 +29,7 @@
           <a href="index.html#resume">CV</a>
           <span class="nav-tail">
             <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
-            <span class="top-tools" aria-label="Site controls"><span class="utility-dock" aria-label="Research guide"><span class="utility-controls"><button type="button" class="guide-launcher" id="research-guide-launcher" aria-label="Ask Stephen a question" aria-controls="research-guide-panel" aria-expanded="false"><span class="assistant-avatar loba-avatar" aria-hidden="true"><span class="loba-face"></span></span></button></span></span></span>
+            <span class="top-tools" aria-label="Site controls"><span class="utility-dock" aria-label="Research guide"><span class="utility-controls"><button type="button" class="guide-launcher" id="research-guide-launcher" aria-label="Ask Stephen a question" aria-controls="research-guide-panel" aria-expanded="false" title="Ask me anything"><span class="assistant-avatar loba-avatar" aria-hidden="true"><span class="loba-face"></span></span></button></span></span></span>
           </span>
         </nav>
       </div>
@@ -727,7 +719,7 @@ bash tests/test_networking.sh</code></pre>
           entry.type = 'button';
           entry.className = 'scholar-restore';
           entry.textContent = 'Show avatar';
-          entry.setAttribute('aria-label', '3D preview information');
+          entry.title = '3D preview information';
           var note = document.createElement('aside');
           note.className = 'scholar-compatibility';
           note.hidden = true;
@@ -819,7 +811,7 @@ bash tests/test_networking.sh</code></pre>
             return;
           }
           loadScript(
-            './portfolio.js?v=143',
+            './portfolio.js?v=142',
             null,
             function () {
               if (window.console)

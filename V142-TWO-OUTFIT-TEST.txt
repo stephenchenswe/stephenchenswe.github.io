@@ -1,0 +1,35 @@
+V142 TWO-OUTFIT ISOLATION TEST
+Baseline: original V142 GitHub-Pages archive.
+Retained selectable outfits: seminar (default) and doctoral.
+Both use doctor.glb, with seminar.js and regalia.js overlays.
+Removed only other outfit-specific GLB and thumbnail WEBP files, plus catalog entries.
+Retained shared Clothing textures and all other original site files.
+No renderer, magic, WebGL lifecycle, recovery, animation or GPU settings changed.
+This is a controlled isolation test, NOT a verified fix for context loss.
+Test on Windows and compare GPU crash count, WebGL errors and avatar persistence.
+Do not deploy until verified. Original V142 ZIP is untouched.
+Removed files:
+assets/character/Clothing/black.glb
+assets/character/Clothing/black.webp
+assets/character/Clothing/butler.glb
+assets/character/Clothing/butler.webp
+assets/character/Clothing/chinese.glb
+assets/character/Clothing/chinese.webp
+assets/character/Clothing/combat.glb
+assets/character/Clothing/combat.webp
+assets/character/Clothing/formal.glb
+assets/character/Clothing/formal.webp
+assets/character/Clothing/free.glb
+assets/character/Clothing/free.webp
+assets/character/Clothing/gray.glb
+assets/character/Clothing/gray.webp
+assets/character/Clothing/kimono.glb
+assets/character/Clothing/kimono.webp
+assets/character/Clothing/school-a.glb
+assets/character/Clothing/school-a.webp
+assets/character/Clothing/school-b.glb
+assets/character/Clothing/school-b.webp
+assets/character/Clothing/space.glb
+assets/character/Clothing/space.webp
+assets/character/Clothing/werewolf.glb
+assets/character/Clothing/werewolf.webp

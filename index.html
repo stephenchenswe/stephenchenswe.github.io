@@ -10,13 +10,12 @@
     <title>Stephen Chen | Computer Systems &amp; Software Engineering</title>
 
     <link rel="preload" as="image" href="assets/loba-expression-sprite.webp" fetchpriority="high"/>
-    <link rel="modulepreload" href="assets/campus/start.js?v=143"/>
-    <link rel="modulepreload" href="assets/campus/campus.js?v=143"/>
-    <link rel="modulepreload" href="assets/character/Algorithms/settings.js?v=143"/>
-    <script defer src="assets/navigation.js?v=143"></script>
-    <link rel="preload" as="script" href="portfolio.js?v=143"/>
-    <link rel="stylesheet" href="portfolio.css?v=143"/>
-    <link rel="stylesheet" href="assets/character/controls.css?v=143"/>
+    <link rel="modulepreload" href="assets/campus/start.js?v=142"/>
+    <link rel="modulepreload" href="assets/campus/campus.js?v=142"/>
+    <link rel="modulepreload" href="assets/character/Algorithms/settings.js?v=142"/>
+    <link rel="preload" as="script" href="portfolio.js?v=142"/>
+    <link rel="stylesheet" href="portfolio.css?v=142"/>
+    <link rel="stylesheet" href="assets/character/controls.css?v=142"/>
     <style id="portfolio-page-style">
       /* Homepage only; the shared case-study styles remain unchanged. */
       .overview .hero {
@@ -619,13 +618,6 @@
     <header class="top">
       <div class="wrap">
         <a class="brand" href="index.html#home"><span class="mark">SC /</span> Stephen Chen</a>
-        <button type="button" id="phone-menu" aria-expanded="false" aria-controls="main-navigation">
-          Menu
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path class="menu-icon" d="M2 5h16M2 10h16M2 15h16"/>
-            <path class="close-icon" d="m4 4 12 12M4 16 16 4"/>
-          </svg>
-        </button>
         <nav aria-label="Main navigation" class="nav" id="main-navigation">
           <a href="index.html#home">Home</a>
           <a href="index.html#systems">Work</a>
@@ -635,7 +627,7 @@
           <a href="index.html#resume">CV</a>
           <span class="nav-tail">
             <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
-            <span class="top-tools" aria-label="Site controls"><span class="utility-dock" aria-label="Research guide"><span class="utility-controls"><button type="button" class="guide-launcher" id="research-guide-launcher" aria-label="Ask Stephen a question" aria-controls="research-guide-panel" aria-expanded="false"><span class="assistant-avatar loba-avatar" aria-hidden="true"><span class="loba-face"></span></span></button></span></span></span>
+            <span class="top-tools" aria-label="Site controls"><span class="utility-dock" aria-label="Research guide"><span class="utility-controls"><button type="button" class="guide-launcher" id="research-guide-launcher" aria-label="Ask Stephen a question" aria-controls="research-guide-panel" aria-expanded="false" title="Ask me anything"><span class="assistant-avatar loba-avatar" aria-hidden="true"><span class="loba-face"></span></span></button></span></span></span>
           </span>
         </nav>
       </div>
@@ -725,12 +717,13 @@
               <p class="desc">A program may produce the expected output while violating a representation invariant or resource-lifetime contract. CircuitToKernel examines these distinctions through algorithm implementations, independent reference models, and executable C/C++, operating-system, and networking experiments.</p>
               <figure class="project-figure">
                 <svg
-                  aria-label="Algorithmic contracts and independent reference models" aria-describedby="ctk-fig-desc"
+                  aria-labelledby="ctk-fig-title ctk-fig-desc"
                   class="project-schematic"
                   role="img"
                   viewbox="0 0 480 238"
                   xmlns="http://www.w3.org/2000/svg"
                 >
+                  <title id="ctk-fig-title">Algorithmic contracts and independent reference models</title>
                   <desc id="ctk-fig-desc">A shared input is processed by an implementation and independent reference. Their results are compared; representation and resource contracts extend the reasoning to native programs.</desc>
                   <defs>
                     <marker id="ctk-fig-arr" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10">
@@ -779,12 +772,13 @@
               <p class="desc">A single-node key–value engine that orders mutations through a write-ahead log before publishing them in memory. If publication fails after the log append, the engine enters a recovery-required state; restart replay reconstructs the recorded state.</p>
               <figure class="project-figure">
                 <svg
-                  aria-label="Mutation ordering and restart recovery" aria-describedby="volt-fig-desc"
+                  aria-labelledby="volt-fig-title volt-fig-desc"
                   class="project-schematic"
                   role="img"
                   viewbox="0 0 480 238"
                   xmlns="http://www.w3.org/2000/svg"
                 >
+                  <title id="volt-fig-title">Mutation ordering and restart recovery</title>
                   <desc id="volt-fig-desc">A mutation is appended to the WAL, with synchronization when enabled, then published in the live index. A publication failure requires restart and replay rather than further access.</desc>
                   <defs>
                     <marker id="volt-fig-arr" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10">
@@ -866,12 +860,13 @@
               </div>
               <figure class="project-figure">
                 <svg
-                  aria-label="Transaction identity and atomic local updates" aria-describedby="txn-fig-desc"
+                  aria-labelledby="txn-fig-title txn-fig-desc"
                   class="project-schematic"
                   role="img"
                   viewbox="0 0 480 238"
                   xmlns="http://www.w3.org/2000/svg"
                 >
+                  <title id="txn-fig-title">Transaction identity and atomic local updates</title>
                   <desc id="txn-fig-desc">Two deliveries may refer to one confirmed effect. A durable unique identity gates the local transaction; an independent reconstruction from confirmations checks the derived position.</desc>
                   <defs>
                     <marker id="txn-fig-arr" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10">
@@ -925,12 +920,13 @@
               </div>
               <figure class="project-figure">
                 <svg
-                  aria-label="Point-in-time feature construction and chronological evaluation" aria-describedby="fund-fig-desc"
+                  aria-labelledby="fund-fig-title fund-fig-desc"
                   class="project-schematic"
                   role="img"
                   viewbox="0 0 480 238"
                   xmlns="http://www.w3.org/2000/svg"
                 >
+                  <title id="fund-fig-title">Point-in-time feature construction and chronological evaluation</title>
                   <desc id="fund-fig-desc">Historical observations available at the cutoff feed risk features and the directional prediction. Future outcomes are reserved for evaluation.</desc>
                   <defs>
                     <marker id="fund-fig-arr" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10">
@@ -983,12 +979,13 @@
               </div>
               <figure class="project-figure">
                 <svg
-                  aria-label="Five-day flow signal and equal-alert evaluation" aria-describedby="warn-fig-desc"
+                  aria-labelledby="warn-fig-title warn-fig-desc"
                   class="project-schematic"
                   role="img"
                   viewbox="0 0 480 238"
                   xmlns="http://www.w3.org/2000/svg"
                 >
+                  <title id="warn-fig-title">Five-day flow signal and equal-alert evaluation</title>
                   <desc id="warn-fig-desc">Five consecutive confirmed-flow observations are summed and normalized by an opening channel position. At 25 alerts each, the baseline detects 8 high-pressure periods and the revised model detects 14.</desc>
                   <defs>
                     <marker id="warn-fig-arr" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10">
@@ -1176,7 +1173,7 @@
         <span class="footer-tools"><button aria-label="Switch to dark theme" class="theme theme-icon" id="theme" type="button" hidden><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A9 9 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><span><a href="mailto:stephen.chenswe@gmail.com">Email</a> · <a href="#home">Back to top ↑</a></span></span>
       </div>
     </footer>
-    <script type="module" async src="assets/campus/start.js?v=143" fetchpriority="high"></script>
+    <script type="module" async src="assets/campus/start.js?v=142" fetchpriority="high"></script>
     <script>
       /* Load the static page first, followed by local enhancements. */
       (function () {
@@ -1272,7 +1269,7 @@
           entry.type = 'button';
           entry.className = 'scholar-restore';
           entry.textContent = 'Show avatar';
-          entry.setAttribute('aria-label', '3D preview information');
+          entry.title = '3D preview information';
           var note = document.createElement('aside');
           note.className = 'scholar-compatibility';
           note.hidden = true;
@@ -1364,7 +1361,7 @@
             return;
           }
           loadScript(
-            './portfolio.js?v=143',
+            './portfolio.js?v=142',
             null,
             function () {
               if (window.console)
