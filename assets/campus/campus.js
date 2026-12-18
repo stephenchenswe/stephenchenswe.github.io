@@ -553,7 +553,7 @@ const { addPanels } = (() => {
 const icons = {
   portrait: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1c0-4 3-6 7-6s7 2 7 6v1"/>',
   profile: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
-  hide: '<path d="m6 15 6-6 6 6"/>'
+  hide: '<path d="M6 12h12"/>'
 };
 
 function button(name, icon, cls) {

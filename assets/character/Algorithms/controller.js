@@ -531,7 +531,6 @@ function initResearchGuide() {
   restore.className = 'scholar-restore';
   restore.textContent = 'Show avatar';
   restore.hidden = true;
-  const windowsWeatherOnly = /Windows NT/i.test(navigator.userAgent || '');
   const compatibilityNotice = document.createElement('aside');
   compatibilityNotice.className = 'scholar-compatibility';
   compatibilityNotice.hidden = true;
@@ -863,7 +862,7 @@ function initResearchGuide() {
     if (compatibilityNotice.hidden) return;
     const v = viewport(),
       r = restore.getBoundingClientRect(),
-      width = windowsWeatherOnly ? Math.min(480, v.w - 24) : Math.min(320, Math.max(220, v.w - 24));
+      width = Math.min(320, Math.max(220, v.w - 24));
     compatibilityNotice.style.width = width + 'px';
     const h = compatibilityNotice.getBoundingClientRect().height;
     let left = clamp(r.right - width, v.x + 12, v.x + v.w - width - 12);
@@ -1242,7 +1241,6 @@ function initResearchGuide() {
   const compatibilityBrowser = compatibilityNotice.querySelector('.scholar-compatibility-browser');
 
   function syncAvatarVisibility() {
-    if (windowsWeatherOnly) return;
     // Never reveal a poster, launcher, canvas, or loading shell while the default
     // VRM is still downloading/initializing. The 3D stage becomes visible only
     // after createCharacter() has returned a ready runtime.
@@ -1547,26 +1545,6 @@ function initResearchGuide() {
   }
   scholar.dataset.model = 'poster';
 
-  function initializeWindowsWeather() {
-    // Keep the existing campus/system settings without initializing WebGL or downloading the avatar.
-    campus.fallback(true, compatibilityNotice);
-    compatibilityNotice.classList.add('windows-weather-only');
-    compatibilityNotice.querySelector('.scholar-compatibility-head').remove();
-    compatibilityNotice.querySelector('p').remove();
-    compatibilityNotice.querySelector('.scholar-compatibility-browser').remove();
-    compatibilityNotice.hidden = true;
-    scholar.hidden = true;
-    canvas.hidden = true;
-    restore.hidden = false;
-    restore.textContent = 'Systems';
-    restore.setAttribute('aria-label', 'Weather');
-    restore.removeAttribute('title');
-    restore.addEventListener('click', () => {
-      compatibilityNotice.hidden = !compatibilityNotice.hidden;
-      if (!compatibilityNotice.hidden) placeCompatibilityNotice();
-    }, true);
-  }
-
   async function loadAvatarLast() {
     await basePainted;
     await Promise.all([loadPages(), warmResearchIndex()]);
@@ -1602,7 +1580,6 @@ function initResearchGuide() {
     });
   });
   restore.addEventListener('click', () => {
-    if (windowsWeatherOnly) return;
     if (!webglAvailable || fallbackMode) {
       compatibilityCopy.textContent = webglCompatibilityNotice();
       compatibilityBrowser.textContent = 'Browser detected: ' + detectedBrowser();
@@ -2405,8 +2382,7 @@ function initResearchGuide() {
   });
   panel.querySelector('.guide-close').addEventListener('click', () => open(false, true));
   launcher.addEventListener('click', e => open(panel.hidden, e.detail === 0));
-  if (windowsWeatherOnly) initializeWindowsWeather();
-  else void loadAvatarLast().catch(hideIncompleteCharacter);
+  void loadAvatarLast().catch(hideIncompleteCharacter);
   window.__portfolioReady = true;
   if (window.__portfolioQuestionRequested) {
     delete window.__portfolioQuestionRequested;
