@@ -1325,8 +1325,6 @@ export function campusSettings(tools) {
     art,
     air,
     ctx,
-    weatherAir,
-    weatherCtx,
     resize,
     observer,
     unmount,
@@ -1534,48 +1532,12 @@ export function campusSettings(tools) {
     }
   }
 
-  // Weather is clipped to the visible Profile portrait, not the viewport.
-  // CSS dimensions control coverage; DPR only controls backing-store detail.
-  function sizeWeather() {
-    if (!weatherAir || !weatherCtx) return;
-    const bounds = weatherAir.parentElement?.getBoundingClientRect();
-    if (!bounds) return;
-    const vw = Math.max(1, bounds.width);
-    const vh = Math.max(1, bounds.height);
-    const dpr = Number.isFinite(window.devicePixelRatio) && window.devicePixelRatio > 0
-      ? window.devicePixelRatio : 1;
-    const density = Math.min(dpr, Math.sqrt(8388608 / (vw * vh)));
-    const bw = Math.max(1, Math.round(vw * density));
-    const bh = Math.max(1, Math.round(vh * density));
-    if (weatherAir.width !== bw) weatherAir.width = bw;
-    if (weatherAir.height !== bh) weatherAir.height = bh;
-    weatherCtx.setTransform(bw / vw, 0, 0, bh / vh, 0, 0);
-    weatherAir.dataset.viewportWidth = String(vw);
-    weatherAir.dataset.viewportHeight = String(vh);
-  }
-
-  function drawWeather() {
-    if (!weatherAir || !weatherCtx) return;
-    const vw = Number(weatherAir.dataset.viewportWidth) || 1;
-    const vh = Number(weatherAir.dataset.viewportHeight) || 1;
-    weatherCtx.clearRect(0, 0, vw, vh);
-    if (shown && enabled.checked && !reduced.matches && visible) {
-      paintAir(weatherCtx, vw, vh, elapsed, shown.weather, 1, shown.season, shown.time === 'night');
-    }
-  }
-
   function draw() {
-    // Browser zoom and responsive layout can change the portrait's CSS size.
-    const portraitBounds = weatherAir?.parentElement?.getBoundingClientRect();
-    if (portraitBounds &&
-        (Math.abs(Number(weatherAir.dataset.viewportWidth) - portraitBounds.width) > 0.5 ||
-         Math.abs(Number(weatherAir.dataset.viewportHeight) - portraitBounds.height) > 0.5)) sizeWeather();
-    drawWeather();
     if (!shown || !ctx || !w || !h) return;
     if (reduced.matches) {
       ctx.clearRect(0, 0, w, h);
     } else {
-      ctx.clearRect(0, 0, w, h);
+      paintAir(ctx, w, h, elapsed, shown.weather, 1, shown.season, shown.time === 'night');
       if (shown.season === 'summer') {
         const night = shown.time === 'night';
         coast(
@@ -1623,7 +1585,6 @@ export function campusSettings(tools) {
         if (p === 1) weatherFade = null;
       }
       air.style.opacity = String(strength);
-      if (weatherAir) weatherAir.style.opacity = String(strength);
       draw();
     }
     frame = requestAnimationFrame(tick);
@@ -1634,7 +1595,6 @@ export function campusSettings(tools) {
     for (const control of [season, light, weather]) control.disabled = !enabled.checked;
     if (!hero || !layer) return;
     layer.hidden = !enabled.checked;
-    if (weatherAir) weatherAir.hidden = layer.hidden || reduced.matches || !visible;
     if (layer.hidden) {
       ticket++;
       pending = null;
@@ -1647,7 +1607,6 @@ export function campusSettings(tools) {
       settleFirstFrame();
       return;
     }
-    sizeWeather();
     const bounds = layer.getBoundingClientRect();
     w = bounds.width;
     h = bounds.height;
@@ -1695,8 +1654,6 @@ export function campusSettings(tools) {
     unmount?.();
     releaseClip();
     layer?.remove();
-    weatherAir?.remove();
-    weatherAir = weatherCtx = null;
     hero = next;
     visible = false;
     target = '';
@@ -1714,18 +1671,10 @@ export function campusSettings(tools) {
     ctx = air.getContext('2d');
     layer.append(air);
     hero.prepend(layer);
-    weatherAir = document.createElement('canvas');
-    weatherAir.className = 'campus-weather-viewport';
-    weatherAir.setAttribute('aria-hidden', 'true');
-    weatherCtx = weatherAir.getContext('2d');
-    const portrait = hero.querySelector('.hero-portrait');
-    if (portrait) portrait.append(weatherAir);
-    else layer.append(weatherAir);
     if ('ResizeObserver' in window) {
       resize = new ResizeObserver(render);
       resize.observe(hero);
       resize.observe(layer);
-      if (portrait) resize.observe(portrait);
     }
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(([e]) => {

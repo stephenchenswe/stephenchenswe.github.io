@@ -537,7 +537,7 @@ function initResearchGuide() {
   compatibilityNotice.setAttribute('role', 'status');
   compatibilityNotice.setAttribute('aria-live', 'polite');
   compatibilityNotice.innerHTML =
-    '<div class="scholar-compatibility-head"><strong>3D preview unavailable</strong><button type="button" class="scholar-compatibility-close" aria-label="Dismiss compatibility information">×</button></div><p></p><small class="scholar-compatibility-browser"></small>';
+    '<div class="scholar-compatibility-head"><strong>3D preview unavailable</strong><button type="button" class="scholar-compatibility-close" aria-label="Dismiss compatibility information">×</button></div><p></p><small class="scholar-compatibility-browser"></small><button type="button" class="scholar-retry-avatar">Retry 3D avatar</button>';
   overlayRoot.append(scholar, restore, compatibilityNotice);
   const character = scholar.querySelector('.scholar-character'),
     bubble = scholar.querySelector('.scholar-bubble'),
@@ -1277,7 +1277,7 @@ function initResearchGuide() {
     viewTools.hidden = true;
     delete scholar.dataset.error;
     scholar.dataset.fallbackReason = String(reason || 'WebGL 2 unavailable');
-    compatibilityCopy.textContent = webglCompatibilityNotice();
+    compatibilityCopy.textContent = String(reason || webglCompatibilityNotice());
     compatibilityBrowser.textContent = 'Browser detected: ' + detectedBrowser();
     compatibilityNotice.hidden = true;
     syncAvatarVisibility();
@@ -1285,21 +1285,24 @@ function initResearchGuide() {
   }
 
   function hideIncompleteCharacter(error) {
+    // A failed model download or Windows graphics initialization must not
+    // silently remove both the avatar and its recovery control.
     if (arriving) finishArrival();
     modelReady = false;
-    compatibilityEntryAvailable = false;
-    fallbackMode = false;
-    scholar.hidden = true;
-    restore.hidden = true;
     canvas.hidden = true;
     viewTools.hidden = true;
-    delete scholar.dataset.error;
+    scholar.hidden = true;
     scholar.dataset.model = 'unavailable';
-    if (error)
-      console.warn(
-        'The 3D character was not displayed because its initial load did not complete.',
-        error
-      );
+    compatibilityEntryAvailable = true;
+    fallbackMode = true;
+    dismissed = true;
+    const message = String(error?.message || error || 'Unknown model initialization failure');
+    scholar.dataset.fallbackReason = message.slice(0, 400);
+    compatibilityCopy.textContent = 'Avatar initialization failed: ' + message + '. Select Retry 3D avatar to try again.';
+    compatibilityBrowser.textContent = 'Browser detected: ' + detectedBrowser();
+    compatibilityNotice.hidden = true;
+    syncAvatarVisibility();
+    console.warn('3D avatar initialization failed:', error);
   }
 
   function clearCharacterFallback() {
@@ -1581,7 +1584,9 @@ function initResearchGuide() {
   });
   restore.addEventListener('click', () => {
     if (!webglAvailable || fallbackMode) {
-      compatibilityCopy.textContent = webglCompatibilityNotice();
+      compatibilityCopy.textContent = scholar.dataset.fallbackReason
+        ? 'Avatar unavailable: ' + scholar.dataset.fallbackReason + '. Use Retry 3D avatar to try again.'
+        : webglCompatibilityNotice();
       compatibilityBrowser.textContent = 'Browser detected: ' + detectedBrowser();
       compatibilityNotice.hidden = false;
       placeCompatibilityNotice();
@@ -1606,6 +1611,26 @@ function initResearchGuide() {
     }
     idle.reset();
     if (panel.hidden) say(lines.return, 'welcome');
+  });
+  compatibilityNotice.querySelector('.scholar-retry-avatar').addEventListener('click', async () => {
+    if (loading) return;
+    compatibilityNotice.hidden = true;
+    const status = detectWebGL2(canvas);
+    webglStatus = status;
+    webglAvailable = status.supported;
+    if (!status.supported) {
+      showCharacterFallback(null, status.reason);
+      compatibilityCopy.textContent = status.reason;
+      compatibilityNotice.hidden = false;
+      placeCompatibilityNotice();
+      return;
+    }
+    fallbackMode = false;
+    dismissed = false;
+    compatibilityEntryAvailable = false;
+    delete scholar.dataset.fallbackReason;
+    syncAvatarVisibility();
+    await initializeWardrobe();
   });
   compatibilityNotice.querySelector('.scholar-compatibility-close').addEventListener('click', () => {
     compatibilityNotice.hidden = true;

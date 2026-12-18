@@ -938,30 +938,3 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
 .floating-scholar[data-magic-style] {
   pointer-events: none;
 }
-
-
-/* Weather particles belong exclusively to the visible Profile photo.
-   No viewport-fixed layer, no overflow onto the body copy. */
-.overview #home .hero-portrait {
-  position: relative;
-  overflow: hidden;
-  border-radius: 6px;
-  isolation: isolate;
-}
-.overview #home .hero-portrait > canvas.campus-weather-viewport {
-  position: absolute !important;
-  inset: 0 !important;
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  pointer-events: none !important;
-  z-index: 2;
-}
-.overview #home .hero-portrait > canvas.campus-weather-viewport[hidden] { display: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  .overview #home .hero-portrait > canvas.campus-weather-viewport { display: none !important; }
-}
