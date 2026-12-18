@@ -800,7 +800,10 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     width: 18px;
     height: 18px;
     display: block;
-    stroke: #fff9 !important;
+  }
+
+  .top .campus-show svg {
+  stroke: #fff9 !important;
   }
 
   .overview #home :is(.hero-copy, .hero-portrait):is(:focus-within, .touch-reveal) .campus-minimize,
