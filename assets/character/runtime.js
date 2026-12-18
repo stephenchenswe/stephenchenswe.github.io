@@ -216,6 +216,12 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
   function render(now) {
     if (disposed) return;
     raf = requestAnimationFrame(tick);
+    // Do not advance the entrance effect or issue GPU calls while the context
+    // is lost. Resume from the same animation phase after restoration.
+    if (gl.isContextLost()) {
+      previous = 0;
+      return;
+    }
     const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
     previous = now;
     if (document.hidden || !visible()) {
@@ -343,6 +349,12 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     },
     setGaze,
     setLighting,
+    onContextRestored() {
+      previous = 0;
+      lastSize = '';
+      dirty = true;
+      canvas.style.visibility = 'hidden';
+    },
     setRotation,
     setViewTilt: updateView,
     setQuality(mode) {

@@ -1402,10 +1402,10 @@ function initResearchGuide() {
       supported: false,
       reason: 'The WebGL 2 graphics context was lost. Refresh the page to retry 3D rendering.'
     };
-    try {
-      runtime?.dispose?.();
-    } catch (_) {}
-    runtime = null;
+    // Keep the existing Three.js renderer and VRM resources alive while WebGL
+    // is lost. Three.js listens for context restoration and rebuilds GPU state.
+    // Disposing here races that restoration and can destroy the avatar's CPU
+    // resources before the graphics context returns.
     showCharacterFallback(
       catalog.find(x => x.id === selected),
       webglStatus.reason
@@ -1421,7 +1421,14 @@ function initResearchGuide() {
       dismissed = false;
       compatibilityNotice.hidden = true;
       syncAvatarVisibility();
-      initializeWardrobe();
+      if (runtime?.ready) {
+        // Reuse the live renderer. It handles the restored context internally;
+        // force the first complete frame even when the scene was idle.
+        runtime.onContextRestored?.();
+        clearCharacterFallback();
+      } else {
+        void initializeWardrobe();
+      }
     } else
       showCharacterFallback(
         catalog.find(x => x.id === selected),
