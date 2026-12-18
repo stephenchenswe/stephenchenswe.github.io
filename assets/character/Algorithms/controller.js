@@ -454,7 +454,7 @@ function attachZoom(target, read, write, cancelDrag = () => {}) {
   return { wheelFactor, attachZoom };
 })();
 
-import { campus, viewTools, basePainted, loadPages } from '../../campus/start.js?v=142';
+import { campus, viewTools, basePainted, loadPages } from '../../campus/start.js?v=144';
 import { createDeck } from '../Content/en-US/notebook.js?v=142';
 import { assetJSON } from './assets.js';
 import * as language from '../Content/en-US/dialogue.js?v=142';
@@ -479,7 +479,6 @@ function initResearchGuide() {
   launcher.setAttribute('aria-label', 'Ask Stephen a question');
   launcher.setAttribute('aria-controls', 'research-guide-panel');
   launcher.setAttribute('aria-expanded', 'false');
-  launcher.title = 'Ask me anything';
   if (!launcher.querySelector('.assistant-avatar')) launcher.innerHTML = avatar();
   const guide = document.createElement('span');
   guide.className = 'research-guide';
@@ -496,7 +495,7 @@ function initResearchGuide() {
   panel.innerHTML = `
         <div class="guide-head"><span class="assistant-heading">${avatar()}<span class="assistant-title">Library Engine<small class="assistant-state">Here to help</small></span></span><button class="guide-close" type="button" aria-label="Close questions">×</button></div>
         <div class="guide-body" tabindex="0" role="region" aria-label="Scrollable conversation"><div class="guide-history" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"><div class="guide-message guide-incoming"><div class="guide-chat-bubble">${lines.intro.replace('\n\n', '<br><br>')}</div></div><details class="guide-examples"><summary>Sample questions</summary><div class="guide-suggestions" aria-label="Suggested questions"></div></details></div></div>
-        <form class="guide-form"><label for="research-guide-query" class="guide-sr">Enter a question or keywords</label><input id="research-guide-query" type="text" maxlength="320" placeholder="Type a message…" autocomplete="off" required><button type="submit" aria-label="Send message" title="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 9-18 9 4-9-4-9zM7 12h14"/></svg></button></form>`;
+        <form class="guide-form"><label for="research-guide-query" class="guide-sr">Enter a question or keywords</label><input id="research-guide-query" type="text" maxlength="320" placeholder="Type a message…" autocomplete="off" required><button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 9-18 9 4-9-4-9zM7 12h14"/></svg></button></form>`;
   guide.append(panel);
   while (controls.firstChild) controls.removeChild(controls.firstChild);
   controls.appendChild(guide);
@@ -519,7 +518,7 @@ function initResearchGuide() {
   scholar.className = 'floating-scholar';
   scholar.dataset.frame = '0';
   scholar.setAttribute('aria-label', 'Stephen’s digital avatar');
-  scholar.innerHTML = `<button class="scholar-character" type="button" aria-label="Interact with Stephen’s website character; left-drag to move; right-drag to rotate; Option-right-drag to tilt; mouse wheel to resize"><span class="scholar-figure" aria-hidden="true"><canvas class="scholar-canvas" hidden></canvas></span></button><div class="scholar-controls" hidden><button type="button" class="scholar-talk" aria-label="Open research conversation" title="Open research conversation"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-5 3v-6a7.5 7.5 0 0 1-1-4.5A7.5 7.5 0 0 1 9.5 4h3a7.5 7.5 0 0 1 7.5 7.5Z"/><path d="M7 11h.01M11 11h.01M15 11h.01" stroke-width="2.6"/></g></svg></button><button type="button" class="scholar-action" aria-label="Character settings and wardrobe" title="Character settings and wardrobe" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="M9.26 4.48L9.82 1.73L14.18 1.73L14.74 4.48L15.38 4.75L17.72 3.19L20.81 6.28L19.25 8.62L19.52 9.26L22.27 9.82L22.27 14.18L19.52 14.74L19.25 15.38L20.81 17.72L17.72 20.81L15.38 19.25L14.74 19.52L14.18 22.27L9.82 22.27L9.26 19.52L8.62 19.25L6.28 20.81L3.19 17.72L4.75 15.38L4.48 14.74L1.73 14.18L1.73 9.82L4.48 9.26L4.75 8.62L3.19 6.28L6.28 3.19L8.62 4.75Z M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7Z" fill="currentColor" fill-rule="evenodd" stroke="none"/></g></svg></button><button type="button" class="scholar-close" aria-label="Hide character" title="Hide character"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="m5.5 5.5 13 13M18.5 5.5 5.5 18.5" stroke-width="2.6"/></g></svg></button></div><div class="scholar-bubble" hidden><div class="scholar-bubble-copy" role="status" aria-live="polite"></div></div>`;
+  scholar.innerHTML = `<button class="scholar-character" type="button" aria-label="Interact with Stephen’s website character; left-drag to move; right-drag to rotate; Option-right-drag to tilt; mouse wheel to resize"><span class="scholar-figure" aria-hidden="true"><canvas class="scholar-canvas" hidden></canvas></span></button><div class="scholar-controls" hidden><button type="button" class="scholar-talk" aria-label="Open research conversation"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-5 3v-6a7.5 7.5 0 0 1-1-4.5A7.5 7.5 0 0 1 9.5 4h3a7.5 7.5 0 0 1 7.5 7.5Z"/><path d="M7 11h.01M11 11h.01M15 11h.01" stroke-width="2.6"/></g></svg></button><button type="button" class="scholar-action" aria-label="Character settings and wardrobe" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="M9.26 4.48L9.82 1.73L14.18 1.73L14.74 4.48L15.38 4.75L17.72 3.19L20.81 6.28L19.25 8.62L19.52 9.26L22.27 9.82L22.27 14.18L19.52 14.74L19.25 15.38L20.81 17.72L17.72 20.81L15.38 19.25L14.74 19.52L14.18 22.27L9.82 22.27L9.26 19.52L8.62 19.25L6.28 20.81L3.19 17.72L4.75 15.38L4.48 14.74L1.73 14.18L1.73 9.82L4.48 9.26L4.75 8.62L3.19 6.28L6.28 3.19L8.62 4.75Z M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7Z" fill="currentColor" fill-rule="evenodd" stroke="none"/></g></svg></button><button type="button" class="scholar-close" aria-label="Hide character"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="scholar-ring-inner" cx="24" cy="24" r="17.1"/><circle class="scholar-ring-segments" cx="24" cy="24" r="21" pathLength="120"/><g class="scholar-control-symbol" transform="translate(12 12)"><path d="m5.5 5.5 13 13M18.5 5.5 5.5 18.5" stroke-width="2.6"/></g></svg></button></div><div class="scholar-bubble" hidden><div class="scholar-bubble-copy" role="status" aria-live="polite"></div></div>`;
   const wardrobe = document.createElement('section');
   wardrobe.className = 'scholar-wardrobe';
   wardrobe.hidden = true;
@@ -1254,8 +1253,7 @@ function initResearchGuide() {
     document.documentElement.classList.toggle('avatar-room', show3D);
     scholar.hidden = !show3D;
     restore.hidden = !showRestore;
-    restore.setAttribute('aria-label', 'Show avatar');
-    restore.title = webglAvailable ? 'Show avatar' : '3D preview information';
+    restore.setAttribute('aria-label', webglAvailable ? 'Show avatar' : '3D preview information');
     if (show3D) compatibilityNotice.hidden = true;
   }
 
@@ -1459,7 +1457,7 @@ function initResearchGuide() {
   });
 
   function getCharacterModule() {
-    return import('../runtime.js?v=142');
+    return import('../runtime.js?v=145');
   }
 
   async function selectModel(id, preferred = '') {
@@ -1475,7 +1473,7 @@ function initResearchGuide() {
     markSelection();
     try {
       const mod = await getCharacterModule();
-      const url = new URL('Model/' + model.file, characterBase).href;
+      const url = new URL('Model/' + model.file + '?v=145', characterBase).href;
       if (!runtime)
         runtime = await mod.createCharacter(
           canvas,
@@ -1535,7 +1533,7 @@ function initResearchGuide() {
     if (runtime || loading || dismissed) return;
     try {
       [modelList, clothesList] = await Promise.all(
-        ['Model/models.json', 'Clothing/outfits.json'].map(path =>
+        ['Model/models.json?v=145', 'Clothing/outfits.json?v=145'].map(path =>
           assetJSON(new URL(path, characterBase))
         )
       );
@@ -1833,10 +1831,10 @@ function initResearchGuide() {
       document.documentElement.classList.toggle('library-open', false);
       placePanel();
       mood('idle');
-      if (focus)
-        launcher.focus({
-          preventScroll: true
-        });
+      if (focus) {
+        const trigger = launcher.getClientRects().length ? launcher : document.getElementById('phone-menu');
+        trigger?.focus({ preventScroll: true });
+      }
       placeScholar();
       idle.reset();
     }
@@ -2408,7 +2406,7 @@ function initResearchGuide() {
   });
   // Preserve the guide across same-document navigation, but close its bubble after a result is selected.
   panel.addEventListener('click', e => {
-    if (e.target.closest('a[href]') && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) open(false);
+    if (e.target.closest('a[href], a[data-destination]') && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) open(false);
   });
   function reposition() {
     placePanel();

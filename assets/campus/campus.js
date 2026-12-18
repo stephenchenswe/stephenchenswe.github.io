@@ -560,7 +560,6 @@ function button(name, icon, cls) {
   const el = document.createElement('button');
   el.type = 'button';
   el.className = cls;
-  el.title = name;
   el.setAttribute('aria-label', name);
   el.innerHTML =
     '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">' +
@@ -1608,8 +1607,9 @@ export function campusSettings(tools) {
       settleFirstFrame();
       return;
     }
-    w = layer.clientWidth;
-    h = layer.clientHeight;
+    const bounds = layer.getBoundingClientRect();
+    w = bounds.width;
+    h = bounds.height;
     if (!w || !h) return;
     const state = clock.read(...inputs());
     hero.dataset.campus = shown?.time || state.time;
@@ -1618,23 +1618,18 @@ export function campusSettings(tools) {
       if (clip) clip.style.objectPosition = art.style.objectPosition;
     }
     if (fade) position(fade.image, fade.state);
-    const dpi = Math.min(
-      1.65,
-      window.devicePixelRatio || 1,
-      Math.sqrt(2800000 / (w * h))
-    );
-    const width = Math.max(1, Math.round(w * dpi));
-    const height = Math.max(1, Math.round(h * dpi));
-    
+    // Layout dimensions come from the rendered Hero layer, never from DPI.
+    // Limit only backing-store cost, not the CSS footprint or scene coordinates.
+    const dpr = Number.isFinite(window.devicePixelRatio) && window.devicePixelRatio > 0
+      ? window.devicePixelRatio : 1;
+    const density = Math.min(dpr, Math.sqrt(2800000 / (w * h)));
+    const width = Math.max(1, Math.round(w * density));
+    const height = Math.max(1, Math.round(h * density));
     if (air.width !== width || air.height !== height) {
       air.width = width;
       air.height = height;
     }
-    ctx?.setTransform(
-       width / w, 0,
-       0, height / h,
-       0, 0
-    );
+    ctx?.setTransform(width / w, 0, 0, height / h, 0, 0);
     request(state);
     if (reduced.matches) {
       settle();
@@ -1679,6 +1674,7 @@ export function campusSettings(tools) {
     if ('ResizeObserver' in window) {
       resize = new ResizeObserver(render);
       resize.observe(hero);
+      resize.observe(layer);
     }
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(([e]) => {
@@ -1703,6 +1699,19 @@ export function campusSettings(tools) {
   window.addEventListener('resize', mount, {
     passive: true
   });
+  // Observe DPR changes even when the Hero element keeps the same CSS size.
+  let resolutionQuery;
+  const onResolutionChange = () => {
+    resolutionQuery?.removeEventListener?.('change', onResolutionChange);
+    resolutionQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    resolutionQuery.addEventListener?.('change', onResolutionChange);
+    render();
+  };
+  if (window.matchMedia) {
+    resolutionQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    resolutionQuery.addEventListener?.('change', onResolutionChange);
+  }
+  window.visualViewport?.addEventListener('resize', render, { passive: true });
   window.addEventListener('pageshow', mount);
   window.addEventListener('pagehide', () => {
     stop();

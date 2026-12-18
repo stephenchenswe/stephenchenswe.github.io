@@ -1,3 +1,4 @@
+import { fitBackingStore } from '../canvas-sizing.js';
 // Screen-space optics in units of one standing figure. The origin follows the planted feet.
 // One timeline drives the tip, annular filaments, spiral vapor, dust and rematerialization.
 import { fade } from '../Animation/pose.js';
@@ -317,19 +318,13 @@ export function makeField(layer, texture) {
       Hc = Math.ceil(1.45 * H),
       L = Math.floor(x - W / 2),
       top = Math.floor(y - 1.265 * H);
-    const dpr = min(coarse ? 2 : 2.75, max(1.5, devicePixelRatio || 1), 3072 / W, 2048 / Hc);
-    if (layer.width !== Math.round(W * dpr) || layer.height !== Math.round(Hc * dpr)) {
-      layer.width = Math.round(W * dpr);
-      layer.height = Math.round(Hc * dpr);
-      layer.style.width = W + 'px';
-      layer.style.height = Hc + 'px';
-    }
+    const { scaleX, scaleY } = fitBackingStore(layer, W, Hc);
     layer.style.left = L + 'px';
     layer.style.top = top + 'px';
-    scale = dpr * H;
+    scale = scaleX * H;
     ctx.resetTransform();
     ctx.clearRect(0, 0, layer.width, layer.height);
-    ctx.setTransform(direction * scale, 0, 0, -scale, (x - L) * dpr, (y - top) * dpr);
+    ctx.setTransform(direction * scaleX * H, 0, 0, -scaleY * H, (x - L) * scaleX, (y - top) * scaleY);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.globalCompositeOperation = 'source-over';
