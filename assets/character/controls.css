@@ -715,16 +715,7 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
 
 @media screen {
   .overview #home .hero-copy::after {
-    content: '';
-    position: absolute;
-    inset: -13px -14px;
-    opacity: 0;
-    z-index: -1;
-    border-radius: 14px;
-    border: 1px solid #ffffff52;
-    background: #ffffff08;
-    pointer-events: none;
-    transition: opacity 0.24s;
+    content: none !important;
   }
 
   .overview #home:not([data-campus]) .hero-copy::after {
