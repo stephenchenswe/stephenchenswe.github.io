@@ -4,8 +4,8 @@ import { viewTools, campus } from './start.js?v=144';
 const button = document.createElement('button');
 button.type = 'button';
 button.className = 'scholar-restore';
-button.textContent = 'Sync settings';
-button.title = 'Windows avatar compatibility information';
+button.textContent = 'Ambience';
+button.title = 'Ambience settings and Windows avatar compatibility information';
 button.setAttribute('aria-expanded', 'false');
 button.setAttribute('aria-controls', 'windows-scene-controls');
 
