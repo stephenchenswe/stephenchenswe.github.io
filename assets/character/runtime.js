@@ -16,7 +16,7 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
   const gl = canvas.getContext('webgl2', {
     alpha: true,
     antialias: true,
-    powerPreference: 'default',
+    powerPreference: 'high-performance',
     failIfMajorPerformanceCaveat: false
   });
   if (!gl) throw Error('WEBGL2_UNAVAILABLE');
@@ -249,7 +249,6 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
   function render(now) {
     if (disposed) return;
     raf = requestAnimationFrame(tick);
-
     if (gl.isContextLost()) {
       previous = 0;
       return;
@@ -364,16 +363,6 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     canvas.style.visibility = 'visible';
   }
   const api = {
-    onContextRestored() {
-      if (disposed || gl.isContextLost()) return;
-
-      previous = 0;
-      lastSize = '';
-      dirty = true;
-
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(tick);
-    },
     get ready() {
       return !disposed;
     },
@@ -394,6 +383,12 @@ export async function createCharacter(canvas, source, visible, report, bytes, ch
     },
     setGaze,
     setLighting,
+    onContextRestored() {
+      previous = 0;
+      lastSize = '';
+      dirty = true;
+      canvas.style.visibility = 'hidden';
+    },
     setRotation,
     setViewTilt: updateView,
     setQuality(mode) {

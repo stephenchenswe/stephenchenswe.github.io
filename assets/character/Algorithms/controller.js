@@ -586,7 +586,7 @@ function initResearchGuide() {
         alpha: true,
         antialias: true,
         precision: 'highp',
-        powerPreference: 'default',
+        powerPreference: 'high-performance',
         failIfMajorPerformanceCaveat: false
       });
       if (!gl || gl.isContextLost())
@@ -1394,33 +1394,39 @@ function initResearchGuide() {
   }
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
-    console.warn('WebGL context lost. Waiting for recovery.');
+    webglAvailable = false;
+    modelReady = false;
+    webglStatus = {
+      supported: false,
+      reason: 'The WebGL 2 graphics context was lost. Refresh the page to retry 3D rendering.'
+    };
+    // Preserve the existing renderer, VRM scene, and wardrobe for restoration.
+    showCharacterFallback(
+      catalog.find(x => x.id === selected),
+      webglStatus.reason
+    );
   });
-
   canvas.addEventListener('webglcontextrestored', () => {
-    requestAnimationFrame(function recover() {
-      webglStatus = detectWebGL2(canvas);
-
-      if (!webglStatus.supported) return;
-
-      if (loading) {
-        setTimeout(recover, 100);
-        return;
-      }
-
-      webglAvailable = true;
+    webglStatus = detectWebGL2(canvas);
+    webglAvailable = webglStatus.supported;
+    modelReady = false;
+    compatibilityEntryAvailable = false;
+    if (webglAvailable) {
+      fallbackMode = false;
+      dismissed = false;
       compatibilityNotice.hidden = true;
-
+      syncAvatarVisibility();
       if (runtime?.ready) {
         runtime.onContextRestored();
         clearCharacterFallback();
       } else {
-        if (fallbackMode) dismissed = false;
-        fallbackMode = false;
-        compatibilityEntryAvailable = false;
         void initializeWardrobe();
       }
-    });
+    } else
+      showCharacterFallback(
+        catalog.find(x => x.id === selected),
+        webglStatus.reason
+      );
   });
 
   function nextAction() {
