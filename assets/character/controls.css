@@ -715,7 +715,7 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
 
 @media screen {
   .overview #home .hero-copy::after {
-    content: '';
+    content: none !important;
     position: absolute;
     inset: -13px -14px;
     opacity: 0;
@@ -749,11 +749,11 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     box-sizing: border-box;
     cursor: pointer;
     padding: 0;
-    width: 30px;
-    height: 30px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     line-height: 1;
-    background: #fffef5e8;
+    background: #A59AC447;
     color: #263d4b;
     border: 1px solid #fff9;
     box-shadow: 0 2px 9px #02182621;
@@ -767,6 +767,7 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     right: 8px;
     top: 8px;
     z-index: 3;
+    color: #fff9;
     opacity: 0;
     pointer-events: none;
   }
@@ -937,4 +938,17 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
 }
 .floating-scholar[data-magic-style] {
   pointer-events: none;
+}
+
+/* Weather is clipped to the actual portrait box; no viewport-sized overlay. */
+.overview #home .hero-portrait { position: relative; overflow: hidden; border-radius: 6px; isolation: isolate; }
+.overview #home .hero-portrait .campus-portrait-weather {
+  position: absolute; inset: 0; display: block;
+  width: 100%; height: 100%; max-width: none;
+  margin: 0; padding: 0; border: 0; pointer-events: none;
+  z-index: 1; border-radius: inherit; contain: paint;
+}
+.overview #home .hero-portrait .campus-portrait-weather[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .overview #home .hero-portrait .campus-portrait-weather { display: none !important; }
 }

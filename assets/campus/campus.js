@@ -553,7 +553,7 @@ const { addPanels } = (() => {
 const icons = {
   portrait: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1c0-4 3-6 7-6s7 2 7 6v1"/>',
   profile: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
-  hide: '<path d="M6 12h12"/>'
+  hide: '<path d="m6 15 6-6 6 6"/>'
 };
 
 function button(name, icon, cls) {
@@ -1532,12 +1532,46 @@ export function campusSettings(tools) {
     }
   }
 
+  // Weather particles use the portrait's CSS box as their coordinate space.
+  // The backing resolution is independent of that visible footprint.
+  let portrait = null, portraitAir = null, portraitCtx = null;
+  let portraitWidth = 0, portraitHeight = 0;
+
+  function sizePortraitWeather() {
+    if (!portraitAir || !portrait) return;
+    // Read the real layout box (CSS pixels), never the screen resolution.
+    // clientWidth/clientHeight exclude transforms and track the containing block
+    // used by position:absolute; getBoundingClientRect can be transformed.
+    const pw = portrait.clientWidth, ph = portrait.clientHeight;
+    if (!(pw > 0 && ph > 0)) return;
+    portraitWidth = pw;
+    portraitHeight = ph;
+    const dpr = Number.isFinite(window.devicePixelRatio) && window.devicePixelRatio > 0
+      ? window.devicePixelRatio : 1;
+    const density = Math.min(dpr, Math.sqrt(2800000 / (pw * ph)));
+    const bw = Math.max(1, Math.round(pw * density));
+    const bh = Math.max(1, Math.round(ph * density));
+    if (portraitAir.width !== bw) portraitAir.width = bw;
+    if (portraitAir.height !== bh) portraitAir.height = bh;
+    // Explicit CSS footprint: pixel-budget changes must never shrink the overlay.
+    portraitAir.style.width = '100%';
+    portraitAir.style.height = '100%';
+    portraitCtx.setTransform(bw / pw, 0, 0, bh / ph, 0, 0);
+  }
+
   function draw() {
     if (!shown || !ctx || !w || !h) return;
+    if (portrait && (portrait.clientWidth !== portraitWidth || portrait.clientHeight !== portraitHeight))
+      sizePortraitWeather();
     if (reduced.matches) {
       ctx.clearRect(0, 0, w, h);
+      portraitCtx?.clearRect(0, 0, portraitWidth, portraitHeight);
     } else {
-      paintAir(ctx, w, h, elapsed, shown.weather, 1, shown.season, shown.time === 'night');
+      if (portraitCtx && portraitWidth && portraitHeight) {
+        portraitCtx.clearRect(0, 0, portraitWidth, portraitHeight);
+        paintAir(portraitCtx, portraitWidth, portraitHeight, elapsed, shown.weather, 1,
+          shown.season, shown.time === 'night');
+      }
       if (shown.season === 'summer') {
         const night = shown.time === 'night';
         coast(
@@ -1585,6 +1619,7 @@ export function campusSettings(tools) {
         if (p === 1) weatherFade = null;
       }
       air.style.opacity = String(strength);
+      if (portraitAir) portraitAir.style.opacity = String(strength);
       draw();
     }
     frame = requestAnimationFrame(tick);
@@ -1595,6 +1630,7 @@ export function campusSettings(tools) {
     for (const control of [season, light, weather]) control.disabled = !enabled.checked;
     if (!hero || !layer) return;
     layer.hidden = !enabled.checked;
+    if (portraitAir) portraitAir.hidden = !enabled.checked;
     if (layer.hidden) {
       ticket++;
       pending = null;
@@ -1607,6 +1643,7 @@ export function campusSettings(tools) {
       settleFirstFrame();
       return;
     }
+    sizePortraitWeather();
     const bounds = layer.getBoundingClientRect();
     w = bounds.width;
     h = bounds.height;
@@ -1654,6 +1691,9 @@ export function campusSettings(tools) {
     unmount?.();
     releaseClip();
     layer?.remove();
+    portraitAir?.remove();
+    portraitAir = portraitCtx = portrait = null;
+    portraitWidth = portraitHeight = 0;
     hero = next;
     visible = false;
     target = '';
@@ -1671,10 +1711,19 @@ export function campusSettings(tools) {
     ctx = air.getContext('2d');
     layer.append(air);
     hero.prepend(layer);
+    portrait = hero.querySelector('.hero-portrait');
+    if (portrait) {
+      portraitAir = document.createElement('canvas');
+      portraitAir.className = 'campus-portrait-weather';
+      portraitAir.setAttribute('aria-hidden', 'true');
+      portraitCtx = portraitAir.getContext('2d');
+      portrait.append(portraitAir);
+    }
     if ('ResizeObserver' in window) {
       resize = new ResizeObserver(render);
       resize.observe(hero);
       resize.observe(layer);
+      if (portrait) resize.observe(portrait);
     }
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(([e]) => {
