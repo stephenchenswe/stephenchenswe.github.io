@@ -553,7 +553,7 @@ const { addPanels } = (() => {
 const icons = {
   portrait: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1c0-4 3-6 7-6s7 2 7 6v1"/>',
   profile: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
-  hide: '<path d="m6 15 6-6 6 6"/>'
+  hide: '<path d="M6 12h12"/>'
 };
 
 function button(name, icon, cls) {
@@ -1617,14 +1617,9 @@ export function campusSettings(tools) {
       if (clip) clip.style.objectPosition = art.style.objectPosition;
     }
     if (fade) position(fade.image, fade.state);
-    const dpi = Math.min(
-      1.65,
-      window.devicePixelRatio || 1,
-      Math.sqrt(2800000 / (w * h))
-    );
     const width = Math.max(1, Math.round(w * dpi));
     const height = Math.max(1, Math.round(h * dpi));
-
+      
     if (air.width !== width || air.height !== height) {
       air.width = width;
       air.height = height;
