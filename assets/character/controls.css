@@ -802,7 +802,7 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     display: block;
   }
 
-  .top .campus-show svg path {
+  .overview #home .campus-minimize svg path {
     stroke: #fff9 !important;
   }
 
