@@ -1550,23 +1550,22 @@ function initResearchGuide() {
   function initializeWindowsWeather() {
     // Reuse the original fallback shell and original campus controls, without loading a 3D model.
     campus.fallback(true, compatibilityNotice);
-    compatibilityNotice.querySelector('.scholar-compatibility-head strong').textContent = 'Weather';
+    // Windows uses the existing Weather launcher to open and close the controls; no duplicate header.
+    compatibilityNotice.querySelector('.scholar-compatibility-head').remove();
     compatibilityNotice.querySelector('p').remove();
     compatibilityNotice.querySelector('.scholar-compatibility-browser').remove();
     compatibilityNotice.hidden = true;
     scholar.hidden = true;
     canvas.hidden = true;
     restore.hidden = false;
-    restore.textContent = 'Weather';
+    restore.textContent = 'Systems';
     restore.setAttribute('aria-label', 'Weather');
     restore.removeAttribute('title');
     restore.addEventListener('click', () => {
       compatibilityNotice.hidden = !compatibilityNotice.hidden;
       if (!compatibilityNotice.hidden) placeCompatibilityNotice();
     }, true);
-    compatibilityNotice.querySelector('.scholar-compatibility-close').addEventListener('click', () => {
-      compatibilityNotice.hidden = true;
-    });
+
   }
 
   async function loadAvatarLast() {
