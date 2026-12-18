@@ -1623,19 +1623,17 @@ export function campusSettings(tools) {
       window.devicePixelRatio || 1,
       Math.sqrt(2800000 / (w * h))
     );
-
     const width = Math.max(1, Math.round(w * dpi));
     const height = Math.max(1, Math.round(h * dpi));
-
+    
     if (air.width !== width || air.height !== height) {
       air.width = width;
       air.height = height;
     }
-
     ctx?.setTransform(
-      width / w, 0,
-      0, height / h,
-      0, 0
+       width / w, 0,
+       0, height / h,
+       0, 0
     );
     request(state);
     if (reduced.matches) {
