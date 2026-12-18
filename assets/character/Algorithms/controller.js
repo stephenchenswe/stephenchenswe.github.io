@@ -586,7 +586,7 @@ function initResearchGuide() {
         alpha: true,
         antialias: true,
         precision: 'highp',
-        powerPreference: 'high-performance',
+        powerPreference: 'default',
         failIfMajorPerformanceCaveat: false
       });
       if (!gl || gl.isContextLost())
@@ -1394,37 +1394,33 @@ function initResearchGuide() {
   }
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
-    webglAvailable = false;
-    modelReady = false;
-    webglStatus = {
-      supported: false,
-      reason: 'The WebGL 2 graphics context was lost. Refresh the page to retry 3D rendering.'
-    };
-    try {
-      runtime?.dispose?.();
-    } catch (_) {}
-    runtime = null;
-    showCharacterFallback(
-      catalog.find(x => x.id === selected),
-      webglStatus.reason
-    );
+    console.warn('WebGL context lost. Waiting for recovery.');
   });
+
   canvas.addEventListener('webglcontextrestored', () => {
-    webglStatus = detectWebGL2(canvas);
-    webglAvailable = webglStatus.supported;
-    modelReady = false;
-    compatibilityEntryAvailable = false;
-    if (webglAvailable) {
-      fallbackMode = false;
-      dismissed = false;
+    requestAnimationFrame(function recover() {
+      webglStatus = detectWebGL2(canvas);
+
+      if (!webglStatus.supported) return;
+
+      if (loading) {
+        setTimeout(recover, 100);
+        return;
+      }
+
+      webglAvailable = true;
       compatibilityNotice.hidden = true;
-      syncAvatarVisibility();
-      initializeWardrobe();
-    } else
-      showCharacterFallback(
-        catalog.find(x => x.id === selected),
-        webglStatus.reason
-      );
+
+      if (runtime?.ready) {
+        runtime.onContextRestored();
+        clearCharacterFallback();
+      } else {
+        if (fallbackMode) dismissed = false;
+        fallbackMode = false;
+        compatibilityEntryAvailable = false;
+        void initializeWardrobe();
+      }
+    });
   });
 
   function nextAction() {
