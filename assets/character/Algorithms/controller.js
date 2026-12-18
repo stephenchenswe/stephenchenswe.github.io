@@ -1400,7 +1400,10 @@ function initResearchGuide() {
       supported: false,
       reason: 'The WebGL 2 graphics context was lost. Refresh the page to retry 3D rendering.'
     };
-    // Preserve the existing renderer, VRM scene, and wardrobe for restoration.
+    try {
+      runtime?.dispose?.();
+    } catch (_) {}
+    runtime = null;
     showCharacterFallback(
       catalog.find(x => x.id === selected),
       webglStatus.reason
@@ -1416,12 +1419,7 @@ function initResearchGuide() {
       dismissed = false;
       compatibilityNotice.hidden = true;
       syncAvatarVisibility();
-      if (runtime?.ready) {
-        runtime.onContextRestored();
-        clearCharacterFallback();
-      } else {
-        void initializeWardrobe();
-      }
+      initializeWardrobe();
     } else
       showCharacterFallback(
         catalog.find(x => x.id === selected),
