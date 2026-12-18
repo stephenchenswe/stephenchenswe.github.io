@@ -574,6 +574,7 @@ function initResearchGuide() {
     canvas = scholar.querySelector('canvas');
 
   function detectWebGL2(target) {
+    console.info('[Avatar V148]', new Date().toISOString(), 'gpu-probe', { powerPreference: 'default', antialias: false });
     try {
       const moduleProbe = document.createElement('script');
       if (!('noModule' in moduleProbe))
@@ -584,9 +585,9 @@ function initResearchGuide() {
         };
       const gl = target.getContext('webgl2', {
         alpha: true,
-        antialias: true,
+        antialias: false,
         precision: 'highp',
-        powerPreference: 'high-performance',
+        powerPreference: 'default',
         failIfMajorPerformanceCaveat: false
       });
       if (!gl || gl.isContextLost())
@@ -629,7 +630,7 @@ function initResearchGuide() {
   function avatarLog(stage, details = {}) {
     avatarState = stage;
     scholar.dataset.avatarState = stage;
-    console.info('[Avatar V147]', new Date().toISOString(), stage, details);
+    console.info('[Avatar V148]', new Date().toISOString(), stage, details);
   }
   function isTransientAvatarError(error) {
     return /network|fetch|timeout|context|temporar|failed to fetch|load failed/i.test(String(error?.message || error));
@@ -1458,7 +1459,7 @@ function initResearchGuide() {
   });
 
   function getCharacterModule() {
-    return import('../runtime.js?v=147');
+    return import('../runtime.js?v=148');
   }
 
   async function selectModel(id, preferred = '') {

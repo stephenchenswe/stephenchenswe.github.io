@@ -15,16 +15,17 @@ import { duration as durations } from './Animation/actions.js?v=142';
 export async function createCharacter(canvas, source, visible, report, bytes, chosen, profile) {
   const gl = canvas.getContext('webgl2', {
     alpha: true,
-    antialias: true,
-    powerPreference: 'high-performance',
+    antialias: false,
+    powerPreference: 'default',
     failIfMajorPerformanceCaveat: false
   });
-  if (!gl) throw Error('WEBGL2_UNAVAILABLE');
+  if (!gl || gl.isContextLost()) throw Error('WEBGL2_UNAVAILABLE');
+  console.info('[Avatar V148]', new Date().toISOString(), 'gpu-context', { attributes: gl.getContextAttributes(), renderer: gl.getParameter(gl.RENDERER) });
   const renderer = new T.WebGLRenderer({
     canvas,
     context: gl,
     alpha: true,
-    antialias: true
+    antialias: false
   });
   canvas.style.visibility = 'hidden';
   renderer.setClearColor(0, 0);
