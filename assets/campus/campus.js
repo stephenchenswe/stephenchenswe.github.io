@@ -1534,14 +1534,17 @@ export function campusSettings(tools) {
     }
   }
 
-  // Weather particles use viewport coordinates. Their visible footprint is never
-  // derived from the 2K/4K texture selection or the canvas backing pixel budget.
+  // Weather is clipped to the visible Profile portrait, not the viewport.
+  // CSS dimensions control coverage; DPR only controls backing-store detail.
   function sizeWeather() {
     if (!weatherAir || !weatherCtx) return;
-    const vw = Math.max(1, document.documentElement.clientWidth || innerWidth);
-    const vh = Math.max(1, innerHeight);
-    const dpr = Number.isFinite(devicePixelRatio) && devicePixelRatio > 0 ? devicePixelRatio : 1;
-    const density = Math.min(dpr, Math.sqrt(2800000 / (vw * vh)));
+    const bounds = weatherAir.parentElement?.getBoundingClientRect();
+    if (!bounds) return;
+    const vw = Math.max(1, bounds.width);
+    const vh = Math.max(1, bounds.height);
+    const dpr = Number.isFinite(window.devicePixelRatio) && window.devicePixelRatio > 0
+      ? window.devicePixelRatio : 1;
+    const density = Math.min(dpr, Math.sqrt(8388608 / (vw * vh)));
     const bw = Math.max(1, Math.round(vw * density));
     const bh = Math.max(1, Math.round(vh * density));
     if (weatherAir.width !== bw) weatherAir.width = bw;
@@ -1553,8 +1556,8 @@ export function campusSettings(tools) {
 
   function drawWeather() {
     if (!weatherAir || !weatherCtx) return;
-    const vw = Number(weatherAir.dataset.viewportWidth) || innerWidth;
-    const vh = Number(weatherAir.dataset.viewportHeight) || innerHeight;
+    const vw = Number(weatherAir.dataset.viewportWidth) || 1;
+    const vh = Number(weatherAir.dataset.viewportHeight) || 1;
     weatherCtx.clearRect(0, 0, vw, vh);
     if (shown && enabled.checked && !reduced.matches && visible) {
       paintAir(weatherCtx, vw, vh, elapsed, shown.weather, 1, shown.season, shown.time === 'night');
@@ -1562,6 +1565,11 @@ export function campusSettings(tools) {
   }
 
   function draw() {
+    // Browser zoom and responsive layout can change the portrait's CSS size.
+    const portraitBounds = weatherAir?.parentElement?.getBoundingClientRect();
+    if (portraitBounds &&
+        (Math.abs(Number(weatherAir.dataset.viewportWidth) - portraitBounds.width) > 0.5 ||
+         Math.abs(Number(weatherAir.dataset.viewportHeight) - portraitBounds.height) > 0.5)) sizeWeather();
     drawWeather();
     if (!shown || !ctx || !w || !h) return;
     if (reduced.matches) {
@@ -1710,11 +1718,14 @@ export function campusSettings(tools) {
     weatherAir.className = 'campus-weather-viewport';
     weatherAir.setAttribute('aria-hidden', 'true');
     weatherCtx = weatherAir.getContext('2d');
-    document.body.append(weatherAir);
+    const portrait = hero.querySelector('.hero-portrait');
+    if (portrait) portrait.append(weatherAir);
+    else layer.append(weatherAir);
     if ('ResizeObserver' in window) {
       resize = new ResizeObserver(render);
       resize.observe(hero);
       resize.observe(layer);
+      if (portrait) resize.observe(portrait);
     }
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(([e]) => {

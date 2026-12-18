@@ -940,22 +940,28 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
 }
 
 
-/* Viewport weather is independent of the Hero photograph and its crop.
-   Backing-store DPR changes affect detail only, never the CSS coverage. */
-body.overview > canvas.campus-weather-viewport {
-  position: fixed !important;
+/* Weather particles belong exclusively to the visible Profile photo.
+   No viewport-fixed layer, no overflow onto the body copy. */
+.overview #home .hero-portrait {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  isolation: isolate;
+}
+.overview #home .hero-portrait > canvas.campus-weather-viewport {
+  position: absolute !important;
   inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
   max-width: none !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   pointer-events: none !important;
-  z-index: 4;
-  contain: strict;
+  z-index: 2;
 }
-body.overview > canvas.campus-weather-viewport[hidden] { display: none !important; }
+.overview #home .hero-portrait > canvas.campus-weather-viewport[hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  body.overview > canvas.campus-weather-viewport { display: none !important; }
+  .overview #home .hero-portrait > canvas.campus-weather-viewport { display: none !important; }
 }
