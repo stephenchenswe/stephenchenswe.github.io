@@ -30,7 +30,7 @@ function enhanceDoctorDetails(materials, modelUrl) {
 import * as THREE from '../vendor/three/build/three.module.js';
 import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMSpringBoneManager } from '../vendor/three-vrm/three-vrm.module.js';
-import { assetBytes, releaseBytes } from './assets.js';
+import { assetBytes, releaseBytes } from './assets.js?v=144';
 import { setClothingEdges } from './view.js';
 const mats = m => (Array.isArray(m) ? m : [m]);
 const textureSlots = [
