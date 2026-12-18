@@ -888,6 +888,11 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
   border-top: 1px solid var(--line);
 }
 
+.scholar-compatibility.windows-weather-only .campus-controls {
+  margin-top: 0;
+  border-top: 0;
+}
+
 .campus-controls select {
   height: 32px;
   border: 1px solid var(--line);

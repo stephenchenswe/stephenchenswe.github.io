@@ -1551,6 +1551,7 @@ function initResearchGuide() {
     // Reuse the original fallback shell and original campus controls, without loading a 3D model.
     campus.fallback(true, compatibilityNotice);
     // Windows uses the existing Weather launcher to open and close the controls; no duplicate header.
+    compatibilityNotice.classList.add('windows-weather-only');
     compatibilityNotice.querySelector('.scholar-compatibility-head').remove();
     compatibilityNotice.querySelector('p').remove();
     compatibilityNotice.querySelector('.scholar-compatibility-browser').remove();
