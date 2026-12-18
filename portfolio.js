@@ -226,7 +226,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
   }
 
   function routeForLink(link) {
-    const href = link.getAttribute('href');
+    const href = link.getAttribute('href') || link.dataset.destination;
     if (!href || !activePage) return null;
     if (href.startsWith('#'))
       return {
@@ -283,6 +283,8 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
       }
       activePage = name;
       disposePage = initPage(name);
+      prepareLinks(newMain);
+      prepareLinks(newFooter);
       // Recheck page-dependent controls after the layout change.
       window.dispatchEvent(new Event('resize'));
     }
@@ -373,6 +375,88 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
   disposePage = initPage(activePage);
   let routingInstalled = false;
 
+  // Use the page router for pointer navigation. Keep the source anchors in
+  // the HTML for touch, no-script reading, and pages whose bundle failed.
+  const hoverLinks = window.matchMedia('(any-hover: hover)');
+  function prepareLinks(scope) {
+    if (!routingInstalled || !hoverLinks.matches) return;
+    for (const link of scope.querySelectorAll('a[href]:not([download])')) {
+      const href = link.getAttribute('href');
+      if (!routeForLink(link) && !/^(https:\/\/|mailto:)/i.test(href)) continue;
+      link.dataset.destination = href;
+      link.setAttribute('role', 'link');
+      link.tabIndex = 0;
+      link.removeAttribute('href');
+    }
+  }
+
+  function restoreLink(link) {
+    link.setAttribute('href', link.dataset.destination);
+    delete link.dataset.destination;
+    link.removeAttribute('role');
+    link.removeAttribute('tabindex');
+  }
+
+  function activateLink(event) {
+    if (event.defaultPrevented) return;
+    const link = event.target.closest?.('a[data-destination], a[href]');
+    if (!link || link.hasAttribute('download')) return;
+    const enhanced = link.hasAttribute('data-destination');
+    const separate = event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1;
+    const sameTab = !link.target || link.target === '_self';
+    const route = routeForLink(link);
+    if (route && sameTab && !separate && !event.altKey && navigate(route)) {
+      event.preventDefault();
+      return;
+    }
+    if (!enhanced) return;
+    // Follow the original URL and retain the source target and rel policy.
+    event.preventDefault();
+    const native = document.createElement('a');
+    native.href = route ? routeURL(route) : link.dataset.destination;
+    native.target = separate ? '_blank' : link.target;
+    native.rel = link.rel;
+    if (native.target === '_blank') native.relList.add('noopener');
+    native.click();
+  }
+
+  function installLinks() {
+    document.addEventListener('click', event => {
+      if (event.button === 0) activateLink(event);
+    });
+    document.addEventListener('auxclick', event => {
+      if (event.button === 1) activateLink(event);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.repeat && event.target.closest?.('a[data-destination]'))
+        activateLink(event);
+    });
+    // Give the native context menu the original address for Copy Link and
+    // Open Link in New Tab. Touch-only devices use normal anchors throughout.
+    document.addEventListener('contextmenu', event => {
+      const link = event.target.closest?.('a[data-destination]');
+      if (!link) return;
+      restoreLink(link);
+      const reset = () => {
+        if (link.parentElement) prepareLinks(link.parentElement);
+      };
+      link.addEventListener('pointerleave', reset, { once: true });
+      link.addEventListener('blur', reset, { once: true });
+    });
+    const update = () => {
+      if (hoverLinks.matches) prepareLinks(document);
+      else document.querySelectorAll('a[data-destination]').forEach(restoreLink);
+    };
+    hoverLinks.addEventListener?.('change', update);
+    update();
+    const historyBox = document.querySelector('.guide-history');
+    if (historyBox) {
+      new MutationObserver(() => prepareLinks(historyBox)).observe(historyBox, {
+        childList: true, subtree: true
+      });
+    }
+  }
+
   function installRoutingWhenReady() {
     refreshPages();
     if (routingInstalled || !hasPage(activePage)) return;
@@ -393,21 +477,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
       moveTo(initial, undefined, false);
     } else if (virtual && location.hash.startsWith('#page=')) moveTo(initial, undefined, false);
     activeURL = location.href;
-    document.addEventListener('click', event => {
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      )
-        return;
-      const link = event.target.closest?.('a[href]');
-      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
-      const route = routeForLink(link);
-      if (route && navigate(route)) event.preventDefault();
-    });
+    installLinks();
     window.addEventListener('popstate', restoreRoute);
     window.addEventListener('hashchange', restoreRoute);
   }
@@ -417,7 +487,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
   // Start the independent, same-origin assistant after the document is interactive.
   const controller = document.createElement('script');
   controller.type = 'module';
-  controller.src = new URL('assets/character/Algorithms/controller.js?v=142', portfolioAssetRoot).href;
+  controller.src = new URL('assets/character/Algorithms/controller.js?v=145', portfolioAssetRoot).href;
   document.head.append(controller);
 })();
 // Persistent music player. User-initiated only; playlist comes from the deployment inventory.

@@ -35,6 +35,11 @@ body {
     sans-serif;
 }
 
+a:where([data-destination]) {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 a {
   color: var(--accent);
   text-underline-offset: 3px;

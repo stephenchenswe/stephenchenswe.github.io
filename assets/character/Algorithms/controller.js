@@ -454,7 +454,7 @@ function attachZoom(target, read, write, cancelDrag = () => {}) {
   return { wheelFactor, attachZoom };
 })();
 
-import { campus, viewTools, basePainted, loadPages } from '../../campus/start.js?v=142';
+import { campus, viewTools, basePainted, loadPages } from '../../campus/start.js?v=144';
 import { createDeck } from '../Content/en-US/notebook.js?v=142';
 import { assetJSON } from './assets.js';
 import * as language from '../Content/en-US/dialogue.js?v=142';
@@ -863,18 +863,8 @@ function initResearchGuide() {
     if (compatibilityNotice.hidden) return;
     const v = viewport(),
       r = restore.getBoundingClientRect(),
-      width = Math.min(320, Math.max(220, v.w - 24));
+      width = windowsWeatherOnly ? Math.min(480, v.w - 24) : Math.min(320, Math.max(220, v.w - 24));
     compatibilityNotice.style.width = width + 'px';
-    if (compatibilityNotice.classList.contains('windows-weather-only')) {
-      // Fit the original controls without changing their styling; size only the Windows shell.
-      // The golden ratio applies to the outer panel, excluding the Systems launcher.
-      const maxWidth = Math.max(0, v.w - 24);
-      for (let pass = 0; pass < 3; pass++) {
-        const measuredHeight = compatibilityNotice.getBoundingClientRect().height;
-        const goldenWidth = Math.min(maxWidth, measuredHeight * ((1 + Math.sqrt(5)) / 2));
-        compatibilityNotice.style.width = goldenWidth + 'px';
-      }
-    }
     const h = compatibilityNotice.getBoundingClientRect().height;
     let left = clamp(r.right - width, v.x + 12, v.x + v.w - width - 12);
     let top = r.top - h - 10;
@@ -1265,7 +1255,7 @@ function initResearchGuide() {
     document.documentElement.classList.toggle('avatar-room', show3D);
     scholar.hidden = !show3D;
     restore.hidden = !showRestore;
-    restore.setAttribute('aria-label', 'Show avatar');
+    restore.setAttribute('aria-label', webglAvailable ? 'Show avatar' : '3D preview information');
     if (show3D) compatibilityNotice.hidden = true;
   }
 
@@ -1469,7 +1459,7 @@ function initResearchGuide() {
   });
 
   function getCharacterModule() {
-    return import('../runtime.js?v=142');
+    return import('../runtime.js?v=145');
   }
 
   async function selectModel(id, preferred = '') {
@@ -1485,7 +1475,7 @@ function initResearchGuide() {
     markSelection();
     try {
       const mod = await getCharacterModule();
-      const url = new URL('Model/' + model.file, characterBase).href;
+      const url = new URL('Model/' + model.file + '?v=145', characterBase).href;
       if (!runtime)
         runtime = await mod.createCharacter(
           canvas,
@@ -1545,7 +1535,7 @@ function initResearchGuide() {
     if (runtime || loading || dismissed) return;
     try {
       [modelList, clothesList] = await Promise.all(
-        ['Model/models.json', 'Clothing/outfits.json'].map(path =>
+        ['Model/models.json?v=145', 'Clothing/outfits.json?v=145'].map(path =>
           assetJSON(new URL(path, characterBase))
         )
       );
@@ -1558,9 +1548,8 @@ function initResearchGuide() {
   scholar.dataset.model = 'poster';
 
   function initializeWindowsWeather() {
-    // Reuse the original fallback shell and original campus controls, without loading a 3D model.
+    // Keep the existing campus/system settings without initializing WebGL or downloading the avatar.
     campus.fallback(true, compatibilityNotice);
-    // Windows uses the existing Weather launcher to open and close the controls; no duplicate header.
     compatibilityNotice.classList.add('windows-weather-only');
     compatibilityNotice.querySelector('.scholar-compatibility-head').remove();
     compatibilityNotice.querySelector('p').remove();
@@ -1576,7 +1565,6 @@ function initResearchGuide() {
       compatibilityNotice.hidden = !compatibilityNotice.hidden;
       if (!compatibilityNotice.hidden) placeCompatibilityNotice();
     }, true);
-
   }
 
   async function loadAvatarLast() {
@@ -1866,10 +1854,10 @@ function initResearchGuide() {
       document.documentElement.classList.toggle('library-open', false);
       placePanel();
       mood('idle');
-      if (focus)
-        launcher.focus({
-          preventScroll: true
-        });
+      if (focus) {
+        const trigger = launcher.getClientRects().length ? launcher : document.getElementById('phone-menu');
+        trigger?.focus({ preventScroll: true });
+      }
       placeScholar();
       idle.reset();
     }
@@ -2442,7 +2430,7 @@ function initResearchGuide() {
   });
   // Preserve the guide across same-document navigation, but close its bubble after a result is selected.
   panel.addEventListener('click', e => {
-    if (e.target.closest('a[href]') && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) open(false);
+    if (e.target.closest('a[href], a[data-destination]') && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) open(false);
   });
   function reposition() {
     placePanel();

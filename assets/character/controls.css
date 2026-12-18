@@ -715,7 +715,7 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
 
 @media screen {
   .overview #home .hero-copy::after {
-    content: '';
+    content: none !important;
     position: absolute;
     inset: -13px -14px;
     opacity: 0;
@@ -749,11 +749,11 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     box-sizing: border-box;
     cursor: pointer;
     padding: 0;
-    width: 30px;
-    height: 30px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     line-height: 1;
-    background: #fffef5e8;
+    background: #A59AC447;
     color: #263d4b;
     border: 1px solid #fff9;
     box-shadow: 0 2px 9px #02182621;
@@ -800,6 +800,10 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     width: 18px;
     height: 18px;
     display: block;
+  }
+
+  .overview #home .campus-minimize {
+    color: #fff9;
   }
 
   .overview #home :is(.hero-copy, .hero-portrait):is(:focus-within, .touch-reveal) .campus-minimize,
@@ -886,11 +890,6 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
 .scholar-compatibility .campus-controls {
   margin-top: 12px;
   border-top: 1px solid var(--line);
-}
-
-.scholar-compatibility.windows-weather-only .campus-controls {
-  margin-top: 0;
-  border-top: 0;
 }
 
 .campus-controls select {
