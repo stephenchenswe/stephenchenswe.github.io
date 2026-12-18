@@ -13,19 +13,23 @@ const degrees = Math.PI / 180;
 import { duration as durations } from './Animation/actions.js?v=142';
 
 export async function createCharacter(canvas, source, visible, report, bytes, chosen, profile) {
-  const gl = canvas.getContext('webgl2', {
+  const windowsChromeCompat = /Windows NT/i.test(navigator.userAgent)
+    && /Chrome\//i.test(navigator.userAgent)
+    && !/(Edg\/|OPR\/|SamsungBrowser\/)/i.test(navigator.userAgent);
+  const glOptions = {
     alpha: true,
-    antialias: false,
-    powerPreference: 'default',
+    antialias: !windowsChromeCompat,
+    powerPreference: windowsChromeCompat ? 'low-power' : 'high-performance',
     failIfMajorPerformanceCaveat: false
-  });
+  };
+  const gl = canvas.getContext('webgl2', glOptions);
   if (!gl || gl.isContextLost()) throw Error('WEBGL2_UNAVAILABLE');
-  console.info('[Avatar V148]', new Date().toISOString(), 'gpu-context', { attributes: gl.getContextAttributes(), renderer: gl.getParameter(gl.RENDERER) });
+  console.info('[Avatar V149]', new Date().toISOString(), 'gpu-context', { attributes: gl.getContextAttributes(), renderer: gl.getParameter(gl.RENDERER) });
   const renderer = new T.WebGLRenderer({
     canvas,
     context: gl,
     alpha: true,
-    antialias: false
+    antialias: glOptions.antialias
   });
   canvas.style.visibility = 'hidden';
   renderer.setClearColor(0, 0);

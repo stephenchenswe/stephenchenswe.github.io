@@ -573,8 +573,17 @@ function initResearchGuide() {
   const menu = scholar.querySelector('.scholar-controls'),
     canvas = scholar.querySelector('canvas');
 
+  const windowsChromeCompat = /Windows NT/i.test(navigator.userAgent)
+    && /Chrome\//i.test(navigator.userAgent)
+    && !/(Edg\/|OPR\/|SamsungBrowser\/)/i.test(navigator.userAgent);
+  const avatarGLSettings = {
+    alpha: true,
+    antialias: !windowsChromeCompat,
+    powerPreference: windowsChromeCompat ? 'low-power' : 'high-performance',
+    failIfMajorPerformanceCaveat: false
+  };
   function detectWebGL2(target) {
-    console.info('[Avatar V148]', new Date().toISOString(), 'gpu-probe', { powerPreference: 'default', antialias: false });
+    console.info('[Avatar V149]', new Date().toISOString(), 'gpu-probe', { windowsChromeCompat, avatarGLSettings });
     try {
       const moduleProbe = document.createElement('script');
       if (!('noModule' in moduleProbe))
@@ -585,10 +594,7 @@ function initResearchGuide() {
         };
       const gl = target.getContext('webgl2', {
         alpha: true,
-        antialias: false,
-        precision: 'highp',
-        powerPreference: 'default',
-        failIfMajorPerformanceCaveat: false
+        ...avatarGLSettings
       });
       if (!gl || gl.isContextLost())
         return {
@@ -1252,6 +1258,14 @@ function initResearchGuide() {
 
   canvas.hidden = true;
   scholar.dataset.renderMode = 'loading';
+  const staticAvatar = document.createElement('div');
+  staticAvatar.className = 'scholar-static-fallback';
+  staticAvatar.hidden = true;
+  staticAvatar.setAttribute('role', 'img');
+  staticAvatar.setAttribute('aria-label', 'Static character illustration; 3D rendering unavailable');
+  staticAvatar.innerHTML = `<svg viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="90" cy="248" rx="65" ry="8" fill="#162b4a" opacity=".15"/><path d="M38 249V174Q38 143 68 136L90 153 112 136Q142 143 142 174V249Z" fill="#253b5a"/><path d="M76 140 90 169 104 140 113 149 95 190 85 190 67 149Z" fill="#f6f6f4"/><path d="m90 166-8 16 8 34 8-34Z" fill="#6c87b1"/><rect x="80" y="118" width="20" height="33" rx="9" fill="#d9aa89"/><ellipse cx="90" cy="88" rx="43" ry="52" fill="#e6b998"/><path d="M47 91Q34 22 87 25q60-3 47 69l-9-24-12-20Q83 74 55 66Z" fill="#28354a"/><circle cx="76" cy="94" r="3" fill="#243044"/><circle cx="104" cy="94" r="3" fill="#243044"/><path d="M80 116q10 7 20 0" fill="none" stroke="#8c5d51" stroke-width="2" stroke-linecap="round"/></svg><span>Static character preview</span>`;
+  scholar.querySelector('.scholar-figure').append(staticAvatar);
+  const useStaticFallback = windowsChromeCompat;
   const compatibilityCopy = compatibilityNotice.querySelector('p');
   const compatibilityBrowser = compatibilityNotice.querySelector('.scholar-compatibility-browser');
 
@@ -1266,7 +1280,10 @@ function initResearchGuide() {
       preflightComplete && (compatibilityEntryAvailable || (webglAvailable && modelReady && dismissed))
     );
     document.documentElement.classList.toggle('avatar-room', show3D);
-    scholar.hidden = !show3D;
+    const showStatic = Boolean(useStaticFallback && fallbackMode && !dismissed);
+    scholar.hidden = !(show3D || showStatic);
+    staticAvatar.hidden = !showStatic;
+    canvas.hidden = !show3D;
     restore.hidden = !showRestore;
     restore.setAttribute('aria-label', webglAvailable ? 'Show avatar' : '3D preview information');
     if (show3D) compatibilityNotice.hidden = true;
@@ -1283,13 +1300,14 @@ function initResearchGuide() {
     fallbackMode = true;
     webglAvailable = false;
     modelReady = false;
-    dismissed = true;
+    dismissed = !useStaticFallback;
     compatibilityEntryAvailable = true;
     scholar.dataset.renderMode = 'fallback';
     scholar.dataset.model = 'fallback';
     scholar.dataset.outfit = item?.id || selected;
     canvas.hidden = true;
     viewTools.hidden = true;
+    menu.hidden = true;
     delete scholar.dataset.error;
     scholar.dataset.fallbackReason = String(reason || 'WebGL 2 unavailable');
     compatibilityCopy.textContent = webglCompatibilityNotice();
@@ -1325,6 +1343,7 @@ function initResearchGuide() {
     delete scholar.dataset.renderMode;
     delete scholar.dataset.fallbackReason;
     canvas.hidden = false;
+    staticAvatar.hidden = true;
     viewTools.hidden = false;
     syncAvatarVisibility();
     if (modelReady) placeScholar();
@@ -1459,7 +1478,7 @@ function initResearchGuide() {
   });
 
   function getCharacterModule() {
-    return import('../runtime.js?v=148');
+    return import('../runtime.js?v=149');
   }
 
   async function selectModel(id, preferred = '') {
@@ -1572,6 +1591,7 @@ function initResearchGuide() {
           }
           avatarLog('failed', { message: String(error) });
           if (!webglAvailable) showCharacterFallback(null, String(error));
+          else if (useStaticFallback) showCharacterFallback(null, String(error));
           else hideIncompleteCharacter(error);
         }
       }
