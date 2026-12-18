@@ -863,18 +863,8 @@ function initResearchGuide() {
     if (compatibilityNotice.hidden) return;
     const v = viewport(),
       r = restore.getBoundingClientRect(),
-      width = Math.min(320, Math.max(220, v.w - 24));
+      width = windowsWeatherOnly ? Math.min(480, v.w - 24) : Math.min(320, Math.max(220, v.w - 24));
     compatibilityNotice.style.width = width + 'px';
-    if (compatibilityNotice.classList.contains('windows-weather-only')) {
-      // Fit the original controls without changing their styling; size only the Windows shell.
-      // The golden ratio applies to the outer panel, excluding the Systems launcher.
-      const maxWidth = Math.max(0, v.w - 24);
-      for (let pass = 0; pass < 3; pass++) {
-        const measuredHeight = compatibilityNotice.getBoundingClientRect().height;
-        const goldenWidth = Math.min(maxWidth, measuredHeight * ((1 + Math.sqrt(5)) / 2));
-        compatibilityNotice.style.width = goldenWidth + 'px';
-      }
-    }
     const h = compatibilityNotice.getBoundingClientRect().height;
     let left = clamp(r.right - width, v.x + 12, v.x + v.w - width - 12);
     let top = r.top - h - 10;
