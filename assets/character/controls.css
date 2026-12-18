@@ -939,3 +939,23 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
   pointer-events: none;
 }
 
+
+/* Viewport weather is independent of the Hero photograph and its crop.
+   Backing-store DPR changes affect detail only, never the CSS coverage. */
+body.overview > canvas.campus-weather-viewport {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  pointer-events: none !important;
+  z-index: 4;
+  contain: strict;
+}
+body.overview > canvas.campus-weather-viewport[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  body.overview > canvas.campus-weather-viewport { display: none !important; }
+}

@@ -560,7 +560,6 @@ function button(name, icon, cls) {
   const el = document.createElement('button');
   el.type = 'button';
   el.className = cls;
-  el.title = name;
   el.setAttribute('aria-label', name);
   el.innerHTML =
     '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">' +
@@ -1326,6 +1325,8 @@ export function campusSettings(tools) {
     art,
     air,
     ctx,
+    weatherAir,
+    weatherCtx,
     resize,
     observer,
     unmount,
@@ -1533,12 +1534,40 @@ export function campusSettings(tools) {
     }
   }
 
+  // Weather particles use viewport coordinates. Their visible footprint is never
+  // derived from the 2K/4K texture selection or the canvas backing pixel budget.
+  function sizeWeather() {
+    if (!weatherAir || !weatherCtx) return;
+    const vw = Math.max(1, document.documentElement.clientWidth || innerWidth);
+    const vh = Math.max(1, innerHeight);
+    const dpr = Number.isFinite(devicePixelRatio) && devicePixelRatio > 0 ? devicePixelRatio : 1;
+    const density = Math.min(dpr, Math.sqrt(2800000 / (vw * vh)));
+    const bw = Math.max(1, Math.round(vw * density));
+    const bh = Math.max(1, Math.round(vh * density));
+    if (weatherAir.width !== bw) weatherAir.width = bw;
+    if (weatherAir.height !== bh) weatherAir.height = bh;
+    weatherCtx.setTransform(bw / vw, 0, 0, bh / vh, 0, 0);
+    weatherAir.dataset.viewportWidth = String(vw);
+    weatherAir.dataset.viewportHeight = String(vh);
+  }
+
+  function drawWeather() {
+    if (!weatherAir || !weatherCtx) return;
+    const vw = Number(weatherAir.dataset.viewportWidth) || innerWidth;
+    const vh = Number(weatherAir.dataset.viewportHeight) || innerHeight;
+    weatherCtx.clearRect(0, 0, vw, vh);
+    if (shown && enabled.checked && !reduced.matches && visible) {
+      paintAir(weatherCtx, vw, vh, elapsed, shown.weather, 1, shown.season, shown.time === 'night');
+    }
+  }
+
   function draw() {
+    drawWeather();
     if (!shown || !ctx || !w || !h) return;
     if (reduced.matches) {
       ctx.clearRect(0, 0, w, h);
     } else {
-      paintAir(ctx, w, h, elapsed, shown.weather, 1, shown.season, shown.time === 'night');
+      ctx.clearRect(0, 0, w, h);
       if (shown.season === 'summer') {
         const night = shown.time === 'night';
         coast(
@@ -1586,6 +1615,7 @@ export function campusSettings(tools) {
         if (p === 1) weatherFade = null;
       }
       air.style.opacity = String(strength);
+      if (weatherAir) weatherAir.style.opacity = String(strength);
       draw();
     }
     frame = requestAnimationFrame(tick);
@@ -1596,6 +1626,7 @@ export function campusSettings(tools) {
     for (const control of [season, light, weather]) control.disabled = !enabled.checked;
     if (!hero || !layer) return;
     layer.hidden = !enabled.checked;
+    if (weatherAir) weatherAir.hidden = layer.hidden || reduced.matches || !visible;
     if (layer.hidden) {
       ticket++;
       pending = null;
@@ -1608,8 +1639,10 @@ export function campusSettings(tools) {
       settleFirstFrame();
       return;
     }
-    w = layer.clientWidth;
-    h = layer.clientHeight;
+    sizeWeather();
+    const bounds = layer.getBoundingClientRect();
+    w = bounds.width;
+    h = bounds.height;
     if (!w || !h) return;
     const state = clock.read(...inputs());
     hero.dataset.campus = shown?.time || state.time;
@@ -1618,25 +1651,18 @@ export function campusSettings(tools) {
       if (clip) clip.style.objectPosition = art.style.objectPosition;
     }
     if (fade) position(fade.image, fade.state);
-      const dpi = Math.min(
-      1.65,
-      window.devicePixelRatio || 1,
-      Math.sqrt(2800000 / (w * h))
-    );
-
-    const width = Math.max(1, Math.round(w * dpi));
-    const height = Math.max(1, Math.round(h * dpi));
-
-  if (air.width !== width || air.height !== height) {
-    air.width = width;
-    air.height = height;
-  }
-
-ctx?.setTransform(
-  width / w, 0,
-  0, height / h,
-  0, 0
-);
+    // Layout dimensions come from the rendered Hero layer, never from DPI.
+    // Limit only backing-store cost, not the CSS footprint or scene coordinates.
+    const dpr = Number.isFinite(window.devicePixelRatio) && window.devicePixelRatio > 0
+      ? window.devicePixelRatio : 1;
+    const density = Math.min(dpr, Math.sqrt(2800000 / (w * h)));
+    const width = Math.max(1, Math.round(w * density));
+    const height = Math.max(1, Math.round(h * density));
+    if (air.width !== width || air.height !== height) {
+      air.width = width;
+      air.height = height;
+    }
+    ctx?.setTransform(width / w, 0, 0, height / h, 0, 0);
     request(state);
     if (reduced.matches) {
       settle();
@@ -1661,6 +1687,8 @@ ctx?.setTransform(
     unmount?.();
     releaseClip();
     layer?.remove();
+    weatherAir?.remove();
+    weatherAir = weatherCtx = null;
     hero = next;
     visible = false;
     target = '';
@@ -1678,9 +1706,15 @@ ctx?.setTransform(
     ctx = air.getContext('2d');
     layer.append(air);
     hero.prepend(layer);
+    weatherAir = document.createElement('canvas');
+    weatherAir.className = 'campus-weather-viewport';
+    weatherAir.setAttribute('aria-hidden', 'true');
+    weatherCtx = weatherAir.getContext('2d');
+    document.body.append(weatherAir);
     if ('ResizeObserver' in window) {
       resize = new ResizeObserver(render);
       resize.observe(hero);
+      resize.observe(layer);
     }
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(([e]) => {
@@ -1705,6 +1739,19 @@ ctx?.setTransform(
   window.addEventListener('resize', mount, {
     passive: true
   });
+  // Observe DPR changes even when the Hero element keeps the same CSS size.
+  let resolutionQuery;
+  const onResolutionChange = () => {
+    resolutionQuery?.removeEventListener?.('change', onResolutionChange);
+    resolutionQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    resolutionQuery.addEventListener?.('change', onResolutionChange);
+    render();
+  };
+  if (window.matchMedia) {
+    resolutionQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    resolutionQuery.addEventListener?.('change', onResolutionChange);
+  }
+  window.visualViewport?.addEventListener('resize', render, { passive: true });
   window.addEventListener('pageshow', mount);
   window.addEventListener('pagehide', () => {
     stop();

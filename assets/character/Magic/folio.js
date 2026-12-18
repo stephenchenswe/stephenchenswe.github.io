@@ -1,3 +1,4 @@
+import { fitBackingStore } from '../canvas-sizing.js';
 // A lower-contrast alternative. Small leaves of paper turn around the hand,
 // fold together and unfold in reverse at the destination.
 import { fade } from '../Animation/pose.js';
@@ -39,12 +40,8 @@ export async function prepare(canvas) {
   return {
     draw(t, s, { x, y, H, grip, direction }) {
       const u = t < transfer ? t / transfer : (duration - t) / (duration - transfer);
-      const size = H * 1.6,
-        dpr = Math.min(2, devicePixelRatio || 1),
-        edge = Math.ceil(size * dpr);
-      if (layer.width !== edge) {
-        layer.width = layer.height = edge;
-      }
+      const size = H * 1.6;
+      const { scaleX, scaleY } = fitBackingStore(layer, size, size);
       Object.assign(layer.style, {
         width: size + 'px',
         height: size + 'px',
@@ -52,8 +49,8 @@ export async function prepare(canvas) {
         top: y - H * 1.3 + 'px'
       });
       g.resetTransform();
-      g.clearRect(0, 0, edge, edge);
-      g.setTransform(H * dpr, 0, 0, H * dpr, 0.8 * H * dpr, 1.3 * H * dpr);
+      g.clearRect(0, 0, layer.width, layer.height);
+      g.setTransform(H * scaleX, 0, 0, H * scaleY, 0.8 * H * scaleX, 1.3 * H * scaleY);
       const strength = fade(u, 0.02, 0.25) * (1 - fade(u, 0.84, 1));
       const a = 1 - fade(u, 0.83, 1),
         tipX = (grip[0] - x) / H,
