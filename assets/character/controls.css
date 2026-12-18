@@ -740,11 +740,11 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     box-sizing: border-box;
     cursor: pointer;
     padding: 0;
-    width: 30px;
-    height: 30px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     line-height: 1;
-    background: #fffef5e8;
+    background: #A59AC447;
     color: #263d4b;
     border: 1px solid #fff9;
     box-shadow: 0 2px 9px #02182621;
