@@ -715,7 +715,16 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
 
 @media screen {
   .overview #home .hero-copy::after {
-    content: none !important;
+    content: '';
+    position: absolute;
+    inset: -13px -14px;
+    opacity: 0;
+    z-index: -1;
+    border-radius: 14px;
+    border: 1px solid #ffffff52;
+    background: #ffffff08;
+    pointer-events: none;
+    transition: opacity 0.24s;
   }
 
   .overview #home:not([data-campus]) .hero-copy::after {
@@ -740,11 +749,11 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     box-sizing: border-box;
     cursor: pointer;
     padding: 0;
-    width: 24px;
-    height: 24px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     line-height: 1;
-    background: #A59AC447;
+    background: #fffef5e8;
     color: #263d4b;
     border: 1px solid #fff9;
     box-shadow: 0 2px 9px #02182621;
@@ -760,7 +769,6 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     z-index: 3;
     opacity: 0;
     pointer-events: none;
-    color: #fff9;
   }
 
   .overview #home .hero-copy .campus-minimize {
