@@ -553,7 +553,7 @@ const { addPanels } = (() => {
 const icons = {
   portrait: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1c0-4 3-6 7-6s7 2 7 6v1"/>',
   profile: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
-  hide: '<path d="m6 15 6-6 6 6"/>'
+  hide: '<path d="M6 12h12"/>'
 };
 
 function button(name, icon, cls) {
@@ -1536,6 +1536,7 @@ export function campusSettings(tools) {
   // The backing resolution is independent of that visible footprint.
   let portrait = null, portraitAir = null, portraitCtx = null;
   let portraitWidth = 0, portraitHeight = 0;
+  let portraitDpr = 0;
 
   function sizePortraitWeather() {
     if (!portraitAir || !portrait) return;
@@ -1544,10 +1545,11 @@ export function campusSettings(tools) {
     // used by position:absolute; getBoundingClientRect can be transformed.
     const pw = portrait.clientWidth, ph = portrait.clientHeight;
     if (!(pw > 0 && ph > 0)) return;
-    portraitWidth = pw;
-    portraitHeight = ph;
     const dpr = Number.isFinite(window.devicePixelRatio) && window.devicePixelRatio > 0
       ? window.devicePixelRatio : 1;
+    portraitWidth = pw;
+    portraitHeight = ph;
+    portraitDpr = dpr;
     const density = Math.min(dpr, Math.sqrt(2800000 / (pw * ph)));
     const bw = Math.max(1, Math.round(pw * density));
     const bh = Math.max(1, Math.round(ph * density));
@@ -1561,9 +1563,12 @@ export function campusSettings(tools) {
 
   function draw() {
     if (!shown || !ctx || !w || !h) return;
-    // Refresh the weather footprint before every paint. Avatar loading/failure
-    // can change layout without changing the browser viewport or DPR.
-    if (portrait) sizePortraitWeather();
+    // Recheck the real portrait box and DPR before every weather frame.
+    // Avatar loading/fallback can alter layout without a window resize event.
+    if (portrait && (portrait.clientWidth !== portraitWidth || portrait.clientHeight !== portraitHeight ||
+        (Number.isFinite(window.devicePixelRatio) && window.devicePixelRatio > 0
+          ? window.devicePixelRatio : 1) !== portraitDpr))
+      sizePortraitWeather();
     if (reduced.matches) {
       ctx.clearRect(0, 0, w, h);
       portraitCtx?.clearRect(0, 0, portraitWidth, portraitHeight);
@@ -1694,7 +1699,7 @@ export function campusSettings(tools) {
     layer?.remove();
     portraitAir?.remove();
     portraitAir = portraitCtx = portrait = null;
-    portraitWidth = portraitHeight = 0;
+    portraitWidth = portraitHeight = portraitDpr = 0;
     hero = next;
     visible = false;
     target = '';
@@ -1724,11 +1729,7 @@ export function campusSettings(tools) {
       resize = new ResizeObserver(render);
       resize.observe(hero);
       resize.observe(layer);
-      if (portrait) {
-        resize.observe(portrait);
-        const image = portrait.querySelector('img');
-        if (image) resize.observe(image);
-      }
+      if (portrait) resize.observe(portrait);
     }
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(([e]) => {
@@ -1781,10 +1782,8 @@ export function campusSettings(tools) {
     ready,
     reset,
     fallback(active, fallback) {
-      // Avatar failure must not move the campus controls or reflow the hero.
-      // The avatar compatibility UI is independent from this scene.
-      if (section.parentElement !== parent) parent.insertBefore(section, before);
-      // The animation loop measures the portrait on every paint.
+      if (active) fallback.append(section);
+      else if (section.parentElement !== parent) parent.insertBefore(section, before);
     }
   };
 }
