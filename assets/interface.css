@@ -801,7 +801,7 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     height: 18px;
     display: block;
   }
-  .overview #home .campus-minimize { color: #fff9; }
+  .overview #home .campus-minimize { color: #E8D5A9; }
 
   .overview #home :is(.hero-copy, .hero-portrait):is(:focus-within, .touch-reveal) .campus-minimize,
   .overview #home .hero-copy:is(:focus-within, .touch-reveal)::after {
