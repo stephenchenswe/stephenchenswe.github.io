@@ -1,8 +1,8 @@
 // One 3D choreography, sampled in increasing time. The only relocating
 // variant is the complete passage. All other modes keep the original anchor.
-import * as magic from './Magic/starlight.js?v=175';
+import * as magic from './Magic/starlight.js?v=179';
 import { fade } from './Magic/timing.js';
-export { starlight, warm } from './Magic/starlight.js?v=175';
+export { starlight, warm } from './Magic/starlight.js?v=179';
 
 export function createPicker(spells, random = Math.random) {
   let previous = '';

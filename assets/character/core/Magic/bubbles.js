@@ -1,6 +1,6 @@
 // A single transparent surface, sized once off the page. All coordinates are
 // measured in character heights. The sheet and the scene never own this canvas.
-import { pose } from './starlight.js?v=175';
+import { pose } from './starlight.js?v=179';
 import { fade } from './timing.js';
 const films = new WeakMap(),
   tau = Math.PI * 2;

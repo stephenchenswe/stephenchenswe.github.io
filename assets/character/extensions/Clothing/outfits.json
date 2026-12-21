@@ -5,8 +5,8 @@
       "label": "Rowing club blazer",
       "rig": "savi-54-v1",
       "file": "boathouse.glb",
-      "bytes": 4873944,
-      "sha256": "28deddf26fa39be703cb01c00b53c1f05ddc960c23204fe641fcc212c8992cfd",
+      "bytes": 7314368,
+      "sha256": "02df8653a42e8ccff82c8d8bbd9e197cf0953020328497d6543a1b71a54530aa",
       "tailored": true
     },
     {
@@ -14,8 +14,8 @@
       "label": "Cable-knit pullover",
       "rig": "savi-54-v1",
       "file": "cricket.glb",
-      "bytes": 4775592,
-      "sha256": "bdcecee59372d6956e7bf64bdb42e8d88e459db41c41e2d3b925743b32476bc3",
+      "bytes": 7224728,
+      "sha256": "9ab152146283d9bba3986ad6d8d3e5de8911be2ff236ed9a1635a18fcdd399ae",
       "tailored": true
     },
     {
@@ -23,8 +23,8 @@
       "label": "Tweed waistcoat",
       "rig": "savi-54-v1",
       "file": "archives.glb",
-      "bytes": 4988076,
-      "sha256": "78d8d03f1db8991e669a309433d1e920fb3f47843fc64beed5808912f8651b92",
+      "bytes": 7437212,
+      "sha256": "2c694754610c8c047bbbe62abf2b16ed85049401b35c0258628f54089b7f03ef",
       "tailored": true
     },
     {
@@ -32,136 +32,17 @@
       "label": "Winter overcoat",
       "rig": "savi-54-v1",
       "file": "quad.glb",
-      "bytes": 5516976,
-      "sha256": "4dc738d12b70938f5d2ca5571224511a8da6003aa5f61c13b07236e0da3ff564",
+      "bytes": 8182672,
+      "sha256": "40559dbbd8179ca2de29d2ffb492b9d3ea52d96f930cb45d72e777da166a5c7e",
       "tailored": true
-    },
-    {
-      "id": "doctor",
-      "label": "Doctor's coat",
-      "rig": "savi-54-v1",
-      "file": "doctor.glb",
-      "bytes": 3809916,
-      "sha256": "250b52c070326ce09e8333b36b94a524e6e840078e8215ada77cba4cf53ce015",
-      "sourceImagesVerified": 13
-    },
-    {
-      "id": "werewolf",
-      "label": "Werewolf style",
-      "rig": "savi-54-v1",
-      "file": "werewolf.glb",
-      "bytes": 6477780,
-      "sha256": "2b35d067a4bf3e3c93f3014a83c07ea198bdde056bfaf13dcd0700ab52070dc1",
-      "sourceImagesVerified": 18
-    },
-    {
-      "id": "space",
-      "label": "Space suit",
-      "rig": "savi-54-v1",
-      "file": "space.glb",
-      "bytes": 4143272,
-      "sha256": "1e61bea18de5a27a7e01b86027d2757bccce6ce7e557b74c6a7b9d794e21a114",
-      "sourceImagesVerified": 12
-    },
-    {
-      "id": "formal",
-      "label": "Fantasy formal",
-      "rig": "savi-54-v1",
-      "file": "formal.glb",
-      "bytes": 4594452,
-      "sha256": "a6807fb5ddbbb519f49664cb30ef8d58a102eff530a62fc9417fc7dc923cda86",
-      "sourceImagesVerified": 9
-    },
-    {
-      "id": "school-a",
-      "label": "School uniform A",
-      "rig": "savi-54-v1",
-      "file": "school-a.glb",
-      "bytes": 2260120,
-      "sha256": "ac42d4469f0008044386830775033614bcd3012d1cd6c50234a483c029af2c36",
-      "sourceImagesVerified": 6
-    },
-    {
-      "id": "chinese",
-      "label": "Chinese dress",
-      "rig": "savi-54-v1",
-      "file": "chinese.glb",
-      "bytes": 5773056,
-      "sha256": "f73889fd2ed097cd63d87e39b5a8e9c2086f1d02e761a1247d3e05425117f946",
-      "sourceImagesVerified": 12
-    },
-    {
-      "id": "combat",
-      "label": "Combat uniform",
-      "rig": "savi-54-v1",
-      "file": "combat.glb",
-      "bytes": 4335152,
-      "sha256": "902d2b1d453f23ca36c38e5d36eb898cc93a42c1407a8bd47644139956f87ae5",
-      "sourceImagesVerified": 7
-    },
-    {
-      "id": "butler",
-      "label": "Butler",
-      "rig": "savi-54-v1",
-      "file": "butler.glb",
-      "bytes": 3006872,
-      "sha256": "84e169b81d6f0423adc28e7ff7cf3fc3275df868be457a84db9e104190c5c1d4",
-      "sourceImagesVerified": 15
-    },
-    {
-      "id": "kimono",
-      "label": "Kimono",
-      "rig": "savi-54-v1",
-      "file": "kimono.glb",
-      "bytes": 4665960,
-      "sha256": "9a5ea1c68d4623c28b99a4e175e2b1fefc1ef94dcb6d71040e0ccfdfeff43e29",
-      "sourceImagesVerified": 10
-    },
-    {
-      "id": "school-b",
-      "label": "School uniform B",
-      "rig": "savi-54-v1",
-      "file": "school-b.glb",
-      "bytes": 2272004,
-      "sha256": "f3c8ba36e375d65a8ffa468c5ff0ae10d0fef3fd93af1ac5ca2da669defd5211",
-      "sourceImagesVerified": 6
-    },
-    {
-      "id": "black",
-      "label": "Black clothes",
-      "rig": "savi-54-v1",
-      "file": "black.glb",
-      "bytes": 4272200,
-      "sha256": "a12e4c882c079c57031039bb53691b1332e4a72afc639899ebd38d78be5ac051",
-      "sourceImagesVerified": 8
-    },
-    {
-      "id": "gray",
-      "label": "Gray clothes",
-      "rig": "savi-54-v1",
-      "file": "gray.glb",
-      "bytes": 3071540,
-      "sha256": "c31bfea1f4272ccdfde36f15e8a4c4b2c39f7be0b48868fd0cfc541fc0de6263",
-      "sourceImagesVerified": 7
-    },
-    {
-      "id": "free",
-      "label": "Free clothes",
-      "rig": "savi-54-v1",
-      "file": "free.glb",
-      "bytes": 4297696,
-      "sha256": "e9c0a4fd72888c5cc6f3f3564521e82cfb4674d33248bf43368a0364b4d855e1",
-      "sourceImagesVerified": 8
     },
     {
       "id": "doctoral",
       "label": "Doctoral regalia",
       "rig": "savi-54-v1",
-      "file": "doctor.glb",
-      "bytes": 3809916,
-      "sha256": "250b52c070326ce09e8333b36b94a524e6e840078e8215ada77cba4cf53ce015",
-      "sourceImagesVerified": 13,
-      "base": "doctor",
+      "file": "doctoral.glb",
+      "bytes": 6030300,
+      "sha256": "1678ff7594749c4f51ca0d35e500913f794aa0a869e3ad9ec19d40df7c7fa3d2",
       "layer": "regalia.js"
     }
   ]

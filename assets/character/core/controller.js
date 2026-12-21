@@ -2,22 +2,21 @@ import { pauseBeforeCast, awayFromEdges, lowerCorner, oppositeCorner, idleClock 
 import { figureTouchesPanel, intersection, stageScale, findPlace } from './Algorithms/layout.js';
 import { addGlass } from './Algorithms/speech.js';
 import { attachZoom } from './Algorithms/zoom.js';
-import { assetJSON } from './Algorithms/assets.js?v=175';
+import { assetJSON } from './Algorithms/assets.js?v=179';
 import { createDeck } from './notebook.js';
 import * as actions from './Animation/actions.js';
-import { prepareRuntime } from './runtime.js?v=175';
+import { prepareRuntime } from './runtime.js?v=179';
 import { viewport, isPhone } from '../../guide/layout.js';
-import { yieldToPage } from '../../companion.js?v=175';
+import { yieldToPage } from '../../companion.js?v=179';
 import {
   departure,
   bubbleReturn,
   prepareFilm,
-  salute,
   starlight,
   entrance,
   createPicker,
   warm,
-} from './passage.js?v=175';
+} from './passage.js?v=179';
 
 export async function prepare(host, scene, attempt) {
   const { panel, open, channel, header, overlayRoot, language, reduceMotion } = host;
@@ -25,8 +24,8 @@ export async function prepare(host, scene, attempt) {
   const { lines } = language;
   const manifest = (path) => assetJSON(new URL(path, import.meta.url), attempt);
   const [models, clothes] = await Promise.all([
-    manifest('Model/models.json?v=175'),
-    manifest('Clothing/outfits.json'),
+    manifest('Model/models.json?v=179'),
+    manifest('Clothing/outfits.json?v=179'),
     warm(attempt),
   ]);
   const model = models.models.find((m) => m.id === models.default);
@@ -212,7 +211,7 @@ export async function prepare(host, scene, attempt) {
       while (transferring || loading || document.hidden) await new Promise((r) => setTimeout(r, 350));
     };
     async function extras() {
-      const { outfits } = await assetJSON(new URL('Clothing/outfits.json?v=175', root));
+      const { outfits } = await assetJSON(new URL('Clothing/outfits.json?v=179', root));
       for (const item of outfits) {
         if (item.rig !== model.rig || !item.bytes || !item.sha256 || !/^[a-z-]+[.]glb$/.test(item.file))
           continue;
@@ -259,7 +258,7 @@ export async function prepare(host, scene, attempt) {
       }
     }
     async function music() {
-      const { installMusic } = await import('../extensions/music.js?v=175');
+      const { installMusic } = await import('../extensions/music.js?v=179');
       await installMusic(viewTools);
     }
     // Keep large garment decodes out of the initial scene and chat animation.
@@ -274,6 +273,7 @@ export async function prepare(host, scene, attempt) {
   scholar.style.setProperty('--scholar-zoom', String(defaultZoom));
   const actionChoices = actions.choices;
   wardrobe.append(viewTools);
+  const updateScroll = settingsRail(wardrobe, viewTools);
   const field = (key) => viewTools.querySelector('.scholar-' + key);
   const clothing = field('clothing');
   const autoAction = field('auto-action'),
@@ -287,8 +287,8 @@ export async function prepare(host, scene, attempt) {
   clothing.parentElement.hidden = true;
   clothing.add(new Option(chosen.label, chosen.id));
   const wardrobeButton = scholar.querySelector('.scholar-action');
+  magic.add(new Option('Random', 'random', true, true));
   magic.add(new Option(starlight.label, starlight.id));
-  magic.add(new Option('Random', 'random'));
 
   const syncMagic = () => {
     cast.disabled = !magicEnabled();
@@ -303,7 +303,7 @@ export async function prepare(host, scene, attempt) {
     automaticMove = field('auto-move').checked = false;
     field('magic-on').checked = true;
     field('magic-off').checked = false;
-    magic.value = 'starlight';
+    magic.value = 'random';
     syncMagic();
   }
   defaults();
@@ -716,38 +716,6 @@ export async function prepare(host, scene, attempt) {
     });
   }
 
-  function greetReader() {
-    if (
-      dismissed ||
-      transferring ||
-      drag ||
-      loading ||
-      !autoAction.checked ||
-      !magicEnabled() ||
-      reduceMotion.matches ||
-      !runtime.ready
-    )
-      return;
-    if (figureTouchesPanel(readBox(character), chatBox(), selected === 'doctoral')) return;
-    scholar.dataset.passage = 'greeting';
-    scholar.inert = true;
-    transferring = true;
-    scholar.dataset.magicStyle = 'starlight';
-    runtime.cast(salute, {
-      direction: readBox(character).x < viewport().w / 2 ? 1 : -1,
-      relocate() {},
-      onPhase(value) {
-        scholar.dataset.magicPhase = value;
-      },
-      finish() {
-        releasePassage();
-        placeScholar();
-        scheduleAvoid();
-        idle.reset();
-      },
-    });
-  }
-
   function avoidPanel() {
     if (scholar.hidden || panel.hidden || transferring || drag || !runtime?.ready) return;
     if (isPhone()) {
@@ -761,8 +729,12 @@ export async function prepare(host, scene, attempt) {
     const corner = lowerCorner(v, stage, true);
     const target = intersection({ ...stage, ...corner }, chat, 3) ? destination({ side: 'left' }) : corner;
     // This is the sole automatic exception to the interval between spells.
-    if (target && magicEnabled() && !reduceMotion.matches) relocateTo(target, false, true);
-    else dismiss();
+    if (!target) return;
+    if (magicEnabled() && !reduceMotion.matches) relocateTo(target, false, true);
+    else {
+      customPosition = { x: target.x, y: target.y };
+      placeScholar();
+    }
   }
 
   // Keep an actual air gap between the tip and the hair. When a visitor has
@@ -901,6 +873,7 @@ export async function prepare(host, scene, attempt) {
     wardrobe.style.width = w + 'px';
     wardrobe.style.maxHeight = Math.max(60, Math.min(492, v.h * 0.73, v.h - 24)) + 'px';
     const h = wardrobe.getBoundingClientRect().height;
+    updateScroll();
     const x =
       r.left - w - 12 >= v.x + 12
         ? r.left - w - 12
@@ -1377,7 +1350,7 @@ export async function prepare(host, scene, attempt) {
         chatReadyAt = performance.now() + 120;
         idle.cancel();
         if (isPhone()) void dockPhone();
-        else greetReader();
+        // Desktop chat only moves a figure that intersects the settled panel.
       } else {
         if (dockedByChat && !transferring) showAgain();
         idle.reset();
@@ -1421,4 +1394,55 @@ export async function prepare(host, scene, attempt) {
       }
     },
   };
+}
+
+// Keep a persistent, draggable rail on platforms with auto-hiding scrollbars.
+// The original scroll container retains wheel, touch, keyboard and focus navigation.
+function settingsRail(box, content) {
+  const heading = box.querySelector('header');
+  const track = document.createElement('div'), thumb = document.createElement('i');
+  track.className = 'settings-rail';
+  track.setAttribute('aria-hidden','true');
+  track.append(thumb);
+  heading.append(track);
+  let max = 0, travel = 0, grab = 0, dragId = null;
+  function position() {
+    thumb.style.transform = 'translateY(' + (travel * Math.max(0,Math.min(1,box.scrollTop/(max||1)))) + 'px)';
+  }
+  function update() {
+    if (box.hidden) return;
+    const h = box.clientHeight, top = heading.offsetHeight;
+    const extent = Math.max(0,h - top - 18);
+    max = Math.max(0, box.scrollHeight - h);
+    track.hidden = !max || extent < 35;
+    if (track.hidden) return;
+    const size = Math.max(32,extent*(h-top)/(h-top+max));
+    track.style.height = extent+'px';
+    thumb.style.height = size+'px';
+    travel = extent - size;
+    position();
+  }
+  const seek = e => {
+    if (e.pointerId !== dragId || !travel) return;
+    box.scrollTop = max*(e.clientY-track.getBoundingClientRect().top-grab)/travel;
+  };
+  track.addEventListener('pointerdown',e => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dragId = e.pointerId;
+    track.setPointerCapture(dragId);
+    const r=thumb.getBoundingClientRect();
+    grab=e.clientY>=r.top && e.clientY<=r.bottom ? e.clientY-r.top : r.height/2;
+    seek(e);
+  });
+  track.addEventListener('pointermove',seek);
+  track.addEventListener('lostpointercapture',()=>{ dragId=null; });
+  box.addEventListener('scroll',position,{passive:true});
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(update);
+    for (const node of [box,heading,content,box.querySelector('.wardrobe-status')]) observer.observe(node);
+    box.classList.add('has-rail');
+  } else track.remove();
+  return update;
 }

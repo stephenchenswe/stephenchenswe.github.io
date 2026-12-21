@@ -4336,8 +4336,9 @@ html[data-theme='dark'] .footer .theme-icon .theme-sun {
   color: #344d43;
 }
 
+:root { --gear-face: #dedfd4; }
 .scholar-ring-inner {
-  fill: #dedfd4;
+  fill: var(--gear-face);
   stroke: #a0aa9d;
   stroke-width: 1.1;
 }

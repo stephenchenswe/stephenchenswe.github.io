@@ -3,8 +3,9 @@ const files = new Map();
 // Local HTTP previews may have no Web Crypto. Check for truncated or
 // accidentally corrupted core downloads there as well.
 const checksums = new Map([
+  ['0cbe3578bf9e2bfd2a9aaac53a9a7cdf2e44ecb33851730afce806debc52fde2', 1105269968],
   ['f668185dad70c8eca15eff44345a612c84867116bd443303e65121b938381a32', 1189537044],
-  ['6803f60a7155043f4595d2efe66d25eddda698ee8e3fbb5da4e958e1564d9ff2', 1260908148],
+  ['30454407ece6f41f52c20e0dc95a7a77d9f56a523e3b4f3e78c5f768acfa6864', 100526397],
   ['929a718a30fd48a83d7d8fb586130b337b1a3fa18868878a36c39cb5707ce6c4', 2583700398],
 ]);
 function verifyLocalCopy(bytes, digest) {

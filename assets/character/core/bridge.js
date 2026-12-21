@@ -1,6 +1,6 @@
 // Each session owns one WebGL context. The document receives only completed frames.
 function background(attempt) {
-  const url = new URL('./worker.js?v=175', import.meta.url);
+  const url = new URL('./worker.js?v=179', import.meta.url);
   if (attempt) url.searchParams.set('attempt', attempt);
   const worker = new Worker(url, { type: 'module', name: 'Scholar' });
   const pending = new Map();
@@ -67,7 +67,7 @@ export async function connect(config) {
     }
   }
   // Older engines can still draw into an unattached WebGL surface.
-  const source = new URL('./renderer.js?v=175', import.meta.url);
+  const source = new URL('./renderer.js?v=179', import.meta.url);
   if (config.attempt) source.searchParams.set('attempt', config.attempt);
   const { createRenderer } = await import(source.href);
   const canvas = document.createElement('canvas');

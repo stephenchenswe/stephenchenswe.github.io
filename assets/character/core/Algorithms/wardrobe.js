@@ -1,9 +1,9 @@
 import * as THREE from '../vendor/three/build/three.module.js';
 import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMSpringBoneManager } from '../vendor/three-vrm/three-vrm.module.js';
-import { assetBytes, releaseBytes, verifyTextures } from './assets.js?v=175';
+import { assetBytes, releaseBytes, verifyTextures } from './assets.js?v=179';
 import { setClothingEdges } from './view.js';
-import { enhanceDoctorDetails } from './detail.js';
+
 
 const mats = (m) => (Array.isArray(m) ? m : [m]);
 const textureSlots = [
@@ -143,6 +143,7 @@ export function wardrobeFor(vrm, renderer, profile, attempt) {
       (entry.id === 'seminar' ? '../Clothing/' : '../../extensions/Clothing/') + entry.file,
       import.meta.url
     );
+    url.searchParams.set('v',entry.sha256.slice(0,12));
     if (entry.rig !== profile) throw new Error('Outfit and model use different rigs.');
     const bytes = await assetBytes(url, entry.bytes, entry.sha256, attempt);
     let gltf;
@@ -210,20 +211,14 @@ export function wardrobeFor(vrm, renderer, profile, attempt) {
         m.shadingShiftFactor=.05;
         m.matcapFactor?.multiplyScalar(.35);
       }
-      set.details = enhanceDoctorDetails(resources.materials, entry.id);
-      if (entry.id === 'seminar' || entry.tailored) {
+      if (entry.id === 'seminar' || entry.tailored || entry.id === 'doctoral') {
         group.traverse((o) => {
           if (
             o.isSkinnedMesh &&
             o.morphTargetDictionary?.TurnLeft === 0 &&
             o.morphTargetDictionary.TurnRight === 1
           )
-            set.seminar = o;
-        });
-      }
-      if (entry.id === 'doctoral') {
-        group.traverse((o) => {
-          if (o.isSkinnedMesh) o.visible = /_([2378])$/.test(o.name);
+            { set.seminar = o; o.userData.neckwear = def.neckwear; o.userData.cottonFirst=def.cottonFirst; }
         });
       }
       group.name = 'Outfit_' + entry.id;

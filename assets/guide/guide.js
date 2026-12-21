@@ -439,10 +439,10 @@ function initResearchGuide() {
   // The site owns the conversation. The avatar starts independently of the search warm-up.
   const host = { panel, open, channel, header, overlayRoot, language, reduceMotion };
   // Background video, fonts and image decoding cannot block the 3D layer.
-  const startScene = import('../campus/start.js?v=175').catch(() => null);
+  const startScene = import('../campus/start.js?v=179').catch(() => null);
   async function launch() {
     const [{ boot }, { makeSettings }] = await Promise.all([
-      import('../companion.js?v=175'), import('../settings.js?v=175')
+      import('../companion.js?v=179'), import('../settings.js?v=179')
     ]);
     const scene = await Promise.race([startScene, new Promise(r => setTimeout(r, 800, null))]);
     const viewTools = scene?.viewTools || makeSettings(document.createDocumentFragment());

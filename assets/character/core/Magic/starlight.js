@@ -1,5 +1,5 @@
 // The reference contains 12 poses spaced 480 ms apart, including the final rest.
-import { assetBytes, releaseBytes } from '../Algorithms/assets.js?v=175';
+import { assetBytes, releaseBytes } from '../Algorithms/assets.js?v=179';
 import { fade } from './timing.js';
 import { makeField } from './field.js';
 

@@ -24,7 +24,6 @@ export function makeSettings(panel) {
       </select></label>
       <label>Holiday<select class="scholar-holiday">
         <option value="auto">Auto · Local date</option>
-        <option value="off">Off</option>
         <option value="christmas">Christmas</option>
         <option value="eve">New Year’s Eve</option>
         <option value="year">New Year’s Day</option>

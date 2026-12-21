@@ -1,5 +1,5 @@
-import { pose as starlightPose } from './Magic/starlight.js?v=175';
-import { connect } from './bridge.js?v=175';
+import { pose as starlightPose } from './Magic/starlight.js?v=179';
+import { connect } from './bridge.js?v=179';
 import { clampViewTilt } from './Algorithms/view.js';
 import { duration as durations } from './Animation/actions.js';
 

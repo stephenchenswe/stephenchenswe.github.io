@@ -29,12 +29,6 @@ const sparkle = (x, y, k = 1) =>
   star +
   '</g></g>';
 const ornament = {
-  christmas: `<circle cx="24" cy="25" r="19" fill="#143d40" stroke="#f5ce76" stroke-width="1.2"/>
-   <path d="M12 38L19 31L13 32L21 22L17 23L24 12L31 23L27 22L35 32L29 31L36 38Z" fill="#599686"/>
-   <path d="M24 13L19 21L23 20L17 29L26 26L21 34L33 32L36 38L12 38L19 31L13 32L21 22L17 23Z" fill="#96c8a1"/>
-   <path d="M18 23Q26 25 30 21M15 31Q25 34 32 27" fill="none" stroke="#ffe393" stroke-width="1.7"/>
-   <g fill="#ff7963"><circle cx="21" cy="27" r="1.8"/><circle cx="29" cy="34.5" r="2"/><circle cx="26" cy="19" r="1.4"/></g>
-   ${sparkle(24, 10, 1.12)}${sparkle(10, 23, 0.51)}${sparkle(37, 18, 0.56)}`,
   halloween: `<circle cx="23" cy="23" r="19.5" fill="#392844" stroke="#ffca85"/>
     <path d="M17 15Q22 6 29 8Q22 9 26 18M7 11Q12 8 15 12L16 9L17 12Q21 9 24 12Q18 11 16 16Q13 12 7 11" fill="#efc278"/>
     <path d="M23 17C2 8 1 43 20 40C25 42 40 42 41 28Q42 10 23 17" fill="#ff983c" stroke="#ffce71"/>
@@ -56,118 +50,168 @@ function fireworks(eve) {
   return `<circle cx="24" cy="24" r="19" fill="#243454" stroke="#ffe7ab"/><g class="fete-fire">${rays}</g>${sparkle(24, 23, 1.3)}${sparkle(42, 38, 0.6)}${sparkle(4, 14, 0.75)}`;
 }
 
-// Hand-lettered strokes avoid device-dependent script fonts. Advances are in viewBox units.
-const glyph = {
-  ' ': [9, ''],
-  H: [29, 'M-2 13C1 0 16 2 12 10L4 31M30 3Q26 5 24 13L19 27Q17 34 28 23M3 21Q11 15 28 15'],
-  M: [37, 'M-2 15C-1 8 10 0 15 5Q10 26 1 31M14 5Q9 38 16 25L30 5Q19 41 37 23'],
-  N: [30, 'M-2 14Q3 3 12 4L3 30M12 4Q12 23 19 30Q24 5 32 3'],
-  Y: [26, 'M-2 11C13 -2 -1 33 14 21Q19 17 24 5C18 24 13 43 2 39C-5 37 17 27 26 23'],
-  C: [26, 'M20 13C38 -9 4 5 3 23Q2 39 26 23'],
-  T: [25, 'M-3 13Q-1 2 13 5Q28 8 31 2M17 6L8 27Q5 36 19 23'],
-  a: [16, 'M0 23C7 10 15 15 9 23C0 36 -3 26 4 19M13 15Q4 38 16 23'],
-  e: [12, 'M0 23C13 22 9 10 3 18Q-5 37 12 23'],
-  g: [16, 'M0 23C6 11 15 15 9 23C0 35 -3 26 4 19M13 15C10 24 7 42 -1 40Q-7 38 16 23'],
-  h: [16, 'M0 23Q22 -5 10 4Q7 6 0 29Q16 6 10 23Q6 35 16 23'],
-  i: [8, 'M0 23L4 16Q-3 38 8 23M6 10l.5 -1'],
-  k: [15, 'M0 23Q21 -4 10 4Q7 6 0 29M2 23Q13 10 13 17Q13 21 6 23Q8 35 15 23'],
-  l: [9, 'M0 23Q17 -3 9 4Q3 10 1 22Q-1 36 9 23'],
-  m: [24, 'M0 23L5 16L1 29Q16 6 9 24L7 29Q22 5 17 23Q13 35 24 23'],
-  n: [16, 'M0 23L5 16L1 29Q17 5 10 24Q6 35 16 23'],
-  o: [14, 'M0 23C6 7 16 18 7 27C1 33 -3 25 5 17M6 17Q6 23 14 23'],
-  p: [15, 'M0 23L5 15L-3 40M3 22Q14 9 12 21C9 35 0 27 5 26Q9 30 15 23'],
-  r: [13, 'M0 23L6 14Q5 19 11 17Q2 34 13 23'],
-  s: [12, 'M0 23L8 14Q5 18 8 24C9 33 -3 29 2 26Q6 31 12 23'],
-  t: [10, 'M0 23L9 7L2 24Q0 34 10 23M0 15L13 15'],
-  v: [14, 'M0 23L5 15C-2 35 8 31 11 18Q9 23 14 23'],
-  w: [21, 'M0 23L5 15Q-2 41 11 18Q6 40 18 16Q15 25 21 23'],
-  y: [16, 'M0 23L5 15C-2 34 6 31 13 16C9 27 7 41 -1 40Q-7 38 16 23'],
-};
-
-function letter(text, key) {
-  let advance = 0;
-  const strokes = [...text]
-    .map((ch) => {
-      const [width, d] = glyph[ch],
-        x = advance;
-      advance += width;
-      return d ? `<path transform="translate(${x} 0)" pathLength="1" d="${d}"/>` : '';
-    })
-    .join('');
-  const emblem = ornament[key] || fireworks(key === 'eve');
-  const width = advance + 70;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 54" aria-hidden="true">
- <defs><linearGradient id="fete-ink" x2="0" y2="1"><stop stop-color="#fffef1"/><stop offset=".53" stop-color="#ffedb4"/><stop offset="1" stop-color="#ffcb6b"/></linearGradient></defs>
- <g transform="translate(2 2)">${emblem}</g>
- <g transform="translate(56 5) rotate(-1.6)" stroke-linecap="round" stroke-linejoin="round" fill="none">
- <g class="fete-letters" stroke="url(#fete-ink)" stroke-width="2.35">${strokes}</g>
- <path class="fete-line" d="M12 37 Q${advance * 0.37} 31 ${advance * 0.8} 36 T${advance} 32" stroke="#ffe59b" stroke-width="1.25" pathLength="1"/>
- ${sparkle(advance + 3, 13, 0.69)}${sparkle(advance * 0.61, 35, 0.45)}
- </g></svg>`;
+// The masthead and margins are siblings of the article, never its descendants.
+const many = (n,f) => Array.from({length:n},(_,i)=>f(i)).join('');
+// Keep the supplied illustration intact. The small viewport frames the cap,
+ // spectacles and beard. Each cluster twinkles as a unit to limit paint work.
+function christmasPortrait(src) {
+  const points='0,-5 1.32,-1.65 4.76,-1.55 2.05,.66 2.94,4.05 0,2.1 -2.94,4.05 -2.05,.66 -4.76,-1.55 -1.32,-1.65';
+  const stars=many(4,k=>`<g class="yuletide-lights" style="animation-delay:-${k*.69}s">${many(9,i=>{
+    const j=4*i+k,a=j*Math.PI/18,r=23.4+Math.sin(j*9)*.86;
+    return `<polygon transform="translate(${24+r*Math.cos(a)} ${24+r*Math.sin(a)}) rotate(${j*21}) scale(${j%5===0?.48:.19})" points="${points}" fill="url(#st-nick-gold)" stroke="#ae7424" stroke-width=".38"/>`;
+  })}</g>`);
+  return `<defs>
+    <clipPath id="st-nick-clip"><circle cx="24" cy="24" r="21.2"/></clipPath>
+    <linearGradient id="st-nick-gold" x1="0" y1="0" x2=".88" y2=".72">
+      <stop stop-color="#90601b"/><stop offset=".24" stop-color="#fff5b9"/><stop offset=".51" stop-color="#deac40"/><stop offset=".76" stop-color="#fff7bf"/><stop offset="1" stop-color="#ae7323"/>
+    </linearGradient></defs>
+    <circle cx="24" cy="24" r="22.6" fill="#253933" stroke="url(#st-nick-gold)" stroke-width="1.5"/>
+    <g clip-path="url(#st-nick-clip)"><image href="${src}" x="-22.5" y="1.5" width="94.4" height="188.4" preserveAspectRatio="none"/></g>
+    <circle cx="24" cy="24" r="21.3" fill="none" stroke="url(#st-nick-gold)" stroke-width="1.2"/>
+    ${stars}
+    <g transform="translate(6 8) rotate(-29)" fill="url(#st-nick-gold)" stroke="#9f6929" stroke-width=".25">
+      <path d="M0 0Q-8-9-11-3Q-14 2 0 1Q11 3 11-2Q11-8 0 0Z M-1 0Q-9-6-10-3Q-11-1-1 0M1 0Q10-2 10-3Q9-5 1 0" fill-rule="evenodd"/>
+      <path d="M-1 0Q-6 3-9 11L-6 9L-5 11Q-5 4 0 1Q4 4 7 8L8 6L10 7Q5 1 1 0Z"/>
+      <ellipse rx="2.2" ry="1.8"/></g>
+    ${sparkle(42,10,.63)}${sparkle(6,36,.66)}${sparkle(33,45,.6)}${sparkle(8,6,.42)}`;
 }
-
-export function decorate(hero, selector) {
-  let el = null,
-    dayKey = '',
-    timer = 0;
-  const photo = hero.querySelector('.hero-portrait'),
-    copy = hero.querySelector('.hero-copy');
-  function fit() {
-    if (!el || !photo || !copy) return;
-    const a = hero.getBoundingClientRect(),
-      p = photo.getBoundingClientRect(),
-      b = copy.getBoundingClientRect();
-    const left = Math.min(24, Math.max(8, a.width * 0.02));
-    const room = Math.min(p.top, b.top) - a.top;
-    const ratio = el.firstElementChild.viewBox.baseVal.width / 54;
-    // Prefer the open sky above the portrait. Keep the original grid, margins
-    // and tap targets untouched, including when the portrait has been folded.
-    const desktop = b.left > p.right;
-    const freeHeight = desktop ? p.top - a.top : room;
-    const freeWidth = (desktop ? b.left - a.left : a.width) - left - 12;
-    const w = Math.min(320, freeWidth, Math.max(0, freeHeight - 8) * ratio);
-    el.hidden = w < 90;
-    el.style.width = w + 'px';
-    el.style.left = left + 'px';
-    el.style.top = Math.max(4, Math.min(18, (freeHeight - w / ratio) * 0.5)) + 'px';
+function chandeliers(key) {
+  const winter=key==='christmas', autumn=key==='halloween'||key==='thanks';
+  const twig=many(28,i=>{
+    const n=i*2.1, w=Math.sin(Math.PI*(i+.5)/28)*10+6;
+    return '<path d="M0 '+n+'l'+w+' -14M0 '+n+'l-'+w+' -14" stroke="'+['#134636','#1e604b','#4d7750','#698853'][i%4]+'" stroke-width="1.5"/>';
+  });
+  const blossom=(x,y,r,hue,delay)=>`<g transform="translate(${x} ${y}) scale(${r})"><g class="fete-fire" style="animation-delay:-${delay}s">
+    ${many(23,i=>`<g transform="rotate(${i*360/23})"><path d="M0 7 Q-3 28 0 ${i%2?39:32}" stroke="${i%3?hue:'#bf944d'}" stroke-linecap="round" stroke-width="1.25" fill="none"/><circle cy="${i%2?44:37}" r="1.5" fill="${hue}"/></g>`)}
+    ${sparkle(0,0,1.6)}</g></g>`;
+  const orbs=[[34,98,19],[93,126,26],[148,79,15]].map(([x,y,r],i)=>`
+    <g transform="translate(${x} 5)"><g class="fete-sway" style="animation-delay:${-i*1.8}s">
+    <path d="M0 0V${y-r}" stroke="#b8893c"/>
+    <rect x="-5" y="${y-r-5}" width="10" height="8" rx="2" fill="#bc8f48"/>
+    <circle cy="${y}" r="${r}" fill="url(#fete-${i===1?'crimson':'honey'})"/>
+    <path d="M-${r} ${y}q${r} 11 ${2*r} 0m-${2*r} -5q${r} 11 ${2*r} 0" stroke="#fce3a5" fill="none" stroke-width="1.25"/>
+    ${sparkle(-r*.43,y-r*.45,1.1)}
+    </g></g>`).join('');
+  const boughs=many(12,i=>`<use href="#pine-needle" transform="translate(${i*15} ${5+Math.sin(i*.26)*15}) rotate(${i%2?40:-40}) scale(${.51+.15*Math.cos(i*2.9)})"/>`);
+  const leaves=many(14,i=>`<g transform="translate(${15+((i*53)%153)} ${i*11+5}) rotate(${i*138}) scale(${.31+(i%6)/10})"><path d="M0 19l-5-8-12-3 5-3-12-12 12 2-3-12 9 6 6-15 6 15 9-6-3 12 12-2-12 12 5 3-12 3z" fill="${['#a44c2e','#d08736','#c0a052','#934830'][i%4]}"/><path d="M0 24V-18 M0 7L-14 -2 M0 7L14 -2" stroke="#ffdd89" fill="none"/></g>`);
+  return `<svg viewBox="0 0 180 183" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+   <defs>
+   <radialGradient id="fete-honey" cx=".3" cy=".25" r=".78"><stop stop-color="#fffbe9"/><stop offset=".27" stop-color="#ffe3a1"/><stop offset=".75" stop-color="#b76f23"/><stop offset="1" stop-color="#70401b"/></radialGradient>
+   <radialGradient id="fete-crimson" cx=".32" cy=".28" r=".74"><stop stop-color="#ffcfb0"/><stop offset=".29" stop-color="#e75441"/><stop offset=".75" stop-color="#922030"/><stop offset="1" stop-color="#490d1e"/></radialGradient>
+   <g id="pine-needle">${twig}</g></defs>
+   ${winter?orbs+boughs+`<path d="M0 10Q86 60 180 10" stroke="#c99454" fill="none"/>`+
+   many(16,i=>`<circle class="fete-bulb" style="animation-delay:-${i*.21}s" cx="${i*11+7}" cy="${9+103*(i+.5)/16*(1-(i+.5)/16)}" r="2.6" fill="#ffe9a7"/>`)+
+   '<path d="M90 27C25-26 22 54 90 27C151-24 158 53 90 27L120 64 105 62 90 29 74 71 59 66Z" fill="#ae2633" stroke="#d59951" stroke-width="2"/><ellipse cx="90" cy="27" rx="9" ry="8" fill="url(#fete-crimson)"/>'
+   :autumn?leaves:blossom(96,60,1.24,'#bd593e',1.3)+blossom(46,125,.85,'#367d8b',.04)+blossom(142,134,.61,'#b27c46',2.35)}
+  </svg>`;
+}
+export function decorate(top,selector) {
+  const brand=top.querySelector('.brand'), motion=matchMedia('(prefers-reduced-motion:reduce)');
+  if(!brand)return;
+  let key='',badge,decor,film,frame,midnight,home,canPlay=false,visible=false;
+  const url=file=>new URL('./celebrations/'+file,import.meta.url).href;
+  const refreshMedia=()=>{
+    const run=visible && !document.hidden && !motion.matches;
+    if(!film || run===canPlay)return;
+    canPlay=run;
+    if(!run){film.pause();return;}
+    if(!film.hasAttribute('src'))film.src=url(key+'.mp4');
+    film.play().catch(()=>{canPlay=false;});
+  };
+  function fitMargins(){
+    frame=0;
+    if(!decor)return;
+    const start=Math.max(0,top.getBoundingClientRect().bottom,home?.getBoundingClientRect().bottom||0);
+    const gap=innerHeight-start;
+    visible=gap>160 && !decor.hidden;
+    decor.style.top=Math.ceil(start)+'px';
+    decor.style.setProperty('--free',Math.max(0,gap)+'px');
+    decor.classList.toggle('in-view',visible);
+    refreshMedia();
   }
-  function refresh() {
-    clearTimeout(timer);
-    const now = new Date(),
-      event = occasion(now, selector?.value);
-    if ((event?.key || '') !== dayKey) {
-      dayKey = event?.key || '';
-      el?.remove();
-      el = null;
-      if (event) {
-        el = document.createElement('div');
-        el.className = 'campus-greeting';
-        el.dataset.holiday = event.key;
-        el.setAttribute('role', 'img');
-        el.setAttribute('aria-label', event.text);
-        el.innerHTML = letter(event.text, dayKey);
-        hero.append(el);
+  function scroll(){if(decor&&!frame)frame=requestAnimationFrame(fitMargins);}
+  function fit(){
+    if(!badge)return;
+    const rect=brand.getBoundingClientRect();
+    const free=rect.left-top.getBoundingClientRect().left;
+    const row=free<174;
+    const width=row?Math.min(238,document.documentElement.clientWidth-24):Math.min(326,free-32);
+    badge.classList.toggle('inline-row',row);
+    badge.style.width=width+'px';
+    badge.style.setProperty('--piece',Math.min(43,width*.148)+'px');
+    home=document.querySelector('body.overview #home.hero');
+    const main=document.querySelector('main.casepage')||document.querySelector('main section:not(#home) .wrap')||document.querySelector('main .wrap');
+    const limits=main?.getBoundingClientRect();
+    const gutter=Math.min(free-30,limits?.left||0,document.documentElement.clientWidth-(limits?.right||innerWidth));
+    const w=Math.floor(Math.min(265,gutter-36,innerHeight*.33));
+    decor.hidden=w<92;
+    decor.style.setProperty('--side-width',Math.max(0,w)+'px');
+    decor.style.setProperty('--inset',Math.max(0,(gutter-w)/2)+'px');
+    fitMargins();
+  }
+  function clear(){
+    canPlay=false;
+    if(film){film.pause();film.removeAttribute('src');film.load();}
+    badge?.remove();decor?.remove();badge=decor=film=null;
+  }
+  function refresh(){
+    const now=new Date(), o=occasion(now,selector?.value||'auto');
+    if((o?.key||'')!==key){
+      clear();key=o?.key||'';
+      if(o){
+        badge=document.createElement('div');
+        badge.className='campus-greeting';badge.dataset.holiday=key;
+        badge.setAttribute('role','img');badge.setAttribute('aria-label',o.text);
+        badge.innerHTML=`<svg aria-hidden="true" viewBox="0 0 48 48">${key==='christmas'?christmasPortrait(url('santa.webp')):ornament[key]||fireworks(key==='eve')}</svg>
+          <span class="fete-script">${o.text}</span><i></i><i></i><i></i>`;
+        if(key==='christmas') {
+          badge.insertAdjacentHTML('beforeend',`<svg class="winter-flourish" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M5 38 C44 25 172 52 222 35 Q241 29 230 28 Q224 26 221 33" stroke="#ca893a" stroke-opacity=".68" stroke-width=".94" fill="none"/>
+            <path class="winter-trail" pathLength="1" d="M5 38 C44 25 172 52 222 35 Q241 29 230 28 Q224 26 221 33" stroke="#ffe188" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <g fill="url(#st-nick-gold)">${many(4,j=>`<g class="yuletide-lights" style="animation-delay:-${.67*j}s">${many(22,i=>{
+              const t=(4*i+j)/88,x=9+t*211,y=37+2.55*Math.sin(t*6-2.7)+Math.cos(31*t+j)*2.3;
+              return `<g transform="translate(${x} ${y}) scale(${i%8===2?.37:.09})">${star}</g>`;
+            })}</g>`)}</g>
+            <g class="winter-comet"  fill="#f7bd51">${star}</g></svg>`);
+        }
+        top.prepend(badge);
+        decor=document.createElement('div');
+        decor.className='festive-margins';decor.dataset.holiday=key;
+        decor.setAttribute('aria-hidden','true');decor.inert=true;
+        decor.innerHTML=`<div class="fete-scene"><div class="fete-window"></div><div class="fete-finish">✦</div></div>
+          <div class="fete-hanging">${chandeliers(key)}</div>`;
+        const pane=decor.querySelector('.fete-window');
+        {
+          pane.style.backgroundImage='url("'+url(key+'.webp')+'")';
+          if(['christmas','eve','year'].includes(key)){
+            film=document.createElement('video');
+            film.loop=film.muted=film.defaultMuted=film.playsInline=true;
+            film.preload='none';film.setAttribute('muted','');film.setAttribute('playsinline','');
+            film.disablePictureInPicture=true;film.disableRemotePlayback=true;
+            film.addEventListener('playing',()=>film?.classList.add('rolling'));
+            film.addEventListener('error',()=>film?.classList.remove('rolling'));
+            pane.append(film);
+          }
+        }
+        for(let i=0;i<14;i++){
+          let mote=document.createElement('b');
+          mote.style.cssText='left:'+((i*71+9)%92+4)+'%;top:'+((i*37+24)%83+6)+'%;animation-delay:-'+(i*.46)+'s';
+          pane.append(mote);
+        }
+        document.body.append(decor);
         fit();
       }
     }
-    if (selector && selector.value !== 'auto') return;
-    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    timer = setTimeout(refresh, Math.min(60000, Math.max(25, midnight - now + 15)));
+    clearTimeout(midnight);
+    const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+    midnight=setTimeout(refresh,Math.min(60000,Math.max(20,next-now+16)));
+    refreshMedia();
   }
-  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null;
-  for (const node of [hero, photo, copy]) if (node) observer?.observe(node);
-  selector?.addEventListener('change', refresh);
-  window.addEventListener('resize', fit);
-  window.addEventListener('pageshow', refresh);
-  document.addEventListener('visibilitychange', refresh);
+  const ro=typeof ResizeObserver==='function'?new ResizeObserver(fit):null;
+  ro?.observe(top);ro?.observe(brand);
+  const events=[[window,'resize',fit],[window,'scroll',scroll],[window,'portfolio-route',fit],
+    [window,'pageshow',refresh],[document,'visibilitychange',refresh],[selector,'change',refresh],[motion,'change',refreshMedia]];
+  events.forEach(([node,event,fn])=>node?.addEventListener?.(event,fn,{passive:true}));
   refresh();
-  return () => {
-    clearTimeout(timer);
-    observer?.disconnect();
-    el?.remove();
-    selector?.removeEventListener('change', refresh);
-    window.removeEventListener('resize', fit);
-    window.removeEventListener('pageshow', refresh);
-    document.removeEventListener('visibilitychange', refresh);
-  };
+  return ()=>{events.forEach(([node,event,fn])=>node?.removeEventListener?.(event,fn));ro?.disconnect();clearTimeout(midnight);cancelAnimationFrame(frame);clear();};
 }

@@ -71,8 +71,8 @@ export function gestureAt(key, t, span = spans[key], book = true) {
         nod: 0.34 + 0.055 * beat,
         tilt: -0.125,
         look: 0.14,
-        wrist: book ? [-0.173 + 0.039 * beat, 1.25 - 0.117 * beat, 0.288] : [-0.172, 1.421, 0.183],
-        fingers: book ? [1, 0.28 - 0.22 * beat, -0.41] : [0.78, 0.86, -0.24],
+        wrist: book ? [-0.253 + 0.018 * beat, 1.25 - 0.117 * beat, 0.306] : [-0.172, 1.421, 0.183],
+        fingers: book ? [1, 0.28 - 0.22 * beat, -0.17] : [0.78, 0.86, -0.24],
         palm: [0.13, 0.37, -1],
         curl: book ? 0.62 : 0.43,
         point: 1

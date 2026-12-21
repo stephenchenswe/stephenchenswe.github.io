@@ -2,11 +2,11 @@ import { createWand } from './Magic/wand.js';
 import * as T from './vendor/three/build/three.module.js';
 import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from './vendor/three-vrm/three-vrm.module.js';
-import { createPose } from './Animation/pose.js';
-import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=175';
-import { assetBytes, releaseBytes, verifyTextures } from './Algorithms/assets.js?v=175';
+import { createPose } from './Animation/pose.js?v=179';
+import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=179';
+import { assetBytes, releaseBytes, verifyTextures } from './Algorithms/assets.js?v=179';
 import { orbitPosition, orbitUp } from './Algorithms/view.js';
-import { makeSeminar } from './Clothing/seminar.js?v=175';
+import { makeSeminar } from './Clothing/seminar.js?v=179';
 
 const degrees = Math.PI / 180;
 
@@ -67,10 +67,12 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     // Keep the original rig, expression bindings and painted UVs. Only the
     // hair surface changes shader. All hair geometry still follows its springs.
     const hairSurfaces = new Map();
-    // V173's warm dye on the median strand color, shared by all six surfaces.
-    // The scalp and each lock use a different painted source. Only their
-    // luminance variations are needed for strand detail, never their hue.
-    const hairDye = new T.Color(0x545868).multiply(new T.Color(2.01,1.20,.66)).multiplyScalar(1.22);
+    // 4,218 samples from the supplied portrait. Use the same linear-light
+    // ramp for each painted strip and for the back, including the nape.
+    const hairDye = new T.Color(0x75675c);
+    const rootTint = new T.Color(0x62564c);
+    const strandTint = new T.Color(0x897467);
+    const glintTint = new T.Color(0x9b8479);
     const hairMidtones = [0x646779,0x545868,0x565968,0x565968,0x525665,0x4c5261];
     for (const m of materials) {
       if (m.isOutline) {
@@ -85,20 +87,47 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
           normalScale: new T.Vector2(.72, .72), side: m.side,
           color: hairDye,
           alphaTest: Math.max(.38, m.alphaTest || 0),
-          roughness: .57, metalness: 0, alphaToCoverage: !attempt
+          roughness: .43, metalness: 0, alphaToCoverage: !attempt
         });
         const slot = /HairBack/.test(m.name) ? 0 : Number(m.name.match(/_HAIR_0([1-5])/)?.[1] || 1);
         const middle = new T.Color(hairMidtones[slot]);
         const mid = .2126*middle.r + .7152*middle.g + .0722*middle.b;
         newHair.onBeforeCompile = shader => {
-          shader.uniforms.hairMiddle = {value:mid};
-          shader.fragmentShader = 'uniform float hairMiddle;\n' + shader.fragmentShader.replace(
+          Object.assign(shader.uniforms, {
+            hairMiddle:{value:mid}, rootTint:{value:rootTint},
+            strandTint:{value:strandTint},glintTint:{value:glintTint}
+          });
+          shader.vertexShader = 'varying vec3 hairBind;\n' + shader.vertexShader.replace(
+            '#include <begin_vertex>', '#include <begin_vertex>\nhairBind = position;'
+          );
+          shader.fragmentShader = `uniform float hairMiddle;
+            uniform vec3 rootTint, strandTint, glintTint;
+            varying vec3 hairBind;
+          ` + shader.fragmentShader.replace(
             '#include <color_fragment>',
             `#include <color_fragment>
             vec3 shade = diffuseColor.rgb / max(diffuse, vec3(.001));
             float level = dot(shade, vec3(.2126, .7152, .0722)) / hairMiddle;
-            float grain = clamp(pow(max(level, .001), .68), .52, 2.12);
-            diffuseColor.rgb = diffuse * grain;`
+            float grain = clamp(pow(max(level, .001), .61), .64, 1.72);
+            float depth = smoothstep(1.538,1.790, hairBind.y);
+            vec3 pigment = mix(mix(strandTint,diffuse,smoothstep(.0,.64,depth)),
+                               rootTint, smoothstep(.6,1.,depth)*.82);
+            diffuseColor.rgb = pigment * grain;`
+          ).replace('#include <opaque_fragment>',
+            `// The moving highlights follow the changing tangent, normal and view.
+             vec3 N = normalize(normal);
+             vec3 V = normalize(vViewPosition);
+             vec3 down = normalize(vec3(.08,-1.,.07));
+             vec3 Tstrand = normalize(down - N * dot(down,N) + vec3(.001,0.,.001));
+             vec3 Hkey = normalize(V + normalize(vec3(-.56,.67,.56)));
+             float longitudinal = dot(Hkey,Tstrand);
+             float ridge = exp(-58.*pow(abs(longitudinal+.075),2.));
+             float glint = exp(-210.*pow(abs(longitudinal-.04),2.));
+             float fresnelHair = pow(1.-clamp(dot(N,V),0.,1.),3.);
+             float coat = (.28*ridge+.14*glint)*smoothstep(.05,.96,dot(N,Hkey));
+             outgoingLight = mix(pigment*grain,outgoingLight,.48)
+                + glintTint*(coat*(.48+.52*grain)+.082*fresnelHair);
+             #include <opaque_fragment>`
           );
         };
         hairSurfaces.set(m, newHair);
@@ -142,7 +171,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     wand = createWand(scene),
     lastSize = '';
   const rig = createPose(vrm, turn),
-    seminar = makeSeminar(turn, wardrobe),
+    seminar = await makeSeminar(turn, wardrobe, renderer, attempt),
     smile = [];
   vrm.scene.traverse((o) => {
     const i = o.morphTargetDictionary?.Fcl_MTH_Fun;
@@ -327,7 +356,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     render,
     async check(item) {
       if (item.id === 'doctoral' && !academic) {
-        const { makeRegalia } = await import('../extensions/Clothing/regalia.js');
+        const { makeRegalia } = await import('../extensions/Clothing/regalia.js?v=179');
         academic = await makeRegalia(turn, renderer);
       }
       await wardrobe.check(item);
@@ -335,6 +364,10 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     },
     async wear({ item, params }) {
       try {
+        if (item.id === 'doctoral' && !academic) {
+          const {makeRegalia} = await import('../extensions/Clothing/regalia.js?v=179');
+          academic = await makeRegalia(turn,renderer);
+        }
         if (!(await wardrobe.wear(item))) throw Error('Outfit superseded');
         const result = render({ ...params, trial: true });
         wardrobe.commit();

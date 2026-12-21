@@ -1,4 +1,4 @@
-import { continuous } from './loop.js?v=175';
+import { continuous } from './loop.js?v=179';
 const { framing, illumination } = (() => {
 // Keep the canvas light sources registered with the CSS cover crop.
 
@@ -1400,7 +1400,7 @@ export function campusSettings(tools) {
     if (waterFallback || !globalThis.Worker || !globalThis.createImageBitmap ||
         !HTMLCanvasElement.prototype.transferControlToOffscreen) return false;
     try {
-      const worker = new Worker(new URL('./water.js?v=175', import.meta.url), {name:'Campus water'});
+      const worker = new Worker(new URL('./water.js?v=179', import.meta.url), {name:'Campus water'});
       const canvas = document.createElement('canvas');
       canvas.className = 'campus-water';
       canvas.style.opacity = '0';
@@ -1677,7 +1677,7 @@ export function campusSettings(tools) {
         ctx=air.getContext('2d');render();
       };
       try {
-        const job=painter=new Worker(new URL('./atmosphere.js?v=175',import.meta.url),{type:'module'});
+        const job=painter=new Worker(new URL('./atmosphere.js?v=179',import.meta.url),{type:'module'});
         job.onerror=(e)=>{e.preventDefault();if(painter===job)fallback();};
         job.onmessage=({data})=>{
           if(painter!==job)return;

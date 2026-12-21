@@ -1,4 +1,4 @@
-import { paintOverlay } from './campus.js?v=175';
+import { paintOverlay } from './campus.js?v=179';
 let surface, ctx;
 self.onmessage=({data})=>{
   try {
