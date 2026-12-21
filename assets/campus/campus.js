@@ -1,3 +1,4 @@
+import { continuous } from './loop.js?v=175';
 const { framing, illumination } = (() => {
 // Keep the canvas light sources registered with the CSS cover crop.
 
@@ -442,7 +443,7 @@ function coast(c, frame, t, night, weather, movie) {
   const sunlight = 0.5 + 0.34 * sin(t * 0.81) + 0.16 * cos(t * 1.7);
   sky(c, t, night, sunlight);
   pines(c, t, night, weather === 'breeze' ? 1.6 : 1);
-  ripples(c, t, night, movie, sunlight);
+  if (movie !== 'live') ripples(c, t, night, movie, sunlight);
   const pass = t % 33;
   for (let i = 0; i < 3; i++) {
     const p = (pass - i * 1.24) / 18;
@@ -1005,7 +1006,7 @@ function crownFoliage(season, dark) {
           ? ['#495f23', '#738938', '#9dae3e', '#e3dd60']
           : ['#184a19', '#38721a', '#61a326', '#b3d74d'];
   const clusters = Array.from({ length: 6 }, (_, key) => {
-    const sprite = document.createElement('canvas');
+    const sprite = typeof document === 'undefined' ? new OffscreenCanvas(144,94) : document.createElement('canvas');
     sprite.width = 144;
     sprite.height = 94;
     const brush = sprite.getContext('2d');
@@ -1303,6 +1304,27 @@ function garden(c, w, h, t, state, animate) {
 
 const smooth = t => t * t * (3 - 2 * t);
 
+export function paintOverlay(ctx, {w,h,shown,elapsed,bayClock,still,live}) {
+    if (!shown || !ctx || !w || !h) return;
+    if (still) {
+      ctx.clearRect(0, 0, w, h);
+    } else {
+      paintAir(ctx, w, h, elapsed, shown.weather, 1, shown.season, shown.time === 'night');
+      if (shown.season === 'summer') {
+        const night = shown.time === 'night';
+        coast(
+          ctx,
+          framing(w, h, night, shown.season),
+          bayClock,
+          night,
+          shown.weather,
+          live
+        );
+      }
+      garden(ctx, w, h, shown.season === 'summer' ? bayClock : elapsed, shown, true);
+    }
+  }
+
 export function campusSettings(tools) {
   let settleFirstFrame;
   const ready = new Promise(resolve => {
@@ -1342,12 +1364,88 @@ export function campusSettings(tools) {
     shown,
     weatherFade = null;
 
+  let water = null;
+  let waterFallback = false;
+  function closeWater() {
+    if (!water) return;
+    clearTimeout(water.timer);
+    water.worker.terminate();
+    water.canvas.remove();
+    water = null;
+  }
+  function positionWater() {
+    if (!water || !art || !w || !h) return;
+    const f = framing(w, h, water.night, 'summer');
+    const top = Math.max(0, f.y + f.ah * 490 / 809);
+    const bottom = Math.min(h, f.y + f.ah * 774 / 809);
+    const rect = [-f.x / f.aw, (top - f.y) / f.ah, w / f.aw, (bottom - top) / f.ah];
+    const key = rect.join(',');
+    if (water.key === key) return;
+    water.key = key;
+    Object.assign(water.canvas.style, { top: top+'px', bottom:'auto', height:(bottom-top)+'px' });
+    water.rect = rect;
+    if (water.sent) water.worker.postMessage({rect});
+  }
+  function surfaceRunning(active) {
+    if (!water || !water.sent || water.active === active) return;
+    water.active = active;
+    water.worker.postMessage({active});
+  }
+  function beginWater() {
+    if (water) {
+      positionWater();
+      surfaceRunning(true);
+      return true;
+    }
+    if (waterFallback || !globalThis.Worker || !globalThis.createImageBitmap ||
+        !HTMLCanvasElement.prototype.transferControlToOffscreen) return false;
+    try {
+      const worker = new Worker(new URL('./water.js?v=175', import.meta.url), {name:'Campus water'});
+      const canvas = document.createElement('canvas');
+      canvas.className = 'campus-water';
+      canvas.style.opacity = '0';
+      const current = water = {worker,canvas,night:shown.time==='night'};
+      const failed = () => {
+        if (water !== current) return;
+        waterFallback = true;
+        closeWater();
+        animateScene();
+      };
+      worker.onerror = failed;
+      worker.onmessage = ({data}) => {
+        if (current !== water) return;
+        if (data !== 'ready') return failed();
+        clearTimeout(current.timer);
+        canvas.style.opacity = '1';
+        canvas.dataset.ready = 'true';
+      };
+      current.timer = setTimeout(failed, 9000);
+      layer.insertBefore(canvas,air);
+      positionWater();
+      createImageBitmap(art).then(picture => {
+        if (current !== water) return picture.close();
+        try {
+          const surface = canvas.transferControlToOffscreen();
+          current.active = playing();
+          worker.postMessage({canvas:surface,picture,night:current.night,rect:current.rect,active:current.active},[surface,picture]);
+          current.sent = true;
+        } catch { picture.close(); failed(); }
+      },failed);
+      return true;
+    } catch {
+      closeWater();
+      waterFallback = true;
+      return false;
+    }
+  }
   let clip = null;
   let rejected = '';
   let bayClock = 0;
 
   function releaseClip() {
+    closeWater();
     const old = clip;
+    old?.stopSequence?.();
     clip = null;
     if (!old) return;
     old.pause();
@@ -1359,21 +1457,28 @@ export function campusSettings(tools) {
   // Only one decoder is active. Keep the matching still underneath until
   // playback starts. Aborted play promises from an old scene have no effect.
   function animateScene() {
-    if (!art || !shown || !enabled.checked || reduced.matches || navigator.connection?.saveData) {
+    if (!art || !shown || !enabled.checked || reduced.matches) {
       releaseClip();
       return;
     }
+    surfaceRunning(playing());
     if (!playing() || fade) {
       if (!playing()) clip?.pause();
       return;
     }
-    const name = art.src.split('/').pop().replace('.webp', '.mp4');
-    if (rejected === name) return;
+    if (water) { positionWater(); surfaceRunning(true); return; }
+    const name = new URL(art.src).pathname.split('/').pop().replace('.webp', '.mp4');
+    const summer = shown.season === 'summer';
+    if (rejected === name) {
+      if(summer) beginWater();
+      return;
+    }
     if (clip?.dataset.scene !== name) {
       releaseClip();
       const video = document.createElement('video');
-      if (!video.canPlayType('video/mp4; codecs="avc1.640033"')) {
+      if (!video.canPlayType(summer?'video/mp4; codecs="avc1.64002A"':'video/mp4; codecs="avc1.640033"')) {
         rejected = name;
+        if(summer) beginWater();
         return;
       }
       clip = video;
@@ -1396,31 +1501,49 @@ export function campusSettings(tools) {
         }
         video.style.opacity = '1';
       });
-      video.addEventListener('error', () => {
+      const fail = () => {
         if (clip !== video) return;
         rejected = name;
         releaseClip();
-      });
+        if (summer && playing() && !fade) beginWater();
+      };
       layer.insertBefore(video, air);
-      video.src = new URL('motion/' + name, import.meta.url).href;
+      const url = new URL('motion/' + name + '?v=174', import.meta.url).href;
+      if (summer) video.stopSequence = continuous(video, url, fail);
+      else {
+        video.addEventListener('error', fail);
+        video.src = url;
+      }
     }
     const video = clip;
     position(video, shown);
     if (video.paused)
       video.play().catch(e => {
         if (clip !== video || !playing() || e.name === 'AbortError') return;
+        if (summer && video.dataset.waterMode === 'native' && !video.error && e.name === 'NotSupportedError') return;
         rejected = name;
         releaseClip();
+        if (summer && !fade) beginWater();
       });
   }
 
   function position(img, state) {
-    const { px, py } = framing(w, h, state.time === 'night', state.season);
+    const f = framing(w, h, state.time === 'night', state.season);
+    const { px, py } = f;
+    if(img.dataset.waterMode) {
+      // A 3840 x 576 moving region registered to rows 960..1535 of the still.
+      Object.assign(img.style, {
+        left:f.x+'px', top:(f.y+f.ah*.6)+'px', bottom:'auto', right:'auto',
+        width:f.aw+'px',height:(f.ah*.36)+'px',objectFit:'fill',
+        maskImage:'linear-gradient(transparent, black 3%, black 97%, transparent)'
+      });
+      return;
+    }
     img.style.objectPosition = 100 * px + '% ' + 100 * py + '%';
   }
 
   function stop() {
-    if (document.hidden) clip?.pause();
+    if (document.hidden) { clip?.pause(); surfaceRunning(false); }
     cancelAnimationFrame(frame);
     last = frame = 0;
   }
@@ -1457,8 +1580,7 @@ export function campusSettings(tools) {
         : state.season === 'spring'
           ? 'quad'
           : state.season) + '.webp';
-    const large = w >= 960 || Math.max(w, h * 2.4) * (devicePixelRatio || 1) > 1900;
-    const url = new URL((large ? 'wide/' : '') + file, import.meta.url).href;
+    const url = new URL('wide/' + file, import.meta.url).href;
     if (url === target) {
       if (fade) fade.state = state;
       else if (!pending && shown && shown.weather !== state.weather) {
@@ -1512,11 +1634,11 @@ export function campusSettings(tools) {
     };
     let retried = false;
     const failed = () => {
-      if (id === ticket && large && !retried) {
+      if (id === ticket && !retried) {
         retried = true;
         img.onload = ready;
         img.onerror = failed;
-        img.src = new URL(file, import.meta.url).href;
+        img.src = url + '?retry=1';
         return;
       }
       if (id === ticket) {
@@ -1532,27 +1654,51 @@ export function campusSettings(tools) {
     }
   }
 
-  function draw() {
-    if (!shown || !ctx || !w || !h) return;
-    if (reduced.matches) {
-      ctx.clearRect(0, 0, w, h);
-    } else {
-      paintAir(ctx, w, h, elapsed, shown.weather, 1, shown.season, shown.time === 'night');
-      if (shown.season === 'summer') {
-        const night = shown.time === 'night';
-        coast(
-          ctx,
-          framing(w, h, night, shown.season),
-          bayClock,
-          night,
-          shown.weather,
-          clip?.style.opacity === '1'
-        );
-      }
-      garden(ctx, w, h, shown.season === 'summer' ? bayClock : elapsed, shown, true);
-    }
+  // Transfer only the atmosphere. Never queue a backlog when the browser is busy.
+  let painter=null,painting=false,latest=null;
+  function draw(){
+    if(!shown || !w || !h) return;
+    const data={w,h,shown,elapsed,bayClock,still:reduced.matches,
+      live:(water?.canvas.dataset.ready || clip?.dataset.waterMode && clip.style.opacity==='1')
+        ? 'live' : clip?.style.opacity==='1'};
+    if(!painter) { if(ctx)paintOverlay(ctx,data);return; }
+    if(painting){ latest=data; return; }
+    painting=true;painter.postMessage(data);
   }
-
+  function attachAir(){
+    ctx=null;latest=null;painting=false;
+    if (typeof Worker !== 'undefined' && air.transferControlToOffscreen && !reduced.matches) {
+      const fallback=()=>{
+        painter?.terminate();painter=null;
+        const replacement=document.createElement('canvas');
+        replacement.className='campus-air';
+        replacement.style.opacity=air.style.opacity;
+        air.replaceWith(replacement);air=replacement;
+        ctx=air.getContext('2d');render();
+      };
+      try {
+        const job=painter=new Worker(new URL('./atmosphere.js?v=175',import.meta.url),{type:'module'});
+        job.onerror=(e)=>{e.preventDefault();if(painter===job)fallback();};
+        job.onmessage=({data})=>{
+          if(painter!==job)return;
+          if(data!=='painted'){fallback();return;}
+          if(latest){job.postMessage(latest);latest=null;}
+          else painting=false;
+        };
+        const surface=air.transferControlToOffscreen();
+        job.postMessage({surface},[surface]);
+        air.dataset.layer='worker';
+        return;
+      } catch {
+        painter?.terminate();painter=null;
+        // Transfer can succeed even if starting the worker fails. Use a
+        // fresh target so local rendering always has a valid context.
+        const fresh=document.createElement('canvas');
+        fresh.className='campus-air';air.replaceWith(fresh);air=fresh;
+      }
+    }
+    ctx=air.getContext('2d');
+  }
   function tick(now) {
     frame = 0;
     // The media query can change between the last frame and its change event.
@@ -1561,9 +1707,13 @@ export function campusSettings(tools) {
       else clip?.pause();
       return;
     }
-    if (!last || now - last >= 1000 / 24) {
-      const dt = last ? Math.min(0.25, (now - last) / 1000) : 0;
-      last = now;
+    // Video playback and the optional water worker have separate clocks. Sample the costlier
+    // transparent atmosphere at evenly spaced instants, independent of it.
+    const step = 1000 / 30;
+    if (!last || now - last >= step - 0.8) {
+      const count = last ? Math.max(1, Math.floor((now - last + .8) / step)) : 0;
+      const dt = Math.min(.25, count * step / 1000);
+      last = last ? last + count * step : now;
       elapsed += dt;
       if (shown?.season === 'summer') bayClock += dt;
       const next = clock.advance(dt, ...inputs());
@@ -1614,13 +1764,15 @@ export function campusSettings(tools) {
     hero.dataset.campus = shown?.time || state.time;
     if (art) {
       position(art, shown);
-      if (clip) clip.style.objectPosition = art.style.objectPosition;
+      if (clip) position(clip,shown);
+      positionWater();
     }
     if (fade) position(fade.image, fade.state);
-    const dpi = Math.min(1.65, devicePixelRatio || 1, Math.sqrt(2800000 / (w * h)));
+    // Match the visible crop to the 3840-wide artwork, including on a phone.
+    const dpi = 3840 / Math.max(w, h * 2.4);
     const width = Math.round(w * dpi),
       height = Math.round(h * dpi);
-    if (air.width !== width || air.height !== height) {
+    if (!painter && (air.width !== width || air.height !== height)) {
       air.width = width;
       air.height = height;
     }
@@ -1646,6 +1798,7 @@ export function campusSettings(tools) {
     ++ticket;
     resize?.disconnect();
     observer?.disconnect();
+    painter?.terminate();painter=null;latest=null;painting=false;
     unmount?.();
     releaseClip();
     layer?.remove();
@@ -1663,8 +1816,8 @@ export function campusSettings(tools) {
     layer.setAttribute('aria-hidden', 'true');
     air = document.createElement('canvas');
     air.className = 'campus-air';
-    ctx = air.getContext('2d');
     layer.append(air);
+    attachAir();
     hero.prepend(layer);
     if ('ResizeObserver' in window) {
       resize = new ResizeObserver(render);
@@ -1686,6 +1839,11 @@ export function campusSettings(tools) {
     enabled.checked = true;
     season.value = light.value = 'auto';
     weather.value = 'season';
+    const holiday = field('holiday');
+    if (holiday) {
+      holiday.value='auto';
+      holiday.dispatchEvent(new Event('change'));
+    }
     clock.restart(...inputs());
     render();
   }
@@ -1697,6 +1855,7 @@ export function campusSettings(tools) {
   window.addEventListener('pagehide', () => {
     stop();
     clip?.pause();
+    surfaceRunning(false);
   });
   reduced.addEventListener?.('change', render);
   document.addEventListener('visibilitychange', render);
@@ -1707,9 +1866,13 @@ export function campusSettings(tools) {
   return {
     ready,
     reset,
+    mount,
+    get busy() { return Boolean(pending || fade); },
     fallback(active, fallback) {
       if (active) fallback.append(section);
       else if (section.parentElement !== parent) parent.insertBefore(section, before);
     }
   };
 }
+
+export { sequence };

@@ -1,22 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width,initial-scale=1" name="viewport"/>
-    <meta content="Stephen Chen — computer systems, storage engines, concurrency, and software reliability. Selected systems projects and professional engineering case studies." name="description"/>
-    <meta content="light dark" name="color-scheme"/>
-    <link href="https://stephenchenswe.github.io/" rel="canonical"/>
-    <link rel="icon" href="data:,"/>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta
+      content="Stephen Chen — computer systems, storage engines, concurrency, and software reliability. Selected systems projects and professional engineering case studies."
+      name="description"
+    />
+    <meta content="light dark" name="color-scheme" />
+    <link href="https://stephenchenswe.github.io/" rel="canonical" />
+    <link rel="icon" href="data:," />
     <title>Stephen Chen | Computer Systems &amp; Software Engineering</title>
 
-    <link rel="preload" as="image" href="assets/loba-expression-sprite.webp" fetchpriority="high"/>
-    <link rel="modulepreload" href="assets/campus/start.js?v=144"/>
-    <link rel="modulepreload" href="assets/campus/campus.js?v=144"/>
-    <link rel="modulepreload" href="assets/character/Algorithms/settings.js?v=143"/>
-    <script defer src="assets/navigation.js?v=144"></script>
-    <link rel="preload" as="script" href="portfolio.js?v=145"/>
-    <link rel="stylesheet" href="portfolio.css?v=144"/>
-    <link rel="stylesheet" href="assets/character/controls.css?v=143"/>
+    <link rel="preload" as="image" href="assets/loba-expression-sprite.webp" fetchpriority="high" />
+    <script defer src="assets/navigation.js"></script>
+    <script defer src="pages-data.js?v=175"></script>
+    <script defer src="portfolio.js?v=175"></script>
+    <script type="module" src="assets/campus/start.js?v=175"></script>
+    <script type="module" src="assets/guide/guide.js?v=175"></script>
+    <link rel="stylesheet" href="portfolio.css?v=175" />
+    <link rel="stylesheet" href="assets/interface.css?v=175" />
     <style id="portfolio-page-style">
       /* Homepage only; the shared case-study styles remain unchanged. */
       .overview .hero {
@@ -614,7 +617,6 @@
     </style>
   </head>
   <body class="overview" data-portfolio-page="index.html">
-
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap">
@@ -635,30 +637,25 @@
           <a href="index.html#resume">CV</a>
           <span class="nav-tail">
             <a href="mailto:stephen.chenswe@gmail.com">Contact</a>
-            <span class="top-tools" aria-label="Site controls"><span class="utility-dock" aria-label="Research guide"><span class="utility-controls"><button type="button" class="guide-launcher" id="research-guide-launcher" aria-label="Ask Stephen a question" aria-controls="research-guide-panel" aria-expanded="false"><span class="assistant-avatar loba-avatar" aria-hidden="true"><span class="loba-face"></span></span></button></span></span></span>
+            <span class="top-tools" aria-label="Site controls"
+              ><span class="utility-dock" aria-label="Research guide"
+                ><span class="utility-controls"
+                  ><button
+                    type="button"
+                    class="guide-launcher"
+                    id="research-guide-launcher"
+                    aria-label="Ask Stephen a question"
+                    aria-controls="research-guide-panel"
+                    aria-expanded="false"
+                  >
+                    <span class="assistant-avatar loba-avatar" aria-hidden="true"
+                      ><span class="loba-face"></span
+                    ></span></button></span></span
+            ></span>
           </span>
         </nav>
       </div>
     </header>
-    <template id="music-controls-template">
-      <button
-        class="music-toggle top-tool"
-        id="music-toggle"
-        type="button"
-        aria-label="Play background music"
-        aria-pressed="false"
-        hidden
-      >Music</button>
-      <button
-        class="music-menu-toggle top-tool"
-        id="music-menu-toggle"
-        type="button"
-        aria-label="Show music playlist"
-        aria-controls="music-player"
-        aria-expanded="false"
-        hidden
-      >Playlist</button>
-    </template>
     <audio id="background-music" preload="none" hidden></audio>
     <span class="copy-status" id="music-status" role="status"></span>
     <main id="main" tabindex="-1">
@@ -716,13 +713,21 @@
               <div class="kicker">01 / Systems projects</div>
               <h2>From algorithms to recoverable storage</h2>
             </div>
-            <p>How correctness requirements change as computation moves from abstract data structures to native execution and persistent state.</p>
+            <p>
+              How correctness requirements change as computation moves from abstract data structures to
+              native execution and persistent state.
+            </p>
           </div>
           <div class="systems-grid">
             <article class="card preview illustrated" id="circuit-to-kernel">
               <div class="kicker">Algorithms · Native execution · OS interfaces</div>
               <h3><a href="circuit-to-kernel.html">CircuitToKernel</a></h3>
-              <p class="desc">A program may produce the expected output while violating a representation invariant or resource-lifetime contract. CircuitToKernel examines these distinctions through algorithm implementations, independent reference models, and executable C/C++, operating-system, and networking experiments.</p>
+              <p class="desc">
+                A program may produce the expected output while violating a representation invariant or
+                resource-lifetime contract. CircuitToKernel examines these distinctions through algorithm
+                implementations, independent reference models, and executable C/C++, operating-system, and
+                networking experiments.
+              </p>
               <figure class="project-figure">
                 <svg
                   aria-label="Algorithmic contracts and independent reference models" aria-describedby="ctk-fig-desc"
@@ -755,7 +760,10 @@
                   <text class="f-small" text-anchor="middle" x="240" y="225"><tspan dy="0" x="240">Ownership &amp; lifetime</tspan></text>
                   <text class="f-small" text-anchor="end" x="462" y="225"><tspan dy="0" x="462">OS / network I/O</tspan></text>
                 </svg>
-                <figcaption>Figure 1. Differential testing against an independent reference; native execution adds representation and resource-lifetime contracts.</figcaption>
+                <figcaption>
+                  Figure 1. Differential testing against an independent reference; native execution adds
+                  representation and resource-lifetime contracts.
+                </figcaption>
               </figure>
               <div class="metrics">
                 <div class="metric">
@@ -767,7 +775,9 @@
                   <span>Native and Java CTest targets, Debug and Release</span>
                 </div>
               </div>
-              <p class="result-context">Reference comparisons include sorting, string matching, and maximum-subarray calculations.</p>
+              <p class="result-context">
+                Reference comparisons include sorting, string matching, and maximum-subarray calculations.
+              </p>
               <div class="links">
                 <a class="primary-link" href="circuit-to-kernel.html">Read case study →</a>
                 <a href="https://github.com/stepheneon/circuit-to-kernel">Repository ↗</a>
@@ -776,7 +786,11 @@
             <article class="card preview illustrated" id="voltstore">
               <div class="kicker">C++20 · Linux · Persistence and concurrency</div>
               <h3><a href="voltstore.html">VoltStore</a></h3>
-              <p class="desc">A single-node key–value engine that orders mutations through a write-ahead log before publishing them in memory. If publication fails after the log append, the engine enters a recovery-required state; restart replay reconstructs the recorded state.</p>
+              <p class="desc">
+                A single-node key–value engine that orders mutations through a write-ahead log before
+                publishing them in memory. If publication fails after the log append, the engine enters a
+                recovery-required state; restart replay reconstructs the recorded state.
+              </p>
               <figure class="project-figure">
                 <svg
                   aria-label="Mutation ordering and restart recovery" aria-describedby="volt-fig-desc"
@@ -813,7 +827,10 @@
                   <path class="dash-edge" d="M240 64V76"></path>
                   <text class="f-small" text-anchor="start" x="22" y="203"><tspan dy="0" x="22">Recorded history</tspan><tspan dy="17" x="22">precedes live state</tspan></text>
                 </svg>
-                <figcaption>Figure 2. Mutation ordering. A failure after the WAL append triggers recovery rather than further access to the live index.</figcaption>
+                <figcaption>
+                  Figure 2. Mutation ordering. A failure after the WAL append triggers recovery rather than
+                  further access to the live index.
+                </figcaption>
               </figure>
               <div class="metrics">
                 <div class="metric">
@@ -825,7 +842,10 @@
                   <span>ASan/UBSan and TSan test targets</span>
                 </div>
               </div>
-              <p class="result-context">Fault injection and process-restart tests examine the transition between logging and live-state publication.</p>
+              <p class="result-context">
+                Fault injection and process-restart tests examine the transition between logging and
+                live-state publication.
+              </p>
               <div class="links">
                 <a class="primary-link" href="voltstore.html">Read case study →</a>
                 <a href="https://github.com/stepheneon/voltstore">Repository ↗</a>
@@ -841,14 +861,25 @@
               <div class="kicker">02 / Professional projects</div>
               <h2>Engineering in practice</h2>
             </div>
-            <p>Three financial-software projects on transaction integrity, time-aware computation, and statistical evaluation.</p>
+            <p>
+              Three financial-software projects on transaction integrity, time-aware computation, and
+              statistical evaluation.
+            </p>
           </div>
           <div class="casegrid">
             <article class="card preview illustrated">
               <div class="preview-copy">
                 <div class="kicker">Transactions · Python / SQL</div>
-                <h3><a href="transaction-reconciliation.html">Transaction Reconciliation and Recoverable Processing</a></h3>
-                <p class="desc">A retry applied the same confirmed business effect twice to a derived position. I introduced stable effect identities, atomic local updates, and independent reconciliation to detect and recover inconsistent reporting state.</p>
+                <h3>
+                  <a href="transaction-reconciliation.html"
+                    >Transaction Reconciliation and Recoverable Processing</a
+                  >
+                </h3>
+                <p class="desc">
+                  A retry applied the same confirmed business effect twice to a derived position. I
+                  introduced stable effect identities, atomic local updates, and independent reconciliation
+                  to detect and recover inconsistent reporting state.
+                </p>
                 <div class="metrics">
                   <div class="metric">
                     <strong>150 → 25</strong>
@@ -859,7 +890,9 @@
                     <span>Reduction in analysis time</span>
                   </div>
                 </div>
-                <p class="result-context">The provisional position discrepancy of RMB 923,320 was corrected before final reporting.</p>
+                <p class="result-context">
+                  The provisional position discrepancy of RMB 923,320 was corrected before final reporting.
+                </p>
                 <div class="links">
                   <a class="primary-link" href="transaction-reconciliation.html">Read case study →</a>
                 </div>
@@ -900,14 +933,21 @@
                   <text class="f-small" text-anchor="start" x="18" y="234"><tspan dy="0" x="18">Independent reconciliation</tspan></text>
                   <path class="dash-edge" d="M180 64H151V151H76V164" marker-end="url(#txn-fig-arr)"></path>
                 </svg>
-                <figcaption>Figure 3. Stable effect identity and atomic local mutation, with independent reconciliation of the resulting position.</figcaption>
+                <figcaption>
+                  Figure 3. Stable effect identity and atomic local mutation, with independent
+                  reconciliation of the resulting position.
+                </figcaption>
               </figure>
             </article>
             <article class="card preview illustrated">
               <div class="preview-copy">
                 <div class="kicker">Risk mathematics · Temporal data</div>
                 <h3><a href="fund-performance.html">Risk-Aware Fund Performance Prediction</a></h3>
-                <p class="desc">Trailing returns alone obscured downside exposure. I developed a benchmark-relative workflow that selects cutoff-eligible observations, computes risk features, and evaluates directional predictions chronologically.</p>
+                <p class="desc">
+                  Trailing returns alone obscured downside exposure. I developed a benchmark-relative
+                  workflow that selects cutoff-eligible observations, computes risk features, and evaluates
+                  directional predictions chronologically.
+                </p>
                 <div class="metrics">
                   <div class="metric">
                     <strong>51% → 59%</strong>
@@ -918,7 +958,9 @@
                     <span>Approx. minutes to prepare a 30-fund report</span>
                   </div>
                 </div>
-                <p class="result-context">Prediction comparison on 1,200 held-out fund-date observations.</p>
+                <p class="result-context">
+                  Prediction comparison on 1,200 held-out fund-date observations.
+                </p>
                 <div class="links">
                   <a class="primary-link" href="fund-performance.html">Read case study →</a>
                 </div>
@@ -958,14 +1000,21 @@
                   <path class="dash-edge" d="M390 169V207H283" marker-end="url(#fund-fig-arr)"></path>
                   <text class="f-small" text-anchor="middle" x="377" y="222"><tspan dy="0" x="377">Compare after maturation</tspan></text>
                 </svg>
-                <figcaption>Figure 4. The prediction uses observations available at cutoff t; subsequent observations determine the evaluation label.</figcaption>
+                <figcaption>
+                  Figure 4. The prediction uses observations available at cutoff t; subsequent observations
+                  determine the evaluation label.
+                </figcaption>
               </figure>
             </article>
             <article class="card preview illustrated">
               <div class="preview-copy">
                 <div class="kicker">Rare-event detection · Backend systems</div>
                 <h3><a href="redemption-warning.html">Redemption-Pressure Early Warning</a></h3>
-                <p class="desc">Overall accuracy can conceal missed high-pressure periods. I defined a five-business-day redemption-intensity signal and compared a feature-based model with a flow-threshold baseline at equal review volume.</p>
+                <p class="desc">
+                  Overall accuracy can conceal missed high-pressure periods. I defined a five-business-day
+                  redemption-intensity signal and compared a feature-based model with a flow-threshold
+                  baseline at equal review volume.
+                </p>
                 <div class="metrics">
                   <div class="metric">
                     <strong>40% → 70%</strong>
@@ -976,7 +1025,10 @@
                     <span>Precision</span>
                   </div>
                 </div>
-                <p class="result-context">400 held-out fund-period observations; 25 alerts per model, within the monitored distributor channel.</p>
+                <p class="result-context">
+                  400 held-out fund-period observations; 25 alerts per model, within the monitored
+                  distributor channel.
+                </p>
                 <div class="links">
                   <a class="primary-link" href="redemption-warning.html">Read case study →</a>
                 </div>
@@ -1028,7 +1080,10 @@
                   <text class="f-small" text-anchor="start" x="162" y="230"><tspan dy="0" x="162">True positives</tspan></text>
                   <text class="f-small" text-anchor="start" x="319" y="230"><tspan dy="0" x="319">False positives</tspan></text>
                 </svg>
-                <figcaption>Figure 5. Five-day flow aggregation and historical alert composition at an equal review budget.</figcaption>
+                <figcaption>
+                  Figure 5. Five-day flow aggregation and historical alert composition at an equal review
+                  budget.
+                </figcaption>
               </figure>
             </article>
           </div>
@@ -1045,31 +1100,63 @@
           </div>
           <div class="research-lead">
             <h3>Reliable, secure, and high-performance computer systems</h3>
-            <p>My work on concurrent storage and transaction recovery has led me to a broader question: how do the assumptions of a system constrain its design, and what becomes possible when those assumptions change? I am interested in extending this line of inquiry from single-node execution to replicated services, where communication, timing, and failures complicate state consistency.</p>
+            <p>
+              My work on concurrent storage and transaction recovery has led me to a broader question: how
+              do the assumptions of a system constrain its design, and what becomes possible when those
+              assumptions change? I am interested in extending this line of inquiry from single-node
+              execution to replicated services, where communication, timing, and failures complicate state
+              consistency.
+            </p>
           </div>
           <div class="research-grid research-four">
             <div class="mini">
               <h4>Operating systems &amp; concurrency</h4>
-              <p>How do synchronization, scheduling, and resource ownership affect safety and performance? I want to examine the costs of contention and the conditions under which alternative concurrency mechanisms remain correct.</p>
+              <p>
+                How do synchronization, scheduling, and resource ownership affect safety and performance? I
+                want to examine the costs of contention and the conditions under which alternative
+                concurrency mechanisms remain correct.
+              </p>
             </div>
             <div class="mini">
               <h4>Storage systems &amp; crash recovery</h4>
-              <p>I am interested in persistence protocols, crash consistency, and the relationship between recovery guarantees and the costs of logging, synchronization, and checkpointing.</p>
+              <p>
+                I am interested in persistence protocols, crash consistency, and the relationship between
+                recovery guarantees and the costs of logging, synchronization, and checkpointing.
+              </p>
             </div>
             <div class="mini">
               <h4>Distributed systems &amp; fault tolerance</h4>
-              <p>How do assumptions about message delay, packet loss, and clock synchronization affect agreement, availability, and recovery? I want to study when a more specific system model permits simpler or faster replication protocols.</p>
+              <p>
+                How do assumptions about message delay, packet loss, and clock synchronization affect
+                agreement, availability, and recovery? I want to study when a more specific system model
+                permits simpler or faster replication protocols.
+              </p>
             </div>
             <div class="mini">
               <h4>Systems security &amp; accountability</h4>
-              <p>When a component behaves incorrectly rather than simply crashing, how can the remaining system determine what happened and recover safely? I am interested in fault detection, provenance, and accountability across components that cannot fully trust one another.</p>
+              <p>
+                When a component behaves incorrectly rather than simply crashing, how can the remaining
+                system determine what happened and recover safely? I am interested in fault detection,
+                provenance, and accountability across components that cannot fully trust one another.
+              </p>
             </div>
           </div>
           <div class="decision research-question">
             <div class="kicker">Prospective research direction</div>
             <h4>Rethinking correctness and recovery in distributed systems</h4>
-            <p>How do assumptions about communication, execution, and persistence shape the guarantees a distributed system can provide, and what performance gains become possible when these assumptions are reconsidered?</p>
-            <p>I am particularly interested in the relationship between network synchrony, storage durability, and failure recovery. I would like to investigate whether reasoning about these mechanisms jointly can lead to more efficient replication protocols with precise correctness guarantees and predictable recovery behavior. My approach would combine formal system models, algorithmic analysis, and experimental evaluation under different workloads and failure conditions.</p>
+            <p>
+              How do assumptions about communication, execution, and persistence shape the guarantees a
+              distributed system can provide, and what performance gains become possible when these
+              assumptions are reconsidered?
+            </p>
+            <p>
+              I am particularly interested in the relationship between network synchrony, storage
+              durability, and failure recovery. I would like to investigate whether reasoning about these
+              mechanisms jointly can lead to more efficient replication protocols with precise correctness
+              guarantees and predictable recovery behavior. My approach would combine formal system models,
+              algorithmic analysis, and experimental evaluation under different workloads and failure
+              conditions.
+            </p>
           </div>
         </div>
       </section>
@@ -1095,37 +1182,124 @@
                 <tr>
                   <th scope="row">Algorithms &amp; data structures</th>
                   <td>Balanced trees, hashing, graph algorithms and string matching</td>
-                  <td class="evidence-links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/avl_tree.py">AVL tree</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py">Graph algorithms</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py">Tests</a></td>
+                  <td class="evidence-links">
+                    <a
+                      href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/avl_tree.py"
+                      >AVL tree</a
+                    >
+                    ·
+                    <a
+                      href="https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py"
+                      >Graph algorithms</a
+                    >
+                    ·
+                    <a
+                      href="https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py"
+                      >Tests</a
+                    >
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">Native systems programming</th>
                   <td>C memory management and C++ resource ownership</td>
-                  <td class="evidence-links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/c/src/02_dynamic_buffer.c">C memory</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/cpp/src/02_raii_resource.cpp">C++ RAII</a></td>
+                  <td class="evidence-links">
+                    <a
+                      href="https://github.com/stepheneon/circuit-to-kernel/blob/main/c/src/02_dynamic_buffer.c"
+                      >C memory</a
+                    >
+                    ·
+                    <a
+                      href="https://github.com/stepheneon/circuit-to-kernel/blob/main/cpp/src/02_raii_resource.cpp"
+                      >C++ RAII</a
+                    >
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">Operating-system interfaces</th>
                   <td>Process lifecycle, file descriptors and synchronization</td>
-                  <td class="evidence-links"><a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/fork_wait_lab.c">Processes</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/file_descriptor_lab.c">File descriptors</a> · <a href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c">Mutexes</a></td>
+                  <td class="evidence-links">
+                    <a
+                      href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/fork_wait_lab.c"
+                      >Processes</a
+                    >
+                    ·
+                    <a
+                      href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/file_descriptor_lab.c"
+                      >File descriptors</a
+                    >
+                    ·
+                    <a
+                      href="https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c"
+                      >Mutexes</a
+                    >
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">Concurrency &amp; networking</th>
                   <td>Bounded workers and concurrent TCP services</td>
-                  <td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/src/thread_pool.cpp">Worker pool</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/server.cpp">TCP server</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp">Tests</a></td>
+                  <td class="evidence-links">
+                    <a href="https://github.com/stepheneon/voltstore/blob/main/src/thread_pool.cpp"
+                      >Worker pool</a
+                    >
+                    ·
+                    <a href="https://github.com/stepheneon/voltstore/blob/main/src/server.cpp"
+                      >TCP server</a
+                    >
+                    ·
+                    <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp"
+                      >Tests</a
+                    >
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">Storage &amp; recovery</th>
                   <td>WAL, snapshots and restart replay</td>
-                  <td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp">WAL</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/snapshot.cpp">Snapshots</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp">Engine</a></td>
+                  <td class="evidence-links">
+                    <a href="https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp">WAL</a> ·
+                    <a href="https://github.com/stepheneon/voltstore/blob/main/src/snapshot.cpp"
+                      >Snapshots</a
+                    >
+                    ·
+                    <a href="https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp"
+                      >Engine</a
+                    >
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">Correctness &amp; fault handling</th>
                   <td>Failure-state control and corruption detection</td>
-                  <td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp">Recovery tests</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/tests/crash_recovery.py">Crash/restart</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md">Contract</a></td>
+                  <td class="evidence-links">
+                    <a href="https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp"
+                      >Recovery tests</a
+                    >
+                    ·
+                    <a href="https://github.com/stepheneon/voltstore/blob/main/tests/crash_recovery.py"
+                      >Crash/restart</a
+                    >
+                    ·
+                    <a href="https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md"
+                      >Contract</a
+                    >
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">Experimental evaluation</th>
                   <td>Benchmark design, workload parameters and results</td>
-                  <td class="evidence-links"><a href="https://github.com/stepheneon/voltstore/blob/main/benchmarks/engine_benchmark.cpp">Benchmark</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/benchmark-methodology.md">Methodology</a> · <a href="https://github.com/stepheneon/voltstore/blob/main/docs/verification-results.md">Results</a></td>
+                  <td class="evidence-links">
+                    <a
+                      href="https://github.com/stepheneon/voltstore/blob/main/benchmarks/engine_benchmark.cpp"
+                      >Benchmark</a
+                    >
+                    ·
+                    <a
+                      href="https://github.com/stepheneon/voltstore/blob/main/docs/benchmark-methodology.md"
+                      >Methodology</a
+                    >
+                    ·
+                    <a href="https://github.com/stepheneon/voltstore/blob/main/docs/verification-results.md"
+                      >Results</a
+                    >
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -1144,27 +1318,57 @@
           <div class="card cv">
             <div class="resume-row">
               <h4>Software applications &amp; backend engineering</h4>
-              <p>Translated institutional requirements into software specifications, business rules, data mappings, API contracts, and acceptance criteria. Designed and implemented modular Python applications, backend services, SQL-backed computations, interactive reports, and internal tools for financial services and renewable-energy analytics.</p>
+              <p>
+                Translated institutional requirements into software specifications, business rules, data
+                mappings, API contracts, and acceptance criteria. Designed and implemented modular Python
+                applications, backend services, SQL-backed computations, interactive reports, and internal
+                tools for financial services and renewable-energy analytics.
+              </p>
             </div>
             <div class="resume-row">
               <h4>Data engineering &amp; relational integrity</h4>
-              <p>Automated multi-source data ingestion, transformation, validation, and persistence. Used keyed data structures, SQL joins and aggregation to reconcile records, enforce identifier consistency, detect duplicates, and align observations across business dates, sources, and interfaces.</p>
+              <p>
+                Automated multi-source data ingestion, transformation, validation, and persistence. Used
+                keyed data structures, SQL joins and aggregation to reconcile records, enforce identifier
+                consistency, detect duplicates, and align observations across business dates, sources, and
+                interfaces.
+              </p>
             </div>
             <div class="resume-row">
               <h4>Algorithms &amp; quantitative analysis</h4>
-              <p>Developed feature-processing, regression, classification, decision-tree, gradient-boosting, and time-series workflows using Python, Pandas, and NumPy. Applied statistical anomaly detection to energy-generation data, classified fault events, and evaluated predictive models against baselines using chronological holdouts and statistical metrics.</p>
+              <p>
+                Developed feature-processing, regression, classification, decision-tree, gradient-boosting,
+                and time-series workflows using Python, Pandas, and NumPy. Applied statistical anomaly
+                detection to energy-generation data, classified fault events, and evaluated predictive
+                models against baselines using chronological holdouts and statistical metrics.
+              </p>
             </div>
             <div class="resume-row">
               <h4>Transaction reliability &amp; failure recovery</h4>
-              <p>Designed duplicate-processing safeguards, explicit transaction-state handling, reconciliation, exception reporting, and recoverable processing. Implemented idempotent retries for interrupted ingestion and handled missing or invalid inputs, asynchronous source failures, and inconsistent timestamps.</p>
+              <p>
+                Designed duplicate-processing safeguards, explicit transaction-state handling,
+                reconciliation, exception reporting, and recoverable processing. Implemented idempotent
+                retries for interrupted ingestion and handled missing or invalid inputs, asynchronous source
+                failures, and inconsistent timestamps.
+              </p>
             </div>
             <div class="resume-row">
               <h4>Computational efficiency &amp; numerical reasoning</h4>
-              <p>Analyzed time and space costs of data processing, used keyed lookups and vectorized arrays, and examined feature matrices, indexing, and NumPy view/copy and shared-buffer behavior. Developed reproducible calculations for financial risk indicators and energy-generation KPIs.</p>
+              <p>
+                Analyzed time and space costs of data processing, used keyed lookups and vectorized arrays,
+                and examined feature matrices, indexing, and NumPy view/copy and shared-buffer behavior.
+                Developed reproducible calculations for financial risk indicators and energy-generation
+                KPIs.
+              </p>
             </div>
             <div class="resume-row">
               <h4>Testing, debugging &amp; integration</h4>
-              <p>Validated API responses, SQL operations, business rules, normal and invalid inputs, and recovery behavior. Traced defects across application logic, database records, and data mappings in Linux/Ubuntu; refined implementations through regression checks and coordination with institutional users and engineering colleagues.</p>
+              <p>
+                Validated API responses, SQL operations, business rules, normal and invalid inputs, and
+                recovery behavior. Traced defects across application logic, database records, and data
+                mappings in Linux/Ubuntu; refined implementations through regression checks and coordination
+                with institutional users and engineering colleagues.
+              </p>
             </div>
           </div>
         </div>
@@ -1173,219 +1377,20 @@
     <footer class="footer">
       <div class="wrap">
         <span>Stephen Chen · Computer systems &amp; software engineering</span>
-        <span class="footer-tools"><button aria-label="Switch to dark theme" class="theme theme-icon" id="theme" type="button" hidden><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A9 9 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><span><a href="mailto:stephen.chenswe@gmail.com">Email</a> · <a href="#home">Back to top ↑</a></span></span>
+        <span class="footer-tools"
+          ><button
+            aria-label="Switch to dark theme"
+            class="theme theme-icon"
+            id="theme"
+            type="button"
+            hidden
+          >
+            <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.1A9 9 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg></button
+          ><span
+            ><a href="mailto:stephen.chenswe@gmail.com">Email</a> · <a href="#home">Back to top ↑</a></span
+          ></span
+        >
       </div>
     </footer>
-    <script type="module" async src="assets/campus/start.js?v=144" fetchpriority="high"></script>
-    <script>
-      /* Load the static page first, followed by local enhancements. */
-      (function () {
-        var staticAiLauncher = document.getElementById('research-guide-launcher');
-        if (staticAiLauncher)
-          staticAiLauncher.addEventListener(
-            'click',
-            function () {
-              if (!window.__portfolioReady) window.__portfolioQuestionRequested = true;
-            },
-            false
-          );
-
-        function parseVersion(value) {
-          var n = parseFloat(value);
-          return isNaN(n) ? 0 : n;
-        }
-
-        function browserInfo() {
-          var ua = navigator.userAgent || '',
-            m;
-          if (/iPhone|iPad|iPod/.test(ua)) {
-            m = ua.match(/OS ([0-9_]+)/);
-            return {
-              name: 'iOS/iPadOS',
-              version: m ? parseFloat(m[1].replace(/_/g, '.')) : 0,
-              syntaxMinimum: 13.4,
-              target: 'iOS/iPadOS 13.4 or later'
-            };
-          }
-          if ((m = ua.match(/EdgA?\/(\d+)/)) || (m = ua.match(/Edge\/(\d+)/)))
-            return {
-              name: 'Microsoft Edge',
-              version: parseInt(m[1], 10),
-              syntaxMinimum: 80,
-              target: 'Microsoft Edge 80 or later'
-            };
-          if ((m = ua.match(/Chrome\/(\d+)/)))
-            return {
-              name: 'Google Chrome',
-              version: parseInt(m[1], 10),
-              syntaxMinimum: 80,
-              target: 'Google Chrome 80 or later'
-            };
-          if ((m = ua.match(/Firefox\/(\d+)/)))
-            return {
-              name: 'Mozilla Firefox',
-              version: parseInt(m[1], 10),
-              syntaxMinimum: 74,
-              target: 'Mozilla Firefox 74 or later'
-            };
-          if ((m = ua.match(/Version\/([\d.]+).*Safari/)))
-            return {
-              name: 'Safari',
-              version: parseVersion(m[1]),
-              syntaxMinimum: 13.1,
-              target: 'Safari 13.1 or later'
-            };
-          return null;
-        }
-
-        function detected() {
-          var ua = navigator.userAgent || '',
-            m;
-          if ((m = ua.match(/EdgiOS\/([\d.]+)/))) return 'Microsoft Edge for iOS ' + m[1];
-          if ((m = ua.match(/EdgA?\/([\d.]+)/))) return 'Microsoft Edge ' + m[1];
-          if ((m = ua.match(/Edge\/([\d.]+)/))) return 'Microsoft Edge ' + m[1];
-          if ((m = ua.match(/FxiOS\/([\d.]+)/))) return 'Firefox for iOS ' + m[1];
-          if ((m = ua.match(/Firefox\/([\d.]+)/))) return 'Firefox ' + m[1];
-          if ((m = ua.match(/CriOS\/([\d.]+)/))) return 'Chrome for iOS ' + m[1];
-          if ((m = ua.match(/Chrome\/([\d.]+)/))) return 'Chrome ' + m[1];
-          if ((m = ua.match(/Version\/([\d.]+).*Safari/))) return 'Safari ' + m[1];
-          return 'Browser version unavailable';
-        }
-
-        function loadScript(src, done, failed, priority) {
-          var script = document.createElement('script');
-          script.src = src;
-          script.async = true;
-          if (priority) script.fetchPriority = priority;
-          script.onload = function () {
-            if (done) done();
-          };
-          script.onerror = function () {
-            if (failed) failed();
-          };
-          document.getElementsByTagName('head')[0].appendChild(script);
-        }
-
-        function showLegacyEntry(info) {
-          if (/Windows/i.test(navigator.userAgent || "") || /Win/i.test(navigator.platform || "")) return;
-          if (window.__portfolioFallback) return;
-          var entry = document.createElement('button');
-          entry.type = 'button';
-          entry.className = 'scholar-restore';
-          entry.textContent = 'Show avatar';
-          entry.setAttribute('aria-label', '3D preview information');
-          var note = document.createElement('aside');
-          note.className = 'scholar-compatibility';
-          note.hidden = true;
-          note.setAttribute('role', 'status');
-          note.setAttribute('aria-live', 'polite');
-          var head = document.createElement('div');
-          head.className = 'scholar-compatibility-head';
-          var strong = document.createElement('strong');
-          strong.appendChild(document.createTextNode('3D preview unavailable'));
-          var close = document.createElement('button');
-          close.type = 'button';
-          close.className = 'scholar-compatibility-close';
-          close.setAttribute('aria-label', 'Dismiss compatibility information');
-          close.appendChild(document.createTextNode('×'));
-          head.appendChild(strong);
-          head.appendChild(close);
-          var copy = document.createElement('p');
-          copy.appendChild(
-            document.createTextNode(
-              'This browser is below the JavaScript baseline for interactive enhancements. The complete static Portfolio remains available.'
-            )
-          );
-          var meta = document.createElement('small');
-          meta.className = 'scholar-compatibility-browser';
-          meta.appendChild(document.createTextNode('Browser detected: ' + detected()));
-          note.appendChild(head);
-          note.appendChild(copy);
-          note.appendChild(meta);
-          document.body.appendChild(entry);
-          document.body.appendChild(note);
-
-          function place(anchor) {
-            var rect = (anchor || entry).getBoundingClientRect(),
-              width = Math.min(320, Math.max(220, document.documentElement.clientWidth - 24));
-            note.style.width = width + 'px';
-            var height = note.getBoundingClientRect().height,
-              left = Math.max(
-                12,
-                Math.min(rect.right - width, document.documentElement.clientWidth - width - 12)
-              );
-            var top = rect.top - height - 10;
-            if (top < 12) top = Math.min(window.innerHeight - height - 12, rect.bottom + 10);
-            note.style.left = left + 'px';
-            note.style.top = Math.max(12, top) + 'px';
-          }
-          entry.addEventListener('click', function () {
-            strong.textContent = '3D preview unavailable';
-            copy.textContent =
-              'This browser is below the JavaScript baseline required by the interactive 3D preview. The Portfolio remains available.';
-            note.hidden = false;
-            place(entry);
-          });
-          close.addEventListener('click', function () {
-            note.hidden = true;
-          });
-          var ai = document.getElementById('research-guide-launcher');
-          if (ai)
-            ai.addEventListener('click', function () {
-              strong.textContent = 'Research assistant unavailable';
-              copy.textContent =
-                'This browser is too old to run the local research assistant. The Portfolio remains available.';
-              note.hidden = false;
-              place(ai);
-            });
-          window.addEventListener('resize', function () {
-            if (!note.hidden) place();
-          });
-          window.__portfolioFallback = true;
-          window.__portfolioBrowserInfo = info;
-        }
-
-        function afterFirstPaint(callback) {
-          var raf =
-            window.requestAnimationFrame ||
-            function (fn) {
-              return window.setTimeout(fn, 16);
-            };
-          raf(function () {
-            raf(function () {
-              window.setTimeout(callback, 0);
-            });
-          });
-        }
-
-        function start() {
-          var info = browserInfo();
-          if (info && info.version && info.version < info.syntaxMinimum) {
-            showLegacyEntry(info);
-            return;
-          }
-          loadScript(
-            './portfolio.js?v=145',
-            null,
-            function () {
-              if (window.console)
-                console.warn(
-                  'Interactive enhancements unavailable; the complete static Portfolio remains usable.'
-                );
-            },
-            'high'
-          );
-        }
-        if (document.readyState === 'loading')
-          document.addEventListener(
-            'DOMContentLoaded',
-            function () {
-              afterFirstPaint(start);
-            },
-            false
-          );
-        else afterFirstPaint(start);
-      })();
-    </script>
-</body>
+  </body>
 </html>

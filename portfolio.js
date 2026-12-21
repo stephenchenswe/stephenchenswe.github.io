@@ -1,5 +1,5 @@
 // Shared portfolio behavior. Content and navigation remain available without JavaScript.
-const portfolioAssetRoot = new URL('./', document.currentScript?.src || document.baseURI);
+
 (() => {
   const root = document.documentElement;
   let theme = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -17,7 +17,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
     }
   }
   applyTheme();
-  document.addEventListener('click', event => {
+  document.addEventListener('click', (event) => {
     if (!event.target.closest?.('#theme')) return;
     theme = theme === 'dark' ? 'light' : 'dark';
     applyTheme();
@@ -48,9 +48,65 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
     const tocNav = document.querySelector('.casenav');
     if (tocNav) regions.push(tocNav);
 
+    // Keep the native scroll container and text selection. The glass thumb is a sibling
+    // so code copying, table semantics and keyboard scrolling use the original element.
+    function attachRail(area) {
+      const frame = document.createElement('div');
+      frame.className = 'reading-frame' + (area.matches('pre') ? ' on-code' : '');
+      area.before(frame);
+      frame.append(area);
+      const rail = document.createElement('div');
+      rail.className = 'reading-rail';
+      rail.setAttribute('aria-hidden', 'true');
+      const thumb = document.createElement('span');
+      rail.append(thumb);
+      frame.append(rail);
+      rail.hidden = true;
+      let start = null;
+      function paint() {
+        const range = area.scrollWidth - area.clientWidth;
+        const visible = range > 1;
+        if (rail.hidden === visible) rail.hidden = !visible;
+        if (!visible) return;
+        const width = rail.clientWidth;
+        const size = Math.min(width, Math.max(32, (width * area.clientWidth) / area.scrollWidth));
+        thumb.style.width = size + 'px';
+        const fraction = Math.max(0, Math.min(1, area.scrollLeft / range));
+        thumb.style.transform = 'translate3d(' + fraction * (width - size) + 'px,0,0)';
+      }
+      on(area, 'scroll', paint, { passive: true });
+      on(rail, 'pointerdown', (event) => {
+        if (event.button !== 0) return;
+        const handle = thumb.getBoundingClientRect();
+        const dx = event.clientX - handle.left;
+        start = dx >= 0 && dx <= handle.width ? dx : handle.width / 2;
+        rail.setPointerCapture(event.pointerId);
+        move(event);
+        event.preventDefault();
+      });
+      function move(event) {
+        if (start === null) return;
+        const bound = rail.getBoundingClientRect();
+        const distance = bound.width - thumb.getBoundingClientRect().width;
+        const fraction = (event.clientX - bound.left - start) / Math.max(1, distance);
+        area.scrollLeft = fraction * (area.scrollWidth - area.clientWidth);
+      }
+      on(rail, 'pointermove', move);
+      on(rail, 'lostpointercapture', () => {
+        start = null;
+      });
+      area.classList.add('glass-scroll');
+      return paint;
+    }
+
+    const rails = [
+      ...document.querySelectorAll('.casepage .codebox pre, .casepage .tablewrap, .casepage .formula')
+    ].map(attachRail);
+
     function measureRegions() {
       if (signal.aborted) return;
-      regions.forEach(el => {
+      rails.forEach((paint) => paint());
+      regions.forEach((el) => {
         const scrollable = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
         if (scrollable) el.setAttribute('tabindex', '0');
         else if (el !== document.activeElement) el.removeAttribute('tabindex');
@@ -77,7 +133,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
       });
       cleanup.push(() => observer.disconnect());
       if (header) observer.observe(header);
-      regions.forEach(el => observer.observe(el));
+      regions.forEach((el) => observer.observe(el));
     }
     if (document.fonts?.ready) document.fonts.ready.then(measureRegions);
     const status = document.createElement('span');
@@ -86,7 +142,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
     document.body.append(status);
     cleanup.push(() => status.remove());
     let latestCopy = 0;
-    document.querySelectorAll('.copy-code').forEach(control => {
+    document.querySelectorAll('.copy-code').forEach((control) => {
       let reset;
       cleanup.push(() => clearTimeout(reset));
       let latestControlCopy = 0;
@@ -124,8 +180,8 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
         }, 3000);
       });
     });
-    const toc = [...document.querySelectorAll('.casenav a[href^="#"]')];
-    const targets = toc.map(a => document.getElementById(a.hash.slice(1)));
+    const toc = [...document.querySelectorAll('.casenav a[href^="#"], .casenav a[data-destination^="#"]')];
+    const targets = toc.map((a) => document.getElementById((a.hash || a.dataset.destination).slice(1)));
     let pending = false;
 
     function updateLocation() {
@@ -170,11 +226,11 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
     }
     return () => {
       controller.abort();
-      cleanup.forEach(fn => fn());
+      cleanup.forEach((fn) => fn());
     };
   }
 
-  // Keep the header, playlist and audio element alive across pages.
+  // Keep the header, guide, settings and audio alive across routes.
   // Each page remains a real standalone HTML document for direct links and no-JS use.
   let disposePage = () => {};
   let activePage = null;
@@ -186,7 +242,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
     if (window.PORTFOLIO_PAGES) pages = window.PORTFOLIO_PAGES;
     return pages;
   };
-  const hasPage = name => Object.prototype.hasOwnProperty.call(refreshPages(), name);
+  const hasPage = (name) => Object.prototype.hasOwnProperty.call(refreshPages(), name);
   const directory = new URL('./', document.baseURI);
   const virtual = !/^https?:$/.test(location.protocol);
   const positions = new Map();
@@ -286,7 +342,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
       prepareLinks(newMain);
       prepareLinks(newFooter);
       // Recheck page-dependent controls after the layout change.
-      window.dispatchEvent(new Event('resize'));
+      window.dispatchEvent(new Event('portfolio-route'));
     }
     return true;
   }
@@ -376,10 +432,10 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
   let routingInstalled = false;
 
   // Use the page router for pointer navigation. Keep the source anchors in
-  // the HTML for touch, no-script reading, and pages whose bundle failed.
-  const hoverLinks = window.matchMedia('(any-hover: hover)');
+  // the HTML for no-script reading and pages whose bundle failed.
+  const hoverLinks = window.matchMedia('(any-hover: hover), (any-pointer: fine)');
   function prepareLinks(scope) {
-    if (!routingInstalled || !hoverLinks.matches) return;
+    if (!routingInstalled) return;
     for (const link of scope.querySelectorAll('a[href]:not([download])')) {
       const href = link.getAttribute('href');
       if (!routeForLink(link) && !/^(https:\/\/|mailto:)/i.test(href)) continue;
@@ -421,38 +477,45 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
   }
 
   function installLinks() {
-    document.addEventListener('click', event => {
+    document.addEventListener('click', (event) => {
       if (event.button === 0) activateLink(event);
     });
-    document.addEventListener('auxclick', event => {
+    document.addEventListener('auxclick', (event) => {
       if (event.button === 1) activateLink(event);
     });
-    document.addEventListener('keydown', event => {
+    document.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' && !event.repeat && event.target.closest?.('a[data-destination]'))
         activateLink(event);
     });
     // Give the native context menu the original address for Copy Link and
-    // Open Link in New Tab. Touch-only devices use normal anchors throughout.
-    document.addEventListener('contextmenu', event => {
+    // Open Link in New Tab. Restore routing when the native menu has opened.
+    document.addEventListener('contextmenu', (event) => {
       const link = event.target.closest?.('a[data-destination]');
       if (!link) return;
       restoreLink(link);
       const reset = () => {
         if (link.parentElement) prepareLinks(link.parentElement);
       };
-      link.addEventListener('pointerleave', reset, { once: true });
+      setTimeout(reset, 0);
       link.addEventListener('blur', reset, { once: true });
     });
     const update = () => {
-      if (hoverLinks.matches) prepareLinks(document);
-      else document.querySelectorAll('a[data-destination]').forEach(restoreLink);
+      prepareLinks(document);
     };
     hoverLinks.addEventListener?.('change', update);
     update();
-    const historyBox = document.querySelector('.guide-history');
+    const historyBox = document.body;
     if (historyBox) {
-      new MutationObserver(() => prepareLinks(historyBox)).observe(historyBox, {
-        childList: true, subtree: true
+      new MutationObserver((records) => {
+        for (const record of records)
+          for (const node of record.addedNodes) {
+            if (node.nodeType !== 1) continue;
+            if (node.matches('a[href]')) prepareLinks(node.parentElement || document);
+            else if (node.querySelector('a[href]')) prepareLinks(node);
+          }
+      }).observe(historyBox, {
+        childList: true,
+        subtree: true
       });
     }
   }
@@ -484,300 +547,7 @@ const portfolioAssetRoot = new URL('./', document.currentScript?.src || document
   installRoutingWhenReady();
   window.addEventListener('portfolio-pages-ready', installRoutingWhenReady);
 
-  // Start the independent, same-origin assistant after the document is interactive.
-  const controller = document.createElement('script');
-  controller.type = 'module';
-  controller.src = new URL('assets/character/Algorithms/controller.js?v=145', portfolioAssetRoot).href;
-  document.head.append(controller);
-})();
-// Persistent music player. User-initiated only; playlist comes from the deployment inventory.
-(() => {
-  const button = document.getElementById('music-toggle'),
-    menu = document.getElementById('music-menu-toggle'),
-    audio = document.getElementById('background-music'),
-    status = document.getElementById('music-status');
-  if (!button || !menu || !audio) return;
-  const tracks = Array.isArray(window.PORTFOLIO_MUSIC)
-    ? [...new Set(window.PORTFOLIO_MUSIC.filter(s => typeof s === 'string' && s.startsWith('music/')))]
-    : [];
-  const title = s => {
-    try {
-      return decodeURIComponent(s.slice(6)).replace(/\.[^.]+$/, '');
-    } catch {
-      return s.slice(6);
-    }
-  };
-  const panel = document.createElement('section');
-  panel.id = 'music-player';
-  panel.className = 'music-player';
-  panel.hidden = true;
-  panel.setAttribute('aria-label', 'Music player');
-  panel.innerHTML = `<div class="music-player-head"><span>Music</span><button class="music-player-close" type="button" aria-label="Close music player">×</button></div><div class="music-current"></div><div class="music-state" role="status"></div><div class="music-transport"><button class="music-prev" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zm14 0L8 12l11 7z"/></svg></button><button class="music-main" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-shape" d="M8 5l12 7-12 7z"/><path class="pause-shape" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button><button class="music-next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button></div><div class="music-list-head"><span>Playlist</span><button class="music-shuffle" type="button" aria-pressed="true">Shuffle</button></div><ol class="music-track-list"></ol>`;
-  document.body.append(panel);
-  const main = panel.querySelector('.music-main'),
-    prev = panel.querySelector('.music-prev'),
-    next = panel.querySelector('.music-next'),
-    shuffleBtn = panel.querySelector('.music-shuffle'),
-    list = panel.querySelector('.music-track-list'),
-    currentLabel = panel.querySelector('.music-current'),
-    state = panel.querySelector('.music-state');
-  let current = -1,
-    wanted = false,
-    playing = false,
-    pending = false,
-    generation = 0,
-    bag = [],
-    history = [],
-    shuffle = true,
-    error = '';
-  const rows = tracks.map((s, i) => {
-    const li = document.createElement('li'),
-      b = document.createElement('button'),
-      n = document.createElement('span'),
-      label = document.createElement('span'),
-      badge = document.createElement('span');
-    b.type = 'button';
-    n.className = 'track-number';
-    n.textContent = String(i + 1).padStart(2, '0');
-    label.className = 'track-label';
-    label.textContent = title(s);
-    badge.className = 'track-state';
-    b.append(n, label, badge);
-    li.append(b);
-    list.append(li);
-    b.addEventListener('click', () => {
-      if (i === current) {
-        if (!wanted) start();
-      } else select(i, true);
-    });
-    return {
-      b,
-      badge
-    };
-  });
-
-  function sync() {
-    playing = wanted && !audio.paused && !audio.ended && !audio.error;
-    button.classList.toggle('is-playing', playing);
-    main.classList.toggle('is-playing', playing);
-    button.setAttribute('aria-pressed', String(playing));
-    main.setAttribute('aria-pressed', String(playing));
-    button.setAttribute('aria-label', wanted ? 'Pause background music' : 'Play background music');
-    main.setAttribute('aria-label', wanted ? 'Pause' : 'Play');
-    currentLabel.textContent =
-      current >= 0 ? title(tracks[current]) : tracks.length ? 'Choose a track' : 'No music files';
-    state.textContent =
-      error ||
-      (pending ? 'Loading…' : playing ? 'Now playing' : current >= 0 ? 'Paused' : 'Ready to play');
-    if (status) status.textContent = error;
-    rows.forEach(({ b, badge }, i) => {
-      if (i === current) b.setAttribute('aria-current', 'true');
-      else b.removeAttribute('aria-current');
-      badge.textContent = i === current ? (playing ? 'Playing' : pending ? 'Loading' : 'Selected') : '';
-    });
-    prev.disabled = next.disabled = tracks.length < 2;
-    main.disabled = !tracks.length;
-    shuffleBtn.disabled = tracks.length < 2;
+  if (!routingInstalled) {
+    import('./pages-data.js?retry=1').then(installRoutingWhenReady).catch(() => {});
   }
-
-  function resetBag() {
-    bag = tracks.map((_, i) => i).filter(i => i !== current);
-    for (let i = bag.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [bag[i], bag[j]] = [bag[j], bag[i]];
-    }
-  }
-
-  function nextIndex() {
-    if (!tracks.length) return -1;
-    if (!shuffle) return (current + 1) % tracks.length;
-    if (!bag.length) resetBag();
-    return bag.shift() ?? (current >= 0 ? current : 0);
-  }
-
-  function stop(message = '') {
-    wanted = false;
-    pending = false;
-    ++generation;
-    error = message;
-    audio.pause();
-    sync();
-  }
-
-  async function start() {
-    if (!tracks.length) {
-      stop('No music files found.');
-      return;
-    }
-    if (current < 0) {
-      select(nextIndex(), true);
-      return;
-    }
-    const ticket = ++generation;
-    wanted = true;
-    pending = true;
-    error = '';
-    if (audio.ended) audio.currentTime = 0;
-    sync();
-    try {
-      await audio.play();
-      if (ticket !== generation) return;
-      pending = false;
-      if (!wanted) audio.pause();
-      sync();
-    } catch (e) {
-      if (ticket !== generation) return;
-      stop(
-        e.name === 'NotAllowedError'
-          ? 'Select Play to start music.'
-          : 'This track could not play. Choose another track.'
-      );
-    }
-  }
-
-  function select(i, playNow = true, remember = true) {
-    if (i < 0 || i >= tracks.length) return;
-    if (current !== i) {
-      if (remember && current >= 0) history.push(current);
-      ++generation;
-      wanted = false;
-      pending = false;
-      audio.pause();
-      current = i;
-      bag = bag.filter(n => n !== i);
-      audio.src = tracks[i];
-      audio.load();
-    } else if (audio.ended) audio.currentTime = 0;
-    error = '';
-    if (playNow) start();
-    else sync();
-  }
-
-  function advance() {
-    select(nextIndex(), true);
-  }
-
-  function previous() {
-    if (!tracks.length) return;
-    const i = history.length
-      ? history.pop()
-      : current < 0
-        ? 0
-        : (current + tracks.length - 1) % tracks.length;
-    select(i, true, false);
-  }
-
-  function place() {
-    if (panel.hidden) return;
-    const r = menu.getBoundingClientRect(),
-      vv = window.visualViewport,
-      w = vv?.width || document.documentElement.clientWidth,
-      h = vv?.height || innerHeight,
-      x = vv?.offsetLeft || 0,
-      y = vv?.offsetTop || 0;
-    const width = Math.min(320, w - 24);
-    const top = Math.max(y + 8, r.bottom + 10);
-    panel.style.width = width + 'px';
-    panel.style.left = Math.max(x + 12, Math.min(r.right - width, x + w - width - 12)) + 'px';
-    panel.style.top = top + 'px';
-    panel.style.maxHeight = Math.max(80, Math.min(440, y + h - top - 12)) + 'px';
-    if (r.bottom < y || r.top > y + h) open(false);
-  }
-  let dismissTimer = 0;
-
-  function cancelDismiss() {
-    clearTimeout(dismissTimer);
-    dismissTimer = 0;
-  }
-
-  function scheduleDismiss() {
-    cancelDismiss();
-    if (panel.hidden || panel.matches(':hover') || panel.contains(document.activeElement)) return;
-    dismissTimer = setTimeout(() => {
-      if (!panel.matches(':hover') && !panel.contains(document.activeElement)) open(false);
-    }, 8000);
-  }
-
-  function open(value, focus = false) {
-    cancelDismiss();
-    panel.hidden = !value;
-    menu.setAttribute('aria-expanded', String(value));
-    menu.setAttribute('aria-label', value ? 'Hide music playlist' : 'Show music playlist');
-    if (value) {
-      place();
-      scheduleDismiss();
-    } else if (focus)
-      menu.focus({
-        preventScroll: true
-      });
-  }
-
-  function toggle() {
-    if (wanted) stop();
-    else start();
-  }
-  button.hidden = false;
-  menu.hidden = false;
-  button.addEventListener('click', () => {
-    open(false);
-    toggle();
-  });
-  menu.addEventListener('click', e => {
-    open(panel.hidden);
-    if (!panel.hidden && e.detail === 0)
-      panel.querySelector('.music-player-close').focus({
-        preventScroll: true
-      });
-  });
-  main.addEventListener('click', toggle);
-  prev.addEventListener('click', previous);
-  next.addEventListener('click', advance);
-  panel.querySelector('.music-player-close').addEventListener('click', () => open(false, true));
-  shuffleBtn.addEventListener('click', () => {
-    shuffle = !shuffle;
-    shuffleBtn.setAttribute('aria-pressed', String(shuffle));
-    resetBag();
-  });
-  panel.addEventListener('pointerenter', cancelDismiss);
-  panel.addEventListener('pointerleave', scheduleDismiss);
-  panel.addEventListener('focusin', cancelDismiss);
-  panel.addEventListener('focusout', () => queueMicrotask(scheduleDismiss));
-  panel.addEventListener('pointerdown', cancelDismiss);
-  document.addEventListener('click', e => {
-    if (!panel.hidden && !e.composedPath().includes(panel) && !e.composedPath().includes(menu))
-      open(false);
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !panel.hidden) {
-      open(false, true);
-    }
-  });
-  window.addEventListener('resize', place, {
-    passive: true
-  });
-  window.addEventListener('scroll', place, {
-    passive: true
-  });
-  window.visualViewport?.addEventListener('resize', place, {
-    passive: true
-  });
-  window.visualViewport?.addEventListener('scroll', place, {
-    passive: true
-  });
-  audio.addEventListener('playing', () => {
-    if (!wanted) audio.pause();
-    else pending = false;
-    sync();
-  });
-  audio.addEventListener('pause', sync);
-  audio.addEventListener('ended', () => {
-    if (wanted) advance();
-    else sync();
-  });
-  audio.addEventListener('error', () => {
-    if (wanted && !pending) stop('This track could not play. Choose another track.');
-    else sync();
-  });
-  window.addEventListener('pagehide', () => stop());
-  sync();
 })();

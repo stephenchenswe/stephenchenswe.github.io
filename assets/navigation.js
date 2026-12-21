@@ -1,5 +1,13 @@
 // The existing navigation and its guide remain mounted across page changes.
 (() => {
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!window.__portfolioReady && event.target.closest('#research-guide-launcher'))
+        window.__portfolioQuestionRequested = true;
+    },
+    true
+  );
   const header = document.querySelector('header.top');
   const menu = document.getElementById('phone-menu');
   const nav = document.getElementById('main-navigation');
@@ -22,24 +30,23 @@
       menu.setAttribute('aria-expanded', 'true');
     }
   });
-  header.addEventListener('click', event => {
+  header.addEventListener('click', (event) => {
     if (!expanded() || menu.contains(event.target)) return;
     if (event.target.closest('a, button')) close(true);
   });
-  const outside = event => {
+  const outside = (event) => {
     if (expanded() && !header.contains(event.target)) close();
   };
   document.addEventListener('pointerdown', outside, true);
   document.addEventListener('focusin', outside);
   document.addEventListener('click', outside);
-  document.addEventListener('keydown', event => {
+  document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && expanded()) {
       event.preventDefault();
       close(true);
     }
   });
-  for (const type of ['popstate', 'hashchange', 'pagehide'])
-    window.addEventListener(type, () => close());
+  for (const type of ['popstate', 'hashchange', 'pagehide']) window.addEventListener(type, () => close());
 
   function setLayout() {
     const inNav = nav.contains(document.activeElement);

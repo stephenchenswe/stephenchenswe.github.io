@@ -2,7 +2,7 @@
 // need to leave the page. A record may add aliases, terms and topic keywords.
 (() => {
   const library = window.PORTFOLIO_KNOWLEDGE;
-  const words = value =>
+  const words = (value) =>
     String(value || '')
       .normalize('NFKD')
       .replace(/[\u0300-\u036f]/g, '')
@@ -33,7 +33,7 @@
         'duplicate'
       )
       .replace(/\b(?:early[ -]warning|warnings?)\b/g, 'alert')
-      .replace(/\b(?:twenty|five|ten|four)\b/g, x => ({ twenty: 20, five: 5, ten: 10, four: 4 })[x])
+      .replace(/\b(?:twenty|five|ten|four)\b/g, (x) => ({ twenty: 20, five: 5, ten: 10, four: 4 })[x])
       .replace(/(\d),(?=\d{3}\b)/g, '$1')
       .replace(/[’']/g, "'")
       .replace(
@@ -182,12 +182,12 @@
     const [root, ...others] = family.split(' ');
     for (const term of [root, ...others]) synonyms.set(term, root);
   }
-  const tokens = phrase =>
+  const tokens = (phrase) =>
     words(phrase)
-      .filter(t => !stop.has(t))
-      .map(t => synonyms.get(t) || t);
-  const unique = seq => [...new Set(seq)];
-  const bag = seq => unique(seq).sort().join(' ');
+      .filter((t) => !stop.has(t))
+      .map((t) => synonyms.get(t) || t);
+  const unique = (seq) => [...new Set(seq)];
+  const bag = (seq) => unique(seq).sort().join(' ');
   const projects = new Map([
     ['voltstore', 'VoltStore'],
     ['circuittokernel', 'CircuitToKernel']
@@ -218,14 +218,8 @@
       const titles = [item.title, ...(item.variants || [])];
       const terms = [item.terms, ...(item.keywords || [])].join(' ');
       const main = unique(tokens(item.title));
-      const aliases = titles.map(t => unique(tokens(t)));
-      const fields = [
-        tokens(item.body),
-        tokens(item.project),
-        tokens(terms),
-        unique(aliases.flat()),
-        main
-      ];
+      const aliases = titles.map((t) => unique(tokens(t)));
+      const fields = [tokens(item.body), tokens(item.project), tokens(terms), unique(aliases.flat()), main];
       const weights = [0.4, 1.5, 3.2, 4, 6];
       const tf = new Map();
       for (let f = 0; f < fields.length; f++) {
@@ -301,11 +295,9 @@
     return candidate;
   }
 
-  const idf = t =>
-    Math.log(
-      1 + (docs.length - (inverted.get(t)?.size || 0) + 0.5) / ((inverted.get(t)?.size || 0) + 0.5)
-    );
-  const topic = name => topicFor.get(name);
+  const idf = (t) =>
+    Math.log(1 + (docs.length - (inverted.get(t)?.size || 0) + 0.5) / ((inverted.get(t)?.size || 0) + 0.5));
+  const topic = (name) => topicFor.get(name);
   function guided(list, reason = 'choices') {
     const answers = unique(list.filter(Boolean)).slice(0, 3);
     return { answers, direct: false, reason };
@@ -320,12 +312,12 @@
     const fixed = t.map(spell);
     const corrected = fixed.some((v, i) => v !== t[i]);
     const set = new Set(fixed);
-    const has = (...terms) => terms.some(x => set.has(x));
-    const visible = ids => [...(ids || [])].filter(id => !excluded.includes(id));
-    const direct = item => ({ answers: [item], direct: true, reason: 'matched' });
+    const has = (...terms) => terms.some((x) => set.has(x));
+    const visible = (ids) => [...(ids || [])].filter((id) => !excluded.includes(id));
+    const direct = (item) => ({ answers: [item], direct: true, reason: 'matched' });
     const byKey = visible(keys.get(bag(fixed)));
-    const domains = unique(fixed.filter(x => projects.has(x)).map(x => projects.get(x)));
-    const publications = library.questions.filter(x => x.publication);
+    const domains = unique(fixed.filter((x) => projects.has(x)).map((x) => projects.get(x)));
+    const publications = library.questions.filter((x) => x.publication);
     const asksForPapers =
       (has('pub', 'publish') &&
         !has(
@@ -378,7 +370,7 @@
     // Preserve the few informative grammatical cues in very short questions.
     // In particular, "research methodology" and "approach this research"
     // have the same normalized content words but ask different questions.
-    const clue = (...w) => w.some(x => raw.includes(x));
+    const clue = (...w) => w.some((x) => raw.includes(x));
     if (!t.length) {
       if (clue('good') && clue('at')) return direct(topic('strength'));
       if (clue('curious', 'question')) return direct(topic('next'));
@@ -408,8 +400,8 @@
     const contextual =
       !domains.length &&
       prior &&
-      (raw.some(x => ['it', 'its', 'that', 'those', 'they', 'there'].includes(x)) ||
-        (t.length <= 4 && raw.some(x => ['then', 'and', 'why', 'about', 'also'].includes(x))));
+      (raw.some((x) => ['it', 'its', 'that', 'those', 'they', 'there'].includes(x)) ||
+        (t.length <= 4 && raw.some((x) => ['then', 'and', 'why', 'about', 'also'].includes(x))));
     const project = domains[0] || (contextual ? prior.project : null);
     if (contextual && prior.topic === 'restart') {
       if (has('test', 'validation', 'sigkill')) return direct(topic('process'));
@@ -441,7 +433,7 @@
     }
     if (raw.length === 1 && raw[0].length >= 4 && 'voltstore'.startsWith(raw[0]))
       return guided([topic('store'), topic('restart'), topic('wal')]);
-    const substantive = fixed.filter(x => !projects.has(x) && !weak.has(x) && inverted.has(x));
+    const substantive = fixed.filter((x) => !projects.has(x) && !weak.has(x) && inverted.has(x));
     const store = project === 'VoltStore';
     const node = project === 'CircuitToKernel';
     const storage =
@@ -472,7 +464,7 @@
       asksForPapers &&
       publications.length &&
       !byKey.length &&
-      t.every(x => ['pub', 'research', 'your', 'list', 'available', 'publish'].includes(x))
+      t.every((x) => ['pub', 'research', 'your', 'list', 'available', 'publish'].includes(x))
     )
       return guided(publications);
     if (
@@ -480,8 +472,7 @@
       has('old', 'age', 'name', 'copyright', 'salary', 'speed', 'email', 'address', 'cost') &&
       !project
     ) {
-      if ((has('old', 'age', 'salary') && clue('you')) || (has('speed') && has('light')))
-        return general();
+      if ((has('old', 'age', 'salary') && clue('you')) || (has('speed') && has('light'))) return general();
       if (has('name') && clue('your', 'first')) return direct(topic('about'));
     }
     if (has('restart') && has('fail') && !has('wal', 'snapshot', 'log', 'index', 'corrupt') && !store)
@@ -580,7 +571,7 @@
     if (
       has('wal') &&
       !substantive.some(
-        x =>
+        (x) =>
           ![
             'wal',
             'storage',
@@ -626,11 +617,11 @@
     if (
       store &&
       !has('crash', 'recover', 'restart') &&
-      (!substantive.length || substantive.every(x => x === 'storage'))
+      (!substantive.length || substantive.every((x) => x === 'storage'))
     ) {
       if (
-        raw.some(x => ['what', 'describe', 'introduce', 'about', 'overview', 'explain'].includes(x)) &&
-        t.every(x => inverted.has(x)) &&
+        raw.some((x) => ['what', 'describe', 'introduce', 'about', 'overview', 'explain'].includes(x)) &&
+        t.every((x) => inverted.has(x)) &&
         !corrected
       )
         return direct(topic('store'));
@@ -639,11 +630,11 @@
     if (node && !substantive.length)
       return guided([
         topic('kernel'),
-        ...docs.filter(d => d.item.project === project && d.main.has('test')).map(d => d.item)
+        ...docs.filter((d) => d.item.project === project && d.main.has('test')).map((d) => d.item)
       ]);
     if (!t.length || (!substantive.length && !project && !byKey.length && !partial)) return general();
     const topicMatches = new Set();
-    const add = name => topicMatches.add(topic(name));
+    const add = (name) => topicMatches.add(topic(name));
     // Recovery is an intent. Distinguish recovery itself from corruption,
     // time, durability, recovery tests and failures after an append.
     const restart =
@@ -716,10 +707,7 @@
         'favorite',
         'school'
       ) && !byKey.length;
-    if (
-      unsupported &&
-      !has('research', 'study', 'mentor', 'photograph', 'photo', 'swim', 'replication')
-    ) {
+    if (unsupported && !has('research', 'study', 'mentor', 'photograph', 'photo', 'swim', 'replication')) {
       if (store) return guided([topic('store'), topic('restart'), topic('wal')]);
       if (!node) return general();
     }
@@ -739,8 +727,7 @@
     )
       add('integrity');
     else if (has('unreadable') && has('wal', 'log')) add('unreadable');
-    else if (has('expire', 'ttl') && has('recover', 'restart', 'crash', 'replay', 'cleanup'))
-      add('expiry');
+    else if (has('expire', 'ttl') && has('recover', 'restart', 'crash', 'replay', 'cleanup')) add('expiry');
     else if (
       has('fsync', 'ack', 'durable', 'powerloss', 'persist', 'guarantee', 'lose', 'lost') &&
       has('crash', 'put', 'powerloss', 'save', 'write') &&
@@ -839,7 +826,7 @@
     )
       add('alerts');
     const candidates = new Set();
-    const queryTerms = fixed.filter(t => inverted.has(t));
+    const queryTerms = fixed.filter((t) => inverted.has(t));
     for (const term of queryTerms) for (const id of inverted.get(term)) candidates.add(id);
     if (partial) {
       const prefix = raw.at(-1) || '';
@@ -853,7 +840,7 @@
       }
     }
     for (const doc of docs) if (topicMatches.has(doc.item)) candidates.add(doc.id);
-    const weighted = unique(queryTerms).map(term => [term, idf(term) * (weak.has(term) ? 0.34 : 1)]);
+    const weighted = unique(queryTerms).map((term) => [term, idf(term) * (weak.has(term) ? 0.34 : 1)]);
     const total = weighted.reduce((sum, [, weight]) => sum + weight, 0);
     const scores = [];
     for (const id of candidates) {
@@ -892,16 +879,15 @@
       score *= 0.34 + 0.66 * coverage;
       let fit = 0;
       for (const alias of doc.aliases) {
-        const shared = alias.filter(term => set.has(term)).length;
+        const shared = alias.filter((term) => set.has(term)).length;
         if (shared) fit = Math.max(fit, (2 * shared) / (alias.length + fixed.length));
       }
       // Reward local co-occurrence in the title, in either word order.
-      const positions = [...main].map((x, i) => (set.has(x) ? i : -1)).filter(i => i >= 0);
+      const positions = [...main].map((x, i) => (set.has(x) ? i : -1)).filter((i) => i >= 0);
       const width = positions.at(-1) - positions[0] + 1;
       if (positions.length >= 2) score += (2.7 * positions.length) / width;
       score += fit * 9;
-      if (doc.intent.has(raw[0]) && ['why', 'what', 'when', 'how', 'which'].includes(raw[0]))
-        score += 1.1;
+      if (doc.intent.has(raw[0]) && ['why', 'what', 'when', 'how', 'which'].includes(raw[0])) score += 1.1;
       if (contextual && item.project === project) score += 6;
       if (byKey.includes(id)) score += 50;
       if (topicMatches.has(item)) score += 35;
@@ -928,8 +914,8 @@
         (reliable && unknown <= Math.max(1, first.evidence) && !(corrected && t.length === 1)))
     )
       return direct(first.item);
-    let suggestions = scores.filter(x => x.score >= first.score * 0.29 && x.topical).map(x => x.item);
-    if (!suggestions.length && project) suggestions = scores.slice(0, 3).map(x => x.item);
+    let suggestions = scores.filter((x) => x.score >= first.score * 0.29 && x.topical).map((x) => x.item);
+    if (!suggestions.length && project) suggestions = scores.slice(0, 3).map((x) => x.item);
     if (!suggestions.length && node)
       return guided([topic('kernel'), topic('layers'), topic('kernel-tests')]);
     if (!suggestions.length && store) return guided([topic('store'), topic('restart'), topic('wal')]);
@@ -937,9 +923,9 @@
     if (suggestions.length === 1 && scores.length > 1) {
       suggestions.push(
         ...scores
-          .filter(x => x !== first && x.evidence > 0 && x.score >= first.score * 0.16)
+          .filter((x) => x !== first && x.evidence > 0 && x.score >= first.score * 0.16)
           .slice(0, 2)
-          .map(x => x.item)
+          .map((x) => x.item)
       );
     }
     return guided(suggestions);
@@ -1049,11 +1035,7 @@
       ['batch batches', 'restart recover interrupted resume checkpoint crash'],
       'worker test experiment'
     ],
-    [
-      'alert-dedup',
-      ['alert notification', 'duplicate stale repeated deduplication'],
-      'recall precision'
-    ],
+    ['alert-dedup', ['alert notification', 'duplicate stale repeated deduplication'], 'recall precision'],
     ['alert-leakage', ['alert', 'leak lookahead future'], ''],
     ['alerts', ['alert redeem', 'precision recall f1'], 'formula calculate matrix'],
     ['intensity', ['redeem', 'intensity ratio', '5 five defined definition'], 'denominator rolling'],
@@ -1078,33 +1060,33 @@
     ]
   ].map(([topic, groups, except]) => ({
     topic,
-    groups: groups.map(g => g.split(' ')),
+    groups: groups.map((g) => g.split(' ')),
     except: except.split(' ')
   }));
 
-  const answer = item => ({ direct: true, answers: [item], reason: 'matched' });
+  const answer = (item) => ({ direct: true, answers: [item], reason: 'matched' });
   const publicationTerms = new Set(
     'paper papers article articles publications preprint preprints journal journals conference proceedings doi author authors coauthors coauthor academic manuscript'.split(
       ' '
     )
   );
   function references(input, raw, prior, excluded) {
-    const storage = raw.some(x =>
+    const storage = raw.some((x) =>
       /^(?:snapshots?|checkpoints?|indexes?|wal|mutations?|cache|truncation|visibility|atomically|rename|publishing)$/.test(
         x
       )
     );
-    const post = raw.some(x => /^(?:posts?|blog|newsletter|social)$/.test(x));
+    const post = raw.some((x) => /^(?:posts?|blog|newsletter|social)$/.test(x));
     const paper =
-      raw.some(x => publicationTerms.has(x)) ||
-      (!storage && raw.some(x => ['publication', 'published', 'publish', 'publishing'].includes(x)));
+      raw.some((x) => publicationTerms.has(x)) ||
+      (!storage && raw.some((x) => ['publication', 'published', 'publish', 'publishing'].includes(x)));
     const doi = input
       .match(/\b10\.\d{4,9}\/[-._;()/:a-z0-9]+/i)?.[0]
       .replace(/[.,;]+$/, '')
       .toLowerCase();
     if (!paper && !post && !doi) return null;
     const pool = docs.filter(
-      d =>
+      (d) =>
         d.item.publication &&
         !excluded.includes(d.id) &&
         ((post && paper) || (d.item.kind || 'paper') === (post ? 'post' : 'paper'))
@@ -1112,19 +1094,19 @@
     const empty = () => guided([topic('research'), topic('store'), topic('kernel')], 'publications');
     if (!pool.length) return empty();
     if (doi) {
-      const exact = pool.find(d => d.item.doi?.toLowerCase() === doi);
+      const exact = pool.find((d) => d.item.doi?.toLowerCase() === doi);
       return exact
         ? answer(exact.item)
         : guided(
-            pool.map(d => d.item),
+            pool.map((d) => d.item),
             'related'
           );
     }
-    const requestYear = raw.find(x => /^(19|20)\d{2}$/.test(x));
+    const requestYear = raw.find((x) => /^(19|20)\d{2}$/.test(x));
     const parameters = unique(
       tokens(input)
         .filter(
-          x =>
+          (x) =>
             !publicationTerms.has(x) &&
             ![
               'pub',
@@ -1174,17 +1156,17 @@
         )
         .map(spell)
     );
-    const latest = raw.some(x => ['latest', 'recent', 'newest'].includes(x));
+    const latest = raw.some((x) => ['latest', 'recent', 'newest'].includes(x));
     if (
       prior?.publication &&
-      pool.some(d => d.item === prior) &&
-      raw.some(x => ['it', 'that', 'its', 'this'].includes(x)) &&
+      pool.some((d) => d.item === prior) &&
+      raw.some((x) => ['it', 'that', 'its', 'this'].includes(x)) &&
       !parameters.length
     )
       return answer(prior);
     const hits = pool
-      .map(d => {
-        const weights = parameters.map(x => idf(x));
+      .map((d) => {
+        const weights = parameters.map((x) => idf(x));
         const total = weights.reduce((a, b) => a + b, 0) || 1;
         let matched = 0,
           score = 0;
@@ -1196,7 +1178,7 @@
         });
         return { item: d.item, score, coverage: matched / total };
       })
-      .filter(hit => !requestYear || String(hit.item.year) === requestYear)
+      .filter((hit) => !requestYear || String(hit.item.year) === requestYear)
       .sort(
         (a, b) =>
           b.coverage - a.coverage ||
@@ -1206,7 +1188,7 @@
     const [a, b] = hits;
     if (!a || (parameters.length && !a.score))
       return guided(
-        pool.map(d => d.item),
+        pool.map((d) => d.item),
         'related'
       );
     if (
@@ -1215,7 +1197,7 @@
     )
       return answer(a.item);
     return guided(
-      hits.map(x => x.item),
+      hits.map((x) => x.item),
       'related'
     );
   }
@@ -1233,13 +1215,13 @@
   }
   function complete(text, prior) {
     const terms = unique(tokens(text));
-    const groups = terms.map(t => {
+    const groups = terms.map((t) => {
       if (inverted.has(t)) return [t];
       const expanded = prefixIndex.get(t);
       return expanded ? [...expanded] : [spell(t)];
     });
-    const project = groups.flat().find(t => projects.has(t));
-    const clean = groups.map(x => (x.length === 1 ? x[0] : null)).filter(Boolean);
+    const project = groups.flat().find((t) => projects.has(t));
+    const clean = groups.map((x) => (x.length === 1 ? x[0] : null)).filter(Boolean);
     if (project === 'voltstore' && clean.includes('recover'))
       return [topic('restart'), topic('process'), topic('replay-cost')];
     if (project === 'circuittokernel' && clean.includes('test'))
@@ -1277,10 +1259,8 @@
       !partial &&
       !known &&
       values.some(
-        t =>
-          !inverted.has(t) &&
-          t.length >= 4 &&
-          ['voltstore', 'circuittokernel'].some(k => k.startsWith(t))
+        (t) =>
+          !inverted.has(t) && t.length >= 4 && ['voltstore', 'circuittokernel'].some((k) => k.startsWith(t))
       )
     )
       return guided(complete(input, prior));
@@ -1288,7 +1268,7 @@
     if (record) return record;
     const fixed = unique(values.map(spell));
     const set = new Set([...fixed, ...raw]);
-    const has = (...xs) => xs.some(t => set.has(t));
+    const has = (...xs) => xs.some((t) => set.has(t));
     const blocked = has(
       'paxos',
       'raft',
@@ -1311,7 +1291,7 @@
       'buy',
       'favorite'
     );
-    const project = fixed.filter(t => projects.has(t));
+    const project = fixed.filter((t) => projects.has(t));
     const storage = has(
       'voltstore',
       'wal',
@@ -1328,21 +1308,10 @@
       return has('voltstore') ? guided([topic('store'), topic('restart'), topic('wal')]) : general();
     if (project.length > 1) return one(input, false, excluded, prior, partial);
     const priorTopics = Array.isArray(prior) ? prior : prior ? [prior] : [];
-    const pointsBack = has(
-      'it',
-      'its',
-      'those',
-      'this',
-      'that',
-      'they',
-      'them',
-      'these',
-      'there',
-      'one'
-    );
+    const pointsBack = has('it', 'its', 'those', 'this', 'that', 'they', 'them', 'these', 'there', 'one');
     if (!project.length && priorTopics.length > 1 && pointsBack && !storage && fixed.length <= 6) {
       const options = unique(
-        priorTopics.map(p => {
+        priorTopics.map((p) => {
           if (has('test', 'validation'))
             return (
               topic(
@@ -1367,14 +1336,12 @@
       !storage &&
       !project.length &&
       fixed.every(
-        t => weak.has(t) || ['long', 'take', 'fast', 'validation', 'built', 'build', 'work'].includes(t)
+        (t) => weak.has(t) || ['long', 'take', 'fast', 'validation', 'built', 'build', 'work'].includes(t)
       )
     )
       return general();
     const usable =
-      last &&
-      !project.length &&
-      (pointsBack || has('then', 'and', 'about', 'also') || fixed.length <= 3);
+      last && !project.length && (pointsBack || has('then', 'and', 'about', 'also') || fixed.length <= 3);
     if (
       usable &&
       ['restart', 'process'].includes(last.topic) &&
@@ -1395,12 +1362,7 @@
       fixed.length <= 3
     )
       return answer(topic('kernel-tests'));
-    if (
-      usable &&
-      last.project === 'Fund prediction' &&
-      has('accuracy', 'results', 'improve') &&
-      !storage
-    )
+    if (usable && last.project === 'Fund prediction' && has('accuracy', 'results', 'improve') && !storage)
       return answer(topic('accuracy'));
     if (
       usable &&
@@ -1409,7 +1371,7 @@
       !has('alert')
     )
       return answer(topic('effects'));
-    const unknown = fixed.filter(k => !inverted.has(k) && !weak.has(k) && k.length > 3);
+    const unknown = fixed.filter((k) => !inverted.has(k) && !weak.has(k) && k.length > 3);
     if (
       has('voltstore') &&
       has('recover', 'crash', 'restart') &&
@@ -1421,23 +1383,19 @@
       return answer(topic('process'));
     if (unknown.length <= 3) {
       for (const rule of rules) {
-        if (!rule.groups.every(g => g.some(k => set.has(k))) || rule.except.some(k => set.has(k)))
+        if (!rule.groups.every((g) => g.some((k) => set.has(k))) || rule.except.some((k) => set.has(k)))
           continue;
         const hit = topic(rule.topic);
         if (
           !hit ||
           (project.length && projects.get(project[0]) !== hit.project) ||
-          (excluded.length && excluded.includes(docs.find(d => d.item === hit).id))
+          (excluded.length && excluded.includes(docs.find((d) => d.item === hit).id))
         )
           continue;
         return answer(hit);
       }
     }
-    if (
-      has('snapshot', 'checkpoint') &&
-      has('wal', 'log') &&
-      has('replace', 'alternative', 'substitute')
-    )
+    if (has('snapshot', 'checkpoint') && has('wal', 'log') && has('replace', 'alternative', 'substitute'))
       return answer(topic('snapshots'));
     if (
       !has(
@@ -1507,18 +1465,7 @@
       unknown.length <= 3
     ) {
       if (
-        has(
-          'duration',
-          'howlong',
-          'long',
-          'fast',
-          'cost',
-          'slow',
-          'time',
-          'complexity',
-          'latency',
-          'speed'
-        )
+        has('duration', 'howlong', 'long', 'fast', 'cost', 'slow', 'time', 'complexity', 'latency', 'speed')
       )
         return answer(topic('replay-cost'));
       if (
@@ -1550,8 +1497,8 @@
       .split(
         /(?:[?;!]\s*|\s+(?:and|also|plus|then)\s+(?:also\s+)?(?=(?:how|why|where|when|what|which|who|could|can|does|did|is|are|will|would|explain|describe)\b)|,\s+(?=(?:how|why|what|which|where|when)\b))/i
       )
-      .map(s => s.trim())
-      .filter(s => tokens(s).length || words(s).length > 1);
+      .map((s) => s.trim())
+      .filter((s) => tokens(s).length || words(s).length > 1);
     if (parts.length < 2) return resolve(input, prior, excluded, partial);
     const answers = [],
       choices = [];
@@ -1570,7 +1517,7 @@
       reason: 'multiple',
       answers: distinct,
       choices: unique(choices)
-        .filter(c => !distinct.includes(c))
+        .filter((c) => !distinct.includes(c))
         .slice(0, 3)
     };
   }
@@ -1581,12 +1528,12 @@
       String(input || '')
         .slice(0, 640)
         .split(/[?;!]/)
-        .filter(x => x.trim())
+        .filter((x) => x.trim())
         .at(-1) || '';
     const parts = words(text);
     if ((parts.at(-1) || '').length < 3 && parts.length < 2) return [];
     if (parts.length === 1) {
-      const hit = ['voltstore', 'circuittokernel'].find(p => p.startsWith(parts[0]));
+      const hit = ['voltstore', 'circuittokernel'].find((p) => p.startsWith(parts[0]));
       if (hit) return one(hit).answers;
     }
     const result = search(text, false, [], prior, true);

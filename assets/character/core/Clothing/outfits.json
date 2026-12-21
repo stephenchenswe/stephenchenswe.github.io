@@ -1,0 +1,14 @@
+{
+  "outfits": [
+    {
+      "id": "seminar",
+      "label": "PhD student · Seminar jacket",
+      "rig": "savi-54-v1",
+      "file": "seminar.glb",
+      "bytes": 4678372,
+      "sha256": "6803f60a7155043f4595d2efe66d25eddda698ee8e3fbb5da4e958e1564d9ff2",
+      "layer": "seminar.js"
+    }
+  ],
+  "default": "seminar"
+}

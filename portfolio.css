@@ -3674,199 +3674,6 @@ html[data-theme='dark'] .footer .theme-icon .theme-sun {
   }
 }
 
-.music-player[hidden] {
-  display: none !important;
-}
-
-.music-player {
-  position: fixed;
-  z-index: 45;
-  width: min(320px, calc(100vw - 24px));
-  max-height: min(440px, calc(100dvh - 24px));
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 8px 30px #172e4920;
-  font:
-    13px/1.45 -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
-}
-
-.music-player-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  font-weight: 650;
-  color: var(--accent);
-}
-
-.music-player button {
-  font: inherit;
-  cursor: pointer;
-  color: var(--ink);
-  background: transparent;
-  border: 0;
-  border-radius: 7px;
-}
-
-.music-player button:hover {
-  background: var(--soft);
-}
-
-.music-player button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.music-player button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.music-player-close {
-  width: 32px;
-  height: 32px;
-  font-size: 22px !important;
-  line-height: 1;
-}
-
-.music-current {
-  font-weight: 650;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-  margin: 9px 0 2px;
-}
-
-.music-state {
-  color: var(--muted);
-  font-size: 12px;
-  min-height: 18px;
-}
-
-.music-transport {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 10px 0 12px;
-}
-
-.music-transport button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-}
-
-.music-transport svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
-}
-
-.music-transport .music-main {
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--soft);
-}
-
-.music-main .pause-shape {
-  display: none;
-}
-
-.music-main.is-playing .play-shape {
-  display: none;
-}
-
-.music-main.is-playing .pause-shape {
-  display: inline;
-}
-
-.music-list-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 9px 0 6px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.music-shuffle {
-  padding: 5px 8px;
-}
-
-.music-shuffle[aria-pressed='true'] {
-  background: var(--soft);
-  color: var(--accent);
-}
-
-.music-track-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  max-height: 180px;
-  overflow: auto;
-}
-
-.music-track-list button {
-  width: 100%;
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  text-align: left;
-  padding: 9px 7px;
-  overflow-wrap: anywhere;
-  line-height: 1.4;
-}
-
-.music-track-list .track-number {
-  font-size: 11px;
-  color: var(--muted);
-  flex: none;
-}
-
-.music-track-list button[aria-current='true'] {
-  background: var(--soft);
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.music-track-list .track-label {
-  min-width: 0;
-  flex: 1;
-}
-
-.music-track-list .track-state {
-  font-size: 10px;
-  flex: none;
-  color: var(--muted);
-}
-
-@media (forced-colors: active) {
-  .music-player {
-    border: 1px solid ButtonText;
-  }
-
-  .music-track-list button[aria-current='true'] {
-    outline: 1px solid Highlight;
-  }
-}
-
-@media print {
-  .music-player {
-    display: none !important;
-  }
-}
-
 .utility-dock .guide-launcher .assistant-avatar {
   display: block;
   width: var(--utility-icon-size);
@@ -4826,74 +4633,6 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
   }
 }
 
-.scholar-fallback[hidden] {
-  display: none !important;
-}
-
-.scholar-fallback {
-  position: absolute;
-  left: 10%;
-  top: 17%;
-  width: 78%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 50%;
-  background: #edf2f6;
-  border: 2px solid #d7e2e9;
-  box-shadow: 0 10px 28px #15243524;
-  pointer-events: none;
-}
-
-.floating-scholar[data-render-mode='fallback'] .scholar-fallback {
-  animation: scholar-fallback-float 5s ease-in-out infinite;
-}
-
-.floating-scholar[data-render-mode='fallback'] .scholar-load[data-mode='fallback'] {
-  inset: auto 5% 4%;
-  display: block;
-  padding: 6px 7px;
-  border: 1px solid #c8d5df;
-  border-radius: 9px;
-  background: #f8fafbef;
-  color: #38556a;
-  font-size: 10px;
-  line-height: 1.25;
-  text-align: center;
-  box-shadow: 0 2px 9px #15243512;
-}
-
-.floating-scholar[data-render-mode='fallback'] .scholar-view-tools {
-  display: none !important;
-}
-
-.floating-scholar.scholar-fallback-moving {
-  transition:
-    left 0.58s cubic-bezier(0.22, 0.7, 0.2, 1),
-    top 0.58s cubic-bezier(0.22, 0.7, 0.2, 1);
-}
-
-@keyframes scholar-fallback-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .floating-scholar[data-render-mode='fallback'] .scholar-fallback {
-    animation: none !important;
-  }
-
-  .floating-scholar.scholar-fallback-moving {
-    transition: none !important;
-  }
-}
-
 .scholar-restore {
   position: fixed;
   right: 18px;
@@ -4920,82 +4659,6 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
 .scholar-restore:hover {
   border-color: var(--accent);
   color: var(--accent);
-}
-
-.scholar-compatibility[hidden] {
-  display: none !important;
-}
-
-.scholar-compatibility {
-  position: fixed;
-  z-index: 42;
-  pointer-events: auto;
-  max-width: calc(100vw - 24px);
-  box-sizing: border-box;
-  padding: 13px 15px 12px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 8px 26px #172b3b20;
-  font:
-    12px/1.5 -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
-  text-align: left;
-}
-
-.scholar-compatibility-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--ink);
-  font-size: 13px;
-  letter-spacing: 0.01em;
-}
-
-.scholar-compatibility-close {
-  flex: none;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font:
-    20px/1 system-ui,
-    sans-serif;
-  cursor: pointer;
-  padding: 0 2px;
-}
-
-.scholar-compatibility p {
-  margin: 7px 0 5px;
-  color: var(--muted);
-}
-
-.scholar-compatibility-browser {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-}
-
-@media (max-width: 520px) {
-  .scholar-restore {
-    right: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-  }
-
-  .scholar-compatibility {
-    border-radius: 11px;
-    padding: 11px 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scholar-restore,
-  .scholar-compatibility {
-    transition: none !important;
-  }
 }
 
 /* Text selection stays available below the homepage profile and in conversation. */
@@ -5140,7 +4803,7 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
   }
 
   .top.phone-layout .guide-launcher::after {
-    content: "Ask Stephen";
+    content: 'Ask Stephen';
   }
 
   .top.phone-layout .guide-launcher .assistant-avatar {
@@ -5163,4 +4826,276 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
   .top.phone-layout .guide-launcher::after {
     font-size: 13px;
   }
+}
+
+/* Keep headings, data and math readable without moving the page horizontally. */
+/* Center short expressions. Oversized rows start at the scroll origin. */
+/* V163 equation presentation, without separator lines or enclosing boxes. */
+.casepage .casebody .formula {
+  font: inherit;
+  line-height: 1.65;
+  letter-spacing: normal;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 6px 0;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+}
+.casepage .math-caption {
+  display: block;
+  font-size: .91em;
+  color: inherit;
+  opacity: .82;
+  font-weight: 500;
+  margin-bottom: .32em;
+}
+
+.casepage .equation-key { max-width: 100%; white-space: normal; }
+.casepage .formula math {
+  font-size: 1.11rem;
+  color: var(--ink);
+  flex: none;
+  math-style: normal;
+}
+.casepage .formula math :is(munder, munderover, mfrac) { math-style: normal; }
+.casepage .formula .target-cases mtd { padding: .28em .42em; text-align: left; }
+.casepage .formula .target-cases mtd:first-child { padding-left: .2em; }
+.casepage .formula .target-cases mtd:last-child { padding-right: 0; }
+@media print {
+  .casepage .casebody .formula, .casepage .equation-row { white-space: normal; width: auto; }
+}
+@media screen and (max-width: 960px) {
+  .casepage .casebody table {
+    table-layout: auto;
+    min-width: max(100%, 456px);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .casepage .casebody table:has(th:nth-child(3)) {
+    min-width: max(100%, 590px);
+  }
+  .casepage .casebody :is(td, th),
+  .casepage .casebody :is(td, th) * {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+  .casepage .casebody :is(td, th) {
+    padding: 10px 12px;
+  }
+  .casepage .casebody :is(td, th):first-child {
+    width: 36%;
+    min-width: 152px;
+  }
+  .casepage .casebody table:has(th:nth-child(3)) :is(td, th):first-child {
+    width: 30%;
+    min-width: 155px;
+  }
+}
+@media screen and (max-width: 760px) {
+  .casepage .case-layout .casenav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 3px 14px;
+    margin: 0;
+    padding: 17px 0;
+  }
+  .casepage .case-layout .casenav::before {
+    grid-column: 1 / -1;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .casepage .case-layout .casenav a {
+    display: flex;
+    align-items: baseline;
+    padding: 8px 0;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.42;
+    text-decoration: none;
+    border-top: 1px solid var(--line);
+    overflow-wrap: normal;
+  }
+  .casepage .casenav a .nav-number {
+    flex: 0 0 17px;
+  }
+
+}
+@media screen and (max-width: 355px) {
+  .casepage .case-layout .casenav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.reading-frame {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+.reading-frame:not(.on-code) {
+  margin: 14px 0;
+}
+.reading-frame .glass-scroll {
+  margin: 0;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.reading-frame .glass-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.reading-frame .tablewrap {
+  border-radius: 8px;
+}
+.reading-frame table {
+  margin: 0;
+}
+.reading-rail {
+  height: 20px;
+  margin: 0 9px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  user-select: none;
+  touch-action: none;
+  cursor: pointer;
+}
+.reading-rail::before,
+.reading-rail span {
+  content: '';
+  position: absolute;
+  left: 0;
+  border-radius: 100px;
+  height: 7px;
+  box-sizing: border-box;
+}
+.reading-rail::before {
+  width: 100%;
+  background: linear-gradient(#56758e23, #899da419);
+  box-shadow:
+    inset 0 1px 2px #24354a1c,
+    0 1px 1px #fffb;
+}
+.reading-rail span {
+  cursor: grab;
+  background: linear-gradient(#f9ffff, #adbfca 48%, #819aad 83%, #d7e3eb);
+  border: 1px solid #72889b91;
+  box-shadow:
+    inset 0 1px 1px #fffd,
+    0 1px 2px #27344326;
+}
+.on-code .reading-rail {
+  margin: -4px 13px 5px;
+}
+.on-code .reading-rail::before,
+html[data-theme='dark'] .reading-rail::before {
+  background: linear-gradient(#bcdaf327, #d0e3fe1b);
+  border: 1px solid #daeeff38;
+  box-shadow: inset 0 1px 2px #9ec3e229;
+}
+.on-code .reading-rail span,
+html[data-theme='dark'] .reading-rail span {
+  border-color: #e3f6ffbc;
+  background: linear-gradient(#e0f1ffcf, #abcdde90 60%, #bee1fac9);
+  box-shadow:
+    inset 0 1px 1px #fffe,
+    0 0 4px #cee5ff55;
+}
+.reading-rail:active span {
+  cursor: grabbing;
+}
+.reading-rail:hover span {
+  filter: brightness(1.1);
+}
+@media print {
+  .reading-rail {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .reading-rail {
+    display: none;
+  }
+  .reading-frame .glass-scroll {
+    scrollbar-width: auto;
+  }
+}
+
+@media screen {
+  .casepage .casebody :is(td, th) {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  main[tabindex='-1']:focus,
+  section[tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
+
+
+/* A single low-contrast field connects the argument to its derivation. */
+.casepage .casebody .formula.math-collection {
+  --lead: #305976;
+  --wash: #eff2f2;
+  --note: #435767;
+  display:block;
+  width:100%;
+  padding: clamp(15px, 2.1vw, 25px) clamp(14px, 2.4vw, 28px);
+  margin:1.35rem 0 1.65rem;
+  border:0;
+  border-radius:8px;
+  background:var(--wash);
+  overflow:visible;
+  text-align:left;
+  white-space:normal;
+}
+html[data-theme='dark'] .casepage .casebody .formula.math-collection {
+  --lead:#b6d7eb;
+  --wash:#1c2c3a;
+  --note:#ccd6de;
+}
+.casepage .casebody .math-block {display:block;min-width:0;break-inside:avoid;}
+.casepage .casebody .math-block + .math-block {margin-top:1.4rem;}
+.casepage .casebody .math-label {
+  display:block;
+  color:var(--note);
+  font-size:.965em;
+  line-height:1.56;
+  text-wrap:pretty;
+  font-weight:400;
+  text-align:left;
+}
+.casepage .casebody .math-label strong {color:var(--lead);font-weight:650;margin-inline-end:.4em}
+.casepage .casebody .math-display {
+  width:100%; padding:.22em 0; margin-top:.62rem; text-align:center;
+  overflow:auto; line-height:1.6; font-variant-numeric:tabular-nums;
+  color:var(--ink); overscroll-behavior-inline:contain;
+}
+.casepage .casebody .math-display > math {
+  display:block math; width:max-content; max-width:none; margin-inline:auto; math-style:normal;
+  font-size:1.125em;
+}
+.casepage .casebody .math-display > math + math {margin-top:.58em;}
+.casepage .casebody .math-note {margin-top:.42rem; color:var(--note); font-size:.94em; line-height:1.6; text-align:center; text-wrap:pretty;}
+.casepage .casebody .math-note math {font-size:1.06em; math-style:compact;}
+.casepage .casebody .math-display:focus-visible {outline:2px solid var(--lead); outline-offset:3px;}
+@media(max-width:600px){
+  .casepage .casebody .math-label strong {display:block;margin-bottom:.18em;}
+  .casepage .casebody .math-display > math {font-size:1.07em;}
+}
+@media print {
+  .casepage .casebody .formula.math-collection {--wash:transparent;--note:#111;--lead:#173546;padding-inline:0;}
+  .casepage .casebody .math-display{overflow:visible;}
 }

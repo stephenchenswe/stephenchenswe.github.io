@@ -5,15 +5,12 @@
   const {
     panel,
     input,
-    history,
     suggestions,
     reduceMotion,
-    node,
     message,
     action,
     setBusy,
     retireOptions,
-    showAnswer,
     deliver,
     revealResults,
     isBusy
@@ -26,7 +23,6 @@
       const script = document.createElement('script');
       if (file.endsWith('catalog.js')) script.type = 'module';
       const url = new URL(file, document.baseURI);
-      url.searchParams.set('v', '142');
       if (attempt) url.searchParams.set('retry', String(attempt));
       script.src = url.href;
       script.async = true;
@@ -38,10 +34,7 @@
           return;
         }
         // Keep the current question pending across a brief network interruption.
-        window.setTimeout(
-          () => resolve(loadLocalResearchScript(file, attempt + 1)),
-          750 * (attempt + 1)
-        );
+        window.setTimeout(() => resolve(loadLocalResearchScript(file, attempt + 1)), 750 * (attempt + 1));
       };
       document.head.append(script);
     });
@@ -53,14 +46,14 @@
       return Promise.resolve(research);
     }
     if (!researchLoadPromise) {
-      researchLoadPromise = loadLocalResearchScript('assets/character/Content/en-US/catalog.js')
+      researchLoadPromise = loadLocalResearchScript('assets/guide/catalog.js')
         .then(() => loadLocalResearchScript('research-search.js'))
         .then(() => {
           research = window.PortfolioResearch || null;
           if (!research) throw new Error('The local research index did not initialize.');
           return research;
         })
-        .catch(error => {
+        .catch((error) => {
           researchLoadPromise = null;
           throw error;
         });
@@ -100,7 +93,7 @@
       const choices = index.suggest(text, previous);
       for (const item of choices.slice(0, 3)) {
         const option = action(item.title, hints, () => render(item.title, false, item.title, item));
-        option.addEventListener('keydown', e => {
+        option.addEventListener('keydown', (e) => {
           const next =
             e.key === 'ArrowDown'
               ? option.nextElementSibling
@@ -117,11 +110,11 @@
       hints.hidden = !choices.length;
     }, 145);
   }
-  input.addEventListener('input', e => {
+  input.addEventListener('input', (e) => {
     if (!e.isComposing) propose();
   });
   input.addEventListener('compositionend', propose);
-  input.addEventListener('keydown', e => {
+  input.addEventListener('keydown', (e) => {
     if (hints.hidden || e.isComposing) return;
     if (e.key === 'Escape') {
       e.stopPropagation();
@@ -131,7 +124,7 @@
       (e.key === 'ArrowDown' ? hints.firstElementChild : hints.lastElementChild)?.focus();
     }
   });
-  panel.addEventListener('pointerdown', e => {
+  panel.addEventListener('pointerdown', (e) => {
     if (!hints.contains(e.target) && e.target !== input) clearHints();
   });
 
@@ -209,7 +202,7 @@
     chip.addEventListener('click', () => render(question, false, label));
     suggestions.append(chip);
   }
-  panel.querySelector('form').addEventListener('submit', event => {
+  panel.querySelector('form').addEventListener('submit', (event) => {
     event.preventDefault();
     const q = input.value.trim();
     if (q && !isBusy()) render(q, false, q);
@@ -227,7 +220,7 @@
     window.__portfolioResearchReady = true;
     return true;
   });
-  void window.__portfolioResearchReadyPromise.catch(error => {
+  void window.__portfolioResearchReadyPromise.catch((error) => {
     console.warn(
       'Local research index could not be preloaded; it will retry when a question is submitted.',
       error
