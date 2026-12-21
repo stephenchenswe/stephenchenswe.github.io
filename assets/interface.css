@@ -769,6 +769,7 @@ html.library-open .floating-scholar[data-magic-style] .scholar-character {
     z-index: 3;
     opacity: 0;
     pointer-events: none;
+    color: #E8D5A9;
   }
 
   .overview #home .hero-copy .campus-minimize {
