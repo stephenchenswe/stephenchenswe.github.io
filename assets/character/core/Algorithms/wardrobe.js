@@ -4,7 +4,7 @@ import {makeRibbon} from './ribbon.js?v=181';
 import * as THREE from '../vendor/three/build/three.module.js';
 import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMSpringBoneManager } from '../vendor/three-vrm/three-vrm.module.js';
-import { assetBytes, releaseBytes, verifyTextures } from './assets.js?v=181';
+import { assetBytes, releaseBytes, verifyTextures } from './assets.js?v=185';
 import { setClothingEdges } from './view.js';
 
 

@@ -3,7 +3,7 @@ const styles={crop:'French crop',part:'Side part',quiff:'Quiff',curtains:'Middle
 const names={
   seminar:'Seminar',boathouse:'Rowing club',cricket:'Cricket',archives:'Tweed',quad:'Winter',
   doctoral:'Doctoral',doctor:'Doctor',werewolf:'Wolf',space:'Space',formal:'Formal',
-  'school-a':'School A','school-b':'School B',combat:'Tactical',butler:'Butler',
+  'school-a':'Merlot','school-b':'Regent',combat:'Tactical',butler:'Butler',
   kimono:'Kimono',black:'Midnight',gray:'Slate',free:'Snow'
 };
 const shoes={classic:'Black buckle',seminar:'Oxford',boathouse:'Penny loafer',cricket:'Suede',archives:'Brogue',quad:'Chelsea'};
@@ -164,7 +164,7 @@ export function fittingRoom({button,chosen,load,runtime,canvas,reduce,change,bef
         const b=document.createElement('button');b.type='button';b.dataset.id=id;
         b.title=label;
         if(image){
-          const pic=new Image();pic.alt='';pic.src=src('items/'+image+'.webp?v=181');b.append(pic);
+          const pic=new Image();pic.alt='';pic.src=src('items/'+image+'.webp?v='+(id==='school-a'||id==='school-b'?'185':'181'));b.append(pic);
         }else{
           const icon=document.createElement('i');icon.textContent='∅';icon.ariaHidden='true';b.append(icon);
         }

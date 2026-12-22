@@ -3,10 +3,10 @@ import * as T from './vendor/three/build/three.module.js';
 import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from './vendor/three-vrm/three-vrm.module.js';
 import { createPose } from './Animation/pose.js?v=181';
-import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=181';
+import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=185';
 import { assetBytes, releaseBytes, verifyTextures } from './Algorithms/assets.js?v=181';
 import { orbitPosition, orbitUp } from './Algorithms/view.js';
-import { makeSeminar } from './Clothing/seminar.js?v=181';
+import { makeSeminar } from './Clothing/seminar.js?v=185';
 
 const degrees = Math.PI / 180;
 

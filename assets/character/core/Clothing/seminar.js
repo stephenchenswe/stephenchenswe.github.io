@@ -333,7 +333,7 @@ export function makeSeminar(parent, wardrobe) {
           const surfaces=wardrobe.fabrics;
           const motions=[];
           for(const panel of surfaces){
-            const kind=panel.userData.kind;
+            const kind=panel.userData.kind==='school-a'?'archives':panel.userData.kind==='school-b'?'boathouse':panel.userData.kind;
             if(!weaves.has(kind))weaves.set(kind,textile(kind));
             const weave=weaves.get(kind);
             panel.material.map=panel.material.bumpMap=weave;
