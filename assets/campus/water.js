@@ -1,5 +1,5 @@
-// Only the visible strip of water runs here. Keep the source pixels and shore
-// registration in the same coordinate system as the original campus artwork.
+ 
+ 
 const vertex = `#version 300 es
 out vec2 uv;
 void main() {
@@ -43,8 +43,8 @@ void main() {
   float x=p.x,y=p.y,dist=beach(x)-y;
   float wet=smoothstep(0.,15.,y-shore(x))*smoothstep(-1.,21.,dist)*boat(x,y);
   if (wet<.001) discard;
-  // Perspective projection onto the water plane. Independent gravity-wave
-  // frequencies avoid a periodic seek, even when the profile text is hidden.
+  
+  
   float z=8./(.26+(y-490.)/319.);
   vec2 plane=vec2((x-971.)/911.,1.)*z;
   vec2 slope=vec2(0.);
@@ -131,5 +131,5 @@ self.onmessage=({data})=>{
       if(active)frame=requestAnimationFrame(draw);
       else cancelAnimationFrame(frame);
     }
-  }catch(error){console.info('Water video fallback',error.message);fail();}
+  }catch(error){(void 0);fail();}
 };

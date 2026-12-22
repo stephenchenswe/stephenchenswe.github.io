@@ -1,4 +1,4 @@
-import { gestureAt } from './seminar.js';
+import { gestureAt } from './seminar.js?v=181';
 import * as T from '../vendor/three/build/three.module.js';
 
 export const v = (...a) => new T.Vector3(...a),
@@ -50,8 +50,8 @@ export function createPose(vrm, turn) {
       dist = T.MathUtils.clamp(axis.length(), Math.abs(A - B) + 0.018, A + B - 0.002);
     axis.normalize();
     target = shoulder.clone().addScaledVector(axis, dist);
-    // Intersection of the upper-arm and forearm reach spheres. Keep the elbow
-    // in the chosen anatomical half-plane, even at full extension.
+     
+     
     const plane = pole.clone().addScaledVector(axis, -axis.dot(pole));
     if (plane.lengthSq() < 1e-7) plane.crossVectors(axis, Math.abs(axis.x) < 0.9 ? X : Y);
     plane.normalize();
@@ -64,7 +64,7 @@ export function createPose(vrm, turn) {
       d = target.clone().sub(elbow).normalize();
     const q0 = Q().setFromUnitVectors(X.clone().multiplyScalar(s), u);
     const q1 = Q().setFromUnitVectors(u, d).multiply(q0);
-    // Split the twist between the forearm and hand while preserving the wrist point.
+     
     const handAxis = X.clone().multiplyScalar(s).applyQuaternion(hand);
     const aligned = Q().setFromUnitVectors(handAxis, d).multiply(hand);
     orient(a, q0);
@@ -92,8 +92,8 @@ export function createPose(vrm, turn) {
     };
   }
 
-  // On a second click, blend the last articulated pose into the new one.
-  // Keeping the actual wrist orientation avoids rotating through a flat palm.
+   
+   
   let previous = null;
   let transition = null;
 
@@ -148,7 +148,7 @@ export function createPose(vrm, turn) {
       -tilt,
       'YXZ'
     );
-    // The normalized rig faces -Z before VRM0 conversion.
+     
 
     for (const s of [-1, 1]) {
       const side = s === 1 ? 'left' : 'right';

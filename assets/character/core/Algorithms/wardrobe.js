@@ -1,7 +1,10 @@
+import { finishHands } from './hands.js?v=181';
+import {styleHair} from './styling.js?v=181';
+import {makeRibbon} from './ribbon.js?v=181';
 import * as THREE from '../vendor/three/build/three.module.js';
 import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMSpringBoneManager } from '../vendor/three-vrm/three-vrm.module.js';
-import { assetBytes, releaseBytes, verifyTextures } from './assets.js?v=179';
+import { assetBytes, releaseBytes, verifyTextures } from './assets.js?v=181';
 import { setClothingEdges } from './view.js';
 
 
@@ -74,7 +77,7 @@ export function tuneSurfaces(root, renderer) {
     tune
   };
 }
-// Only import MToon and secondary animation. A garment has no humanoid, face or controller.
+ 
 class GarmentPlugin extends VRMLoaderPlugin {
   async beforeRoot() {
     const json = this.parser.json,
@@ -96,7 +99,8 @@ class GarmentPlugin extends VRMLoaderPlugin {
   }
 }
 
-function release(set) {
+function release(look) { look?.sets.forEach(releaseSet); }
+function releaseSet(set) {
   if (!set) return;
   const { group, attachments, resources, albedo } = set;
   for (const { child } of attachments) child.removeFromParent();
@@ -135,6 +139,7 @@ export function wardrobeFor(vrm, renderer, profile, attempt) {
   const geo = body.geometry,
     skinMaterials = mats(body.material),
     baseMaps = skinMaterials.map((m) => [m.map, m.shadeMultiplyTexture]);
+  const detail=finishHands(body),cut=styleHair(hair);
   const vertexCount = geo.attributes.position.count;
   const loader = new GLTFLoader().register((parser) => new GarmentPlugin(parser));
 
@@ -150,7 +155,7 @@ export function wardrobeFor(vrm, renderer, profile, attempt) {
     try {
       gltf = await loader.parseAsync(bytes, new URL('.', url).href);
     } finally {
-      // Do not pin a second in-memory copy of every outfit after validation.
+       
       releaseBytes(url);
     }
     const { parser, scene: group } = gltf,
@@ -200,8 +205,8 @@ export function wardrobeFor(vrm, renderer, profile, attempt) {
         skin.bones = skin.bones.map((n) => bindings.get(n) || n);
         if (!skin.bones.length || skin.bones.some((n) => !n)) throw new Error('Invalid skin bindings');
       }
-      // Drop the static GLB bind sockets. Only live model bones and the clothing's
-      // secondary bones remain. Keep the root as the physics reference frame.
+       
+       
       for (const node of bindings.keys()) if (node.parent !== group) node.removeFromParent();
       set.springs = gltf.userData.vrmSpringBoneManager;
       set.outlines = setClothingEdges(resources.materials, 'smooth');
@@ -224,50 +229,111 @@ export function wardrobeFor(vrm, renderer, profile, attempt) {
       group.name = 'Outfit_' + entry.id;
       return set;
     } catch (e) {
-      release(set);
+      releaseSet(set);
       throw e;
     }
   }
 
-  function install(next) {
-    const old = active;
-    // Set up and validate links before the visible swap. No awaits or renders during commit.
+   
+  async function assemble(entry) {
+    const pieces=entry.look || {top:entry.id,bottom:entry.id,tie:entry.id,shoes:'classic'};
+    const source=slot=>pieces[slot]==='classic'?'seminar':pieces[slot];
+    const sources=entry.sources || [entry];
+    const prepared=await Promise.allSettled(sources.map(prepare));
+    const sets=prepared.filter(x=>x.status==='fulfilled').map(x=>x.value);
+    const main=sets.find(s=>s.id===entry.id);
     try {
-      vrm.scene.add(next.group);
-      for (const { target, child } of next.attachments) target.add(child);
-      vrm.scene.updateMatrixWorld(true);
-      if (next.springs) {
-        const live = new VRMSpringBoneManager();
-        for (const joint of next.springs.joints) live.addJoint(joint);
-        live.setInitState();
-        next.springs = live;
+      if(sets.length!==sources.length)throw prepared.find(r=>r.status==='rejected').reason;
+      const byId=new Map(sets.map(s=>[s.id,s]));
+      const cloth=[];
+      for(const set of sets){
+        const visited=new Set();
+        set.group.traverse(o=>{
+          const g=o.geometry, parts=g?.userData.pieces;
+          if(!parts)return;
+          if(!visited.has(g)){
+            const use=[];
+            for(const [slot,[start,n]] of Object.entries(parts)){
+              const enabled=slot==='classic' ? pieces.shoes==='classic' : pieces[slot]===set.id;
+              if(enabled&&!(slot==='tie'&&set.id==='butler'))use.push(g.index.array.subarray(start,start+n));
+            }
+            const buffer=new g.index.array.constructor(use.reduce((n,r)=>n+r.length,0));
+            let offset=0;
+            for(const part of use){buffer.set(part,offset);offset+=part.length}
+            g.setIndex(new THREE.BufferAttribute(buffer,1));
+            g.setDrawRange(0,offset);
+            for(const group of g.groups)group.count=offset;
+            visited.add(g);
+          }
+          if(!g.index.count)o.visible=false;
+        });
+        if(set.seminar?.visible){
+          const obj=set.seminar;
+          obj.userData.kind=set.id;
+          obj.userData.neckwear=(set.def.neckwear||[]).filter(part=>pieces[part.kind]===set.id)
+            .map(part=>({...part,underScarf:part.kind==='tie'&&!!pieces.scarf}));
+          cloth.push(obj);
+        }
       }
-    } catch (e) {
-      release(next);
-      throw e;
+       
+      const skin=[], p=geo.attributes.position;
+      for(const s of sets){
+        const ids=s.mask.array;
+        for(let j=0;j<ids.length;j+=3){
+          const y=(p.getY(ids[j])+p.getY(ids[j+1])+p.getY(ids[j+2]))/3;
+          const slot=y<.16?'shoes':y<1.005?'bottom':'top';
+          if(source(slot)===s.id)skin.push(ids[j],ids[j+1],ids[j+2]);
+        }
+      }
+      if(!skin.length)throw Error('No avatar coverage');
+      const look={sets,cloth,pieces,signature:JSON.stringify(pieces),id:entry.id,
+        albedo:main.albedo,mask:detail(skin),hiddenHair:byId.get(pieces.hat)?.def.hideHair || []};
+      if(pieces.tie==='butler'){
+        const owner=byId.get('butler');
+        const bow=makeRibbon(body,sets,pieces);
+        owner.group.add(bow);
+        owner.resources.materials.add(bow.material);
+      }
+      return look;
+    }catch(error){sets.forEach(releaseSet);throw error}
+  }
+  function install(next) {
+    const old=active;
+    try {
+      for(const s of next.sets) {
+        vrm.scene.add(s.group);
+        for(const {target,child} of s.attachments)target.add(child);
+      }
+      vrm.scene.updateMatrixWorld(true);
+      for(const s of next.sets)if(s.springs){
+        const live=new VRMSpringBoneManager();
+        for(const joint of s.springs.joints)live.addJoint(joint);
+        live.setInitState();
+        s.springs=live;
+      }
+    }catch(e){release(next);throw e}
+     
+    for(const s of old?.sets||[]){
+      s.group.removeFromParent();
+      for(const {child} of s.attachments)child.removeFromParent();
     }
-    for (const [i, mesh] of hair) mesh.visible = !next.def.hideHair.includes(i);
-    const count = next.mask.count;
-    if (geo.index.count < count) {
+    cut(next.pieces);
+    for(const [i,mesh] of hair)mesh.visible=!next.hiddenHair.includes(i);
+    const count=next.mask.count;
+    if(geo.index.count<count||geo.index.array.BYTES_PER_ELEMENT<4){
       geo.dispose();
-      geo.setIndex(
-        new THREE.BufferAttribute(new Uint32Array(Math.max(count, vertexCount * 6)), 1).setUsage(
-          THREE.DynamicDrawUsage
-        )
-      );
+      geo.setIndex(new THREE.BufferAttribute(new Uint32Array(Math.max(count,vertexCount*8)),1).setUsage(THREE.DynamicDrawUsage));
     }
-    geo.index.array.fill(0);
     geo.index.array.set(next.mask.array);
-    geo.index.needsUpdate = true;
-    geo.setDrawRange(0, count);
-    for (const group of geo.groups) group.count = count;
-    for (const m of skinMaterials) {
-      m.map = next.albedo;
-      if (m.isMToonMaterial) m.shadeMultiplyTexture = next.albedo;
+    geo.index.needsUpdate=true;
+    geo.setDrawRange(0,count);
+    for(const group of geo.groups)group.count=count;
+    for(const m of skinMaterials){
+      m.map=next.albedo;
+      if(m.isMToonMaterial)m.shadeMultiplyTexture=next.albedo;
     }
-    active = next;
-    // The previous outfit stays available until its replacement passes a real draw.
-    previous = old;
+    active=next;
+    previous=old;
   }
   return {
     commit() {
@@ -284,12 +350,15 @@ export function wardrobeFor(vrm, renderer, profile, attempt) {
       }
     },
     async check(entry) {
-      if (closed || active?.id === entry.id) return;
-      const trial = await prepare(entry);
+      if (closed) return;
+      const trial = await assemble(entry);
       release(trial);
     },
     get seminar() {
-      return active?.seminar ?? null;
+      return active?.cloth[0] ?? null;
+    },
+    get fabrics() {return active?.cloth || []},
+    get hat() {return active?.pieces.hat;
     },
     get current() {
       return active?.id;
@@ -297,8 +366,8 @@ export function wardrobeFor(vrm, renderer, profile, attempt) {
     async wear(entry) {
       const request = ++epoch;
       if (closed) return false;
-      if (entry.id === active?.id) return true;
-      const next = await prepare(entry);
+      if (entry.look && JSON.stringify(entry.look)===active?.signature) return true;
+      const next = await assemble(entry);
       if (request !== epoch || closed) {
         release(next);
         return false;
@@ -308,10 +377,13 @@ export function wardrobeFor(vrm, renderer, profile, attempt) {
     },
     update(dt) {
       if (!active) return;
-      active.springs?.update(dt);
-      for (const m of active.resources.materials) if (m.isMToonMaterial) m.update(dt);
+      for(const set of active.sets){
+        set.springs?.update(dt);
+        for(const m of set.resources.materials)if(m.isMToonMaterial)m.update(dt);
+      }
     },
     dispose() {
+      cut({});
       closed = true;
       epoch++;
       skinMaterials.forEach((m, i) => {

@@ -6,7 +6,7 @@ const header = document.querySelector('.top');
 const { lines } = language;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function initResearchGuide() {
-  // The portfolio and local guide work even when the WebGL renderer is unavailable.
+   
   const avatar = () =>
     `<span class="assistant-avatar loba-avatar" aria-hidden="true"><span class="loba-face"></span></span>`;
   const dock = document.querySelector('.utility-dock'),
@@ -42,8 +42,8 @@ function initResearchGuide() {
   const input = panel.querySelector('input'),
     history = panel.querySelector('.guide-history'),
     suggestions = panel.querySelector('.guide-suggestions');
-  // the launcher alone belongs to the navigation. All floating UI lives
-  // in a separate fixed, body-level stacking context, outside header/main/footer.
+   
+   
   const overlayRoot = document.createElement('div');
   overlayRoot.id = 'portfolio-overlays';
   const chatHost = document.createElement('div');
@@ -65,7 +65,7 @@ function initResearchGuide() {
     if (panel.hidden) return;
     const view = viewport();
     const phone = isPhone();
-    // Establish the sheet height once, before an on-screen keyboard changes the usable area.
+     
     if (!openHeight || Math.abs(openWidth - view.w) > 80) {
       openHeight = Math.max(view.h, document.documentElement.clientHeight);
       openWidth = view.w;
@@ -177,7 +177,7 @@ function initResearchGuide() {
   input.addEventListener('blur', () => {
     if (guide.dataset.mood === 'listening') mood('idle');
   });
-  // The local guide is usable independently of WebGL.
+   
   const guideBody = panel.querySelector('.guide-body'),
     send = panel.querySelector('.guide-form button');
   let busy = false;
@@ -261,7 +261,7 @@ function initResearchGuide() {
           reference.target = '_blank';
           reference.rel = 'noopener noreferrer';
         } catch {
-          // A malformed optional reference must not hide the answer.
+           
         }
       }
       return;
@@ -358,14 +358,14 @@ function initResearchGuide() {
         researchWarmPromise = null;
         const delay = researchRetryDelay;
         researchRetryDelay = Math.min(30000, researchRetryDelay * 2);
-        console.warn('Local research index will retry automatically.', error);
+        (void 0);
         window.setTimeout(warmResearchIndex, delay);
         return false;
       });
     return researchWarmPromise;
   }
-  // If the visitor asks before the assistant script is ready, queue the question
-  // and start the local engine immediately; no consent or external service is involved.
+   
+   
   panel.querySelector('form').addEventListener('submit', (event) => {
     if (window.__portfolioResearchEngineReady) return;
     event.preventDefault();
@@ -385,7 +385,7 @@ function initResearchGuide() {
       setBusy(false);
       pending.bubble.classList.remove('guide-typing');
       pending.bubble.textContent = lines.temporary;
-      console.warn(error);
+      (void 0);
     });
   });
   panel.querySelector('.guide-examples').addEventListener('toggle', () => {
@@ -412,7 +412,7 @@ function initResearchGuide() {
       if (!panel.hidden) open(false, true);
     }
   });
-  // Preserve the guide across same-document navigation, but close its bubble after a result is selected.
+   
   panel.addEventListener('click', (e) => {
     if (
       e.target.closest('a[href], a[data-destination]') &&
@@ -436,13 +436,13 @@ function initResearchGuide() {
   if ('ResizeObserver' in window) new ResizeObserver(placePanel).observe(header);
   animateRobot('idle');
   void warmResearchIndex();
-  // The site owns the conversation. The avatar starts independently of the search warm-up.
+   
   const host = { panel, open, channel, header, overlayRoot, language, reduceMotion };
-  // Background video, fonts and image decoding cannot block the 3D layer.
-  const startScene = import('../campus/start.js?v=179').catch(() => null);
+   
+  const startScene = import('../campus/start.js?v=181').catch(() => null);
   async function launch() {
     const [{ boot }, { makeSettings }] = await Promise.all([
-      import('../companion.js?v=179'), import('../settings.js?v=179')
+      import('../companion.js?v=181'), import('../settings.js?v=181')
     ]);
     const scene = await Promise.race([startScene, new Promise(r => setTimeout(r, 800, null))]);
     const viewTools = scene?.viewTools || makeSettings(document.createDocumentFragment());
@@ -452,6 +452,6 @@ function initResearchGuide() {
       sceneBusy: () => false
     });
   }
-  launch().catch(e => console.info('Companion unavailable', e.message));
+  launch().catch(e => (void 0));
 }
 initResearchGuide();

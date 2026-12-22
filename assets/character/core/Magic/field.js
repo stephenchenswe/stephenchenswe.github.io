@@ -1,5 +1,5 @@
-// Screen-space optics in units of one standing figure. The origin follows the planted feet.
-// One timeline drives the tip, annular filaments, spiral vapor, dust and rematerialization.
+ 
+ 
 import { fade } from './timing.js';
 
 const { sin, cos, PI, pow, min, max } = Math,
@@ -43,7 +43,7 @@ export function makeField(layer, texture) {
       alpha: true,
     }),
     sprites = [sprite(0), sprite(1), sprite(2)];
-  // Mip levels keep small soft layers inexpensive, with the 2K source available at large zoom.
+   
   const levels = [texture];
   for (const size of [1024, 512, 256]) {
     const image = document.createElement('canvas');
@@ -174,7 +174,7 @@ export function makeField(layer, texture) {
       star(x, y, [0.098, 0.047, 0.03][j], strength, j % 2);
       for (let k = 2; k < 6; k++) fiber(arc, max(0, u - 0.094), u, k * 0.0015, strength, k, 24);
     }
-    // The thread leaves the moving tip, sweeps beyond the reach of the arm, and curls back.
+     
     const attachment = (u, j) => {
       const v = 1 - u;
       return [
@@ -199,7 +199,7 @@ export function makeField(layer, texture) {
     };
     const end = clamp((age + 0.012) * 1.12);
     const start = 0.04 * dissolve;
-    // Blue penumbra behind the white-hot threads keeps light legible over a white page.
+     
     for (let i = 0; i < 6; i++)
       halo(
         0,

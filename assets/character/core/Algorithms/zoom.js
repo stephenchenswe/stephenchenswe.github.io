@@ -1,5 +1,5 @@
-// Scope zoom to the avatar. Native gestures send an absolute scale, whereas
-// wheel events send increments. A matched native gesture takes precedence.
+ 
+ 
 export function wheelFactor(event, height) {
   const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? Math.max(120, height) : 1;
   const dy = event.deltaY * unit;

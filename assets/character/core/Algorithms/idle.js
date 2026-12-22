@@ -1,5 +1,5 @@
-// Routine changes are several minutes apart. A real obstruction can be
-// cleared sooner, but never twice within a minute. Chat has its own priority.
+ 
+ 
 const delays = {
   routine: [120, 210],
   clearance: [75, 105],
@@ -30,7 +30,7 @@ export function oppositeCorner(view, stage) {
   return lowerCorner(view, stage, onRight);
 }
 
-// One timeout per avatar. A busy reader gets another chance, never a backlog.
+ 
 export function idleClock(available, attempt) {
   let timer;
 

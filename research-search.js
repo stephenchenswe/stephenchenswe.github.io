@@ -1,5 +1,5 @@
-// The index stays in memory. Documents, typed queries and follow-ups never
-// need to leave the page. A record may add aliases, terms and topic keywords.
+ 
+ 
 (() => {
   const library = window.PORTFOLIO_KNOWLEDGE;
   const words = (value) =>
@@ -228,8 +228,8 @@
           register(inverted, token, id);
         }
       }
-      // An order-independent set of content words is a high-confidence signal.
-      // Keep collisions. Similar wording can legitimately refer to two projects.
+       
+       
       for (const alias of aliases) register(keys, bag(alias), id);
       const length = fields[0].length + main.length;
       meanLength += length;
@@ -251,8 +251,8 @@
     }
   }
 
-  // Damerau edit distance with adjacent transpositions. A weak or tied
-  // correction cannot, by itself, authorize a direct answer.
+   
+   
   function distance(a, b, limit) {
     if (Math.abs(a.length - b.length) > limit) return limit + 1;
     let older,
@@ -367,9 +367,9 @@
       return guided([topic('research'), topic('store'), topic('kernel')], 'publications');
     }
 
-    // Preserve the few informative grammatical cues in very short questions.
-    // In particular, "research methodology" and "approach this research"
-    // have the same normalized content words but ask different questions.
+     
+     
+     
     const clue = (...w) => w.some((x) => raw.includes(x));
     if (!t.length) {
       if (clue('good') && clue('at')) return direct(topic('strength'));
@@ -635,8 +635,8 @@
     if (!t.length || (!substantive.length && !project && !byKey.length && !partial)) return general();
     const topicMatches = new Set();
     const add = (name) => topicMatches.add(topic(name));
-    // Recovery is an intent. Distinguish recovery itself from corruption,
-    // time, durability, recovery tests and failures after an append.
+     
+     
     const restart =
       has('crash', 'restart', 'recover') &&
       storage &&
@@ -856,8 +856,8 @@
         continue;
       if (!byKey.length && !asksForPapers && item.publication) continue;
       if (asksForPapers && publications.length && !byKey.length && !item.publication) continue;
-      // BM25 term saturation and inverse document frequency, plus field
-      // coverage. Repetition inside an answer must not beat a precise title.
+       
+       
       let score = 0,
         matched = 0,
         evidence = 0,
@@ -882,7 +882,7 @@
         const shared = alias.filter((term) => set.has(term)).length;
         if (shared) fit = Math.max(fit, (2 * shared) / (alias.length + fixed.length));
       }
-      // Reward local co-occurrence in the title, in either word order.
+       
       const positions = [...main].map((x, i) => (set.has(x) ? i : -1)).filter((i) => i >= 0);
       const width = positions.at(-1) - positions[0] + 1;
       if (positions.length >= 2) score += (2.7 * positions.length) / width;
@@ -931,8 +931,8 @@
     return guided(suggestions);
   }
 
-  // Match complementary term groups. A lone project or a vague pronoun is
-  // insufficient evidence for any of these more specific explanations.
+   
+   
   const rules = [
     ['aries', ['aries', 'voltstore recover restart compare'], ''],
     [
@@ -1202,8 +1202,8 @@
     );
   }
 
-  // Use prefixes for every unfinished content word, including project names.
-  // A rare phrase cannot outvote a second, independent, missing term.
+   
+   
   const prefixIndex = new Map();
   function makePrefixes() {
     for (const key of new Set([...inverted.keys(), ...synonyms.keys()])) {
@@ -1487,8 +1487,8 @@
     const known = keys.get(bag(tokens(input)));
     if (known?.size && !/\bnot\b/i.test(input))
       return one(input, confirmed, excluded, Array.isArray(prior) ? null : prior, partial);
-    // Exclude a contrast explicitly named by the questioner. Never strip
-    // the negation in a technical condition such as "the index did not update".
+     
+     
     input = input
       .replace(/^.*?\bnot\s+[^,?]+?(?:,\s*|\s+but\s+)(?:rather\s+)?(?=\S)/i, '')
       .replace(/,?\s+(?:rather than|instead of|as opposed to)\s+.+$/i, '')

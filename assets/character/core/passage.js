@@ -1,8 +1,8 @@
-// One 3D choreography, sampled in increasing time. The only relocating
-// variant is the complete passage. All other modes keep the original anchor.
-import * as magic from './Magic/starlight.js?v=179';
+ 
+ 
+import * as magic from './Magic/starlight.js?v=181';
 import { fade } from './Magic/timing.js';
-export { starlight, warm } from './Magic/starlight.js?v=179';
+export { starlight, warm } from './Magic/starlight.js?v=181';
 
 export function createPicker(spells, random = Math.random) {
   let previous = '';
@@ -39,12 +39,12 @@ function segment(duration, sample, shape, stop = magic.duration) {
   };
 }
 
-// The first frame is already covered with light. Never start at the outgoing half.
+ 
 export const entrance = segment(magic.duration - magic.transfer, (t) => magic.transfer + t);
 export { departure, bubbleReturn, prepareFilm } from './Magic/bubbles.js';
 
-// A stationary greeting completes the circle once, lowers the wand and
-// brings back the notebook. It never reverses the sweep or hides the figure.
+ 
+ 
 export const salute = segment(
   3.08,
   (t) => t,

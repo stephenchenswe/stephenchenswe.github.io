@@ -1,6 +1,6 @@
-// A single transparent surface, sized once off the page. All coordinates are
-// measured in character heights. The sheet and the scene never own this canvas.
-import { pose } from './starlight.js?v=179';
+ 
+ 
+import { pose } from './starlight.js?v=181';
 import { fade } from './timing.js';
 const films = new WeakMap(),
   tau = Math.PI * 2;
@@ -106,7 +106,7 @@ function draw(c, t, state, view, returning) {
     const radius = 0.177 + 0.21 * close - 0.178 * drift;
     const a = 2.14 + tau * sweep;
     const glow = fade(t, 0.25, 0.79) * (1 - fade(t, 1.98, 2.36));
-    // A single four-point glint tracks the tip, with a continuous pen stroke.
+     
     if (glow > 0) {
       const scale = view.H / 0.91;
       const u = ((view.grip[0] - view.x) * bend) / scale + 0.162 * state.length * Math.cos(state.angle);

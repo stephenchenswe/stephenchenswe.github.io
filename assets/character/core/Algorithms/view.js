@@ -1,4 +1,4 @@
-// centered two-axis tilt and reversible clothing outline policy.
+ 
 export const TILT_LIMIT = 30;
 
 export function clampTilt(deg) {
@@ -9,7 +9,7 @@ export function orbitPosition(centerY, distance, degrees) {
   const a = (clampTilt(degrees) * Math.PI) / 180;
   return [0, centerY + distance * Math.sin(a), distance * Math.cos(a)];
 }
-// Keep the total tilt within a symmetric 30-degree cone around upright.
+ 
 export function clampViewTilt(pitch, roll) {
   pitch = clampTilt(pitch);
   roll = clampTilt(roll);
@@ -28,8 +28,8 @@ export function setClothingEdges(materials, mode = 'smooth') {
   let count = 0;
   for (const mat of materials) {
     if (mat?.isMToonMaterial && mat.isOutline === true && /cloth/i.test(mat.name || '')) {
-      // The loader duplicates the surface material and adds a second draw group.
-      // Suppress ONLY the garment outline group, not its textured surface.
+       
+       
       mat.visible = mode === 'original';
       count++;
     }

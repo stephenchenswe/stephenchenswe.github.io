@@ -1,6 +1,6 @@
-// The six seconds of fragmented AVC use integral wave cycles. Append another
-// copy ahead of the playhead so the decoder never seeks back to frame zero.
-// Only adjacent cycles are held. Hosts without source buffers use normal MP4.
+ 
+ 
+ 
 export function continuous(video, url, failed) {
   const format = 'video/mp4; codecs="avc1.64002A"';
   let source, buffer, objectURL, segment, cursor=0, inactive=false, direct=false, remaining=[];
@@ -35,8 +35,8 @@ export function continuous(video, url, failed) {
       if(ranges.length && t-ranges.start(0)>14) {
         buffer.remove(0,t-7); return;
       }
-      // Reuse small chunks instead of copying and parsing the entire movie
-      // on each boundary. At most one asynchronous write is in flight.
+       
+       
       if(!ranges.length || ranges.end(ranges.length-1)-t<5.5) {
         buffer.appendBuffer(segment[cursor]);
         cursor=(cursor+1)%segment.length;
@@ -60,7 +60,7 @@ export function continuous(video, url, failed) {
       } else {
         const reader=response.body.getReader(), chunks=[];
         let size=0;
-        // Feed a coalesced stream while retaining a single reusable cycle.
+         
         let batch=[], bytes=0;
         while(!inactive && !direct){
           const {done,value}=await reader.read();

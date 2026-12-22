@@ -1,5 +1,5 @@
-// Optional academic passages. The hand and the drawing share the same phase.
-// All effects disappear fully before the controller changes the figure's location.
+ 
+ 
 import { fade } from '../../core/Magic/timing.js';
 
 const { cos, sin, PI, min } = Math,
@@ -59,7 +59,7 @@ function trace(c, points, palette) {
 }
 
 function quill(c, u, x, y, p) {
-  // Gilt feather, central shaft and tapering barbs, held at the moving wrist.
+   
   c.save();
   c.translate(x, y);
   c.rotate(-0.41 + 0.3 * sin(7 * u));

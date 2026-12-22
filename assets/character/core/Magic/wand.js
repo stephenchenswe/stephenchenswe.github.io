@@ -1,7 +1,7 @@
 import * as T from '../vendor/three/build/three.module.js';
 
 export function createWand(scene) {
-  // Narrow taper held at the live finger joints. The optical core is projected on the field.
+   
   const wand = new T.Group(),
     axis = new T.Vector3(0, 1, 0),
     aim = new T.Vector3();

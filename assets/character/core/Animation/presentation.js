@@ -1,7 +1,7 @@
-// A beat gives time (fraction of the gesture) and a wrist target in meters.
-// The right arm is free to speak while the left supports the book. Each path
-// begins and ends inside the existing smooth reach-and-release envelope.
-// Body values are initial yaw, yaw travel, head dip, and head tilt in radians.
+ 
+ 
+ 
+ 
 export const presentation = {
   premise: {
     label: 'Introduce a premise',

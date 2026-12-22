@@ -1,4 +1,4 @@
-/* Local research conversation engine. */
+ 
 (() => {
   const host = window.__PORTFOLIO_ASSISTANT_HOST__;
   if (!host || window.__portfolioResearchEngineReady) return;
@@ -33,7 +33,7 @@
           reject(new Error('The local research file ' + file + ' could not be loaded.'));
           return;
         }
-        // Keep the current question pending across a brief network interruption.
+         
         window.setTimeout(() => resolve(loadLocalResearchScript(file, attempt + 1)), 750 * (attempt + 1));
       };
       document.head.append(script);
@@ -62,8 +62,8 @@
   }
   const { social, featuredQuestions, lines } = host.language;
 
-  // The same ranking serves typed questions, suggested questions and
-  // keyword completions. A clicked record is an explicit disambiguation.
+   
+   
   let previous = null;
   let offered = [];
   let hintTimer;
@@ -150,7 +150,7 @@
         try {
           await renderAnswer(query, confirmed, selectedItem);
         } catch (err) {
-          console.warn('Research response failed', err);
+          (void 0);
           deliver(lines['prompt-03'], 'curious');
         } finally {
           setBusy(false);
@@ -214,20 +214,17 @@
   const pendingQuery = window.__PORTFOLIO_PENDING_QUERY__;
   delete window.__PORTFOLIO_PENDING_ROW__;
   delete window.__PORTFOLIO_PENDING_QUERY__;
-  // The site awaits this local corpus warm-up.
+   
   window.__portfolioResearchWarm = ensureResearchIndex;
   window.__portfolioResearchReadyPromise = ensureResearchIndex().then(() => {
     window.__portfolioResearchReady = true;
     return true;
   });
   void window.__portfolioResearchReadyPromise.catch((error) => {
-    console.warn(
-      'Local research index could not be preloaded; it will retry when a question is submitted.',
-      error
-    );
+    (void 0);
   });
   if (pendingQuery) {
-    // The visitor may have started composing a second question during startup.
+     
     const draft = input.value;
     setBusy(false);
     render(pendingQuery);

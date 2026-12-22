@@ -1,4 +1,4 @@
-// No element is committed while a core download, decode or trial frame is pending.
+ 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function yieldToPage(scene) {
@@ -23,15 +23,15 @@ export async function boot(host, scene) {
     if (document.hidden) await yieldToPage(scene);
     else await sleep(30);
     try {
-      const suffix = '?v=179&attempt=' + attempt;
+      const suffix = '?v=181&attempt=' + attempt;
       const ui = await import('./character/core/controller.js' + suffix);
       const prepared = await ui.prepare(host, scene, attempt);
       return prepared.mount();
     } catch (error) {
       lastFailure = error;
-      // A fresh tab can briefly contend with a closing WebGL context.
+       
       if (error.message === 'WEBGL2_UNAVAILABLE' && attempt >= 2) break;
     }
   }
-  console.info('Avatar stayed offline.', lastFailure?.message);
+  (void 0);
 }

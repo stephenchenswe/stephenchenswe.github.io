@@ -1,8 +1,8 @@
-// All geometry here is in CSS pixels in the visual viewport's coordinate space.
+ 
 const clamp = (x, a, b) => Math.min(Math.max(x, a), Math.max(a, b));
 export function figureTouchesPanel(body, chat, hat = false) {
   if (!chat) return false;
-  // Test occupied bands of the figure rather than transparent stage padding.
+   
   const bands = [
     [hat ? 0.03 : 0.061, 0.22, hat ? 0.175 : 0.276],
     [0.22, 0.59, 0.095],
@@ -35,8 +35,8 @@ export function stageScale(v, panel, h, rail, zoom, header) {
   const lane = panel && v.w >= 960 ? Math.min(side, clamp(v.w * 0.108, 106, 160)) : side;
   return Math.min(zoom, height / h, Math.max(0.19, (lane - rail) / (0.6 * h)));
 }
-// Candidate rectangles are scored as a pair. A chat obstruction is forbidden.
-// Among the rest, a clear reading area wins before distance or a preferred edge.
+ 
+ 
 export function findPlace({
   v,
   header,
@@ -58,7 +58,7 @@ export function findPlace({
   const pad = note ? note.h + 40 : 0,
     minTop = Math.min(bottom, top + pad);
   const homeX = side === 'left' ? lo : hi;
-  // The edge lattice is supplemented by exact boundaries of visible lines.
+   
   const xs = new Set([homeX, hi, lo, clamp(anchor.x, lo, hi)]);
   const ys = new Set([bottom, minTop, clamp(anchor.y, minTop, bottom)]);
   if (chat) {

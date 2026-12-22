@@ -1,4 +1,4 @@
-// Shared portfolio behavior. Content and navigation remain available without JavaScript.
+ 
 
 (() => {
   const root = document.documentElement;
@@ -30,7 +30,7 @@
     if (header) root.style.setProperty('--header-height', `${header.offsetHeight}px`);
   }
 
-  // Enable sticky navigation only after its controls and clearance are ready.
+   
   root.dataset.headerReady = 'true';
   measureHeader();
 
@@ -43,13 +43,13 @@
         ...options,
         signal
       });
-    // Focus only scrollable regions when scripting is available. Without JS, all remain focusable.
+     
     const regions = [...document.querySelectorAll('[data-scroll-region]')];
     const tocNav = document.querySelector('.casenav');
     if (tocNav) regions.push(tocNav);
 
-    // Keep the native scroll container and text selection. The glass thumb is a sibling
-    // so code copying, table semantics and keyboard scrolling use the original element.
+     
+     
     function attachRail(area) {
       const frame = document.createElement('div');
       frame.className = 'reading-frame' + (area.matches('pre') ? ' on-code' : '');
@@ -158,7 +158,7 @@
           await navigator.clipboard.writeText(code.textContent);
           message = 'Copied';
         } catch (_) {
-          // Do not replace a newer selection with an older failed request.
+           
           if (signal.aborted || request !== latestCopy) return;
           const selection = window.getSelection();
           if (selection) {
@@ -169,7 +169,7 @@
             message = 'Selected — copy manually';
           } else message = 'Select the code to copy manually';
         }
-        // Late results and old timers must not overwrite newer feedback.
+         
         if (signal.aborted || request !== latestControlCopy) return;
         control.textContent = message;
         if (request === latestCopy) status.textContent = message;
@@ -230,8 +230,8 @@
     };
   }
 
-  // Keep the header, guide, settings and audio alive across routes.
-  // Each page remains a real standalone HTML document for direct links and no-JS use.
+   
+   
   let disposePage = () => {};
   let activePage = null;
   let activeEntry = null;
@@ -341,7 +341,7 @@
       disposePage = initPage(name);
       prepareLinks(newMain);
       prepareLinks(newFooter);
-      // Recheck page-dependent controls after the layout change.
+       
       window.dispatchEvent(new Event('portfolio-route'));
     }
     return true;
@@ -426,13 +426,13 @@
     activeURL = location.href;
     moveTo(route, positions.get(activeEntry));
   }
-  // The initial HTML is already complete. Install route handling when the full page bundle arrives.
+   
   activePage = initialDocumentPage;
   disposePage = initPage(activePage);
   let routingInstalled = false;
 
-  // Use the page router for pointer navigation. Keep the source anchors in
-  // the HTML for no-script reading and pages whose bundle failed.
+   
+   
   const hoverLinks = window.matchMedia('(any-hover: hover), (any-pointer: fine)');
   function prepareLinks(scope) {
     if (!routingInstalled) return;
@@ -466,7 +466,7 @@
       return;
     }
     if (!enhanced) return;
-    // Follow the original URL and retain the source target and rel policy.
+     
     event.preventDefault();
     const native = document.createElement('a');
     native.href = route ? routeURL(route) : link.dataset.destination;
@@ -487,8 +487,8 @@
       if (event.key === 'Enter' && !event.repeat && event.target.closest?.('a[data-destination]'))
         activateLink(event);
     });
-    // Give the native context menu the original address for Copy Link and
-    // Open Link in New Tab. Restore routing when the native menu has opened.
+     
+     
     document.addEventListener('contextmenu', (event) => {
       const link = event.target.closest?.('a[data-destination]');
       if (!link) return;

@@ -1,6 +1,6 @@
-// Begin the scene independently of the guide, then reuse its controls in Settings.
-import { campusSettings } from './campus.js?v=179';
-import { makeSettings } from '../settings.js?v=179';
+ 
+import { campusSettings } from './campus.js?v=181';
+import { makeSettings } from '../settings.js?v=181';
 
 export const viewTools = makeSettings(document.createDocumentFragment());
 export const campus = campusSettings(viewTools);
@@ -18,7 +18,7 @@ function decoded(image) {
   });
 }
 
-// A failed image should never take the rest of the site offline.
+ 
 async function paintBase() {
   const icon = new Image();
   icon.fetchPriority = 'high';
@@ -34,8 +34,8 @@ export function sceneBusy() {
   return campus.busy;
 }
 
-// The calendar is independent of campus animation and survives in-page navigation.
-import('./holidays.js?v=179').then(({ decorate }) => {
+ 
+import('./holidays.js?v=181').then(({ decorate }) => {
   const top = document.querySelector('header.top');
   if (top) decorate(top,viewTools.querySelector('.scholar-holiday'));
 }).catch(() => {});

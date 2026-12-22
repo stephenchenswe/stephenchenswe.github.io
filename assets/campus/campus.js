@@ -1,12 +1,12 @@
-import { continuous } from './loop.js?v=179';
+import { continuous } from './loop.js?v=181';
 const { framing, illumination } = (() => {
-// Keep the canvas light sources registered with the CSS cover crop.
+ 
 
 function framing(w, h, dark, season) {
   if (season === 'summer') {
     const aw = Math.max(w, h * 2.4),
       ah = aw / 2.4;
-    // Keep the moon inside the right margin as the hero grows taller.
+     
     const fraction = w / aw;
     const edge = dark ? 0.902 : 0.826;
     const anchor = Math.min(
@@ -40,6 +40,7 @@ function bloom(c, x, y, r, center, edge) {
   c.fillRect(x - r, y - r, r * 2, r * 2);
 }
 
+ 
 function illumination(c, w, h, clock, night, season) {
   if (season === 'summer') return;
   const { aw, ah, x, y } = framing(w, h, night);
@@ -51,7 +52,7 @@ function illumination(c, w, h, clock, night, season) {
     c.translate(sx, sy);
     c.globalAlpha = 0.62 + 0.13 * Math.sin(clock);
     bloom(c, 0, 0, ah * 0.155, '#fffcef', '#ffe4a16a');
-    // Rays share one origin. Independent leaf shadows modulate their aperture.
+     
     const glint = c.createLinearGradient(0, 0, ah * 0.79, 0);
     glint.addColorStop(0, '#fffff4');
     glint.addColorStop(0.38, '#ffedb9bd');
@@ -77,7 +78,7 @@ function illumination(c, w, h, clock, night, season) {
       c.restore();
     }
   } else {
-    // Warm lanterns and stars vary slowly, with no flashes or moving horizon.
+     
     for (const [i, [u, v, r]] of [
       [0.839, 0.689, 0.066],
       [0.781, 0.743, 0.042],
@@ -128,8 +129,8 @@ function illumination(c, w, h, clock, night, season) {
 })();
 
 const { coast } = (() => {
-// Sky, shore and wildlife share the panorama's physical coordinates. All
-// trajectories use visible time, independently of the six-second water loop.
+ 
+ 
 const { sin, cos, PI, min, max } = Math;
 const fraction = n => n - Math.floor(n);
 const sample = i => fraction(sin(i * 73.135) * 43568.42);
@@ -143,6 +144,7 @@ function light(c, x, y, r, rgb, alpha) {
   c.fillRect(x - r, y - r, 2 * r, 2 * r);
 }
 
+ 
 const points = [
   [359, 69],
   [560, 75],
@@ -220,8 +222,8 @@ function sky(c, t, night, sunlight) {
   c.restore();
 }
 
-// Individual small twigs flex around fixed junctions. Needles farther from
-// the branch pivot lag the large-scale gust by a fraction of a second.
+ 
+ 
 const tips = [
   [80, 120, 53, 20],
   [70, 107, 47, -12],
@@ -323,7 +325,7 @@ function dolphin(c, age, ox, level, size, night) {
   const y = level - 4 * 60 * size * p * (1 - p);
   c.save();
   c.translate(x, level);
-  // A clipped, jointed body follows a ballistic arc through the waterline.
+   
   c.beginPath();
   c.rect(-135, -162, 270, 162);
   c.clip();
@@ -396,7 +398,7 @@ function dolphin(c, age, ox, level, size, night) {
   }
 }
 
-// Small moving specular highlights also run on devices with no video decoder.
+ 
 function ripples(c, t, night, movie, sunlight) {
   c.save();
   c.globalCompositeOperation = 'screen';
@@ -467,8 +469,8 @@ function coast(c, frame, t, night, weather, movie) {
 })();
 
 const { sequence } = (() => {
-// Every eligible scene is dealt once. A season retains its own weather bag
-// between visits, including when a visitor temporarily pins a different view.
+ 
+ 
 const conditions = {
   spring: ['sun', 'breeze', 'blossom', 'rain'],
   summer: ['sun', 'breeze', 'rain'],
@@ -550,7 +552,7 @@ function sequence(hour = new Date().getHours(), random = Math.random) {
 })();
 
 const { addPanels } = (() => {
-// Preserve the grid tracks and scroll position, including on a phone.
+ 
 const icons = {
   portrait: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1c0-4 3-6 7-6s7 2 7 6v1"/>',
   profile: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
@@ -585,7 +587,7 @@ function addPanels(hero, hidden) {
   const portrait = hero.querySelector('.hero-portrait img');
   if (portrait) portrait.draggable = false;
 
-  // A click on plain text usually leaves focus on the document body.
+   
   let inProfile = null;
   listen(document, 'pointerdown', e => {
     inProfile = hero.contains(e.target);
@@ -680,8 +682,8 @@ function addPanels(hero, hidden) {
 })();
 
 const { paintAir } = (() => {
-// Parametric branches flex from attached points. Distant matter moves more
-// slowly than foreground particles, on a shared clock with no random jitter.
+ 
+ 
 const { PI, sin, cos, min, max } = Math,
   TAU = PI * 2;
 let seed = 92371;
@@ -870,8 +872,8 @@ function paintAir(ctx, w, h, seconds, mode, detail = 1, season = 'spring', dark 
 })();
 
 const { garden } = (() => {
-// All geometry uses the same crop as the campus photograph. Each plant is
-// rooted in the scene. The wind travels across the lawn and through the crown.
+ 
+ 
 const { sin, cos, PI, min, max, sqrt } = Math;
 const turn = 2 * PI;
 const frac = v => v - Math.floor(v);
@@ -900,7 +902,7 @@ function oval(c, x, y, w, h, rotation, ink) {
   c.fill();
 }
 
-// Group blades by depth and light to minimize canvas state changes.
+ 
 function meadow(c, t, power, dark, autumn) {
   const palette = dark
     ? ['#152e35', '#256052', '#69855c', '#93b181']
@@ -989,8 +991,8 @@ function bud(c, x, y, length, a, bloom, ink, accent, rot) {
   c.restore();
 }
 
-// Twigs higher in a crown move farther and trail the main branch. Build
-// individual leaf clusters once, then articulate them around a shared root.
+ 
+ 
 let leafSets;
 function crownFoliage(season, dark) {
   const id = season + (dark ? '-night' : '-day');
@@ -1013,7 +1015,7 @@ function crownFoliage(season, dark) {
     if (!brush) return null;
     brush.translate(72, 47);
     brush.scale(2, 2);
-    // Staggered whorls of leaves, with the upper facets catching light.
+     
     for (let i = 0; i < 110; i++) {
       const phase = i * 2.39996 + key * 1.7;
       const radius = sqrt(sample(i + key * 123));
@@ -1077,7 +1079,7 @@ function canopy(c, t, power, dark, season) {
       : dark
         ? ['#122b30', '#2d5940', '#729663']
         : ['#3f6d14', '#83a828', '#cedf59'];
-  // Individual secondary branches attach to the overhanging boughs.
+   
   for (const [j, [x0, y0, stem, angle]] of [
     [192, 36, 117, 0.96],
     [360, 8, 129, 1.24],
@@ -1197,8 +1199,8 @@ function lanterns(c, t, dark) {
   }
 }
 
-// Project a pair of small winged figures on intersecting arcs. Their limbs,
-// wing roots and trails share each figure's own local coordinate system.
+ 
+ 
 function visitors(c, w, h, t, dark) {
   const phase = ((t + 59) % 77) / 9.6;
   if (phase > 1) return;
@@ -1400,7 +1402,7 @@ export function campusSettings(tools) {
     if (waterFallback || !globalThis.Worker || !globalThis.createImageBitmap ||
         !HTMLCanvasElement.prototype.transferControlToOffscreen) return false;
     try {
-      const worker = new Worker(new URL('./water.js?v=179', import.meta.url), {name:'Campus water'});
+      const worker = new Worker(new URL('./water.js?v=181', import.meta.url), {name:'Campus water'});
       const canvas = document.createElement('canvas');
       canvas.className = 'campus-water';
       canvas.style.opacity = '0';
@@ -1438,11 +1440,42 @@ export function campusSettings(tools) {
       return false;
     }
   }
+   
+   
+  let nightSky=null;
+  function placeSky() {
+    if(!nightSky)return;
+    const f=framing(w,h,true,'summer');
+    Object.assign(nightSky.style,{
+      left:f.x+'px',top:f.y+'px',bottom:'auto',right:'auto',width:f.aw+'px',height:f.ah*.60+'px',
+      objectFit:'fill',maskImage:'linear-gradient(black 88%, transparent)'
+    });
+  }
+  function playSky(){
+    if(shown?.season!=='summer'||shown?.time!=='night')return;
+    if(!nightSky){
+      const video=document.createElement('video');
+      nightSky=video;
+      video.className='campus-motion';
+      video.style.opacity='0';
+      video.loop=video.muted=video.defaultMuted=video.playsInline=true;
+      video.disablePictureInPicture=true;
+      video.setAttribute('aria-hidden','true');
+      video.addEventListener('playing',()=>{video.style.opacity='1'});
+      video.src=new URL('motion/sky-172.mp4',import.meta.url).href;
+      layer.insertBefore(video,air);
+    }
+    placeSky();
+    if(nightSky.paused)nightSky.play().catch(()=>{});
+  }
   let clip = null;
   let rejected = '';
   let bayClock = 0;
 
   function releaseClip() {
+    if(nightSky){
+      nightSky.pause();nightSky.remove();nightSky.removeAttribute('src');nightSky.load();nightSky=null;
+    }
     closeWater();
     const old = clip;
     old?.stopSequence?.();
@@ -1454,8 +1487,8 @@ export function campusSettings(tools) {
     old.load();
   }
 
-  // Only one decoder is active. Keep the matching still underneath until
-  // playback starts. Aborted play promises from an old scene have no effect.
+   
+   
   function animateScene() {
     if (!art || !shown || !enabled.checked || reduced.matches) {
       releaseClip();
@@ -1463,14 +1496,14 @@ export function campusSettings(tools) {
     }
     surfaceRunning(playing());
     if (!playing() || fade) {
-      if (!playing()) clip?.pause();
+      if (!playing()) {clip?.pause();nightSky?.pause()}
       return;
     }
-    if (water) { positionWater(); surfaceRunning(true); return; }
+    if (water) { playSky();positionWater(); surfaceRunning(true); return; }
     const name = new URL(art.src).pathname.split('/').pop().replace('.webp', '.mp4');
     const summer = shown.season === 'summer';
     if (rejected === name) {
-      if(summer) beginWater();
+      if(summer) {playSky();beginWater();}
       return;
     }
     if (clip?.dataset.scene !== name) {
@@ -1478,7 +1511,7 @@ export function campusSettings(tools) {
       const video = document.createElement('video');
       if (!video.canPlayType(summer?'video/mp4; codecs="avc1.64002A"':'video/mp4; codecs="avc1.640033"')) {
         rejected = name;
-        if(summer) beginWater();
+        if(summer) {playSky();beginWater();}
         return;
       }
       clip = video;
@@ -1515,6 +1548,7 @@ export function campusSettings(tools) {
         video.src = url;
       }
     }
+    playSky();
     const video = clip;
     position(video, shown);
     if (video.paused)
@@ -1531,7 +1565,7 @@ export function campusSettings(tools) {
     const f = framing(w, h, state.time === 'night', state.season);
     const { px, py } = f;
     if(img.dataset.waterMode) {
-      // A 3840 x 576 moving region registered to rows 960..1535 of the still.
+       
       Object.assign(img.style, {
         left:f.x+'px', top:(f.y+f.ah*.6)+'px', bottom:'auto', right:'auto',
         width:f.aw+'px',height:(f.ah*.36)+'px',objectFit:'fill',
@@ -1543,7 +1577,7 @@ export function campusSettings(tools) {
   }
 
   function stop() {
-    if (document.hidden) { clip?.pause(); surfaceRunning(false); }
+    if (document.hidden) { clip?.pause(); nightSky?.pause(); surfaceRunning(false); }
     cancelAnimationFrame(frame);
     last = frame = 0;
   }
@@ -1559,8 +1593,8 @@ export function campusSettings(tools) {
     hero.dataset.season = state.season;
     hero.dataset.weather = state.weather;
   }
-  // Keep the last decoded frame visible until the next image is decoded. Only
-  // the top image changes opacity, so the background never shows through.
+   
+   
   function settle() {
     if (!fade) return;
     releaseClip();
@@ -1654,7 +1688,7 @@ export function campusSettings(tools) {
     }
   }
 
-  // Transfer only the atmosphere. Never queue a backlog when the browser is busy.
+   
   let painter=null,painting=false,latest=null;
   function draw(){
     if(!shown || !w || !h) return;
@@ -1677,7 +1711,7 @@ export function campusSettings(tools) {
         ctx=air.getContext('2d');render();
       };
       try {
-        const job=painter=new Worker(new URL('./atmosphere.js?v=179',import.meta.url),{type:'module'});
+        const job=painter=new Worker(new URL('./atmosphere.js?v=181',import.meta.url),{type:'module'});
         job.onerror=(e)=>{e.preventDefault();if(painter===job)fallback();};
         job.onmessage=({data})=>{
           if(painter!==job)return;
@@ -1691,8 +1725,8 @@ export function campusSettings(tools) {
         return;
       } catch {
         painter?.terminate();painter=null;
-        // Transfer can succeed even if starting the worker fails. Use a
-        // fresh target so local rendering always has a valid context.
+         
+         
         const fresh=document.createElement('canvas');
         fresh.className='campus-air';air.replaceWith(fresh);air=fresh;
       }
@@ -1701,14 +1735,14 @@ export function campusSettings(tools) {
   }
   function tick(now) {
     frame = 0;
-    // The media query can change between the last frame and its change event.
+     
     if (!playing()) {
       if (reduced.matches) render();
-      else clip?.pause();
+      else {clip?.pause();nightSky?.pause()}
       return;
     }
-    // Video playback and the optional water worker have separate clocks. Sample the costlier
-    // transparent atmosphere at evenly spaced instants, independent of it.
+     
+     
     const step = 1000 / 30;
     if (!last || now - last >= step - 0.8) {
       const count = last ? Math.max(1, Math.floor((now - last + .8) / step)) : 0;
@@ -1765,10 +1799,11 @@ export function campusSettings(tools) {
     if (art) {
       position(art, shown);
       if (clip) position(clip,shown);
+      placeSky();
       positionWater();
     }
     if (fade) position(fade.image, fade.state);
-    // Match the visible crop to the 3840-wide artwork, including on a phone.
+     
     const dpi = 3840 / Math.max(w, h * 2.4);
     const width = Math.round(w * dpi),
       height = Math.round(h * dpi);
@@ -1854,7 +1889,7 @@ export function campusSettings(tools) {
   window.addEventListener('pageshow', mount);
   window.addEventListener('pagehide', () => {
     stop();
-    clip?.pause();
+    clip?.pause();nightSky?.pause();
     surfaceRunning(false);
   });
   reduced.addEventListener?.('change', render);

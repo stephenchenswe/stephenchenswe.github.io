@@ -1,4 +1,4 @@
-// Additional passages only. Starlight is always supplied by the core.
+ 
 export const spells = Object.freeze([
   {
     id: 'folio',

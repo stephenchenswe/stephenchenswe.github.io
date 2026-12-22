@@ -1,5 +1,5 @@
-// A lower-contrast alternative. Small leaves of paper turn around the hand,
-// fold together and unfold in reverse at the destination.
+ 
+ 
 import { fade } from '../../core/Magic/timing.js';
 
 export const duration = 3.9,

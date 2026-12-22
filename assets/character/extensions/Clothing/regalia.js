@@ -1,4 +1,4 @@
-// Original doctoral set. Coordinates in meters, relative to the VRM0 standing frame.
+ 
 import * as T from '../../core/vendor/three/build/three.module.js';
 import { v, fade } from '../../core/Animation/pose.js';
 
@@ -87,7 +87,7 @@ export async function makeRegalia(parent, renderer) {
     const path = new T.CatmullRomCurve3(pts.map((p) => v(...p)));
     return mesh(new T.TubeGeometry(path, Math.max(16, pts.length * 3), r, 8, false), m, g);
   }
-  // A parametric cloth panel with a shared, indexed lattice and a continuous UV layout.
+   
   function panel(cols, rows, m, owner = set, uv = (u, w) => [u, w]) {
     const geo = new T.BufferGeometry(),
       verts = new T.BufferAttribute(new Float32Array((cols + 1) * (rows + 1) * 3), 3);
@@ -116,7 +116,7 @@ export async function makeRegalia(parent, renderer) {
       return obj;
     };
   }
-  // Pleated bell skirt. Ease narrows at the waist and opens again over the shoe line.
+   
   const drape = (a, t) => {
     const near = cos(a),
       p = sin(a);
@@ -161,7 +161,7 @@ export async function makeRegalia(parent, renderer) {
     border(s * 0.453, s * 0.53, 0.009, burgundy);
     border(s * 0.525, s * 0.61, 0.008, wine);
     border(s * 0.604, s * 0.62, 0.008, piping);
-    // Velvet shoulder cape, two layers of lined silk and a narrow folded edge.
+     
     for (const [low, high, m, bump] of [
       [0, 1, velvet, 0.006],
       [0, 0.54, gold, 0.012],
@@ -180,7 +180,7 @@ export async function makeRegalia(parent, renderer) {
         return v(x, y, z);
       });
     }
-    // Back of the hood.
+     
     panel(
       18,
       9,
@@ -205,7 +205,7 @@ export async function makeRegalia(parent, renderer) {
     for (const fn of strips) fn(step);
   }
   skirt();
-  // The same rig drives both sleeves. Gravity keeps the fabric below the wrist.
+   
   function sleeve(s) {
     const groups = [];
     const add = (from, to, m, puff, part, rows = 5) => {
@@ -281,42 +281,130 @@ export async function makeRegalia(parent, renderer) {
     };
   }
   const sleeves = [sleeve(-1), sleeve(1)];
-  // Mortarboard with a satin band, knotted cord, brass ferrule and silk tassel.
-  const cap = cylinder(0.135, 0.127, 0.069, ink, hat, 0, 0.194, -0.022);
-  cap.scale.z = 1.12;
-  cylinder(0.132, 0.133, 0.013, velvet, hat, 0, 0.164, -0.022).scale.z = 1.12;
-  const board = box(0, 0.228, -0.024, 0.291, 0.019, 0.291, ink, hat);
-  board.rotation.y = Math.PI * 0.25;
-  board.rotation.x = 0.17;
-  cylinder(0.014, 0.016, 0.012, piping, hat, 0, 0.247, -0.021);
-  thread(
-    [
-      [0, 0.25, -0.02],
-      [0.061, 0.25, 0.012],
-      [0.14, 0.242, 0.016],
-      [0.172, 0.23, 0.012],
-      [0.177, 0.168, 0.014],
-      [0.178, 0.099, 0.028]
-    ],
-    0.0038,
-    gold,
-    hat
-  );
-  cylinder(0.011, 0.009, 0.029, brass, hat, 0.178, 0.09, 0.028);
-  for (let i = 0; i < 14; i++) {
-    const a = (tau * i) / 14;
-    cylinder(
-      0.0019,
-      0.0034,
-      0.103 + 0.005 * cos(a * 5),
-      i % 3 ? gold : hem,
-      hat,
-      0.178 + 0.009 * cos(a),
-      0.025,
-      0.028 + 0.009 * sin(a)
-    ).rotation.z = 0.095 * cos(a);
+   
+   
+  const midnight = mat(0x192139, { roughness: 0.84 });
+  const capBinding = mat(0x252e4b, { roughness: 0.59 });
+  const boardY = 0.227;
+  const underside = boardY - 0.006;
+  const centerZ = 0.003;
+  const bandY = (a) => 0.132 + 0.011 * cos(a) + 0.003 * cos(2 * a);
+  const cut = (a, t, seam = 0) => {
+    const ease = sin(Math.PI * t);
+    const pleat = ease * (0.002 * cos(8 * a) + 0.0011 * sin(16 * a));
+    const width = 0.123 + 0.006 * t + 0.004 * ease + pleat + seam;
+    const depth = 0.135 + 0.003 * t + 0.006 * ease + pleat + seam;
+    return v(
+      width * sin(a),
+      T.MathUtils.lerp(bandY(a), underside + 0.0003, t),
+      centerZ + depth * cos(a)
+    );
+  };
+  panel(112, 18, midnight, hat)((u, t) => cut(tau * u, t));
+  panel(112, 5, velvet, hat)((u, t) => cut(tau * u, t * 0.185, 0.0016));
+  panel(112, 5, ink, hat)((u, t) => {
+    const p = cut(tau * u, 0, 0.0016);
+    p.x *= 1 - 0.19 * t;
+    p.z = centerZ + (p.z - centerZ) * (1 - 0.19 * t);
+    p.y -= 0.0025 * sin(Math.PI * t);
+    return p;
+  });
+  for (const height of [0.01, 0.18]) {
+    const points = Array.from({ length: 97 }, (_, i) => cut(tau * i / 96, height, 0.0018).toArray());
+    thread(points, 0.001, capBinding, hat);
   }
-  // Case-bound volume with independent boards, paper block, gilt rules and a spine.
+  for (let i = 0; i < 8; i++) {
+    const angle = tau * (i + 0.5) / 8;
+    const points = Array.from({ length: 12 }, (_, k) => cut(angle, 0.18 + 0.82 * k / 11, 0.0005).toArray());
+    thread(points, 0.00072, ink, hat);
+  }
+
+  const board = box(0, boardY, centerZ, 0.298, 0.012, 0.298, ink, hat);
+  board.name = 'Level mortarboard';
+  board.rotation.y = Math.PI / 4;
+  box(0, boardY + 0.0046, centerZ, 0.299, 0.0024, 0.299, capBinding, hat).rotation.y = board.rotation.y;
+  box(0, boardY + 0.0063, centerZ, 0.296, 0.0014, 0.296, midnight, hat).rotation.y = board.rotation.y;
+  cylinder(0.013, 0.014, 0.006, brass, hat, 0, boardY + 0.009, centerZ);
+  cylinder(0.009, 0.012, 0.004, gold, hat, 0, boardY + 0.014, centerZ);
+
+   
+  const drop = new T.Group();
+  drop.name = 'Silk tassel';
+  drop.position.set(0.188, 0.222, 0.037);
+  hat.add(drop);
+  thread([
+    [0.005, 0.239, 0.003],
+    [0.053, 0.2375, 0.009],
+    [0.117, 0.2375, 0.021],
+    [0.168, 0.2375, 0.033],
+    [0.181, 0.237, 0.036],
+    [0.187, 0.232, 0.037],
+    drop.position.toArray()
+  ], 0.0029, gold, hat);
+  cylinder(0.0029, 0.0031, 0.109, gold, drop, 0, -0.054, 0);
+  cylinder(0.0087, 0.0102, 0.026, brass, drop, 0, -0.118, 0);
+  for (const y of [-0.106, -0.111, -0.128]) {
+    cylinder(0.0105, 0.0105, 0.0021, gold, drop, 0, y, 0);
+  }
+  cylinder(0.007, 0.012, 0.098, brass, drop, 0, -0.179, 0);
+  for (let i = 0; i < 19; i++) {
+    const a = tau * i / 19;
+    const length = 0.101 + 0.0038 * cos(a * 5);
+    const strand = cylinder(
+      0.0017, 0.0022, length, i % 4 ? gold : hem, drop,
+      0.0106 * cos(a), -0.129 - length / 2, 0.0106 * sin(a)
+    );
+    strand.rotation.z = 0.058 * cos(a);
+    strand.rotation.x = -0.058 * sin(a);
+  }
+  const down = v(0, -1, 0);
+  const localDown = v();
+  const inverseHead = new T.Quaternion();
+
+   
+   
+  const anchor = v();
+  const previousAnchor = v();
+  const velocity = v();
+  const swing = v();
+  const rate = v();
+  const target = v();
+  const acceleration = v();
+  let tracking = false;
+
+  function moveTassel(dt, slide) {
+    anchor.copy(drop.position).applyQuaternion(hat.quaternion).add(hat.position);
+    anchor.applyQuaternion(parent.quaternion).add(parent.position);
+    if (!tracking || !(dt > 0)) {
+      velocity.set(0, 0, 0);
+      swing.set(0, 0, 0);
+      rate.set(0, 0, 0);
+      tracking = true;
+    } else {
+      target.subVectors(anchor, previousAnchor).multiplyScalar(1 / dt);
+      target.x += slide;
+      target.y = 0;
+      target.clampLength(0, 2);
+      const steps = Math.ceil(240 * dt);
+      const h = dt / steps;
+      for (let i = 0; i < steps; i++) {
+        acceleration.subVectors(target, velocity).multiplyScalar(-Math.expm1(-24 * h) / h);
+        velocity.addScaledVector(acceleration, h);
+        acceleration.clampLength(0, 3.5);
+        rate.addScaledVector(acceleration, -h / 0.16);
+        rate.addScaledVector(swing, -9.81 * h / 0.16);
+        rate.multiplyScalar(Math.exp(-7 * h));
+        swing.addScaledVector(rate, h).clampLength(0, 0.245);
+      }
+    }
+    previousAnchor.copy(anchor);
+    inverseHead.copy(parent.quaternion).multiply(hat.quaternion).invert();
+    localDown.copy(down).add(swing).applyQuaternion(inverseHead);
+    localDown.x = Math.max(-0.145, localDown.x);
+    drop.quaternion.setFromUnitVectors(down, localDown.normalize());
+  }
+
+   
   const w = 0.231,
     h = 0.303,
     depth = 0.053;
@@ -345,13 +433,16 @@ export async function makeRegalia(parent, renderer) {
   return {
     set,
     volume,
-    update(body, enabled, book = 1) {
-      set.visible = enabled;
-      if (!enabled) return;
+    update(body, enabled, book = 1, showHat=enabled,dt=0,slide=0) {
+      if(!showHat)tracking=false;
+      set.visible = enabled || showHat;
+      if (!set.visible) return;
+      for(const child of set.children)child.visible=child===hat?showHat:enabled;
       const j = body.joints;
       hat.position.copy(j.head);
-      hat.position.y -= 0.015;
       hat.quaternion.copy(j.headQ);
+      if(showHat)moveTassel(dt,slide);
+      if(!enabled)return;
       volume.visible = book > 0.001;
       if (volume.visible) {
         volume.scale.setScalar(book);

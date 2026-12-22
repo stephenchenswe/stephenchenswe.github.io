@@ -1,13 +1,14 @@
+import { fittingRoom } from '../../atelier/room.js?v=181';
 import { pauseBeforeCast, awayFromEdges, lowerCorner, oppositeCorner, idleClock } from './Algorithms/idle.js';
 import { figureTouchesPanel, intersection, stageScale, findPlace } from './Algorithms/layout.js';
 import { addGlass } from './Algorithms/speech.js';
 import { attachZoom } from './Algorithms/zoom.js';
-import { assetJSON } from './Algorithms/assets.js?v=179';
+import { assetJSON } from './Algorithms/assets.js?v=181';
 import { createDeck } from './notebook.js';
 import * as actions from './Animation/actions.js';
-import { prepareRuntime } from './runtime.js?v=179';
+import { prepareRuntime } from './runtime.js?v=181';
 import { viewport, isPhone } from '../../guide/layout.js';
-import { yieldToPage } from '../../companion.js?v=179';
+import { yieldToPage } from '../../companion.js?v=181';
 import {
   departure,
   bubbleReturn,
@@ -16,7 +17,7 @@ import {
   entrance,
   createPicker,
   warm,
-} from './passage.js?v=179';
+} from './passage.js?v=181';
 
 export async function prepare(host, scene, attempt) {
   const { panel, open, channel, header, overlayRoot, language, reduceMotion } = host;
@@ -24,8 +25,8 @@ export async function prepare(host, scene, attempt) {
   const { lines } = language;
   const manifest = (path) => assetJSON(new URL(path, import.meta.url), attempt);
   const [models, clothes] = await Promise.all([
-    manifest('Model/models.json?v=179'),
-    manifest('Clothing/outfits.json?v=179'),
+    manifest('Model/models.json?v=181'),
+    manifest('Clothing/outfits.json?v=181'),
     warm(attempt),
   ]);
   const model = models.models.find((m) => m.id === models.default);
@@ -87,7 +88,7 @@ export async function prepare(host, scene, attempt) {
     transferEpoch = 0,
     avoidTimer = 0;
   let automaticMove = false;
-  // A temporary fold belongs to the current open conversation only.
+   
   let chatReadyAt = 0,
     dockedByChat = false;
 
@@ -96,8 +97,7 @@ export async function prepare(host, scene, attempt) {
 
   let loading = false,
     selected = chosen.id;
-  const defaultOutfit = chosen.id;
-  const catalog = [chosen];
+
   const spells = [starlight];
   const chooseSpell = createPicker(spells);
   function syncAvatarVisibility() {
@@ -203,29 +203,13 @@ export async function prepare(host, scene, attempt) {
     });
   }
 
-  let loadWardrobe;
+
   async function connectExtensions() {
     const root = new URL('../extensions/', import.meta.url);
     const queue = async () => {
       await yieldToPage(scene);
       while (transferring || loading || document.hidden) await new Promise((r) => setTimeout(r, 350));
     };
-    async function extras() {
-      const { outfits } = await assetJSON(new URL('Clothing/outfits.json?v=179', root));
-      for (const item of outfits) {
-        if (item.rig !== model.rig || !item.bytes || !item.sha256 || !/^[a-z-]+[.]glb$/.test(item.file))
-          continue;
-        await queue();
-        try {
-          await runtime.check(item);
-          catalog.push(item);
-          clothing.add(new Option(item.label, item.id));
-          clothing.parentElement.hidden = false;
-        } catch {
-          /* An incompatible garment has no menu entry. */
-        }
-      }
-    }
     async function effects() {
       const module = await import('../extensions/Magic/index.js');
       for (const item of module.spells) {
@@ -234,8 +218,8 @@ export async function prepare(host, scene, attempt) {
           const effect = await item.load();
           if (!effect.pose(0, 1).phase || !effect.duration) continue;
           if (spells.some((s) => s.id === item.id)) continue;
-          // Prepare optional artwork on a private test stage. A failed
-          // extension must never append a blank layer to the active scene.
+           
+           
           const stage = document.createElement('div');
           stage.id = 'portfolio-overlays';
           const surface = document.createElement('canvas');
@@ -253,19 +237,14 @@ export async function prepare(host, scene, attempt) {
           field('auto-move').closest('label').hidden = false;
           syncMagic();
         } catch {
-          /* Each effect is independent. */
+           
         }
       }
     }
     async function music() {
-      const { installMusic } = await import('../extensions/music.js?v=179');
+      const { installMusic } = await import('../extensions/music.js?v=181');
       await installMusic(viewTools);
     }
-    // Keep large garment decodes out of the initial scene and chat animation.
-    loadWardrobe = () => {
-      loadWardrobe = null;
-      void extras().catch(() => {});
-    };
     await Promise.allSettled([effects(), music()]);
   }
   const defaultZoom = Number(viewTools.querySelector('.scholar-size').defaultValue) / 100;
@@ -275,7 +254,7 @@ export async function prepare(host, scene, attempt) {
   wardrobe.append(viewTools);
   const updateScroll = settingsRail(wardrobe, viewTools);
   const field = (key) => viewTools.querySelector('.scholar-' + key);
-  const clothing = field('clothing');
+  const fittingButton = field('fitting');
   const autoAction = field('auto-action'),
     follow = field('mouse-follow'),
     magic = field('magic-type'),
@@ -284,8 +263,6 @@ export async function prepare(host, scene, attempt) {
   const magicEnabled = () => !!spells.length && field('magic-on').checked;
   magic.closest('.preferences').hidden = false;
   field('auto-move').closest('label').hidden = false;
-  clothing.parentElement.hidden = true;
-  clothing.add(new Option(chosen.label, chosen.id));
   const wardrobeButton = scholar.querySelector('.scholar-action');
   magic.add(new Option('Random', 'random', true, true));
   magic.add(new Option(starlight.label, starlight.id));
@@ -433,7 +410,7 @@ export async function prepare(host, scene, attempt) {
       if(previous)elapsed+=Math.min(90,now-previous);
       previous=now;
       const u=Math.min(1,elapsed/9400);
-      // Continuous yaw through the wrap point, with eased takeoff and landing.
+       
       runtime.setRotation(start + 360*(u-Math.sin(u*2*Math.PI)/(2*Math.PI)));
       syncRotation();
       if (u>=1) { runtime.setRotation(start); syncRotation(); cancelOrbit(); return; }
@@ -461,7 +438,7 @@ export async function prepare(host, scene, attempt) {
     syncRotation();
     setZoom(defaultZoom);
     const corner = lowerCorner(viewport(), readBox(scholar), false);
-    if (selected !== defaultOutfit) await changeOutfit(defaultOutfit);
+    await room.defaults().catch(()=>{});
     if (customPosition && Math.hypot(home.x - customPosition.x, home.y - customPosition.y) > 3) {
       toggleWardrobe(false);
       if (magicEnabled() && !reduceMotion.matches) relocateTo(corner, true);
@@ -500,7 +477,7 @@ export async function prepare(host, scene, attempt) {
       return;
     }
 
-    // Time out just the three quick controls. Keep an open settings sheet usable.
+     
     menuTimer = setTimeout(() => {
       if (menu.contains(document.activeElement)) character.focus({ preventScroll: true });
       menu.hidden = true;
@@ -546,7 +523,7 @@ export async function prepare(host, scene, attempt) {
       h: r.height,
     };
   }
-  // Inspect actual rendered text line boxes, not entire article containers.
+   
   function textObstacles(v) {
     const boxes = [];
     const range = document.createRange();
@@ -639,8 +616,8 @@ export async function prepare(host, scene, attempt) {
 
   let greetingExpires = 0;
 
-  // Only the effect's transfer frame may change the anchor. Reconsider the
-  // conversation after the final fully visible frame, never during a passage.
+   
+   
   function releasePassage() {
     transferring = false;
     delete scholar.dataset.magicPhase;
@@ -674,8 +651,8 @@ export async function prepare(host, scene, attempt) {
 
     function move() {
       if (id !== transferEpoch || moved) return;
-      // A physical viewport change may clip an anchor. Preserve the intended
-      // side and never pick a different destination because a panel opened.
+       
+       
       const v = viewport();
       const size = readBox(scholar);
       customPosition = {
@@ -692,7 +669,7 @@ export async function prepare(host, scene, attempt) {
       releasePassage();
       placeScholar();
       idle.reset();
-      // Do not commit an unrendered landing.
+       
       if (!moved) return;
       requestAnimationFrame(() => {
         if (id !== transferEpoch || transferring || dismissed) return;
@@ -728,7 +705,7 @@ export async function prepare(host, scene, attempt) {
     const stage = readBox(scholar);
     const corner = lowerCorner(v, stage, true);
     const target = intersection({ ...stage, ...corner }, chat, 3) ? destination({ side: 'left' }) : corner;
-    // This is the sole automatic exception to the interval between spells.
+     
     if (!target) return;
     if (magicEnabled() && !reduceMotion.matches) relocateTo(target, false, true);
     else {
@@ -737,8 +714,8 @@ export async function prepare(host, scene, attempt) {
     }
   }
 
-  // Keep an actual air gap between the tip and the hair. When a visitor has
-  // dragged the figure against the top, attach a rotated tail from the side.
+   
+   
   function placeBubble() {
     if (bubble.hidden || scholar.hidden) return;
     const v = viewport(),
@@ -853,7 +830,7 @@ export async function prepare(host, scene, attempt) {
     bubble.style.width = width + 'px';
     bubble.style.setProperty('--note-min', Math.round(width * 0.54) + 'px');
     placeBubble();
-    // A visitor's click always gets a reply. Only unsolicited remarks yield to text.
+     
     if (!requested && !first && readingMap(v).some((o) => intersection(readBox(bubble), o, 4))) {
       hideBubble();
       return;
@@ -892,7 +869,7 @@ export async function prepare(host, scene, attempt) {
     wardrobe.hidden = !value;
     wardrobeButton.setAttribute('aria-expanded', String(value));
     if (value) {
-      loadWardrobe?.();
+      room.preload();
       wardrobe.scrollTop = 0;
       wardrobe.focus({ preventScroll: true });
       hideBubble();
@@ -902,41 +879,31 @@ export async function prepare(host, scene, attempt) {
     } else scheduleAvoid();
   }
 
-  async function changeOutfit(id) {
-    const item = catalog.find((x) => x.id === id);
-    if (!item || loading || transferring) {
-      clothing.value = selected;
-      return;
-    }
-    cancelOrbit();
-    loading = clothing.disabled = true;
-    try {
-      if (!(await runtime.wear(item))) return;
-      selected = id;
-      scholar.dataset.outfit = id;
-      motionSelect.options[0].textContent = ['doctoral', 'seminar'].includes(id)
-        ? 'At rest with notes'
-        : 'At rest';
-    } catch {
-      if (id !== chosen.id) {
-        catalog.splice(catalog.indexOf(item), 1);
-        Array.from(clothing.options)
-          .find((o) => o.value === id)
-          ?.remove();
-        clothing.parentElement.hidden = catalog.length < 2;
-      }
-    } finally {
-      loading = clothing.disabled = false;
-      clothing.value = selected;
-      scheduleAvoid();
-    }
+  function labelLook(id){
+    selected=id;
+    scholar.dataset.outfit=id;
+    motionSelect.options[0].textContent=['doctoral','seminar'].includes(id)?'At rest with notes':'At rest';
   }
-  canvas.addEventListener('outfit-reset', () => {
-    selected = chosen.id;
-    scholar.dataset.outfit = chosen.id;
-    clothing.value = selected;
+  const room=fittingRoom({
+    button:fittingButton,chosen,canvas,runtime,reduce:reduceMotion,
+    load:()=>manifest('../extensions/Clothing/outfits.json?v=181'),
+    before(){
+      if(loading||transferring||dismissed)return false;
+      cancelOrbit();hideBubble();idle.cancel();clearTimeout(menuTimer);menu.hidden=true;
+      return true;
+    },
+    after(){toggleWardrobe(true);syncRotation();idle.reset();scheduleAvoid()},
+    async change(item){
+      if(loading||transferring)return false;
+      loading=true;
+      try{
+        if(!await runtime.wear(item))return false;
+        labelLook(item.id);
+        return true;
+      }finally{loading=false}
+    }
   });
-  clothing.addEventListener('change', () => void changeOutfit(clothing.value));
+  canvas.addEventListener('outfit-reset',()=>labelLook(chosen.id));
   function nextAction() {
     if (transferring) return;
     toggleMenu(menu.hidden);
@@ -954,7 +921,7 @@ export async function prepare(host, scene, attempt) {
   wardrobeButton.addEventListener('click', () => toggleWardrobe(wardrobe.hidden));
   wardrobe.querySelector('.wardrobe-close').addEventListener('click', () => toggleWardrobe(false));
   document.addEventListener('pointerdown', (e) => {
-    if (!scholar.contains(e.target)) toggleMenu(false);
+    if (!room.active && !scholar.contains(e.target)) toggleMenu(false);
   });
   scholar.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -1022,11 +989,14 @@ export async function prepare(host, scene, attempt) {
     if (drag.moved) {
       hideBubble();
       if (drag.mode === 'move') {
+        const oldX=parseFloat(scholar.style.left),oldY=parseFloat(scholar.style.top);
         customPosition = {
           x: drag.left + dx,
           y: drag.top + dy,
         };
         placeScholar();
+        const mx=parseFloat(scholar.style.left)-oldX,my=parseFloat(scholar.style.top)-oldY;
+        if(Number.isFinite(mx+my))runtime.movedBy(mx,my);
       } else if (drag.mode === 'tilt') {
         runtime?.tiltViewBy((e.clientY - drag.lastY) * 0.45, (e.clientX - drag.lastX) * 0.45);
         syncRotation();
@@ -1122,7 +1092,7 @@ export async function prepare(host, scene, attempt) {
       if (value === 'welcome' && !panel.hidden) greetingExpires = performance.now() + 7000;
       return;
     }
-    // A reply supersedes the listening pose or an earlier greeting.
+     
     if (runtime.action === 'idle' || value !== 'thinking' || runtime.action === 'wave') runtime.play(key);
   }
 
@@ -1157,8 +1127,8 @@ export async function prepare(host, scene, attempt) {
   }
 
   function coversArticle(view, stage) {
-    // Ignore intentional edge placements, including on narrow screens where
-    // neither corner has a full empty margin. This prevents left/right loops.
+     
+     
     if (!awayFromEdges(view, stage)) return false;
     const figure = readBox(character);
     const hat = selected === 'doctoral';
@@ -1182,8 +1152,8 @@ export async function prepare(host, scene, attempt) {
     const stage = readBox(scholar);
     if (!awayFromEdges(view, stage)) return;
 
-    // Recheck the actual position when the waiting period ends. Never queue
-    // an old destination across scrolling, a new drag, or an open chat.
+     
+     
     const remaining = nextClearance - performance.now();
     if (remaining > 0 || readerBusy()) {
       avoidTimer = setTimeout(clearArticle, Math.max(1200, remaining));
@@ -1199,7 +1169,7 @@ export async function prepare(host, scene, attempt) {
       avoidTimer = setTimeout(clearArticle, pauseBeforeCast('settle'));
       return;
     }
-    // The conversation must stay usable even with Auto Move turned off.
+     
     avoidTimer = setTimeout(
       () => {
         if (!document.hidden && !dismissed && !loading && wardrobe.hidden) {
@@ -1265,7 +1235,7 @@ export async function prepare(host, scene, attempt) {
     window.addEventListener(name, pauseReading, {
       passive: true,
     });
-  // Idle movement only starts while the conversation is closed.
+   
   const idle = idleClock(autoMoveAvailable, () => {
     if (readerBusy() || performance.now() < nextClearance) return false;
     relocateTo(oppositeCorner(viewport(), readBox(scholar)));
@@ -1285,8 +1255,8 @@ export async function prepare(host, scene, attempt) {
   window.addEventListener('pagehide', idle.cancel);
   window.addEventListener('pageshow', restartIdle);
 
-  // Actions and talking are separate from moving to another corner. If a
-  // reader is busy, try shortly after, without losing an entire interval.
+   
+   
   function occasional() {
     const typing = document.activeElement?.matches('input,select,textarea,[contenteditable=true]');
     const available = autoAction.checked && runtime?.action === 'idle' && runtime.ready;
@@ -1335,7 +1305,7 @@ export async function prepare(host, scene, attempt) {
     scheduleAvoid();
   }
   function bind() {
-    scholar.dataset.outfit = chosen.id;
+    scholar.dataset.outfit = selected;
     scholar.dataset.model = 'vrm';
     dockedByChat = isPhone() && !panel.hidden;
     dismissed = dockedByChat;
@@ -1350,7 +1320,7 @@ export async function prepare(host, scene, attempt) {
         chatReadyAt = performance.now() + 120;
         idle.cancel();
         if (isPhone()) void dockPhone();
-        // Desktop chat only moves a figure that intersects the settled panel.
+         
       } else {
         if (dockedByChat && !transferring) showAgain();
         idle.reset();
@@ -1373,10 +1343,11 @@ export async function prepare(host, scene, attempt) {
       if (e.key === 'Escape') hideBubble();
     });
   }
+  await room.restore();
   return {
     mount() {
       try {
-        if (!runtime.ready || canvas.dataset.complete !== 'true' || canvas.dataset.outfit !== chosen.id)
+        if (!runtime.ready || canvas.dataset.complete !== 'true' || canvas.dataset.outfit !== selected)
           throw Error('Incomplete avatar');
         bind();
         progress(100);
@@ -1396,8 +1367,8 @@ export async function prepare(host, scene, attempt) {
   };
 }
 
-// Keep a persistent, draggable rail on platforms with auto-hiding scrollbars.
-// The original scroll container retains wheel, touch, keyboard and focus navigation.
+ 
+ 
 function settingsRail(box, content) {
   const heading = box.querySelector('header');
   const track = document.createElement('div'), thumb = document.createElement('i');

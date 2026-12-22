@@ -1,6 +1,6 @@
-// Each session owns one WebGL context. The document receives only completed frames.
+ 
 function background(attempt) {
-  const url = new URL('./worker.js?v=179', import.meta.url);
+  const url = new URL('./worker.js?v=181', import.meta.url);
   if (attempt) url.searchParams.set('attempt', attempt);
   const worker = new Worker(url, { type: 'module', name: 'Scholar' });
   const pending = new Map();
@@ -61,13 +61,13 @@ export async function connect(config) {
       return session;
     } catch (error) {
       session?.stop();
-      // Retry in a detached canvas with the same asset and silhouette checks.
+       
       if (/^(Damaged asset|Incomplete asset|Unavailable asset|Unknown avatar rig|Missing required bone)/.test(error.message)) throw error;
       config = { ...config, attempt: config.attempt || 1 };
     }
   }
-  // Older engines can still draw into an unattached WebGL surface.
-  const source = new URL('./renderer.js?v=179', import.meta.url);
+   
+  const source = new URL('./renderer.js?v=181', import.meta.url);
   if (config.attempt) source.searchParams.set('attempt', config.attempt);
   const { createRenderer } = await import(source.href);
   const canvas = document.createElement('canvas');

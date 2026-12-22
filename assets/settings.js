@@ -4,7 +4,37 @@ export function makeSettings(panel) {
   tools.innerHTML = `
     <section class="preferences">
       <label class="scholar-model-row" hidden>Model<select class="scholar-model"></select></label>
-      <label class="scholar-clothing-row">Clothing<select class="scholar-clothing"></select></label>
+      <div class="scholar-clothing-row">
+        <span>Wardrobe Room</span>
+        <button type="button" class="scholar-fitting" aria-label="Open 3D Wardrobe Room" aria-haspopup="dialog">
+          <svg viewBox="0 0 126 84" aria-hidden="true" width="112" height="75">
+            <defs>
+              <linearGradient id="walnut"><stop stop-color="#361b19"/><stop offset=".31" stop-color="#8d4e32"/><stop offset=".6" stop-color="#633026"/><stop offset="1" stop-color="#341818"/></linearGradient>
+              <linearGradient id="ormolu" x2=".25" y2="1"><stop stop-color="#fff3bd"/><stop offset=".32" stop-color="#b77d3c"/><stop offset=".61" stop-color="#ffdfa0"/><stop offset="1" stop-color="#805125"/></linearGradient>
+              <radialGradient id="inner"><stop stop-color="#ffda86"/><stop offset="1" stop-color="#401728"/></radialGradient>
+              <g id="panel-door">
+                <path fill="url(#walnut)" stroke="#ba8947" d="M38 23Q49 22 61 15V65H38Z"/>
+                <path fill="#401a21" stroke="url(#ormolu)" stroke-width="1.3" d="M41 26Q50 25 58 20V61H41Z"/>
+                <path d="M43 29Q49 28 56 24V58H43Z" stroke="#ae7239" fill="url(#walnut)"/>
+                <path d="M49 32Q43 39 49 43Q55 39 49 32M49 42V53M49 48Q43 45 46 42M49 48Q56 45 52 42" fill="none" stroke="url(#ormolu)"/>
+                <circle cx="57" cy="46" r="1.9" fill="url(#ormolu)"/>
+              </g>
+            </defs>
+            <ellipse cx="64" cy="77" rx="40" ry="4" fill="#2f161d" opacity=".23"/>
+            <path fill="#42211c" d="M31 17L42 12H97V68L88 74H31Z"/>
+            <path d="M89 18L97 13V67L89 73Z" fill="#281819"/>
+            <path fill="url(#walnut)" stroke="#49281f" d="M32 19V72Q30 82 39 77L42 72H80L83 77Q91 81 89 72V18Z"/>
+            <path fill="url(#inner)" d="M37 21H85V66H37Z"/>
+            <g stroke="url(#ormolu)" fill="none"><path d="M34 21V66M87 21V66M31 68H90M32 71H88" stroke-width="2.2"/><path d="M42 30H80M62 30q-6 3 0 6L48 45H75L62 36"/></g>
+            <use class="cab-left" href="#panel-door"/>
+            <g transform="translate(122 0) scale(-1 1)"><use class="cab-right" href="#panel-door"/></g>
+            <path fill="url(#walnut)" stroke="#3b2419" d="M27 16Q45 17 55 7L61 3L69 7Q77 14 95 15L92 23Q74 22 61 14Q44 24 30 22Z"/>
+            <path fill="none" stroke="url(#ormolu)" stroke-width="2.1" d="M28 17Q44 20 61 5Q76 18 94 16M30 21Q44 23 61 12Q75 22 92 20"/>
+            <path fill="url(#ormolu)" d="M61 2L67 10L61 18L55 10Z"/><circle cx="61" cy="10" r="2.3" fill="#741831"/>
+            <path class="cab-gleam" fill="#ba914b" d="M17 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM108 40l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5Z"/>
+          </svg>
+        </button>
+      </div>
     </section>
     <section class="preferences campus-controls">
       <div class="automatic"><label>Weather<input type="checkbox" role="switch" checked class="scholar-weather"></label></div>

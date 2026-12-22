@@ -2,11 +2,11 @@ import { createWand } from './Magic/wand.js';
 import * as T from './vendor/three/build/three.module.js';
 import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from './vendor/three-vrm/three-vrm.module.js';
-import { createPose } from './Animation/pose.js?v=179';
-import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=179';
-import { assetBytes, releaseBytes, verifyTextures } from './Algorithms/assets.js?v=179';
+import { createPose } from './Animation/pose.js?v=181';
+import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=181';
+import { assetBytes, releaseBytes, verifyTextures } from './Algorithms/assets.js?v=181';
 import { orbitPosition, orbitUp } from './Algorithms/view.js';
-import { makeSeminar } from './Clothing/seminar.js?v=179';
+import { makeSeminar } from './Clothing/seminar.js?v=181';
 
 const degrees = Math.PI / 180;
 
@@ -64,11 +64,11 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     }
     VRMUtils.rotateVRM0(vrm);
     const { materials } = tuneSurfaces(vrm.scene, renderer);
-    // Keep the original rig, expression bindings and painted UVs. Only the
-    // hair surface changes shader. All hair geometry still follows its springs.
+     
+     
     const hairSurfaces = new Map();
-    // 4,218 samples from the supplied portrait. Use the same linear-light
-    // ramp for each painted strip and for the back, including the nape.
+     
+     
     const hairDye = new T.Color(0x75675c);
     const rootTint = new T.Color(0x62564c);
     const strandTint = new T.Color(0x897467);
@@ -114,7 +114,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
                                rootTint, smoothstep(.6,1.,depth)*.82);
             diffuseColor.rgb = pigment * grain;`
           ).replace('#include <opaque_fragment>',
-            `// The moving highlights follow the changing tangent, normal and view.
+            `
              vec3 N = normalize(normal);
              vec3 V = normalize(vViewPosition);
              vec3 down = normalize(vec3(.08,-1.,.07));
@@ -148,8 +148,8 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       const replace = m => {
         const surface = hairSurfaces.get(m);
         if (!surface) return m;
-        // HairBack has no COLOR_0. Reading a missing vertex attribute makes
-        // the nape black on drivers that supply zero as the generic value.
+         
+         
         surface.vertexColors = o.geometry.hasAttribute('color');
         return surface;
       };
@@ -177,9 +177,9 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     const i = o.morphTargetDictionary?.Fcl_MTH_Fun;
     if (Number.isInteger(i)) smile.push([o, i]);
   });
-  // Prepare shaders in the renderer's own queue before the first pixel check.
-  // The visible trial below also compiles the wand on ordinary WebGL2 drivers.
-  // Avoid waiting indefinitely for an extension reporting unfinished shaders.
+   
+   
+   
   if (!attempt && renderer.extensions.has('KHR_parallel_shader_compile')) {
     await Promise.race([renderer.compileAsync(scene, camera), new Promise((r) => setTimeout(r, 6000))]);
   }
@@ -190,7 +190,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       vp[0],
       vp[1]
     );
-  // A wide transparent stage gives hands clearance without expanding the hit target.
+   
   function resize(w, h, devicePixelRatio, quality) {
     const key = [w, h, devicePixelRatio, quality].join('/');
     if (lastSize === key) return;
@@ -219,7 +219,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
   for (const joint of hair?.joints || []) {
     const node = joint.bone;
     if (!node || !/^J_Sec_(Hair|Fringe|Temple|Side|Nape)/.test(node.name)) continue;
-    // Graduate the deflection along each spring chain. The roots remain seated.
+     
     const tip = /Tip|_03/.test(node.name);
     const root = /Root|_01/.test(node.name);
     const limit = (node.name.includes('Nape') ? .118 : node.name.includes('Fringe') ? .154 : .176)
@@ -234,13 +234,13 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       hairElapsed = 0;
       return;
     }
-    // Solve at a stable cadence independent of the display refresh rate.
+     
     const step = 1 / 60;
     hairElapsed = Math.min(hairElapsed + dt, 0.1);
     while (hairElapsed + 1e-8 >= step) {
       hair.update(step);
       hairElapsed -= step;
-      // Keep the original silhouette under fast changes of viewing direction.
+       
       for (const { node, bind, limit } of hairLimits) {
         const turnAngle = node.quaternion.angleTo(bind);
         if (turnAngle > limit) {
@@ -293,9 +293,9 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     turn.rotation.y = body.yaw + (T.MathUtils.euclideanModulo(yaw + 180, 360) - 180) * degrees * view;
     turn.position.y = body.lift;
     seminar.update(body, !!wardrobe.seminar, wardrobe.current === 'seminar' ? state?.book ?? 1 : 0);
-    academic?.update(body, wardrobe.current === 'doctoral', state?.book ?? 1);
-    // The private side-by-side viewer can inspect specific areas with the same
-    // materials and the same live rig. The web companion always uses full framing.
+    academic?.update(body, wardrobe.current === 'doctoral', state?.book ?? 1, wardrobe.hat === 'doctoral',dt,params.slide||0);
+     
+     
     const focus=params.detail;
     const center=focus?.[0] ?? .918;
     const hh = (focus?.[1] ?? .984) + Math.abs(Math.sin(roll * view * degrees)) * 0.03;
@@ -320,7 +320,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       if (params.wand && wand) wand.place(worldGrip, state, direction);
     }
     moveHair(dt);
-    seminar.flex(dt, turn.rotation.y, turn.position.y, dt <= 0);
+    seminar.flex(dt, turn.rotation.y, turn.position.y, dt <= 0, params.slide, params.up);
     wardrobe.update(dt);
     vrm.expressionManager?.setValue('blink', Math.max(lid, state?.eyes || 0));
     vrm.expressionManager?.setValue('relaxed', 0.14);
@@ -334,7 +334,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       throw Error('Frame rejected');
     }
     if (trial) {
-      // A resolved GLTF promise does not prove that the GPU drew a whole figure.
+       
       const width = gl.drawingBufferWidth,
         height = gl.drawingBufferHeight;
       const rgba = new Uint8Array(width * height * 4);
@@ -355,8 +355,8 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
   return {
     render,
     async check(item) {
-      if (item.id === 'doctoral' && !academic) {
-        const { makeRegalia } = await import('../extensions/Clothing/regalia.js?v=179');
+      if ((item.id === 'doctoral' || item.look?.hat === 'doctoral') && !academic) {
+        const { makeRegalia } = await import('../extensions/Clothing/regalia.js?v=181');
         academic = await makeRegalia(turn, renderer);
       }
       await wardrobe.check(item);
@@ -364,8 +364,8 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     },
     async wear({ item, params }) {
       try {
-        if (item.id === 'doctoral' && !academic) {
-          const {makeRegalia} = await import('../extensions/Clothing/regalia.js?v=179');
+        if ((item.id === 'doctoral' || item.look?.hat === 'doctoral') && !academic) {
+          const {makeRegalia} = await import('../extensions/Clothing/regalia.js?v=181');
           academic = await makeRegalia(turn,renderer);
         }
         if (!(await wardrobe.wear(item))) throw Error('Outfit superseded');

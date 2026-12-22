@@ -111,8 +111,8 @@ export async function installMusic(tools) {
       row.setAttribute('aria-current', String(i === index));
   }
 
-  // The transport can be waiting for a decoder, a gesture or the network.
-  // Move the note only after the media element confirms actual playback.
+   
+   
   const indicate = active => section.classList.toggle('is-playing', active && powered && playing && !audio.paused && !audio.ended);
   audio.addEventListener('playing', () => indicate(true));
   for (const type of ['pause','ended','waiting','seeking','emptied','abort','error']) {
@@ -200,8 +200,8 @@ export async function installMusic(tools) {
     sync();
   }
 
-  // A generated list works on any static host. For direct additions to a public
-  // user site, an explicit interaction also checks the default branch directory.
+   
+   
   async function discover() {
     if (scanned) return;
     const local = await read(new URL('../../music-index.json', import.meta.url));

@@ -1,4 +1,4 @@
-// Shared by the player, preview and ZIP builder. Decoding is delegated to the browser.
+ 
 export const formats = Object.freeze({
   "mp3": "audio/mpeg",
   "mp2": "audio/mpeg",

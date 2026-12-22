@@ -1,5 +1,5 @@
-// Hand targets in the torso's local frame. The arm solver resolves elbow and wrist
-// rotations, including midway through an interruption. No phoneme animation.
+ 
+ 
 import { duration as spans } from './actions.js';
 import { presentation } from './presentation.js';
 
@@ -10,7 +10,7 @@ const ease = (x) => {
 };
 
 export function gestureAt(key, t, span = spans[key], book = true) {
-  if (!spans[key] || !span) return null;
+  if ((!spans[key] && key!=='straighten') || !span) return null;
   const u = Math.max(0, Math.min(1, t / span)),
     k = ease(u / 0.218) * ease((1 - u) / 0.244);
   const beat = ease((u - 0.28) / 0.29),
@@ -29,6 +29,15 @@ export function gestureAt(key, t, span = spans[key], book = true) {
   };
   if (presentation[key]) return present(pose, presentation[key], u);
   switch (key) {
+    case 'straighten': {
+      const pass=ease((u-.26)/.43);
+      Object.assign(pose,{
+        yaw:-.064*arc-.042,nod:.14+.055*arc,tilt:.044,look:.055,
+        wrist:[-.133-.029*pass,1.353-.167*pass,.174+.019*Math.sin(2*PI*pass)],
+        fingers:[.68,.74-.52*pass,-.17],palm:[.37,-.06,-1],curl:.32+.14*arc
+      });
+      break;
+    }
     case 'wave':
       Object.assign(pose, {
         yaw: -0.14,
@@ -117,8 +126,8 @@ export function gestureAt(key, t, span = spans[key], book = true) {
   return pose;
 }
 
-// Finger direction and palm normal are independent. A slight wrist roll follows
-// the phrase, while the existing arm solver keeps each target within reach.
+ 
+ 
 const hands = {
   offer: { fingers: [-0.66, 0.1, 0.69], palm: [0.1, 1, 0.16], curl: 0.13 },
   index: { fingers: [-0.36, 0.65, 0.67], palm: [0.92, 0.12, 0.2], curl: 0.7, point: 1 },
@@ -132,7 +141,7 @@ const hands = {
   rest: { fingers: [-0.12, -0.34, 0.92], palm: [0.92, 0.38, 0.14], curl: 0.28 }
 };
 
-// Shape-preserving Hermite segments stop at a reversal or a deliberate hold.
+ 
 function slope(keys, i, axis) {
   if (!i || i === keys.length - 1) return 0;
   const a = keys[i - 1],

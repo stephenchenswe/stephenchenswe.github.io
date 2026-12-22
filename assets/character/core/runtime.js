@@ -1,5 +1,5 @@
-import { pose as starlightPose } from './Magic/starlight.js?v=179';
-import { connect } from './bridge.js?v=179';
+import { pose as starlightPose } from './Magic/starlight.js?v=181';
+import { connect } from './bridge.js?v=181';
 import { clampViewTilt } from './Algorithms/view.js';
 import { duration as durations } from './Animation/actions.js';
 
@@ -11,7 +11,7 @@ const smooth = (value) => {
   return t * t * (3 - 2 * t);
 };
 
-// This canvas is only a presentation surface. It does not own any WebGL state.
+ 
 export async function prepareRuntime(canvas, config, progress) {
   const display = canvas.getContext('2d', { alpha: true });
   if (!display) throw Error('Presentation surface unavailable');
@@ -32,6 +32,7 @@ export async function prepareRuntime(canvas, config, progress) {
     start = 0,
     duration = 0,
     direction = 1;
+  let lateralPixels=0, upwardPixels=0, fitting=false;
   let yaw = 0,
     pitch = 0,
     roll = 0,
@@ -111,8 +112,8 @@ export async function prepareRuntime(canvas, config, progress) {
       }
       if (index === poses.length - 1) {
         present(result);
-        // A valid WebGL frame may still arrive as a transparent bitmap. Verify
-        // the actual presentation surface before exposing any avatar controls.
+         
+         
         if (boot) {
           const { width: w, height: h } = canvas;
           const pixels = display.getImageData(0, 0, w, h).data;
@@ -131,7 +132,7 @@ export async function prepareRuntime(canvas, config, progress) {
     canvas.dataset.renderer = session.mode;
   } catch (error) {
     session.stop();
-    // Some drivers create an offscreen context but fail to export its first bitmap.
+     
     if (session.mode !== 'worker') throw error;
     session = await connect({ ...config, detached: true, attempt: config.attempt || 1 });
     try {
@@ -213,8 +214,8 @@ export async function prepareRuntime(canvas, config, progress) {
     ];
     if (!current.fieldError) {
       try {
-        // Attach light to the wand actually on screen. A worker can be several
-        // frames behind the particle clock, especially during the circular sweep.
+         
+         
         const tip =
           current.spell.id === 'starlight' && result.angle != null
             ? { ...state, angle: result.angle, length: result.length }
@@ -223,7 +224,7 @@ export async function prepareRuntime(canvas, config, progress) {
       } catch (error) {
         current.fieldError = true;
         fx.dispose();
-        console.info('Optical layer interrupted', error.message);
+        (void 0);
       }
     }
     events.onFrame?.(age, state, { x, y, H });
@@ -234,8 +235,8 @@ export async function prepareRuntime(canvas, config, progress) {
   async function recover(reason) {
     if (closed || recovering) return;
     recovering = true;
-    // A context interruption freezes the last complete picture and cannot resize the page.
-    // A presentation interruption must never restart the passage clock.
+     
+     
     play('idle');
     if (reason.message === 'CONTEXT_LOST') {
       for (let count = 0; count < 10 && !closed; count++) {
@@ -256,7 +257,7 @@ export async function prepareRuntime(canvas, config, progress) {
         replacement = await connect({ ...config, attempt });
         await test(replacement);
         session = replacement;
-        if (outfit.id !== config.chosen.id) {
+        if (outfit.look || outfit.id !== config.chosen.id) {
           try {
             await session.call('check', outfit);
             present(await session.call('wear', { item: outfit, params: options() }));
@@ -272,14 +273,14 @@ export async function prepareRuntime(canvas, config, progress) {
         replacement?.stop();
       }
     }
-    // Keep the last visible frame and local controls if the device cannot recover.
+     
     recovering = false;
     closed = true;
     if (cast) endCast(true);
   }
 
-  // The optics follow foreground time. There is at most one 3D request in flight.
-  // A slow frame may change the sampling density, never the order of the phases.
+   
+   
   function advancePassage(current, now) {
     const delta = current.previousTime ? Math.min(0.1, Math.max(0, (now - current.previousTime) / 1000)) : 0;
     current.previousTime = now;
@@ -312,13 +313,13 @@ export async function prepareRuntime(canvas, config, progress) {
       try {
         state = advancePassage(current, now);
       } catch (error) {
-        console.info('Passage stopped safely', error.message);
+        (void 0);
         endCast(true);
         return;
       }
       if (!state) return;
-      // The transfer is invisible. Render the new pose under the arriving
-      // cloud before the figure becomes opaque, never the old departing pose.
+       
+       
       if (state.opacity <= 0 && current.elapsed > 0.2 && !current.moved) return;
     }
     if (recovering || rendering || (last && now - last < 1000 / 60 - .6)) return;
@@ -334,12 +335,22 @@ export async function prepareRuntime(canvas, config, progress) {
       dirty = true;
     }
     if (dirty || cast || action !== 'idle' || lid) settle = clock + 1.12;
-    if (!dirty && !cast && action === 'idle' && !lid && clock >= settle) return;
+    if (!fitting && !dirty && !cast && action === 'idle' && !lid && clock >= settle) return;
     const age = current?.elapsed || 0;
     rendering = true;
     dirty = false;
     try {
       const params = { ...options(), dt, lid };
+      if(dt>0&&!current){
+        const speed=1.968/(params.h*dt);
+        params.slide=clamp(lateralPixels*speed,-3,3);
+        params.up=clamp(upwardPixels*speed,-2,2);
+      }
+      lateralPixels=upwardPixels=0;
+      if(fitting&&action==='idle'){
+        params.yaw+=1.8*Math.sin(clock*1.34);
+        params.gaze=[.06*Math.sin(clock*1.1),.04*Math.sin(clock*1.8)];
+      }
       if (current) {
         params.state = state;
         params.direction = current.events.direction;
@@ -356,7 +367,7 @@ export async function prepareRuntime(canvas, config, progress) {
       }
       present(result);
     } catch (error) {
-      // Keep the validated bitmap. Diagnostics and recovery stay in the companion.
+       
       void recover(error);
     } finally {
       rendering = false;
@@ -422,6 +433,8 @@ export async function prepareRuntime(canvas, config, progress) {
       target = [clamp(x, -1, 1), clamp(y, -1, 1)];
       dirty = true;
     },
+    fitting(on){fitting=on;dirty=true;},
+    movedBy(dx,dy){lateralPixels+=dx;upwardPixels-=dy;dirty=true;},
     setTilt(value) {
       tilt(value, roll);
     },

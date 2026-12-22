@@ -1,4 +1,4 @@
-// The line and its gesture travel together, including in the manual action menu.
+ 
 const line = (gesture, text) =>
   Object.freeze({
     gesture,
@@ -177,8 +177,8 @@ function topicsFor(route) {
   return ['code', 'systems', 'inquiry', 'welcome', 'future'];
 }
 
-// If the final unused lines share a movement, use a related delivery for
-// the second one. A greeting is never substituted for an explanation.
+ 
+ 
 const alternative = {
   outline: 'premise',
   compare: 'branch',
@@ -242,8 +242,8 @@ export function createDeck(random = Math.random) {
           ? ['inquiry', 'welcome', 'code', 'future']
           : topicsFor(route);
 
-    // Select the words together with their assigned gesture. Search other
-    // topics before repeating an action, even if the same page stays open.
+     
+     
     const available = Object.keys(notes).filter((topic) => notes[topic].some(unused));
     for (let skip = recent.length; skip >= 0; skip--) {
       const excluded = recent.slice(recent.length - skip);

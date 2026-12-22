@@ -1,4 +1,4 @@
-// The existing navigation and its guide remain mounted across page changes.
+ 
 (() => {
   document.addEventListener(
     'click',

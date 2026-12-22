@@ -1,4 +1,4 @@
-// Manual previews share the exact artwork used by the visitor-local calendar.
+ 
 const greetings = new Map([
   ['christmas','Merry Christmas'],['eve','Happy New Year'],['year','Happy New Year'],
   ['halloween','Happy Halloween'],['thanks','Happy Thanksgiving']
@@ -50,10 +50,10 @@ function fireworks(eve) {
   return `<circle cx="24" cy="24" r="19" fill="#243454" stroke="#ffe7ab"/><g class="fete-fire">${rays}</g>${sparkle(24, 23, 1.3)}${sparkle(42, 38, 0.6)}${sparkle(4, 14, 0.75)}`;
 }
 
-// The masthead and margins are siblings of the article, never its descendants.
+ 
 const many = (n,f) => Array.from({length:n},(_,i)=>f(i)).join('');
-// Keep the supplied illustration intact. The small viewport frames the cap,
- // spectacles and beard. Each cluster twinkles as a unit to limit paint work.
+ 
+  
 function christmasPortrait(src) {
   const points='0,-5 1.32,-1.65 4.76,-1.55 2.05,.66 2.94,4.05 0,2.1 -2.94,4.05 -2.05,.66 -4.76,-1.55 -1.32,-1.65';
   const stars=many(4,k=>`<g class="yuletide-lights" style="animation-delay:-${k*.69}s">${many(9,i=>{

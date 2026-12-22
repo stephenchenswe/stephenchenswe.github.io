@@ -980,7 +980,7 @@ html[data-theme='dark'] .primary {
   }
 }
 
-/* Compact evidence index and expanded research interests */
+ 
 .evidence-index {
   margin-top: 18px;
 }
@@ -1089,7 +1089,7 @@ html[data-theme='dark'] .primary {
   }
 }
 
-/* Technical case study pages */
+ 
 .casepage {
   max-width: 1000px;
   margin: 0 auto;
@@ -1462,7 +1462,7 @@ html[data-theme='dark'] .primary {
   }
 }
 
-/* Engineering decision traces */
+ 
 .reasoning {
   margin: 22px 0 2px;
 }
@@ -1576,7 +1576,7 @@ html[data-theme='dark'] .primary {
   }
 }
 
-/* Shared reading system: keep the original home palette intact. */
+ 
 html {
   scroll-padding-top: var(--header-clearance, 12px);
 }
@@ -1780,7 +1780,7 @@ html[data-theme='dark'] .casepage {
   }
 }
 
-/* Case-study sequence, source qualification, and explicit evidence boundaries */
+ 
 .casepage .case-layout .casenav {
   border-right: 0;
 }
@@ -1963,7 +1963,7 @@ html[data-theme='dark'] .casepage {
   }
 }
 
-/* Research-paper logic: abstract, engineering question, and contribution summary */
+ 
 .casepage .abstract-kicker {
   margin-top: 18px;
   color: var(--reading-accent);
@@ -2116,7 +2116,7 @@ html[data-theme='dark'] .actions .primary {
   }
 }
 
-/* Keep sticky section navigation reachable in short desktop windows. */
+ 
 @media screen and (min-width: 1080px) {
   .case-layout .casenav {
     max-height: calc(100vh - var(--header-clearance, 12px) - 12px);
@@ -2128,20 +2128,20 @@ html[data-theme='dark'] .actions .primary {
   }
 }
 
-/* The wrapper supplies spacing and scrolling for these data tables. */
+ 
 .casepage #system-model .tablewrap table,
 .casepage #evaluation-method .tablewrap table {
   margin: 0;
 }
 
-/* Keep long mathematical expressions within their own reading panel. */
+ 
 @media screen {
   .casepage .formula {
     overflow-x: auto;
   }
 }
 
-/* Responsive release: shared controls, reflow, accessibility and print. */
+ 
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -2449,20 +2449,20 @@ html {
   border: 0;
 }
 
-/* Progressive enhancement: a header without measured clearance must not cover anchors. */
+ 
 @media screen {
   html:not([data-header-ready]) .top {
     position: static;
   }
 }
 
-/* Allow unbroken project names to reflow when users enlarge text. */
+ 
 .overview .card h3 {
   overflow-wrap: anywhere;
 }
 
-/* Scrollable reading panels: transparent tracks, neutral translucent pill thumbs.
-   Keep native scrolling and system colors in forced-colors mode. */
+ 
+ 
 @media screen {
   @media not (forced-colors: active) {
     :where(html, .tablewrap, .formula, .case-layout .casenav, .codebox pre) {
@@ -2483,7 +2483,7 @@ html {
       --scroll-thumb-hover: rgba(255, 255, 255, 0.65);
     }
 
-    /* Rounded, inset thumbs for engines supporting scrollbar pseudo-elements. */
+     
     @supports selector(::-webkit-scrollbar) {
       :where(html, .tablewrap, .formula, .case-layout .casenav, .codebox pre) {
         scrollbar-width: auto;
@@ -2629,7 +2629,7 @@ html[data-theme='dark'] .research-guide .orb-shine {
   }
 }
 
-/* Local research guide — a persistent, independently positioned reading aid. */
+ 
 .research-guide {
   position: fixed;
   left: max(10px, env(safe-area-inset-left));
@@ -3456,7 +3456,7 @@ html[data-header-ready] .top {
   display: none;
 }
 
-/* Light follows the SVG strokes, leaving the entire hit area transparent. */
+ 
 .footer .theme-icon {
   position: relative;
   isolation: isolate;
@@ -3667,7 +3667,7 @@ html[data-theme='dark'] .footer .theme-icon .theme-sun {
   }
 }
 
-/* Keep the daytime research orb free from the old icon shadow. */
+ 
 @media screen {
   html:not([data-theme='dark']) .utility-dock .guide-launcher .orb-glass {
     filter: none;
@@ -4577,7 +4577,7 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
   outline-offset: -2px;
 }
 
-/* Floating controls */
+ 
 .scholar-view-tools .scholar-auto-move-label {
   display: flex;
   align-items: center;
@@ -4662,7 +4662,7 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
   color: var(--accent);
 }
 
-/* Text selection stays available below the homepage profile and in conversation. */
+ 
 .overview #home,
 .overview #home * {
   -webkit-user-select: none;
@@ -4676,7 +4676,7 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
   background: transparent;
 }
 
-/* The phone disclosure controls the same navigation used at desktop sizes. */
+ 
 .top #phone-menu {
   display: none;
 }
@@ -4829,9 +4829,9 @@ html[data-theme='dark'] .guide-outgoing .guide-chat-bubble {
   }
 }
 
-/* Keep headings, data and math readable without moving the page horizontally. */
-/* Center short expressions. Oversized rows start at the scroll origin. */
-/* V163 equation presentation, without separator lines or enclosing boxes. */
+ 
+ 
+ 
 .casepage .casebody .formula {
   font: inherit;
   line-height: 1.65;
@@ -5046,7 +5046,7 @@ html[data-theme='dark'] .reading-rail span {
 
 
 
-/* A single low-contrast field connects the argument to its derivation. */
+ 
 .casepage .casebody .formula.math-collection {
   --lead: #305976;
   --wash: #eff2f2;
