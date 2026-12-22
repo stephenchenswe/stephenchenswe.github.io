@@ -1,4 +1,4 @@
-import { fittingRoom } from '../../atelier/room.js?v=185';
+import { fittingRoom } from '../../atelier/room.js?v=181';
 import { pauseBeforeCast, awayFromEdges, lowerCorner, oppositeCorner, idleClock } from './Algorithms/idle.js';
 import { figureTouchesPanel, intersection, stageScale, findPlace } from './Algorithms/layout.js';
 import { addGlass } from './Algorithms/speech.js';
@@ -886,7 +886,7 @@ export async function prepare(host, scene, attempt) {
   }
   const room=fittingRoom({
     button:fittingButton,chosen,canvas,runtime,reduce:reduceMotion,
-    load:()=>manifest('../extensions/Clothing/outfits.json?v=185'),
+    load:()=>manifest('../extensions/Clothing/outfits.json?v=181'),
     before(){
       if(loading||transferring||dismissed)return false;
       cancelOrbit();hideBubble();idle.cancel();clearTimeout(menuTimer);menu.hidden=true;
