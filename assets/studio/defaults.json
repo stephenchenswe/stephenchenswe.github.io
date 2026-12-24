@@ -42,7 +42,7 @@
   "rotation": "0",
   "tilt": "0",
   "roll": "0",
-  "size": "90",
+  "size": "135",
   "light": "100",
   "quality": "auto",
   "macBrightness": "100",
@@ -61,5 +61,5 @@
   "eveTo": "auto",
   "yearFrom": "auto",
   "yearTo": "auto",
-  "revision": "my1efqyh-1alnwg6"
+  "revision": "my1f7ctv-15wc5uz"
 }
