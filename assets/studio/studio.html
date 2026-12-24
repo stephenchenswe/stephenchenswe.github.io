@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Portfolio Studio · Stephen Chen</title>
+<link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="seal" aria-hidden="true">SC</div>
+    <div><div class="eyebrow">Stephen Chen</div><h1>Portfolio Studio</h1></div>
+    <span id="state" role="status">Opening settings…</span>
+  </header>
+  <div class="workspace">
+    <aside><nav id="tabs" aria-label="Settings"></nav><div class="aside-note">Website defaults<br><small>Applies to all pages</small></div></aside>
+    <section class="paper">
+      <div class="title"><h2 id="heading">Appearance</h2><p id="help"></p></div>
+      <div id="form"></div>
+    </section>
+    <section id="home"><div id="preview">
+      <div class="arch"><canvas id="avatar" aria-label="3D preview. Drag to rotate."></canvas><div id="loading" role="status">Preparing the model…</div></div>
+      <div class="caption"><b id="look">Scholar</b><small>Drag to rotate</small></div>
+      <div class="turn"><button id="left" aria-label="Rotate left 45 degrees">−45°</button><button id="spin">360°</button><button id="right" aria-label="Rotate right 45 degrees">+45°</button></div>
+    </div></section>
+  </div>
+  <footer><button id="exit">Exit</button><button id="reset" title="Restore all factory defaults in this window">Reset</button><button id="save" class="primary" disabled>Save</button></footer>
+</main>
+<dialog id="room" aria-labelledby="roomTitle">
+ <div class="room-layout">
+  <section id="mirror"></section>
+  <section class="shelf">
+    <div class="eyebrow">Personal collection</div><h2 id="roomTitle">Wardrobe Room</h2>
+    <div class="choose"><label for="model">Avatar (VRM)</label><select id="model"></select><button id="resetModel" class="restore">Restore default</button></div>
+    <nav id="categories" aria-label="Wardrobe categories"></nav>
+    <div class="choose"><input type="search" id="search" placeholder="Search this collection" aria-label="Search this category"><button class="restore" id="resetPart">Restore default</button></div>
+    <div id="tiles"></div>
+    <div id="roomHint" role="status">Save brings this look back to the main window.</div>
+  </section>
+  <footer><button id="cancelLook">Back</button><button id="resetLook">Reset</button><button id="applyLook" class="primary">Save</button></footer>
+ </div>
+</dialog>
+<dialog id="notice" aria-labelledby="messageTitle">
+ <div class="eyebrow">Portfolio Studio</div><h2 id="messageTitle"></h2><p id="message"></p>
+ <progress max="100" value="0" aria-label="Save progress"></progress>
+ <div class="notice-actions"><button id="stay" hidden>Keep editing</button><button class="primary" id="done">Done</button></div>
+</dialog>
+<script>
+if(location.protocol==='file:')document.write('<script src="./modules.js"><\/script>');
+</script>
+<script src="./browser.js"></script>
+</body></html>

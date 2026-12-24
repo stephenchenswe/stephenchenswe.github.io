@@ -1,5 +1,3 @@
- 
- 
 export function addGlass(bubble) {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
@@ -34,7 +32,7 @@ export function addGlass(bubble) {
       left: 'rotate(-90deg)',
       right: 'rotate(90deg)',
       below: 'scaleY(-1)',
-      above: ''
+      above: '',
     }[side];
     Object.assign(svg.style, {
       width: w + 'px',
@@ -42,7 +40,7 @@ export function addGlass(bubble) {
       top: '50%',
       left: '50%',
       transform: 'translate(-50%,-50%) ' + angle,
-      transformOrigin: '50% 50%'
+      transformOrigin: '50% 50%',
     });
     const round = Math.min(h * 0.405, w * 0.24),
       base = Math.max(round + 13, Math.min(w - round - 13, tip + (tip > w * 0.56 ? -12 : 12)));
@@ -112,7 +110,7 @@ export function addGlass(bubble) {
       3,
       round,
       1,
-      'Z'
+      'Z',
     ];
     svg.querySelector('.shell-edge').setAttribute('d', path.join(' '));
     svg

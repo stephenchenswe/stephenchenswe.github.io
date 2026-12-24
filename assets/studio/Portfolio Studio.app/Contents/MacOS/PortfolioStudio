@@ -1,0 +1,98 @@
+#!/usr/bin/perl
+use strict;
+use warnings;
+use FindBin;
+use IO::Socket::INET;
+use IO::Select;
+use JSON::PP qw(decode_json);
+use Fcntl qw(:DEFAULT);
+use IO::Handle;
+use POSIX qw(:sys_wait_h);
+chdir "$FindBin::RealBin/../../../.." or die "Keep Portfolio Studio inside assets/studio.\n";
+my $file='studio/defaults.json';
+-f $file or die "Extract all ZIP parts into the same folder first.\n";
+my $server=IO::Socket::INET->new(LocalAddr=>'127.0.0.1',LocalPort=>0,Proto=>'tcp',Listen=>24) or die "Cannot open a local preview.\n";
+my $host='127.0.0.1:'.$server->sockport;
+my $origin="http://$host";
+open my $rng,'<','/dev/urandom' or die $!;
+read($rng,my $nonce,16)==16 or die $!;
+close $rng;
+my $base='/'.unpack('H*',$nonce).'/assets/';
+my $url=$origin.$base.'studio/studio.html';
+my $test=$^O ne 'darwin';
+my $pid;
+sub launch {
+ system('/usr/bin/open',$url)==0 or die "Open studio.html in Chrome or Edge.\n";
+}
+if($test){STDOUT->autoflush(1);print "$url\n"}else{launch()}
+my $select=IO::Select->new($server);
+my $stop=0;
+$SIG{PIPE}='IGNORE';
+my %types=(html=>'text/html; charset=utf-8',js=>'text/javascript',css=>'text/css',json=>'application/json',webp=>'image/webp',bin=>'application/octet-stream',glb=>'application/octet-stream',vrm=>'application/octet-stream');
+sub reply {
+ my ($client,$status,$data,$mime)=@_;
+ $data //= $status;$mime //='text/plain';
+ print $client "HTTP/1.1 $status\r\nContent-Type: $mime\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nConnection: close\r\nContent-Length: ".length($data)."\r\n\r\n".$data;
+}
+sub readfile {open my $f,'<:raw',$_[0] or return;local $/;return scalar <$f>}
+sub serve {
+ my ($c)=@_;
+ my $header='';
+ while(index($header,"\r\n\r\n")<0){
+  return if length($header)>20000;
+  sysread($c,my $chunk,4096) or return;$header.=$chunk;
+ }
+ my ($request,$body)=split /\r\n\r\n/,$header,2;
+ my ($line,@headers)=split /\r\n/,$request;
+ my %h;
+ for(@headers){$h{lc $1}=$2 if /^([^:]+):\s*(.*)$/}
+ return reply($c,'403 Forbidden') unless ($h{host}//'') eq $host;
+ return reply($c,'404 Not Found') unless $line=~m{^(GET|POST) \Q$base\E([a-zA-Z0-9_./-]+)(?:\?\S*)? HTTP/1\.[01]$};
+ my ($method,$path)=($1,$2);
+ if($method eq 'POST'){
+  return reply($c,'403 Forbidden') unless ($h{origin}//'') eq $origin && defined $h{'x-studio-revision'};
+  if($path eq 'studio/exit'){$stop=1;return reply($c,'200 OK')}
+  return reply($c,'404 Not Found') unless $path eq 'studio/save';
+  my $size=$h{'content-length'}//'';
+  return reply($c,'400 Bad Request') unless $size=~/^\d{1,4}$/&&$size<=8192;
+  while(length($body)<$size){sysread($c,my $more,$size-length($body)) or return;$body.=$more}
+  my $new=eval{decode_json($body)};
+  return reply($c,'400 Bad Request') unless length($body)==$size && ref($new) eq 'HASH' && exists $new->{revision} && keys(%$new)>=36 && !grep { !/^[a-zA-Z0-9_.-]{1,48}$/ || !defined($new->{$_}) || $new->{$_}!~/^[a-zA-Z0-9_.-]{1,64}$/ } keys %$new;
+  my $old=eval{decode_json(readfile($file))};
+  return reply($c,'409 Settings changed') unless $old && $old->{revision} eq $h{'x-studio-revision'};
+  my $tmp="$file.tmp";
+  sysopen(my $out,$tmp,O_CREAT|O_WRONLY|O_EXCL,0644) or return reply($c,'500 Save failed');
+  my $ok=(print $out $body) && $out->flush && $out->sync && close($out) && rename($tmp,$file);
+  if(!$ok){unlink $tmp;return reply($c,'500 Save failed')}
+  return reply($c,'200 OK');
+ }
+ return reply($c,'200 OK') if $path eq 'studio/session';
+ return reply($c,'404 Not Found') if $path=~m{(?:^|/)\.|\.\.} || $path!~m{^(?:(?:studio|character|atelier)/|preferences\.js$)} || $path!~/\.(\w+)$/ || !$types{$1};
+ my $type=$types{$1};
+ open my $in,'<:raw',$path or return reply($c,'404 Not Found');
+ my $cache=$path=~/\.(?:webp|bin)$/ ? 'private, max-age=3600' : 'no-store';
+ print $c "HTTP/1.1 200 OK\r\nContent-Type: $type\r\nCache-Control: $cache\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nConnection: close\r\nContent-Length: ".(-s $in)."\r\n\r\n";
+ while(read($in,my $data,131072)){print $c $data or last}
+ close $in;
+}
+my $last=time;
+while(!$stop && time-$last<1800){
+ if($pid && waitpid($pid,WNOHANG)==$pid){
+  if($?==0){last}
+  system('/usr/bin/open',$url);$pid=undef;
+ }
+ for my $client ($select->can_read(1)){
+  if($client==$server){
+   my $c=$server->accept or next;
+   if($select->count>48){close $c;next}
+   $select->add($c);
+   next;
+  }
+  $select->remove($client);
+  eval { local $SIG{ALRM}=sub{die "Timeout\n"};alarm 25;serve($client);alarm 0; };
+  alarm 0;close $client;$last=time;
+  last if $stop;
+ }
+}
+close $server;
+if($pid){select undef,undef,undef,.32;kill 'TERM',$pid if waitpid($pid,WNOHANG)==0}

@@ -1,5 +1,3 @@
- 
- 
 const vertex = `#version 300 es
 out vec2 uv;
 void main() {
@@ -74,62 +72,90 @@ void main() {
   color=vec4(mix(base,reflected,night?.79:.71),wet);
 }`;
 
-let gl, canvas, program, time, bounds, frame, active=false, elapsed=0, last=0, first=true;
-const fail = () => {active=false; self.postMessage('fallback');};
+let gl,
+  canvas,
+  program,
+  time,
+  bounds,
+  frame,
+  active = false,
+  elapsed = 0,
+  last = 0,
+  first = true;
+const fail = () => {
+  active = false;
+  self.postMessage('fallback');
+};
 function shader(type, text) {
-  const s=gl.createShader(type);
-  gl.shaderSource(s,text); gl.compileShader(s);
-  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
-  gl.attachShader(program,s); gl.deleteShader(s);
+  const s = gl.createShader(type);
+  gl.shaderSource(s, text);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(program, s);
+  gl.deleteShader(s);
 }
-function init(data){
-  canvas=data.canvas;
-  canvas.addEventListener('webglcontextlost', fail, {once:true});
-  gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,depth:false,stencil:false,antialias:false});
-  if(!gl || !self.requestAnimationFrame || gl.getParameter(gl.MAX_TEXTURE_SIZE)<3840)throw Error('Water surface unavailable');
-  program=gl.createProgram();
-  shader(gl.VERTEX_SHADER,vertex);shader(gl.FRAGMENT_SHADER,fragment);
+function init(data) {
+  canvas = data.canvas;
+  canvas.addEventListener('webglcontextlost', fail, { once: true });
+  gl = canvas.getContext('webgl2', {
+    alpha: true,
+    premultipliedAlpha: false,
+    depth: false,
+    stencil: false,
+    antialias: false,
+  });
+  if (!gl || !self.requestAnimationFrame || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 3840)
+    throw Error('Water surface unavailable');
+  program = gl.createProgram();
+  shader(gl.VERTEX_SHADER, vertex);
+  shader(gl.FRAGMENT_SHADER, fragment);
   gl.linkProgram(program);
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
-  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-  for(const dir of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,dir,gl.CLAMP_TO_EDGE);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,data.picture);
-  data.picture.close();gl.generateMipmap(gl.TEXTURE_2D);
-  time=gl.getUniformLocation(program,'seconds');
-  bounds=gl.getUniformLocation(program,'crop');
-  gl.uniform1i(gl.getUniformLocation(program,'night'),data.night?1:0);
-  if(gl.getError()!==gl.NO_ERROR) throw Error('Water texture unavailable');
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  for (const dir of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T])
+    gl.texParameteri(gl.TEXTURE_2D, dir, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, data.picture);
+  data.picture.close();
+  gl.generateMipmap(gl.TEXTURE_2D);
+  time = gl.getUniformLocation(program, 'seconds');
+  bounds = gl.getUniformLocation(program, 'crop');
+  gl.uniform1i(gl.getUniformLocation(program, 'night'), data.night ? 1 : 0);
+  if (gl.getError() !== gl.NO_ERROR) throw Error('Water texture unavailable');
 }
-function draw(now){
-  if(!active)return;
-  if(last)elapsed+=Math.min(.075,(now-last)*.001);
-  last=now;
+function draw(now) {
+  if (!active) return;
+  if (last) elapsed += Math.min(0.075, (now - last) * 0.001);
+  last = now;
   gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform1f(time,elapsed);
-  gl.drawArrays(gl.TRIANGLES,0,3);
-  if(first) {
-    first=false;
-    if(gl.getError()!==gl.NO_ERROR) return fail();
+  gl.uniform1f(time, elapsed);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (first) {
+    first = false;
+    if (gl.getError() !== gl.NO_ERROR) return fail();
     self.postMessage('ready');
   }
-  frame=requestAnimationFrame(draw);
+  frame = requestAnimationFrame(draw);
 }
-self.onmessage=({data})=>{
-  try{
-    if(data.canvas)init(data);
-    if(data.rect){
-      const [x,y,w,h]=data.rect;
-      canvas.width=Math.max(1,Math.round(3840*w));
-      canvas.height=Math.max(1,Math.round(1600*h));
-      gl.viewport(0,0,canvas.width,canvas.height);
-      gl.uniform4f(bounds,x,y,w,h);
+self.onmessage = ({ data }) => {
+  try {
+    if (data.canvas) init(data);
+    if (data.rect) {
+      const [x, y, w, h] = data.rect;
+      canvas.width = Math.max(1, Math.round(3840 * w));
+      canvas.height = Math.max(1, Math.round(1600 * h));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform4f(bounds, x, y, w, h);
     }
-    if(data.active!==undefined && active!==data.active) {
-      active=data.active;last=0;
-      if(active)frame=requestAnimationFrame(draw);
+    if (data.active !== undefined && active !== data.active) {
+      active = data.active;
+      last = 0;
+      if (active) frame = requestAnimationFrame(draw);
       else cancelAnimationFrame(frame);
     }
-  }catch(error){(void 0);fail();}
+  } catch (error) {
+    void 0;
+    fail();
+  }
 };

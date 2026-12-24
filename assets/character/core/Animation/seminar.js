@@ -1,7 +1,6 @@
- 
- 
-import { duration as spans } from './actions.js';
-import { presentation } from './presentation.js';
+import {samplePose} from './tracks.js';
+import { duration as spans } from './actions.js?v=193';
+import { presentation } from './presentation.js?v=193';
 
 const { sin, cos, PI } = Math;
 const ease = (x) => {
@@ -10,7 +9,7 @@ const ease = (x) => {
 };
 
 export function gestureAt(key, t, span = spans[key], book = true) {
-  if ((!spans[key] && key!=='straighten') || !span) return null;
+  if ((!spans[key] && key !== 'straighten') || !span) return null;
   const u = Math.max(0, Math.min(1, t / span)),
     k = ease(u / 0.218) * ease((1 - u) / 0.244);
   const beat = ease((u - 0.28) / 0.29),
@@ -25,16 +24,26 @@ export function gestureAt(key, t, span = spans[key], book = true) {
     curl: 0.09,
     point: 0,
     palm: [0, 0, 1],
-    fingers: [-0.26, 1, 0.12]
+    fingers: [-0.26, 1, 0.12],
   };
+  const data=samplePose(key,u,k);
+  if(data){
+    const {right,yaw,nod,tilt,look}=data;
+    return {...pose,yaw,nod,tilt,look,wrist:[right.wrist[0],1+right.wrist[1],right.wrist[2]],fingers:right.forward,palm:right.palm,track:data};
+  }
   if (presentation[key]) return present(pose, presentation[key], u);
   switch (key) {
     case 'straighten': {
-      const pass=ease((u-.26)/.43);
-      Object.assign(pose,{
-        yaw:-.064*arc-.042,nod:.14+.055*arc,tilt:.044,look:.055,
-        wrist:[-.133-.029*pass,1.353-.167*pass,.174+.019*Math.sin(2*PI*pass)],
-        fingers:[.68,.74-.52*pass,-.17],palm:[.37,-.06,-1],curl:.32+.14*arc
+      const pass = ease((u - 0.26) / 0.43);
+      Object.assign(pose, {
+        yaw: -0.064 * arc - 0.042,
+        nod: 0.14 + 0.055 * arc,
+        tilt: 0.044,
+        look: 0.055,
+        wrist: [-0.133 - 0.029 * pass, 1.353 - 0.167 * pass, 0.174 + 0.019 * Math.sin(2 * PI * pass)],
+        fingers: [0.68, 0.74 - 0.52 * pass, -0.17],
+        palm: [0.37, -0.06, -1],
+        curl: 0.32 + 0.14 * arc,
       });
       break;
     }
@@ -46,7 +55,7 @@ export function gestureAt(key, t, span = spans[key], book = true) {
         wrist: [-0.374 + 0.108 * swing, 1.495 + 0.037 * cos(PI * u * 8), 0.192],
         fingers: [0.51 * swing, 1, 0.086],
         palm: [0.055, 0.022, 1],
-        curl: 0.023
+        curl: 0.023,
       });
       break;
     case 'outline':
@@ -58,7 +67,7 @@ export function gestureAt(key, t, span = spans[key], book = true) {
         fingers: [-0.79 + beat, 0.49 + 0.33 * arc, 0.38],
         palm: [0.86, -0.18, 0.42],
         curl: 0.78,
-        point: 1
+        point: 1,
       });
       break;
     case 'compare': {
@@ -70,7 +79,7 @@ export function gestureAt(key, t, span = spans[key], book = true) {
         wrist: [-0.515 + 0.381 * w, 1.303 - 0.144 * sin(w * PI), 0.202 + 0.16 * w],
         palm: [0, 1, 0.31],
         fingers: [-0.88 + 0.95 * w, 0.15, 0.36 + 0.6 * w],
-        curl: 0.16
+        curl: 0.16,
       });
       break;
     }
@@ -84,7 +93,7 @@ export function gestureAt(key, t, span = spans[key], book = true) {
         fingers: book ? [1, 0.28 - 0.22 * beat, -0.17] : [0.78, 0.86, -0.24],
         palm: [0.13, 0.37, -1],
         curl: book ? 0.62 : 0.43,
-        point: 1
+        point: 1,
       });
       break;
     case 'invite':
@@ -95,7 +104,7 @@ export function gestureAt(key, t, span = spans[key], book = true) {
         wrist: [-0.244 - 0.284 * beat, 1.147 + 0.087 * beat + 0.105 * arc, 0.285 - 0.092 * beat],
         fingers: [-0.28 - 0.71 * beat, 0.13, 0.82 - 0.45 * beat],
         palm: [0.13, 1, 0.34],
-        curl: 0.085
+        curl: 0.085,
       });
       break;
     case 'acknowledge':
@@ -106,7 +115,7 @@ export function gestureAt(key, t, span = spans[key], book = true) {
         wrist: [-0.186, 1.289 + 0.047 * arc, 0.208],
         palm: [0, 0.18, -1],
         fingers: [0.84, 0.39, -0.29],
-        curl: 0.119
+        curl: 0.119,
       });
       break;
     case 'insight':
@@ -119,16 +128,18 @@ export function gestureAt(key, t, span = spans[key], book = true) {
         fingers: [0.68 - 0.83 * beat, 1, -0.143],
         palm: [0.65, 0, 0.62],
         curl: 0.78,
-        point: 1
+        point: 1,
       });
       break;
   }
   return pose;
 }
 
- 
- 
 const hands = {
+  pen:{fingers:[.74,-.39,.63],palm:[.31,-.82,-.32],curl:.72,point:.28},
+  fist: {fingers:[-.24,.64,.72],palm:[.7,.3,-.6],curl:.94},
+  peace: {fingers:[-.08,.94,.36],palm:[.13,.14,.99],curl:.88,point:1,peace:true},
+  probe: {fingers:[.02,-.76,.59],palm:[.28,-.62,-.8],curl:.72,point:1},
   offer: { fingers: [-0.66, 0.1, 0.69], palm: [0.1, 1, 0.16], curl: 0.13 },
   index: { fingers: [-0.36, 0.65, 0.67], palm: [0.92, 0.12, 0.2], curl: 0.7, point: 1 },
   edge: { fingers: [-0.4, 0.56, 0.7], palm: [0.95, 0.06, 0.15], curl: 0.1 },
@@ -138,10 +149,9 @@ const hands = {
   caution: { fingers: [-0.14, 0.99, 0.05], palm: [0.21, -0.04, 1], curl: 0.105 },
   reflect: { fingers: [0.55, 0.8, -0.09], palm: [0.24, 0.03, -1], curl: 0.52, point: 0.66 },
   open: { fingers: [-0.8, 0.42, 0.32], palm: [0.31, 0.65, 0.78], curl: 0.09 },
-  rest: { fingers: [-0.12, -0.34, 0.92], palm: [0.92, 0.38, 0.14], curl: 0.28 }
+  rest: { fingers: [-0.12, -0.34, 0.92], palm: [0.92, 0.38, 0.14], curl: 0.28 },
 };
 
- 
 function slope(keys, i, axis) {
   if (!i || i === keys.length - 1) return 0;
   const a = keys[i - 1],
@@ -188,6 +198,6 @@ function present(pose, motion, u) {
     look: (wrist[0] + 0.1) * follow * (1 - ease((u - 0.6) / 0.19)),
     fingers: [fx + (wrist[0] + 0.33) * 0.72, fy + (wrist[1] - 1.3) * 0.38, fz],
     palm: [px * cos(roll) - py * sin(roll), py * cos(roll) + px * sin(roll), pz],
-    curl: hand.curl * (1 - 0.16 * accent)
+    curl: hand.curl * (1 - 0.16 * accent),
   };
 }

@@ -1,12 +1,11 @@
- 
 const clamp = (x, a, b) => Math.min(Math.max(x, a), Math.max(a, b));
 export function figureTouchesPanel(body, chat, hat = false) {
   if (!chat) return false;
-   
+
   const bands = [
     [hat ? 0.03 : 0.061, 0.22, hat ? 0.175 : 0.276],
     [0.22, 0.59, 0.095],
-    [0.59, 0.971, hat ? 0.26 : 0.33]
+    [0.59, 0.971, hat ? 0.26 : 0.33],
   ];
   return bands.some(
     ([a, b, margin]) =>
@@ -15,7 +14,7 @@ export function figureTouchesPanel(body, chat, hat = false) {
           x: body.x + body.w * margin,
           y: body.y + body.h * a,
           w: body.w * (1 - 2 * margin),
-          h: body.h * (b - a)
+          h: body.h * (b - a),
         },
         chat
       ) > 0
@@ -35,8 +34,7 @@ export function stageScale(v, panel, h, rail, zoom, header) {
   const lane = panel && v.w >= 960 ? Math.min(side, clamp(v.w * 0.108, 106, 160)) : side;
   return Math.min(zoom, height / h, Math.max(0.19, (lane - rail) / (0.6 * h)));
 }
- 
- 
+
 export function findPlace({
   v,
   header,
@@ -48,7 +46,7 @@ export function findPlace({
   anchor,
   side = 'right',
   manual = false,
-  near = false
+  near = false,
 }) {
   const lo = v.x + 8,
     hi = v.x + v.w - size.w - 8;
@@ -58,7 +56,7 @@ export function findPlace({
   const pad = note ? note.h + 40 : 0,
     minTop = Math.min(bottom, top + pad);
   const homeX = side === 'left' ? lo : hi;
-   
+
   const xs = new Set([homeX, hi, lo, clamp(anchor.x, lo, hi)]);
   const ys = new Set([bottom, minTop, clamp(anchor.y, minTop, bottom)]);
   if (chat) {
@@ -81,7 +79,7 @@ export function findPlace({
       const box = {
         x,
         y,
-        ...size
+        ...size,
       };
       if (chat && intersection(box, chat, 9)) continue;
       if (manual && Math.abs(x - anchor.x) < Math.min(70, v.w * 0.2)) continue;
@@ -91,13 +89,12 @@ export function findPlace({
         speech = {
           ...note,
           x: clamp(tip - note.w / 2, v.x + 10, v.x + v.w - note.w - 10),
-          y: y - note.h - 39
+          y: y - note.h - 39,
         };
         if (speech.y < top - 1 || (chat && intersection(speech, chat, 8))) continue;
       }
       let loss =
-        Math.hypot(x - homeX, y - bottom) * 0.63 +
-        Math.hypot(x - anchor.x, y - anchor.y) * (near ? 8 : 0.12);
+        Math.hypot(x - homeX, y - bottom) * 0.63 + Math.hypot(x - anchor.x, y - anchor.y) * (near ? 8 : 0.12);
       if (loss >= cost) continue;
       for (const o of obstacles) {
         loss += intersection(box, o, 5) * (o.weight ?? 1) * 7;
@@ -110,7 +107,7 @@ export function findPlace({
           x,
           y,
           speech,
-          cost
+          cost,
         };
       }
     }

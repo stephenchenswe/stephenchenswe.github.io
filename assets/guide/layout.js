@@ -10,7 +10,7 @@ export function viewport() {
     x: v?.offsetLeft || 0,
     y: v?.offsetTop || 0,
     w: v?.width || document.documentElement.clientWidth,
-    h: v?.height || innerHeight
+    h: v?.height || innerHeight,
   };
 }
 

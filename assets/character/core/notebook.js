@@ -1,15 +1,13 @@
- 
+import {shuffleBag} from './Animation/bag.js';
+import {quiet} from './Animation/actions.js?v=193';
 const line = (gesture, text) =>
   Object.freeze({
     gesture,
-    text
+    text,
   });
 export const notes = {
   storage: [
-    line(
-      'sequence',
-      'I started VoltStore with a question. What survives if a write stops halfway through?'
-    ),
+    line('sequence', 'I started VoltStore with a question. What survives if a write stops halfway through?'),
     line('emphasize', 'I keep coming back to the instant just before a write succeeds.'),
     line('compare', 'If the log and the index disagree, which one would you trust?'),
     line('premise', 'One of my favorite questions is what a successful PUT really promises.'),
@@ -18,7 +16,7 @@ export const notes = {
     line('invite', 'I’d love to hear which failure you’d try on VoltStore first.'),
     line('layers', 'I built a small store so I could follow a write all the way down.'),
     line('read', 'Which step makes it safe to tell a client that a write succeeded?'),
-    line('detail', 'A half-written record makes a surprisingly good research question.')
+    line('detail', 'A half-written record makes a surprisingly good research question.'),
   ],
   recovery: [
     line('condition', 'I like to pause a design at the worst possible moment.'),
@@ -30,7 +28,7 @@ export const notes = {
     line('compare', 'Can two different histories leave the very same state?'),
     line('timeline', 'I’d try the crash just after the log write, then just before it.'),
     line('cycle', 'My favorite recovery test starts with a second crash.'),
-    line('listen', 'Where would you draw the line between repair and guesswork?')
+    line('listen', 'Where would you draw the line between repair and guesswork?'),
   ],
   circuits: [
     line('layers', 'I wanted to see how an idea on paper turns into a running process.'),
@@ -42,7 +40,7 @@ export const notes = {
     line('boundary', 'Where does an algorithm end and the machine begin?'),
     line('premise', 'CircuitToKernel is my way of asking what’s under the next layer.'),
     line('timeline', 'I’d happily spend an afternoon tracing one system call.'),
-    line('sequence', 'I like to imagine the path from a bit to a branch.')
+    line('sequence', 'I like to imagine the path from a bit to a branch.'),
   ],
   memory: [
     line('sequence', 'I like asking who owns a value at each step of a call.'),
@@ -54,7 +52,7 @@ export const notes = {
     line('detail', 'What’s the smallest input that forces the slow path?'),
     line('boundary', 'What happens at the first index outside the array?'),
     line('timeline', 'I like following an object from allocation to its last use.'),
-    line('reflect', 'I’d like to build better intuition for what fits in a cache.')
+    line('reflect', 'I’d like to build better intuition for what fits in a cache.'),
   ],
   ledger: [
     line('sequence', 'One confirmed redemption led to two deductions. A retry explained the difference.'),
@@ -66,7 +64,7 @@ export const notes = {
     line('cycle', 'I want the second run of a repair to be uneventful.'),
     line('read', 'I’d trace the confirmation before I tried to correct the balance.'),
     line('evidence', 'The balance was wrong. The order of events explained why.'),
-    line('listen', 'What evidence would convince you a repair was complete?')
+    line('listen', 'What evidence would convince you a repair was complete?'),
   ],
   analysis: [
     line('compare', 'In my fund project, the first hard question was what to compare.'),
@@ -78,7 +76,7 @@ export const notes = {
     line('invite', 'What would make an alert worth interrupting someone for?'),
     line('cycle', 'I like to test what happens as a busy day leaves a rolling window.'),
     line('revise', 'I’d look twice at a result that changes with the cutoff date.'),
-    line('timeline', 'My route into systems started with financial software and data.')
+    line('timeline', 'My route into systems started with financial software and data.'),
   ],
   systems: [
     line('breadth', 'I’d like to study how a local guarantee survives a network failure.'),
@@ -90,7 +88,7 @@ export const notes = {
     line('revise', 'Which assumptions would change if we added another machine?'),
     line('boundary', 'I want to understand how a system behaves at the edge of its capacity.'),
     line('invite', 'How would you measure the cost of a stronger guarantee?'),
-    line('timeline', 'I’d like to explore how one delayed message changes a whole run.')
+    line('timeline', 'I’d like to explore how one delayed message changes a whole run.'),
   ],
   inquiry: [
     line('insight', 'I’m always interested in the example that breaks a neat explanation.'),
@@ -102,7 +100,7 @@ export const notes = {
     line('listen', 'I’d love to know which part of the argument you’d challenge.'),
     line('condition', 'If we removed one assumption, where would the reasoning fail?'),
     line('read', 'A good counterexample is something I’d happily keep in my notes.'),
-    line('compare', 'I like finding the one observation that separates two plausible stories.')
+    line('compare', 'I like finding the one observation that separates two plausible stories.'),
   ],
   code: [
     line('evidence', 'I enjoy the stretch between a failing test and the first useful clue.'),
@@ -114,7 +112,7 @@ export const notes = {
     line('detail', 'I enjoy making a tiny version of a large problem.'),
     line('premise', 'A blank editor and a precise question make a good afternoon.'),
     line('read', 'I like reading the tests first. What does the author care about?'),
-    line('invite', 'What’s the one variable you’d watch in the debugger?')
+    line('invite', 'What’s the one variable you’d watch in the debugger?'),
   ],
   swimming: [
     line('premise', 'Away from my keyboard, I love a quiet swim.'),
@@ -126,7 +124,7 @@ export const notes = {
     line('insight', 'I love the way pool light moves across the tiles.'),
     line('reflect', 'There’s a particular kind of quiet just below the water.'),
     line('listen', 'I’m fond of problems I can carry into the pool and think through slowly.'),
-    line('example', 'If I could photograph one moment in a swim, I’d pick the turn.')
+    line('example', 'If I could photograph one moment in a swim, I’d pick the turn.'),
   ],
   photography: [
     line('boundary', 'I enjoy photography, especially the choice of what to leave out.'),
@@ -138,7 +136,7 @@ export const notes = {
     line('outline', 'I’d try framing a whole courtyard through one arch.'),
     line('layers', 'I like the quiet geometry of a long library aisle.'),
     line('invite', 'What would you keep in the frame if you had just one exposure?'),
-    line('reflect', 'Sometimes the shadows are the part I most want to photograph.')
+    line('reflect', 'Sometimes the shadows are the part I most want to photograph.'),
   ],
   welcome: [
     line('acknowledge', 'I’m glad you’re here. I hope you find a question worth taking along.'),
@@ -150,7 +148,7 @@ export const notes = {
     line('listen', 'I’d love to learn what caught your attention.'),
     line('acknowledge', 'Thank you for reading. I hope your own work goes well today.'),
     line('invite', 'If you like a small mystery, try the reconciliation case.'),
-    line('resolve', 'I’m hoping graduate study gives me time to follow these questions further.')
+    line('resolve', 'I’m hoping graduate study gives me time to follow these questions further.'),
   ],
   future: [
     line('conclude', 'I’d like to build a store that can explain which writes survived a crash.'),
@@ -162,101 +160,11 @@ export const notes = {
     line('branch', 'Which would you test first, a lost reply or a crash during a retry?'),
     line('read', 'I’d love to work in a lab where we read proofs and run each other’s code.'),
     line('branch', 'I’m curious when two writes can proceed independently and when they have to wait.'),
-    line('resolve', 'My favorite outcome would be a new idea someone else can build on.')
-  ]
+    line('resolve', 'My favorite outcome would be a new idea someone else can build on.'),
+  ],
 };
-const personal = ['swimming', 'photography', 'future'];
-const allNotes = Object.values(notes).flat();
-
-function topicsFor(route) {
-  if (/voltstore|replay|wal|snapshot/.test(route)) return ['storage', 'recovery'];
-  if (/circuit|kernel|memory/.test(route)) return ['circuits', 'memory'];
-  if (/transaction|reconcil/.test(route)) return ['ledger', 'systems'];
-  if (/redemption|fund-performance|impact/.test(route)) return ['analysis', 'ledger'];
-  if (/research|systems/.test(route)) return ['systems', 'inquiry', 'future'];
-  return ['code', 'systems', 'inquiry', 'welcome', 'future'];
-}
-
- 
- 
-const alternative = {
-  outline: 'premise',
-  compare: 'branch',
-  read: 'evidence',
-  invite: 'listen',
-  acknowledge: 'conclude',
-  insight: 'emphasize',
-  premise: 'example',
-  sequence: 'timeline',
-  boundary: 'condition',
-  timeline: 'sequence',
-  layers: 'outline',
-  detail: 'emphasize',
-  resolve: 'conclude',
-  condition: 'revise',
-  emphasize: 'detail',
-  reflect: 'listen',
-  evidence: 'read',
-  trend: 'outline',
-  branch: 'compare',
-  cycle: 'outline',
-  baseline: 'boundary',
-  breadth: 'premise',
-  listen: 'reflect',
-  example: 'premise',
-  revise: 'reflect',
-  conclude: 'resolve'
-};
-
-export function createDeck(random = Math.random) {
-  const seen = new Set();
-  const recent = [];
-  const pick = (items) => items[Math.floor(random() * items.length)];
-  const unused = (note) => !seen.has(note);
-  let lastTopic = '';
-  let turn = 0;
-
-  function take(note, automatic = false) {
-    seen.add(note);
-    if (automatic && recent[recent.length - 1] === note.gesture) {
-      note = line(alternative[note.gesture], note.text);
-    }
-    recent.push(note.gesture);
-    if (recent.length > 6) recent.shift();
-    return note;
-  }
-
-  function forGesture(gesture) {
-    const items = allNotes.filter((note) => note.gesture === gesture);
-    const fresh = items.filter(unused);
-    return take(pick(fresh.length ? fresh : items));
-  }
-
-  function next(route = location.pathname + location.hash) {
-    if (seen.size === allNotes.length) seen.clear();
-    turn++;
-    const preferred =
-      turn % 5 === 0
-        ? personal
-        : turn % 3 === 0
-          ? ['inquiry', 'welcome', 'code', 'future']
-          : topicsFor(route);
-
-     
-     
-    const available = Object.keys(notes).filter((topic) => notes[topic].some(unused));
-    for (let skip = recent.length; skip >= 0; skip--) {
-      const excluded = recent.slice(recent.length - skip);
-      const eligible = (note) => unused(note) && !excluded.includes(note.gesture);
-      const options = available.filter((topic) => notes[topic].some(eligible));
-      if (!options.length) continue;
-      const fresh = options.filter((topic) => topic !== lastTopic);
-      const pool = fresh.length ? fresh : options;
-      const relevant = pool.filter((topic) => preferred.includes(topic));
-      lastTopic = pick(relevant.length ? relevant : pool);
-      return take(pick(notes[lastTopic].filter(eligible)), true);
-    }
-  }
-
-  return { next, forGesture };
+const allNotes = [...new Set(Object.values(notes).flat().map(n=>n.text))];
+export function createDeck(random=Math.random){
+  const text=shuffleBag(allNotes,random),gesture=shuffleBag(quiet,random);
+  return {next:()=>({text:text(),gesture:gesture()}),forGesture:key=>({text:text(),gesture:key}),gesture};
 }

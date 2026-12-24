@@ -24,7 +24,7 @@ export const lines = Object.freeze({
   pending: 'Preparing the local research assistant…',
   temporary: 'The local research assistant is temporarily unavailable. Please try again shortly.',
   yes: 'Yes',
-  keep: 'Keep my wording'
+  keep: 'Keep my wording',
 });
 export const states = Object.freeze({
   welcome: 'Welcome',
@@ -36,7 +36,7 @@ export const states = Object.freeze({
   curious: 'Let’s clarify',
   gratitude: 'Thank you',
   farewell: 'See you again',
-  idle: 'Here to help'
+  idle: 'Here to help',
 });
 export const suggest = (term) => `Did you mean “${term}”?`;
 
@@ -80,5 +80,5 @@ export function social(q) {
 }
 export const featuredQuestions = [
   'How does VoltStore recover after a crash?',
-  'What research questions interest you?'
+  'What research questions interest you?',
 ].map((label) => ({ label, question: label }));

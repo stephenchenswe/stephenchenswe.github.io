@@ -1,6 +1,5 @@
- 
 function background(attempt) {
-  const url = new URL('./worker.js?v=181', import.meta.url);
+  const url = new URL('./worker.js?v=193', import.meta.url);
   if (attempt) url.searchParams.set('attempt', attempt);
   const worker = new Worker(url, { type: 'module', name: 'Scholar' });
   const pending = new Map();
@@ -48,7 +47,7 @@ function background(attempt) {
 
 export async function connect(config) {
   if (
-    !config.detached &&
+    !globalThis.localStudio && !config.detached &&
     typeof Worker === 'function' &&
     typeof OffscreenCanvas === 'function' &&
     OffscreenCanvas.prototype.transferToImageBitmap &&
@@ -61,15 +60,20 @@ export async function connect(config) {
       return session;
     } catch (error) {
       session?.stop();
-       
-      if (/^(Damaged asset|Incomplete asset|Unavailable asset|Unknown avatar rig|Missing required bone)/.test(error.message)) throw error;
+
+      if (
+        /^(Damaged asset|Incomplete asset|Unavailable asset|Unknown avatar rig|Missing required bone)/.test(
+          error.message
+        )
+      )
+        throw error;
       config = { ...config, attempt: config.attempt || 1 };
     }
   }
-   
-  const source = new URL('./renderer.js?v=181', import.meta.url);
+
+  const source = new URL('./renderer.js?v=193', import.meta.url);
   if (config.attempt) source.searchParams.set('attempt', config.attempt);
-  const { createRenderer } = await import(source.href);
+  const { createRenderer } = await import(globalThis.localStudio?source.href.split('?')[0]:source.href);
   const canvas = document.createElement('canvas');
   let engine;
   try {

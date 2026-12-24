@@ -1,5 +1,3 @@
- 
-
 (() => {
   const root = document.documentElement;
   let theme = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -30,7 +28,6 @@
     if (header) root.style.setProperty('--header-height', `${header.offsetHeight}px`);
   }
 
-   
   root.dataset.headerReady = 'true';
   measureHeader();
 
@@ -41,15 +38,13 @@
     const on = (target, type, fn, options = {}) =>
       target?.addEventListener(type, fn, {
         ...options,
-        signal
+        signal,
       });
-     
+
     const regions = [...document.querySelectorAll('[data-scroll-region]')];
     const tocNav = document.querySelector('.casenav');
     if (tocNav) regions.push(tocNav);
 
-     
-     
     function attachRail(area) {
       const frame = document.createElement('div');
       frame.className = 'reading-frame' + (area.matches('pre') ? ' on-code' : '');
@@ -100,7 +95,7 @@
     }
 
     const rails = [
-      ...document.querySelectorAll('.casepage .codebox pre, .casepage .tablewrap, .casepage .formula')
+      ...document.querySelectorAll('.casepage .codebox pre, .casepage .tablewrap, .casepage .formula'),
     ].map(attachRail);
 
     function measureRegions() {
@@ -121,7 +116,7 @@
         measureRegions();
       },
       {
-        passive: true
+        passive: true,
       }
     );
     if ('ResizeObserver' in window) {
@@ -158,7 +153,6 @@
           await navigator.clipboard.writeText(code.textContent);
           message = 'Copied';
         } catch (_) {
-           
           if (signal.aborted || request !== latestCopy) return;
           const selection = window.getSelection();
           if (selection) {
@@ -169,7 +163,7 @@
             message = 'Selected — copy manually';
           } else message = 'Select the code to copy manually';
         }
-         
+
         if (signal.aborted || request !== latestControlCopy) return;
         control.textContent = message;
         if (request === latestCopy) status.textContent = message;
@@ -217,11 +211,11 @@
           }
         },
         {
-          passive: true
+          passive: true,
         }
       );
       on(window, 'resize', updateLocation, {
-        passive: true
+        passive: true,
       });
     }
     return () => {
@@ -230,8 +224,6 @@
     };
   }
 
-   
-   
   let disposePage = () => {};
   let activePage = null;
   let activeEntry = null;
@@ -259,13 +251,13 @@
       if (hasPage(name))
         return {
           name,
-          hash: params.get('section') || ''
+          hash: params.get('section') || '',
         };
     }
     const name = location.pathname.split('/').pop() || 'index.html';
     return {
       name: hasPage(name) ? name : initialDocumentPage,
-      hash: location.hash
+      hash: location.hash,
     };
   }
 
@@ -275,7 +267,7 @@
         '#' +
         new URLSearchParams({
           page: route.name,
-          section: route.hash
+          section: route.hash,
         }).toString()
       );
     return new URL(route.name + route.hash, directory).href;
@@ -287,7 +279,7 @@
     if (href.startsWith('#'))
       return {
         name: activePage,
-        hash: href
+        hash: href,
       };
     let url;
     try {
@@ -306,7 +298,7 @@
       return null;
     return {
       name,
-      hash: url.hash
+      hash: url.hash,
     };
   }
 
@@ -341,7 +333,7 @@
       disposePage = initPage(name);
       prepareLinks(newMain);
       prepareLinks(newFooter);
-       
+
       window.dispatchEvent(new Event('portfolio-route'));
     }
     return true;
@@ -366,14 +358,14 @@
       if (el) {
         if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
         el.focus({
-          preventScroll: true
+          preventScroll: true,
         });
       }
     }
     if (Number.isFinite(restoreY)) window.scrollTo(0, restoreY);
     else if (target)
       target.scrollIntoView({
-        block: 'start'
+        block: 'start',
       });
     else window.scrollTo(0, 0);
     root.style.scrollBehavior = before;
@@ -393,7 +385,7 @@
       try {
         history.pushState(
           {
-            portfolioEntry: id
+            portfolioEntry: id,
           },
           '',
           full
@@ -418,7 +410,7 @@
     if (!history.state?.portfolioEntry)
       history.replaceState(
         {
-          portfolioEntry: activeEntry
+          portfolioEntry: activeEntry,
         },
         ''
       );
@@ -426,13 +418,11 @@
     activeURL = location.href;
     moveTo(route, positions.get(activeEntry));
   }
-   
+
   activePage = initialDocumentPage;
   disposePage = initPage(activePage);
   let routingInstalled = false;
 
-   
-   
   const hoverLinks = window.matchMedia('(any-hover: hover), (any-pointer: fine)');
   function prepareLinks(scope) {
     if (!routingInstalled) return;
@@ -466,7 +456,7 @@
       return;
     }
     if (!enhanced) return;
-     
+
     event.preventDefault();
     const native = document.createElement('a');
     native.href = route ? routeURL(route) : link.dataset.destination;
@@ -487,8 +477,7 @@
       if (event.key === 'Enter' && !event.repeat && event.target.closest?.('a[data-destination]'))
         activateLink(event);
     });
-     
-     
+
     document.addEventListener('contextmenu', (event) => {
       const link = event.target.closest?.('a[data-destination]');
       if (!link) return;
@@ -515,7 +504,7 @@
           }
       }).observe(historyBox, {
         childList: true,
-        subtree: true
+        subtree: true,
       });
     }
   }
@@ -528,7 +517,7 @@
     try {
       history.replaceState(
         {
-          portfolioEntry: activeEntry
+          portfolioEntry: activeEntry,
         },
         ''
       );

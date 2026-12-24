@@ -1,1 +1,792 @@
-{"outfits":[{"id":"boathouse","label":"Rowing club blazer","rig":"savi-54-v1","file":"boathouse.glb","bytes":7338240,"sha256":"baf090c80172dc8f98c01905ef6d632ca96d4d12623229fa9e2aca8c7a832b82","tailored":true,"slots":["bottom","shoes","tie","top"]},{"id":"cricket","label":"Cable-knit pullover","rig":"savi-54-v1","file":"cricket.glb","bytes":7224848,"sha256":"a6587f44be73bebb2b465d3393a322e77b40fc828004295b4882033fe1db5809","tailored":true,"slots":["bottom","shoes","tie","top"]},{"id":"archives","label":"Tweed waistcoat","rig":"savi-54-v1","file":"archives.glb","bytes":7526380,"sha256":"773262e31cdb528872e569e63cbb987be10cc14c3e7f1d56dde61ca99eb7594f","tailored":true,"slots":["bottom","shoes","tie","top"]},{"id":"quad","label":"Winter overcoat","rig":"savi-54-v1","file":"quad.glb","bytes":10645412,"sha256":"cb97fd1ec57f3217e0636beb40803e2d9ad7ea8510542a5d711df733e9694ddf","tailored":true,"slots":["bottom","scarf","shoes","tie","top"]},{"id":"doctoral","label":"Doctoral regalia","rig":"savi-54-v1","file":"doctoral.glb","bytes":6030420,"sha256":"7152fc8354045b067c9540544466a8b3911b93b4998df07a250b48f3183bce74","slots":["bottom","hat","shoes","tie","top"]},{"id":"doctor","label":"Doctor's coat","rig":"savi-54-v1","file":"doctor.glb","bytes":3810212,"sha256":"cd611d6217c09d21ce39c633cf2c86a5bfc6ad9904294a7acb2a66daa1e1a525","slots":["bottom","eyes","shoes","tie","top"]},{"id":"werewolf","label":"Werewolf style","rig":"savi-54-v1","file":"werewolf.glb","bytes":6478272,"sha256":"88a596b5ca913afe09304eeb012fcb0b3bad15d70bb27bbfe17df891bd11eb81","slots":["bottom","hat","shoes","top"]},{"id":"space","label":"Space suit","rig":"savi-54-v1","file":"space.glb","bytes":4143608,"sha256":"3cae8bc6715d9e5ffba68ca4a3b9392c007e2307312e1071409e0638e6fb1dc3","slots":["bottom","shoes","top"]},{"id":"formal","label":"Fantasy formal","rig":"savi-54-v1","file":"formal.glb","bytes":4594680,"sha256":"9207da9d902e79630043f1c72978c645bee3df9327072825b684f276a38bcfb6","slots":["bottom","shoes","tie","top"]},{"id":"school-a","label":"School uniform A","rig":"savi-54-v1","file":"school-a.glb","bytes":2260236,"sha256":"dbdf0f4859ed26959d263145acd21fca9d8518c6414f2076389ccd7a56ca818c","slots":["bottom","shoes","top"]},{"id":"combat","label":"Combat uniform","rig":"savi-54-v1","file":"combat.glb","bytes":4335324,"sha256":"d7198f5c8b2ccececee44b223cc0d3f0c36635907a6d1f766d1fbd6e718736fd","slots":["bottom","shoes","top"]},{"id":"butler","label":"Butler","rig":"savi-54-v1","file":"butler.glb","bytes":3007168,"sha256":"9374a90674e13545f1c8c12630aa4558ea51c599652093fba81e899f8654299b","slots":["bottom","eyes","shoes","tie","top"]},{"id":"kimono","label":"Kimono","rig":"savi-54-v1","file":"kimono.glb","bytes":4666236,"sha256":"8d438c9402b0e0a13367e2ee1db312e21bc9388744e5f7867f6eb7c38dca6fb2","slots":["bottom","shoes","top"]},{"id":"school-b","label":"School uniform B","rig":"savi-54-v1","file":"school-b.glb","bytes":2272120,"sha256":"0a4f3de771d2b81e517debe318167e885fc61462959688e36c97216c1e4b6e27","slots":["bottom","shoes","top"]},{"id":"black","label":"Black clothes","rig":"savi-54-v1","file":"black.glb","bytes":4272384,"sha256":"0ffc10fed7bbb5a81e77de78a4d9a1b0c916db1f87a904740c53ff0c49ab4514","slots":["bottom","shoes","top"]},{"id":"gray","label":"Gray clothes","rig":"savi-54-v1","file":"gray.glb","bytes":3071692,"sha256":"507b2738c22eab7302c985ad365cc83a37c5f97f89ff6fdee89b5f5a4a7be091","slots":["bottom","shoes","top"]},{"id":"free","label":"Free clothes","rig":"savi-54-v1","file":"free.glb","bytes":4297884,"sha256":"b6a52aae5a86da29c22d1de61f3381025227d7de27d56ba593342325e0bac152","slots":["bottom","shoes","top"]}]}
+{
+  "outfits": [
+    {
+      "id": "gala",
+      "label": "Gala",
+      "file": "gala.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3646792,
+      "sha256": "7912d0a994cc9a87190fedf51562524033d40756817e80fdf04f5e2153ac2689",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "isotope",
+      "label": "Isotope",
+      "file": "isotope.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3700852,
+      "sha256": "1296e991546084a3851cb262ad3a62515332107dc3f70f773a2230af60e195b4",
+      "slots": [
+        "bottom",
+        "eyes",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "file": "research.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3886824,
+      "sha256": "cafe7a3ae838387ccd42c3f2311c48757e617ea1fc7c2bb24949b8b56a435f93",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "marble",
+      "label": "Marble",
+      "file": "marble.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3518284,
+      "sha256": "7ee6054783e0bc38e1e1fdebc8e99e1311dfd495f974a81e6e45982f29dddb2b",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "tie",
+        "top",
+        "vest"
+      ]
+    },
+    {
+      "id": "sakura",
+      "label": "Sakura",
+      "file": "sakura.glb",
+      "rig": "savi-54-v1",
+      "bytes": 4215204,
+      "sha256": "079d55cb832106348cc1d909138bf4efb371df6e84a922a83eb5578b433e012a",
+      "slots": [
+        "bottom",
+        "obi",
+        "shoes",
+        "top",
+        "wrap"
+      ]
+    },
+    {
+      "id": "faculty",
+      "label": "Faculty",
+      "file": "faculty.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3649940,
+      "sha256": "f3b339eab2715e16ab848eb0df7035d34382b43003473fa41cfeac6815bca905",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "elm",
+      "label": "Elm",
+      "file": "elm.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3421832,
+      "sha256": "091c06e31b66aa88e1ac400bd139f1aaa34ce3dfa4fcd78da743d225928f995a",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "bamboo",
+      "label": "Bamboo",
+      "file": "bamboo.glb",
+      "rig": "savi-54-v1",
+      "bytes": 4201212,
+      "sha256": "5982556d10e4c7d9713bd23c3471f65e6b2c81460ba89efaf4de51c0ce166b34",
+      "slots": [
+        "bottom",
+        "obi",
+        "shoes",
+        "top",
+        "wrap"
+      ]
+    },
+    {
+      "id": "matsuri",
+      "label": "Matsuri",
+      "file": "matsuri.glb",
+      "rig": "savi-54-v1",
+      "bytes": 4032972,
+      "sha256": "f71cb943b9d4514e19cfe5b8213594f4ddd877f8271a80f1827f2ffad54f67e2",
+      "slots": [
+        "bottom",
+        "obi",
+        "shoes",
+        "top",
+        "wrap"
+      ]
+    },
+    {
+      "id": "frost",
+      "label": "Frost",
+      "file": "frost.glb",
+      "rig": "savi-54-v1",
+      "bytes": 4185520,
+      "sha256": "436a736bf0d051b788846e4aff8eb9dc13dc37c02ac719d0412bf2e8821c718f",
+      "slots": [
+        "bottom",
+        "obi",
+        "shoes",
+        "top",
+        "wrap"
+      ]
+    },
+    {
+      "id": "clinical",
+      "label": "Clinical",
+      "file": "clinical.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3798000,
+      "sha256": "3683a127cb8112a2b61b510294ed4e82de712792a0112bcfe0468f517bbe03f2",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "optics",
+      "label": "Optics",
+      "file": "optics.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3584572,
+      "sha256": "1046d3dee2260d09a8f711d84d6b0813648f059e07f665d70042001bd0cb2e55",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "graduate",
+      "label": "Graduate",
+      "file": "graduate.glb",
+      "rig": "savi-54-v1",
+      "bytes": 4285180,
+      "sha256": "234fb781bed4285f6231f49b375b7d50a19225560863cd648f75801618aa3650",
+      "slots": [
+        "bottom",
+        "hat",
+        "shirt",
+        "shoes",
+        "tie",
+        "top",
+        "vest"
+      ]
+    },
+    {
+      "id": "formal-blue",
+      "label": "Tuxedo",
+      "file": "formal-blue.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3696936,
+      "sha256": "f9fc5446f86e951569038e542e45067a21ce0be09d078ad1f2ff967537c83734",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "tie",
+        "top",
+        "vest"
+      ]
+    },
+    {
+      "id": "gallery",
+      "label": "Gallery",
+      "file": "gallery.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3335340,
+      "sha256": "5f254373fe2beccd0a4ba8dea2acf660eb8d11ccd50a0baa2e4e17d7366d8d6f",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "boardroom",
+      "label": "Boardroom",
+      "file": "boardroom.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3733832,
+      "sha256": "17fdcba228188590f6b65f206f94de5b9392c5c83f5ef14aaaf24e7dbd0c6b8d",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "tie",
+        "top",
+        "vest"
+      ]
+    },
+    {
+      "id": "recital",
+      "label": "Recital",
+      "file": "recital.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3664040,
+      "sha256": "cc42b07a686659a57b531def8fab02975e57648a2200c5df13181670d2ab5edb",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top",
+        "vest"
+      ]
+    },
+    {
+      "id": "links",
+      "label": "Links",
+      "file": "links.glb",
+      "rig": "savi-54-v1",
+      "bytes": 2753500,
+      "sha256": "0e33267b7201f8fcfc8c932ea251ba24642617d5afa9480f9faa6d6da4958cd8",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "tennis",
+      "label": "Tennis",
+      "file": "tennis.glb",
+      "rig": "savi-54-v1",
+      "bytes": 2887748,
+      "sha256": "279d8ed7a80a206a7a02cbf9a2b711aeacfe51566905c767fc61d10ffd0d2fe5",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "riviera",
+      "label": "Riviera",
+      "file": "riviera.glb",
+      "rig": "savi-54-v1",
+      "bytes": 2240892,
+      "sha256": "50d7f60a3722f4c17938b780a16940996c38acc654492ec4aae5a49f563cd33e",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "wisteria",
+      "label": "Wisteria",
+      "file": "wisteria.glb",
+      "rig": "savi-54-v1",
+      "bytes": 4046700,
+      "sha256": "1ade8f9c96387c786135c58c953cec19d60eee5b622b06f3cfcc4d4e23c9fd5d",
+      "slots": [
+        "bottom",
+        "obi",
+        "shoes",
+        "top",
+        "wrap"
+      ]
+    },
+    {
+      "id": "cryo",
+      "label": "Cryo",
+      "file": "cryo.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3699828,
+      "sha256": "3c87bf04b20608e5f467f646b6d2b977cdbf9453985ef18fed62a63f88245745",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "chalk",
+      "label": "Chalk",
+      "file": "chalk.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3421836,
+      "sha256": "6b58fc7da427071805c45e4069e7b644de5d4fff5dd73de77fd9323f5ccdab44",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "quartz",
+      "label": "Quartz",
+      "file": "quartz.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3297580,
+      "sha256": "7228381f703220fc13deb03fcd4cd0d265a755d53f3878f1a870060fe92eb705",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "archive-blue",
+      "label": "Stacks",
+      "file": "archive-blue.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3429196,
+      "sha256": "d4519d736aeb36a0650ca707e3950b67f7c2f80ffa70601c654987633024c0e3",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "fellow",
+      "label": "Fellow",
+      "file": "fellow.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3490228,
+      "sha256": "2dea3c6efdbe091792bc383fc8c6cd2e50a84d9a8bf2b4fce0dc1a0d47056b5a",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "cognac",
+      "label": "Cognac",
+      "file": "cognac.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3894356,
+      "sha256": "9f5c81c6feb9bb3cdf47fb87fffac8db3dccd2153a3030931659ad8b4b53ceab",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "tie",
+        "top",
+        "vest"
+      ]
+    },
+    {
+      "id": "nocturne",
+      "label": "Nocturne",
+      "file": "nocturne.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3798968,
+      "sha256": "024f9eb64ba527ee42705c3d7a84196d833e2f4ca19b9f1fc27f78f08b3473d2",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "lecture",
+      "label": "Lecture",
+      "file": "lecture.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3631996,
+      "sha256": "b291850b95f1b98cb5139549ffc787c303e31ace8033e9f3788b065af4fd399c",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "summit",
+      "label": "Summit",
+      "file": "summit.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3725912,
+      "sha256": "37b286f0c12ab9a178042ed7608730cf921f47c598d958c28377086a9b1d1f79",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "colonnade",
+      "label": "Colonnade",
+      "file": "colonnade.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3826488,
+      "sha256": "24ace3f43ab49bf35abb8f6ceccbd911a448efa758a09344af98564fc4c8d3b4",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "tie",
+        "top",
+        "vest"
+      ]
+    },
+    {
+      "id": "observatory",
+      "label": "Orbit",
+      "file": "observatory.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3556184,
+      "sha256": "89a6b042b27b68c7e10279341db5af79f1f9ac3f574eb91d5a5107685412f724",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "parchment",
+      "label": "Ivory",
+      "file": "parchment.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3556708,
+      "sha256": "3015ee02a17d64295ed231d3128d1f8096d2902ac71ceffac820ada92d9f1790",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "nucleus",
+      "label": "Nucleus",
+      "file": "nucleus.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3793512,
+      "sha256": "81ef7f76dd11d456728ae758d9b7774274321817a7635811df4b8814718fbb3e",
+      "slots": [
+        "bottom",
+        "eyes",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "sienna",
+      "label": "Sienna",
+      "file": "sienna.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3336536,
+      "sha256": "5fb55adcf2abf2fc1aaba6009e20f2e77de869f3b8d20fe7a27416b4c7ec32a8",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "defense",
+      "label": "Defense",
+      "file": "defense.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3811444,
+      "sha256": "c8a07a114415d530b2d7f99584eb222f559a5818986c71dfd4efa6d2bf5dca5f",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "tie",
+        "top",
+        "vest"
+      ]
+    },
+    {
+      "id": "boathouse",
+      "label": "Rowing club blazer",
+      "rig": "savi-54-v1",
+      "file": "boathouse.glb",
+      "bytes": 7338240,
+      "sha256": "baf090c80172dc8f98c01905ef6d632ca96d4d12623229fa9e2aca8c7a832b82",
+      "tailored": true,
+      "slots": [
+        "bottom",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "cricket",
+      "label": "Cable-knit pullover",
+      "rig": "savi-54-v1",
+      "file": "cricket.glb",
+      "bytes": 7224848,
+      "sha256": "a6587f44be73bebb2b465d3393a322e77b40fc828004295b4882033fe1db5809",
+      "tailored": true,
+      "slots": [
+        "bottom",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "archives",
+      "label": "Tweed waistcoat",
+      "rig": "savi-54-v1",
+      "file": "archives.glb",
+      "bytes": 7526380,
+      "sha256": "773262e31cdb528872e569e63cbb987be10cc14c3e7f1d56dde61ca99eb7594f",
+      "tailored": true,
+      "slots": [
+        "bottom",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "quad",
+      "label": "Winter overcoat",
+      "rig": "savi-54-v1",
+      "file": "quad.glb",
+      "bytes": 10645412,
+      "sha256": "cb97fd1ec57f3217e0636beb40803e2d9ad7ea8510542a5d711df733e9694ddf",
+      "tailored": true,
+      "slots": [
+        "bottom",
+        "scarf",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "doctoral",
+      "label": "Doctoral regalia",
+      "rig": "savi-54-v1",
+      "file": "doctoral.glb",
+      "bytes": 6030420,
+      "sha256": "7152fc8354045b067c9540544466a8b3911b93b4998df07a250b48f3183bce74",
+      "slots": [
+        "bottom",
+        "hat",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "doctor",
+      "label": "Doctor's coat",
+      "rig": "savi-54-v1",
+      "file": "doctor.glb",
+      "bytes": 3810212,
+      "sha256": "cd611d6217c09d21ce39c633cf2c86a5bfc6ad9904294a7acb2a66daa1e1a525",
+      "slots": [
+        "bottom",
+        "eyes",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "werewolf",
+      "label": "Werewolf style",
+      "rig": "savi-54-v1",
+      "file": "werewolf.glb",
+      "bytes": 6478272,
+      "sha256": "88a596b5ca913afe09304eeb012fcb0b3bad15d70bb27bbfe17df891bd11eb81",
+      "slots": [
+        "bottom",
+        "hat",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "space",
+      "label": "Space suit",
+      "rig": "savi-54-v1",
+      "file": "space.glb",
+      "bytes": 4143608,
+      "sha256": "3cae8bc6715d9e5ffba68ca4a3b9392c007e2307312e1071409e0638e6fb1dc3",
+      "slots": [
+        "bottom",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "formal",
+      "label": "Fantasy formal",
+      "rig": "savi-54-v1",
+      "file": "formal.glb",
+      "bytes": 4594680,
+      "sha256": "9207da9d902e79630043f1c72978c645bee3df9327072825b684f276a38bcfb6",
+      "slots": [
+        "bottom",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "school-a",
+      "label": "Kingsley",
+      "rig": "savi-54-v1",
+      "file": "school-a.glb",
+      "bytes": 8498424,
+      "sha256": "545c4195423b6087233a3db6901a429d99664b4fc0f639fb4b76a520a70922bf",
+      "slots": [
+        "bottom",
+        "shoes",
+        "tie",
+        "top"
+      ],
+      "tailored": true
+    },
+    {
+      "id": "combat",
+      "label": "Combat uniform",
+      "rig": "savi-54-v1",
+      "file": "combat.glb",
+      "bytes": 4335324,
+      "sha256": "d7198f5c8b2ccececee44b223cc0d3f0c36635907a6d1f766d1fbd6e718736fd",
+      "slots": [
+        "bottom",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "butler",
+      "label": "Butler",
+      "rig": "savi-54-v1",
+      "file": "butler.glb",
+      "bytes": 3007168,
+      "sha256": "9374a90674e13545f1c8c12630aa4558ea51c599652093fba81e899f8654299b",
+      "slots": [
+        "bottom",
+        "eyes",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    },
+    {
+      "id": "kimono",
+      "label": "Kimono",
+      "rig": "savi-54-v1",
+      "file": "kimono.glb",
+      "bytes": 4666236,
+      "sha256": "8d438c9402b0e0a13367e2ee1db312e21bc9388744e5f7867f6eb7c38dca6fb2",
+      "slots": [
+        "bottom",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "school-b",
+      "label": "Ashford",
+      "rig": "savi-54-v1",
+      "file": "school-b.glb",
+      "bytes": 9068188,
+      "sha256": "29cf95beec552bd1ebc15492399782c59945780b27a2dc316015d10524ffcb0d",
+      "slots": [
+        "bottom",
+        "shoes",
+        "tie",
+        "top"
+      ],
+      "tailored": true
+    },
+    {
+      "id": "black",
+      "label": "Black clothes",
+      "rig": "savi-54-v1",
+      "file": "black.glb",
+      "bytes": 4272384,
+      "sha256": "0ffc10fed7bbb5a81e77de78a4d9a1b0c916db1f87a904740c53ff0c49ab4514",
+      "slots": [
+        "bottom",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "gray",
+      "label": "Gray clothes",
+      "rig": "savi-54-v1",
+      "file": "gray.glb",
+      "bytes": 3071692,
+      "sha256": "507b2738c22eab7302c985ad365cc83a37c5f97f89ff6fdee89b5f5a4a7be091",
+      "slots": [
+        "bottom",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "free",
+      "label": "Free clothes",
+      "rig": "savi-54-v1",
+      "file": "free.glb",
+      "bytes": 4297884,
+      "sha256": "b6a52aae5a86da29c22d1de61f3381025227d7de27d56ba593342325e0bac152",
+      "slots": [
+        "bottom",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "shoreline",
+      "label": "Aloha Swim",
+      "rig": "savi-54-v1",
+      "file": "shoreline.glb",
+      "sha256": "b7383b7b57dc1232a0ddca6db2419f01cd10e2b89cfd4dbc049c7aa214f39be3",
+      "bytes": 5489500,
+      "slots": [
+        "top",
+        "shirt",
+        "bottom",
+        "shoes"
+      ]
+    }
+  ]
+}

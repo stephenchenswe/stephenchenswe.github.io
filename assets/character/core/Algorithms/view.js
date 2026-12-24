@@ -1,4 +1,3 @@
- 
 export const TILT_LIMIT = 30;
 
 export function clampTilt(deg) {
@@ -9,7 +8,7 @@ export function orbitPosition(centerY, distance, degrees) {
   const a = (clampTilt(degrees) * Math.PI) / 180;
   return [0, centerY + distance * Math.sin(a), distance * Math.cos(a)];
 }
- 
+
 export function clampViewTilt(pitch, roll) {
   pitch = clampTilt(pitch);
   roll = clampTilt(roll);
@@ -28,8 +27,6 @@ export function setClothingEdges(materials, mode = 'smooth') {
   let count = 0;
   for (const mat of materials) {
     if (mat?.isMToonMaterial && mat.isOutline === true && /cloth/i.test(mat.name || '')) {
-       
-       
       mat.visible = mode === 'original';
       count++;
     }

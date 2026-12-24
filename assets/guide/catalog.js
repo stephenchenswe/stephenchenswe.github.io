@@ -22,17 +22,17 @@ function record(entry, kind) {
     keywords: [...(entry.keywords || []), ...authors, entry.year, entry.venue, doi, entry.series].filter(
       Boolean
     ),
-    variants: [...new Set([...(entry.variants || []), ...(entry.aliases || [])])]
+    variants: [...new Set([...(entry.variants || []), ...(entry.aliases || [])])],
   };
 }
 
 const questions = [
   ...research.questions,
   ...publications.questions.map((entry) => record(entry, 'paper')),
-  ...publications.posts.map((entry) => record(entry, 'post'))
+  ...publications.posts.map((entry) => record(entry, 'post')),
 ];
 const phrases = [...questions, ...personal].flatMap((item) => [
-  ...new Set([item.title, ...(item.variants || [])])
+  ...new Set([item.title, ...(item.variants || [])]),
 ]);
 window.PORTFOLIO_KNOWLEDGE = {
   meta: {
@@ -40,8 +40,8 @@ window.PORTFOLIO_KNOWLEDGE = {
     questions: questions.length + personal.length,
     personalQuestions: personal.length,
     questionVariants: phrases.length,
-    distinctQuestionWording: new Set(phrases).size
+    distinctQuestionWording: new Set(phrases).size,
   },
   questions,
-  personal
+  personal,
 };

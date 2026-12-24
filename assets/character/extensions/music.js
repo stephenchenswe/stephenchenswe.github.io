@@ -1,4 +1,5 @@
-import {audioFile} from '../../music-formats.js';
+import {defaults} from '../../preferences.js';
+import { audioFile } from '../../music-formats.js';
 const base = new URL('../../music/', import.meta.url);
 const modes = ['Sequential', 'Repeat all', 'Repeat one', 'Shuffle'];
 const paths = {
@@ -10,7 +11,7 @@ const paths = {
   order: 'M3 6h13M3 12h10M3 18h17m-4-4 4 4-4 4',
   loop: 'm16 2 4 4-4 4M4 12V9a3 3 0 0 1 3-3h13M8 22l-4-4 4-4m12-2v3a3 3 0 0 1-3 3H4',
   one: 'm16 2 4 4-4 4M4 11V9a3 3 0 0 1 3-3h13M8 22l-4-4 4-4m12-2v3a3 3 0 0 1-3 3H4M11 11l2-1v5',
-  shuffle: 'M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-4-4 4 4-4 4'
+  shuffle: 'M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-4-4 4 4-4 4',
 };
 function icon(id) {
   const solid = ['play', 'pause', 'prev', 'next'].includes(id);
@@ -24,7 +25,8 @@ async function read(url) {
       signal: abort.signal,
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
-      cache: 'no-cache', priority: 'low'
+      cache: 'no-cache',
+      priority: 'low',
     });
     if (!response.ok) return [];
     const result = await response.json();
@@ -36,9 +38,9 @@ async function read(url) {
   }
 }
 function clean(names) {
-  return [
-    ...new Set(names.filter((name) => audioFile(name)))
-  ].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  return [...new Set(names.filter((name) => audioFile(name)))].sort((a, b) =>
+    a.localeCompare(b, 'en', { numeric: true })
+  );
 }
 
 export async function installMusic(tools) {
@@ -74,9 +76,9 @@ export async function installMusic(tools) {
   const el = (id) => section.querySelector('.track-' + id);
   const audio = new Audio();
   audio.preload = 'none';
-  let powered = false,
+  let powered = defaults.music==='on',
     playing = false,
-    mode = 0,
+    mode = Math.min(3,Math.max(0,Number(defaults.musicMode)||0)),
     index = 0,
     revision = 0,
     tracks = [];
@@ -88,7 +90,7 @@ export async function installMusic(tools) {
     toggle = el('list'),
     choices = el('choices');
   toggle.setAttribute('aria-expanded', 'false');
-  const name = (path) => path ? path.slice(0, path.lastIndexOf('.')) : '';
+  const name = (path) => (path ? path.slice(0, path.lastIndexOf('.')) : '');
   const feedback = section.querySelector('.audio-feedback');
   const notice = (text) => {
     feedback.hidden = !text;
@@ -111,11 +113,10 @@ export async function installMusic(tools) {
       row.setAttribute('aria-current', String(i === index));
   }
 
-   
-   
-  const indicate = active => section.classList.toggle('is-playing', active && powered && playing && !audio.paused && !audio.ended);
+  const indicate = (active) =>
+    section.classList.toggle('is-playing', active && powered && playing && !audio.paused && !audio.ended);
   audio.addEventListener('playing', () => indicate(true));
-  for (const type of ['pause','ended','waiting','seeking','emptied','abort','error']) {
+  for (const type of ['pause', 'ended', 'waiting', 'seeking', 'emptied', 'abort', 'error']) {
     audio.addEventListener(type, () => indicate(false));
   }
   audio.addEventListener('pause', () => {
@@ -140,8 +141,10 @@ export async function installMusic(tools) {
     if (previous.length > 150) previous.shift();
     index = position;
     const url = new URL(encodeURIComponent(tracks[index]), base).href;
-    if (audio.src !== url) { indicate(false); audio.src = url; }
-    else if (audio.ended || audio.error) audio.load();
+    if (audio.src !== url) {
+      indicate(false);
+      audio.src = url;
+    } else if (audio.ended || audio.error) audio.load();
     playing = true;
     sync();
     try {
@@ -178,8 +181,10 @@ export async function installMusic(tools) {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = name(path);
-      b.title=path;
-      const format=document.createElement('small');format.textContent=path.split('.').pop().toUpperCase();b.append(format);
+      b.title = path;
+      const format = document.createElement('small');
+      format.textContent = path.split('.').pop().toUpperCase();
+      b.append(format);
       b.addEventListener('click', () => {
         choices.hidden = true;
         toggle.setAttribute('aria-expanded', 'false');
@@ -200,8 +205,6 @@ export async function installMusic(tools) {
     sync();
   }
 
-   
-   
   async function discover() {
     if (scanned) return;
     const local = await read(new URL('../../music-index.json', import.meta.url));
@@ -218,8 +221,7 @@ export async function installMusic(tools) {
     const repo = project[0] || location.hostname;
     if (!/^[a-z0-9_.-]+$/i.test(repo)) return;
     scanned = true;
-    const directory =
-      'https://api.github.com/repos/' + match[1] + '/' + repo + '/contents/assets';
+    const directory = 'https://api.github.com/repos/' + match[1] + '/' + repo + '/contents/assets';
     const files = await read(directory);
     if (!files.some((entry) => entry.type === 'dir' && entry.name === 'music')) return;
     const entries = await read(directory + '/music');
@@ -267,9 +269,13 @@ export async function installMusic(tools) {
   audio.addEventListener('ended', () => {
     if (playing) advance(true);
   });
-  audio.addEventListener('error', () => { if (powered && audio.error) playbackError(); });
+  audio.addEventListener('error', () => {
+    if (powered && audio.error) playbackError();
+  });
   window.addEventListener('pagehide', pause);
   tools.querySelector('.preferences').after(section);
+  el('mode').innerHTML=icon(['order','loop','one','shuffle'][mode]);
+  el('mode').title=modes[mode];el('mode').setAttribute('aria-label',modes[mode]);
   updateTracks([]);
   const items = await read(new URL('../../music-index.json', import.meta.url));
   if (!tracks.length && items.length) {

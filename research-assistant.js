@@ -1,4 +1,3 @@
- 
 (() => {
   const host = window.__PORTFOLIO_ASSISTANT_HOST__;
   if (!host || window.__portfolioResearchEngineReady) return;
@@ -13,7 +12,7 @@
     retireOptions,
     deliver,
     revealResults,
-    isBusy
+    isBusy,
   } = host;
   let research = window.PortfolioResearch || null;
   let researchLoadPromise = null;
@@ -33,7 +32,7 @@
           reject(new Error('The local research file ' + file + ' could not be loaded.'));
           return;
         }
-         
+
         window.setTimeout(() => resolve(loadLocalResearchScript(file, attempt + 1)), 750 * (attempt + 1));
       };
       document.head.append(script);
@@ -62,8 +61,6 @@
   }
   const { social, featuredQuestions, lines } = host.language;
 
-   
-   
   let previous = null;
   let offered = [];
   let hintTimer;
@@ -150,7 +147,7 @@
         try {
           await renderAnswer(query, confirmed, selectedItem);
         } catch (err) {
-          (void 0);
+          void 0;
           deliver(lines['prompt-03'], 'curious');
         } finally {
           setBusy(false);
@@ -168,8 +165,7 @@
       .toLowerCase()
       .match(/^(?:the |option |number )?(1|2|3|first|second|third|last)(?: one| option)?[.!?]*$/);
     if (!selectedItem && ordinal && offered.length) {
-      const rank =
-        { first: 1, second: 2, third: 3, last: offered.length }[ordinal[1]] || Number(ordinal[1]);
+      const rank = { first: 1, second: 2, third: 3, last: offered.length }[ordinal[1]] || Number(ordinal[1]);
       selectedItem = offered[rank - 1] || null;
     }
     const found = selectedItem
@@ -214,17 +210,16 @@
   const pendingQuery = window.__PORTFOLIO_PENDING_QUERY__;
   delete window.__PORTFOLIO_PENDING_ROW__;
   delete window.__PORTFOLIO_PENDING_QUERY__;
-   
+
   window.__portfolioResearchWarm = ensureResearchIndex;
   window.__portfolioResearchReadyPromise = ensureResearchIndex().then(() => {
     window.__portfolioResearchReady = true;
     return true;
   });
   void window.__portfolioResearchReadyPromise.catch((error) => {
-    (void 0);
+    void 0;
   });
   if (pendingQuery) {
-     
     const draft = input.value;
     setBusy(false);
     render(pendingQuery);

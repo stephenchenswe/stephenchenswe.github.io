@@ -1,7 +1,6 @@
 import * as T from '../vendor/three/build/three.module.js';
 
 export function createWand(scene) {
-   
   const wand = new T.Group(),
     axis = new T.Vector3(0, 1, 0),
     aim = new T.Vector3();

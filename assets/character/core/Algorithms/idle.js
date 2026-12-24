@@ -1,9 +1,7 @@
- 
- 
 const delays = {
   routine: [120, 210],
   clearance: [75, 105],
-  settle: [3, 5]
+  settle: [3, 5],
 };
 
 export function pauseBeforeCast(reason = 'routine', random = Math.random) {
@@ -21,7 +19,7 @@ export function awayFromEdges(view, stage) {
 export function lowerCorner(view, stage, left = true) {
   return {
     x: view.x + (left ? 8 : Math.max(8, view.w - stage.w - 8)),
-    y: view.y + Math.max(8, view.h - stage.h - 18)
+    y: view.y + Math.max(8, view.h - stage.h - 18),
   };
 }
 
@@ -30,7 +28,6 @@ export function oppositeCorner(view, stage) {
   return lowerCorner(view, stage, onRight);
 }
 
- 
 export function idleClock(available, attempt) {
   let timer;
 

@@ -1,20 +1,24 @@
- 
- 
- 
 export function continuous(video, url, failed) {
   const format = 'video/mp4; codecs="avc1.64002A"';
-  let source, buffer, objectURL, segment, cursor=0, inactive=false, direct=false, remaining=[];
+  let source,
+    buffer,
+    objectURL,
+    segment,
+    cursor = 0,
+    inactive = false,
+    direct = false,
+    remaining = [];
   const abort = new AbortController();
   const detach = () => {
     abort.abort();
-    video.removeEventListener('timeupdate',pump);
-    buffer?.removeEventListener('updateend',pump);
-    if(objectURL) URL.revokeObjectURL(objectURL);
+    video.removeEventListener('timeupdate', pump);
+    buffer?.removeEventListener('updateend', pump);
+    if (objectURL) URL.revokeObjectURL(objectURL);
     segment = objectURL = buffer = source = null;
     remaining.length = 0;
   };
   function nativeLoop() {
-    if(inactive || direct) return;
+    if (inactive || direct) return;
     direct = true;
     detach();
     video.loop = true;
@@ -22,75 +26,101 @@ export function continuous(video, url, failed) {
     video.dataset.waterMode = 'native';
   }
   function error() {
-    if(inactive)return;
-    if(!direct) nativeLoop();
+    if (inactive) return;
+    if (!direct) nativeLoop();
     else failed();
   }
-  function pump(){
-    if(inactive || direct || !buffer || buffer.updating || source.readyState !== 'open') return;
+  function pump() {
+    if (inactive || direct || !buffer || buffer.updating || source.readyState !== 'open') return;
     try {
-      if(remaining.length) { buffer.appendBuffer(remaining.shift()); return; }
-      if(!segment)return;
-      const ranges=buffer.buffered, t=video.currentTime;
-      if(ranges.length && t-ranges.start(0)>14) {
-        buffer.remove(0,t-7); return;
+      if (remaining.length) {
+        buffer.appendBuffer(remaining.shift());
+        return;
       }
-       
-       
-      if(!ranges.length || ranges.end(ranges.length-1)-t<5.5) {
+      if (!segment) return;
+      const ranges = buffer.buffered,
+        t = video.currentTime;
+      if (ranges.length && t - ranges.start(0) > 14) {
+        buffer.remove(0, t - 7);
+        return;
+      }
+
+      if (!ranges.length || ranges.end(ranges.length - 1) - t < 5.5) {
         buffer.appendBuffer(segment[cursor]);
-        cursor=(cursor+1)%segment.length;
+        cursor = (cursor + 1) % segment.length;
       }
-    } catch { nativeLoop(); }
+    } catch {
+      nativeLoop();
+    }
   }
-  async function open(){
-    if(inactive || direct)return;
+  async function open() {
+    if (inactive || direct) return;
     try {
-      buffer=source.addSourceBuffer(format);
-      buffer.mode='sequence';
-      buffer.addEventListener('updateend',pump);
-      buffer.addEventListener('error',nativeLoop,{once:true});
-      video.addEventListener('timeupdate',pump);
-      const response=await fetch(url,{signal:abort.signal});
-      if(!response.ok)throw Error('Missing animation');
+      buffer = source.addSourceBuffer(format);
+      buffer.mode = 'sequence';
+      buffer.addEventListener('updateend', pump);
+      buffer.addEventListener('error', nativeLoop, { once: true });
+      video.addEventListener('timeupdate', pump);
+      const response = await fetch(url, { signal: abort.signal });
+      if (!response.ok) throw Error('Missing animation');
       if (!response.body) {
-        const bytes=await response.arrayBuffer();
-        if(!bytes.byteLength)return nativeLoop();
-        segment=[bytes];
+        const bytes = await response.arrayBuffer();
+        if (!bytes.byteLength) return nativeLoop();
+        segment = [bytes];
       } else {
-        const reader=response.body.getReader(), chunks=[];
-        let size=0;
-         
-        let batch=[], bytes=0;
-        while(!inactive && !direct){
-          const {done,value}=await reader.read();
-          if(!done){batch.push(value); bytes+=value.byteLength;}
-          if(bytes && (done || bytes>=512*1024)){
-            const part=new Uint8Array(bytes);
-            let offset=0;
-            for(const x of batch){part.set(x,offset);offset+=x.byteLength;}
-            chunks.push(part);size+=part.byteLength;
-            remaining.push(part);batch=[];bytes=0;pump();
+        const reader = response.body.getReader(),
+          chunks = [];
+        let size = 0;
+
+        let batch = [],
+          bytes = 0;
+        while (!inactive && !direct) {
+          const { done, value } = await reader.read();
+          if (!done) {
+            batch.push(value);
+            bytes += value.byteLength;
           }
-          if(done)break;
+          if (bytes && (done || bytes >= 512 * 1024)) {
+            const part = new Uint8Array(bytes);
+            let offset = 0;
+            for (const x of batch) {
+              part.set(x, offset);
+              offset += x.byteLength;
+            }
+            chunks.push(part);
+            size += part.byteLength;
+            remaining.push(part);
+            batch = [];
+            bytes = 0;
+            pump();
+          }
+          if (done) break;
         }
-        if(!size||inactive||direct)return nativeLoop();
-        segment=chunks;
+        if (!size || inactive || direct) return nativeLoop();
+        segment = chunks;
       }
       pump();
-    }catch{nativeLoop();}
-  }
-  video.addEventListener('error',error);
-  try{
-    if(!globalThis.MediaSource?.isTypeSupported(format)) nativeLoop();
-    else {
-      video.loop=false;
-      source=new MediaSource();
-      objectURL=URL.createObjectURL(source);
-      source.addEventListener('sourceopen',open,{once:true});
-      video.src=objectURL;
-      video.dataset.waterMode='sequence';
+    } catch {
+      nativeLoop();
     }
-  } catch {nativeLoop();}
-  return ()=>{inactive=true;video.removeEventListener('error',error);detach();};
+  }
+  video.addEventListener('error', error);
+  try {
+    if (!globalThis.MediaSource?.isTypeSupported(format)) nativeLoop();
+    else {
+      video.loop = false;
+      source = new MediaSource();
+      objectURL = URL.createObjectURL(source);
+      source.addEventListener('sourceopen', open, { once: true });
+      video.src = objectURL;
+      video.dataset.waterMode = 'sequence';
+    }
+  } catch {
+    nativeLoop();
+  }
+  return () => {
+    inactive = true;
+    video.removeEventListener('error', error);
+    detach();
+  };
 }

@@ -1,5 +1,4 @@
- 
-import { assetBytes, releaseBytes } from '../Algorithms/assets.js?v=181';
+import { assetBytes, releaseBytes } from '../Algorithms/assets.js?v=193';
 import { fade } from './timing.js';
 import { makeField } from './field.js';
 
@@ -7,7 +6,6 @@ export const duration = 5.76,
   transfer = 3.16;
 const { PI } = Math;
 const keys = [
-   
   [0, 0, 0.244, 0.925, 0.078, 12, 0, 0.19, 0],
   [0.29, 0.1, 0.268, 1.045, 0.224, 5, 0, 0.16, 0.075],
   [0.52, 0.36, 0.307, 1.169, 0.299, 6, 0.18, 0.23, 0.12],
@@ -31,7 +29,7 @@ const keys = [
   [5.39, 0, 0.244, 0.925, 0.078, -228, 0, 0.19, 0],
   [5.76, 0, 0.244, 0.925, 0.078, -228, 0, 0.19, 0],
 ];
- 
+
 function interpolate(t) {
   let j = 0;
   while (j < keys.length - 2 && keys[j + 1][0] < t) j++;
@@ -61,7 +59,7 @@ export function pose(t, dir) {
     view = fade(t, 0, 0.44) * (1 - fade(t, 5.18, 5.64));
   const open = 1 - fade(curl, 0.22, 0.75);
   const book = 1 - fade(t, 0, 0.31) + fade(t, 5.04, 5.49);
-   
+
   const flex = arrival
     ? 0.45
     : 0.43 + 0.34 * fade(t, 0.67, 0.98) - 0.77 * fade(t, 1.1, 1.49) + 0.54 * fade(t, 1.64, 1.97);
@@ -100,7 +98,7 @@ export function pose(t, dir) {
     opacity,
   };
 }
- 
+
 export const texture = {
   file: 'nebula-2k.webp',
   bytes: 1664208,
@@ -142,7 +140,7 @@ export async function warm(attempt = 0) {
 
 export async function prepare(canvas) {
   const field = await warm();
-   
+
   const layer = field.layer;
   layer.style.opacity = '0';
   const parent = canvas.closest('#portfolio-overlays');

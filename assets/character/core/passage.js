@@ -1,8 +1,6 @@
- 
- 
-import * as magic from './Magic/starlight.js?v=181';
+import * as magic from './Magic/starlight.js?v=193';
 import { fade } from './Magic/timing.js';
-export { starlight, warm } from './Magic/starlight.js?v=181';
+export { starlight, warm } from './Magic/starlight.js?v=193';
 
 export function createPicker(spells, random = Math.random) {
   let previous = '';
@@ -39,12 +37,9 @@ function segment(duration, sample, shape, stop = magic.duration) {
   };
 }
 
- 
 export const entrance = segment(magic.duration - magic.transfer, (t) => magic.transfer + t);
 export { departure, bubbleReturn, prepareFilm } from './Magic/bubbles.js';
 
- 
- 
 export const salute = segment(
   3.08,
   (t) => t,

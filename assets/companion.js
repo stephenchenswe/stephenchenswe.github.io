@@ -1,4 +1,3 @@
- 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function yieldToPage(scene) {
@@ -23,15 +22,15 @@ export async function boot(host, scene) {
     if (document.hidden) await yieldToPage(scene);
     else await sleep(30);
     try {
-      const suffix = '?v=181&attempt=' + attempt;
+      const suffix = '?v=193&attempt=' + attempt;
       const ui = await import('./character/core/controller.js' + suffix);
       const prepared = await ui.prepare(host, scene, attempt);
       return prepared.mount();
     } catch (error) {
       lastFailure = error;
-       
+
       if (error.message === 'WEBGL2_UNAVAILABLE' && attempt >= 2) break;
     }
   }
-  (void 0);
+  void 0;
 }

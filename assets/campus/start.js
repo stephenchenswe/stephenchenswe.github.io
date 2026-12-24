@@ -1,6 +1,5 @@
- 
-import { campusSettings } from './campus.js?v=181';
-import { makeSettings } from '../settings.js?v=181';
+import { campusSettings } from './campus.js?v=193';
+import { makeSettings } from '../settings.js?v=193';
 
 export const viewTools = makeSettings(document.createDocumentFragment());
 export const campus = campusSettings(viewTools);
@@ -10,15 +9,14 @@ function decoded(image) {
   if (image.complete) return Promise.resolve();
   return new Promise((resolve) => {
     image.addEventListener('load', resolve, {
-      once: true
+      once: true,
     });
     image.addEventListener('error', resolve, {
-      once: true
+      once: true,
     });
   });
 }
 
- 
 async function paintBase() {
   const icon = new Image();
   icon.fetchPriority = 'high';
@@ -34,8 +32,9 @@ export function sceneBusy() {
   return campus.busy;
 }
 
- 
-import('./holidays.js?v=181').then(({ decorate }) => {
-  const top = document.querySelector('header.top');
-  if (top) decorate(top,viewTools.querySelector('.scholar-holiday'));
-}).catch(() => {});
+import('./holidays.js?v=193')
+  .then(({ decorate }) => {
+    const top = document.querySelector('header.top');
+    if (top) decorate(top, viewTools.querySelector('.scholar-holiday'));
+  })
+  .catch(() => {});

@@ -1,1 +1,33 @@
-{"default":"seminar","outfits":[{"id":"seminar","label":"PhD student · Seminar jacket","rig":"savi-54-v1","file":"seminar.glb","bytes":7263120,"sha256":"17a9e18f49fc46dc2465285acb7797dfb7f003370865c9e571a92446e8f66739","slots":["bottom","shoes","tie","top"]}]}
+{
+  "default": "design-a",
+  "outfits": [
+    {
+      "id": "design-a",
+      "label": "Lab Coat",
+      "file": "design-a.glb",
+      "rig": "savi-54-v1",
+      "bytes": 3750944,
+      "sha256": "5e62ae245e8118f138b2ece7a8cfb2e28768811a9e721e209ba4f365edc04d67",
+      "slots": [
+        "bottom",
+        "shirt",
+        "shoes",
+        "top"
+      ]
+    },
+    {
+      "id": "seminar",
+      "label": "PhD student · Seminar jacket",
+      "rig": "savi-54-v1",
+      "file": "seminar.glb",
+      "bytes": 7263120,
+      "sha256": "17a9e18f49fc46dc2465285acb7797dfb7f003370865c9e571a92446e8f66739",
+      "slots": [
+        "bottom",
+        "shoes",
+        "tie",
+        "top"
+      ]
+    }
+  ]
+}

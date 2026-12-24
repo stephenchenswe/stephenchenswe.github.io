@@ -1,5 +1,3 @@
- 
- 
 import { fade } from '../../core/Magic/timing.js';
 
 export const duration = 3.9,
@@ -25,7 +23,7 @@ export function pose(t, dir) {
     palm: [-0.12 * s, 1, 0.16],
     curl: 0.14,
     wrist: [s * (0.28 + 0.17 * sin(PI * u)), 1.06 + 0.46 * u, 0.24],
-    opacity: 1 - fade(u, 0.52, 0.84)
+    opacity: 1 - fade(u, 0.52, 0.84),
   };
 }
 
@@ -49,7 +47,7 @@ export async function prepare(canvas) {
         width: size + 'px',
         height: size + 'px',
         left: x - size / 2 + 'px',
-        top: y - H * 1.3 + 'px'
+        top: y - H * 1.3 + 'px',
       });
       g.resetTransform();
       g.clearRect(0, 0, edge, edge);
@@ -88,6 +86,6 @@ export async function prepare(canvas) {
     dispose() {
       layer.remove();
       layer.width = layer.height = 1;
-    }
+    },
   };
 }

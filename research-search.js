@@ -1,5 +1,3 @@
- 
- 
 (() => {
   const library = window.PORTFOLIO_KNOWLEDGE;
   const words = (value) =>
@@ -176,7 +174,7 @@
     'guarantee guarantees promises promise',
     'consistent consistency',
     'reliable reliability dependable dependability',
-    'limit limits limitations limitation'
+    'limit limits limitations limitation',
   ];
   for (const family of families) {
     const [root, ...others] = family.split(' ');
@@ -190,7 +188,7 @@
   const bag = (seq) => unique(seq).sort().join(' ');
   const projects = new Map([
     ['voltstore', 'VoltStore'],
-    ['circuittokernel', 'CircuitToKernel']
+    ['circuittokernel', 'CircuitToKernel'],
   ]);
   const weak = new Set(
     'work used use using design example compare performance test method data system way approach code happened happen happens change problem after before also only experience project technical other something question reason much very make kind result main first next well time right different simple say process people possible new type still'.split(
@@ -228,8 +226,7 @@
           register(inverted, token, id);
         }
       }
-       
-       
+
       for (const alias of aliases) register(keys, bag(alias), id);
       const length = fields[0].length + main.length;
       meanLength += length;
@@ -241,7 +238,7 @@
         aliases,
         main: new Set(main),
         tags: new Set(fields[2]),
-        intent: new Set(words(item.title))
+        intent: new Set(words(item.title)),
       });
     }
     makePrefixes();
@@ -251,8 +248,6 @@
     }
   }
 
-   
-   
   function distance(a, b, limit) {
     if (Math.abs(a.length - b.length) > limit) return limit + 1;
     let older,
@@ -367,9 +362,6 @@
       return guided([topic('research'), topic('store'), topic('kernel')], 'publications');
     }
 
-     
-     
-     
     const clue = (...w) => w.some((x) => raw.includes(x));
     if (!t.length) {
       if (clue('good') && clue('at')) return direct(topic('strength'));
@@ -585,7 +577,7 @@
             'mean',
             'does',
             'function',
-            'used'
+            'used',
           ].includes(x)
       )
     )
@@ -630,13 +622,12 @@
     if (node && !substantive.length)
       return guided([
         topic('kernel'),
-        ...docs.filter((d) => d.item.project === project && d.main.has('test')).map((d) => d.item)
+        ...docs.filter((d) => d.item.project === project && d.main.has('test')).map((d) => d.item),
       ]);
     if (!t.length || (!substantive.length && !project && !byKey.length && !partial)) return general();
     const topicMatches = new Set();
     const add = (name) => topicMatches.add(topic(name));
-     
-     
+
     const restart =
       has('crash', 'restart', 'recover') &&
       storage &&
@@ -819,11 +810,7 @@
       substantive.length === 1
     )
       add('wal');
-    if (
-      has('precision', 'recall', 'f1') &&
-      has('alert', 'redeem') &&
-      !has('calculate', 'harmonic', 'matrix')
-    )
+    if (has('precision', 'recall', 'f1') && has('alert', 'redeem') && !has('calculate', 'harmonic', 'matrix'))
       add('alerts');
     const candidates = new Set();
     const queryTerms = fixed.filter((t) => inverted.has(t));
@@ -856,8 +843,7 @@
         continue;
       if (!byKey.length && !asksForPapers && item.publication) continue;
       if (asksForPapers && publications.length && !byKey.length && !item.publication) continue;
-       
-       
+
       let score = 0,
         matched = 0,
         evidence = 0,
@@ -868,8 +854,7 @@
         if (!freq) continue;
         matched += weight;
         score +=
-          weight *
-          ((2.2 * freq) / (freq + norm) + (main.has(term) ? 1.25 : 0) + (tags.has(term) ? 1.06 : 0));
+          weight * ((2.2 * freq) / (freq + norm) + (main.has(term) ? 1.25 : 0) + (tags.has(term) ? 1.06 : 0));
         if (!projects.has(term) && !weak.has(term)) {
           evidence++;
           if (main.has(term) || tags.has(term) || freq >= 3) topical++;
@@ -882,7 +867,7 @@
         const shared = alias.filter((term) => set.has(term)).length;
         if (shared) fit = Math.max(fit, (2 * shared) / (alias.length + fixed.length));
       }
-       
+
       const positions = [...main].map((x, i) => (set.has(x) ? i : -1)).filter((i) => i >= 0);
       const width = positions.at(-1) - positions[0] + 1;
       if (positions.length >= 2) score += (2.7 * positions.length) / width;
@@ -916,8 +901,7 @@
       return direct(first.item);
     let suggestions = scores.filter((x) => x.score >= first.score * 0.29 && x.topical).map((x) => x.item);
     if (!suggestions.length && project) suggestions = scores.slice(0, 3).map((x) => x.item);
-    if (!suggestions.length && node)
-      return guided([topic('kernel'), topic('layers'), topic('kernel-tests')]);
+    if (!suggestions.length && node) return guided([topic('kernel'), topic('layers'), topic('kernel-tests')]);
     if (!suggestions.length && store) return guided([topic('store'), topic('restart'), topic('wal')]);
     if (!suggestions.length) return general();
     if (suggestions.length === 1 && scores.length > 1) {
@@ -931,51 +915,49 @@
     return guided(suggestions);
   }
 
-   
-   
   const rules = [
     ['aries', ['aries', 'voltstore recover restart compare'], ''],
     [
       'truncation',
       ['wal log', 'snapshot checkpoint', 'truncate truncation discard retire trim prune shrink clear'],
-      'resources reading'
+      'resources reading',
     ],
     [
       'resources',
       [
         'snapshot checkpoint',
         'publication publish',
-        'reading literature resources materials references sources'
+        'reading literature resources materials references sources',
       ],
-      ''
+      '',
     ],
     [
       'snapshots',
       ['snapshot checkpoint', 'why purpose bother need replace use alternatives'],
-      'truncate truncation temporary publication rename atomically fail test corrupt publish cost'
+      'truncate truncation temporary publication rename atomically fail test corrupt publish cost',
     ],
     [
       'snapshot-create',
       ['snapshot checkpoint', 'create creation', 'fail failure temporary'],
-      'corrupt invalid'
+      'corrupt invalid',
     ],
     [
       'invalid-checkpoint',
       ['snapshot checkpoint', 'corrupt incomplete inconsistent unreadable bad'],
-      'wal log'
+      'wal log',
     ],
     [
       'snapshot-publish',
       [
         'snapshot checkpoint',
-        'publication publish published atomic atomically rename replacement safely replace'
+        'publication publish published atomic atomically rename replacement safely replace',
       ],
-      'wal log truncate truncation fail resources'
+      'wal log truncate truncation fail resources',
     ],
     [
       'checkpoint-format',
       ['snapshot checkpoint', 'format representation layout disk'],
-      'temporary rename publication'
+      'temporary rename publication',
     ],
     ['corruption-tests', ['wal log', 'corrupt checksum', 'test validation inject'], ''],
     ['crc', ['crc32 crc', 'purpose why header payload checksum'], 'incomplete'],
@@ -983,17 +965,17 @@
     [
       'integrity',
       ['wal log record', 'incomplete corrupt checksum garbled cut mangled'],
-      'snapshot test crc32'
+      'snapshot test crc32',
     ],
     [
       'publication-failure',
       ['wal append log', 'index publication publish visibility', 'fail crash unsuccessful'],
-      'test ordering why corrupt'
+      'test ordering why corrupt',
     ],
     [
       'wal-order',
       ['wal log', 'publish index publication', 'before ordering order first why'],
-      'fail crash corrupt'
+      'fail crash corrupt',
     ],
     ['expiry', ['ttl expire', 'replay restart recover crash cleanup return'], 'absolute'],
     ['absolute-ttl', ['ttl expire', 'absolute relative remaining deadline'], ''],
@@ -1008,7 +990,7 @@
     [
       'concurrent',
       ['read reader readers', 'write writer writers', 'concurrency block together lock'],
-      'caching stale'
+      'caching stale',
     ],
     ['single-node', ['single standalone', 'node vertices instance', 'choice why architecture'], 'graph'],
     ['framing-tests', ['tcp', 'framing boundaries', 'test validation'], ''],
@@ -1026,14 +1008,14 @@
       [
         'retry duplicate resend',
         'deduction redeem transaction effect payment idempotent',
-        'prevent safe safely ensure guarantee keep once'
+        'prevent safe safely ensure guarantee keep once',
       ],
-      'alert notify sql'
+      'alert notify sql',
     ],
     [
       'resume',
       ['batch batches', 'restart recover interrupted resume checkpoint crash'],
-      'worker test experiment'
+      'worker test experiment',
     ],
     ['alert-dedup', ['alert notification', 'duplicate stale repeated deduplication'], 'recall precision'],
     ['alert-leakage', ['alert', 'leak lookahead future'], ''],
@@ -1046,22 +1028,22 @@
     [
       'drawdown',
       ['drawdown', 'cost runtime algorithm complexity calculate peak'],
-      'sliding oracle test window'
+      'sliding oracle test window',
     ],
     [
       'layers',
       ['circuittokernel', 'layer stack organize organization architecture structure modules'],
-      'test socket'
+      'test socket',
     ],
     [
       'kernel-tests',
       ['circuittokernel', 'test validation verification result'],
-      'tcp graph dijkstra sorting'
-    ]
+      'tcp graph dijkstra sorting',
+    ],
   ].map(([topic, groups, except]) => ({
     topic,
     groups: groups.map((g) => g.split(' ')),
-    except: except.split(' ')
+    except: except.split(' '),
   }));
 
   const answer = (item) => ({ direct: true, answers: [item], reason: 'matched' });
@@ -1151,7 +1133,7 @@
               'something',
               'ones',
               'yet',
-              'them'
+              'them',
             ].includes(x)
         )
         .map(spell)
@@ -1181,9 +1163,7 @@
       .filter((hit) => !requestYear || String(hit.item.year) === requestYear)
       .sort(
         (a, b) =>
-          b.coverage - a.coverage ||
-          b.score - a.score ||
-          Number(b.item.year || 0) - Number(a.item.year || 0)
+          b.coverage - a.coverage || b.score - a.score || Number(b.item.year || 0) - Number(a.item.year || 0)
       );
     const [a, b] = hits;
     if (!a || (parameters.length && !a.score))
@@ -1202,8 +1182,6 @@
     );
   }
 
-   
-   
   const prefixIndex = new Map();
   function makePrefixes() {
     for (const key of new Set([...inverted.keys(), ...synonyms.keys()])) {
@@ -1244,7 +1222,7 @@
     const ranked = [...found].sort((a, b) => b[1] - a[1]).map(([id]) => docs[id].item);
     return unique([
       ...(guess?.reason !== 'explore' && guess?.direct ? [guess.answers[0]] : []),
-      ...ranked
+      ...ranked,
     ]).slice(0, 3);
   }
 
@@ -1487,8 +1465,7 @@
     const known = keys.get(bag(tokens(input)));
     if (known?.size && !/\bnot\b/i.test(input))
       return one(input, confirmed, excluded, Array.isArray(prior) ? null : prior, partial);
-     
-     
+
     input = input
       .replace(/^.*?\bnot\s+[^,?]+?(?:,\s*|\s+but\s+)(?:rather\s+)?(?=\S)/i, '')
       .replace(/,?\s+(?:rather than|instead of|as opposed to)\s+.+$/i, '')
@@ -1518,7 +1495,7 @@
       answers: distinct,
       choices: unique(choices)
         .filter((c) => !distinct.includes(c))
-        .slice(0, 3)
+        .slice(0, 3),
     };
   }
 
@@ -1542,7 +1519,7 @@
     return unique([
       ...(result.direct ? result.answers : []),
       ...prefix,
-      ...(result.reason === 'explore' ? [] : result.answers)
+      ...(result.reason === 'explore' ? [] : result.answers),
     ]).slice(0, 3);
   }
   window.PortfolioResearch = { search, suggest, prepare, meta: library.meta };

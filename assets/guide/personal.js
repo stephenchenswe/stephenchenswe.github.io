@@ -12,10 +12,10 @@ export const personal = [
       'What do you do particularly well?',
       'What makes you a good fit for a systems team?',
       'Why should we hire you?',
-      'What is a strength you bring to a team?'
+      'What is a strength you bring to a team?',
     ],
     urls: [],
-    topic: 'strength'
+    topic: 'strength',
   },
   {
     project: 'Interests and plans',
@@ -29,9 +29,9 @@ export const personal = [
       'How do you deal with a challenge?',
       'How do you approach an unfamiliar problem?',
       'How do you solve problems?',
-      'How do you think through a problem?'
+      'How do you think through a problem?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -43,9 +43,9 @@ export const personal = [
       'How do you balance independent work and teamwork?',
       'Do you like to work independently?',
       'Are you a team player?',
-      'Do you prefer teamwork or individual work?'
+      'Do you prefer teamwork or individual work?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -58,9 +58,9 @@ export const personal = [
       'What would you hope to learn from us?',
       'What do you want to learn from your peers?',
       'What do you hope to get out of research?',
-      'What would you like to learn from our group?'
+      'What would you like to learn from our group?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -72,9 +72,9 @@ export const personal = [
       'What would you do on a free day?',
       'Describe your perfect day.',
       'What would an ideal day look like for you?',
-      'How would you spend a free weekend?'
+      'How would you spend a free weekend?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -85,9 +85,9 @@ export const personal = [
       'What do you want to learn outside your field?',
       'What is a personal project you would enjoy?',
       'What is something new you would like to try?',
-      'What would you like to learn outside of research?'
+      'What would you like to learn outside of research?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -99,9 +99,9 @@ export const personal = [
       'What would you contribute to a lab?',
       'How would you support other researchers?',
       'Why should we invite you to join our lab?',
-      'What would you bring to the team?'
+      'What would you bring to the team?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -112,10 +112,10 @@ export const personal = [
       'How would you approach this research?',
       'What research methods would you use?',
       'What would your first experiment look like?',
-      'How would you test your hypothesis?'
+      'How would you test your hypothesis?',
     ],
     urls: [],
-    topic: 'proposed'
+    topic: 'proposed',
   },
   {
     project: 'Interests and plans',
@@ -125,9 +125,9 @@ export const personal = [
       'What would you study longer term?',
       'What is your long-term research vision?',
       'What is your long-term research agenda?',
-      'How might your research evolve?'
+      'How might your research evolve?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -148,11 +148,11 @@ export const personal = [
       'What do you want to work on next?',
       'What would you like to research in graduate school?',
       'What is a question you would like to answer?',
-      'What are you hoping to study?'
+      'What are you hoping to study?',
     ],
     urls: [],
     keywords: ['study', 'next', 'learn', 'research', 'goals', 'graduate'],
-    topic: 'next'
+    topic: 'next',
   },
   {
     project: 'Interests and plans',
@@ -162,9 +162,9 @@ export const personal = [
       'What do you expect from an advisor?',
       'What kind of advisor would you like?',
       'What makes a good adviser?',
-      'What guidance do you hope for?'
+      'What guidance do you hope for?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -182,9 +182,9 @@ export const personal = [
       'What kind of laboratory do you prefer?',
       'What kind of group would you thrive in?',
       'What would your ideal lab be like?',
-      'What is your ideal team?'
+      'What is your ideal team?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -199,9 +199,9 @@ export const personal = [
       'How do you approach teamwork?',
       'How do you handle disagreements with a teammate?',
       'How do you approach collaboration?',
-      'How do you resolve differences of opinion?'
+      'How do you resolve differences of opinion?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -212,9 +212,9 @@ export const personal = [
       'Why do you swim?',
       'Do you play any sports?',
       'What is your favorite sport?',
-      'Swimming'
+      'Swimming',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -224,9 +224,9 @@ export const personal = [
       'What kind of photography do you enjoy?',
       'Photography',
       'Do you take pictures?',
-      'Do you have a photography project in mind?'
+      'Do you have a photography project in mind?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -249,11 +249,11 @@ export const personal = [
       'What are you interested in outside your field?',
       'How do you recharge?',
       'What are your nonacademic interests?',
-      'What do you do on weekends?'
+      'What do you do on weekends?',
     ],
     urls: [],
     keywords: ['hobbies', 'fun', 'free', 'time', 'interests', 'outside', 'work'],
-    topic: 'interests'
+    topic: 'interests',
   },
   {
     project: 'Interests and plans',
@@ -269,11 +269,11 @@ export const personal = [
       'Could you tell me a bit about yourself?',
       'How would you introduce yourself?',
       'What can you tell me about yourself?',
-      'Tell me something about yourself.'
+      'Tell me something about yourself.',
     ],
     urls: [],
     keywords: ['about', 'yourself', 'introduce', 'yourself', 'who', 'Stephen', 'background'],
-    topic: 'about'
+    topic: 'about',
   },
   {
     project: 'Interests and plans',
@@ -290,9 +290,9 @@ export const personal = [
       'What do you hope to achieve in life?',
       'What is your biggest aspiration?',
       'What would you love to be known for?',
-      'What are your personal aspirations?'
+      'What are your personal aspirations?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -303,9 +303,9 @@ export const personal = [
       'What impact would you like your work to have?',
       'What do you hope to contribute to systems research?',
       'What would success mean to you?',
-      'What would you like your research to accomplish?'
+      'What would you like your research to accomplish?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -326,9 +326,9 @@ export const personal = [
       'Why are you interested in systems?',
       'What drives you?',
       'Why did you choose computer science?',
-      'What excites you about systems research?'
+      'What excites you about systems research?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -348,11 +348,11 @@ export const personal = [
       'What interests you academically?',
       'What topics would you like to research?',
       'What areas of research interest you?',
-      'Which research topics excite you?'
+      'Which research topics excite you?',
     ],
     urls: [],
     keywords: ['research', 'direction', 'interests', 'areas'],
-    topic: 'direction'
+    topic: 'direction',
   },
   {
     project: 'Interests and plans',
@@ -369,9 +369,9 @@ export const personal = [
       'Why are you interested in graduate studies?',
       'What do you hope to gain from a PhD?',
       'Why do you want to pursue research?',
-      'Do you plan to get a doctorate?'
+      'Do you plan to get a doctorate?',
     ],
-    urls: []
+    urls: [],
   },
   {
     project: 'Interests and plans',
@@ -400,10 +400,10 @@ export const personal = [
       'What do you hope to accomplish in the next five years?',
       'What are your short and long term goals?',
       'What kind of career do you want?',
-      'What are your long-term plans?'
+      'What are your long-term plans?',
     ],
     urls: [],
     keywords: ['future', 'career', 'goal', 'plans'],
-    topic: 'career'
-  }
+    topic: 'career',
+  },
 ];

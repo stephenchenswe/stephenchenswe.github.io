@@ -3,7 +3,7 @@ export const research = {
     questions: 384,
     distinctQuestionWording: 1364,
     questionVariants: 1364,
-    privatePassages: 0
+    privatePassages: 0,
   },
   questions: [
     {
@@ -16,7 +16,7 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
         'https://github.com/stepheneon/voltstore/blob/main/docs/architecture.md',
-        'https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp',
       ],
       variants: [
         'What problem were you trying to solve with VoltStore?',
@@ -24,7 +24,7 @@ export const research = {
         'Tell me about VoltStore',
         'What did you build in VoltStore?',
         'Could you answer this question: What problem were you trying to solve with VoltStore?',
-        'I would like to discuss this question: What problem were you trying to solve with VoltStore?'
+        'I would like to discuss this question: What problem were you trying to solve with VoltStore?',
       ],
       keywords: [
         'description',
@@ -36,9 +36,9 @@ export const research = {
         'key',
         'value',
         'database',
-        'introduction'
+        'introduction',
       ],
-      topic: 'store'
+      topic: 'store',
     },
     {
       project: 'VoltStore',
@@ -51,13 +51,13 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
         'https://github.com/stepheneon/voltstore/blob/main/src/data_directory_lock.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp',
       ],
       variants: [
         'Why did you choose a single-node architecture?',
         'Could you answer this question: Why did you choose a single-node architecture?',
         'I would like to discuss this question: Why did you choose a single-node architecture?',
-        'Could you explain why you choose a single-node architecture?'
+        'Could you explain why you choose a single-node architecture?',
       ],
       keywords: [
         'single',
@@ -68,8 +68,8 @@ export const research = {
         'choice',
         'architecture',
         'distributed',
-        'standalone'
-      ]
+        'standalone',
+      ],
     },
     {
       project: 'VoltStore',
@@ -81,13 +81,13 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-001-why-cpp.md',
         'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/storage_engine.h',
-        'https://github.com/stepheneon/voltstore/blob/main/CMakeLists.txt'
+        'https://github.com/stepheneon/voltstore/blob/main/CMakeLists.txt',
       ],
       variants: [
         "Why is C++20 appropriate for the engine's execution model?",
         "Could you answer this question: Why is C++20 appropriate for the engine's execution model?",
-        "I would like to discuss this question: Why is C++20 appropriate for the engine's execution model?"
-      ]
+        "I would like to discuss this question: Why is C++20 appropriate for the engine's execution model?",
+      ],
     },
     {
       project: 'VoltStore',
@@ -98,14 +98,14 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/docs/architecture.md',
-        'https://github.com/stepheneon/voltstore/blob/main/src/protocol.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/src/protocol.cpp',
       ],
       variants: [
         'Why split the engine, WAL, snapshot, protocol, and thread pool?',
         'Could you answer this question: Why split the engine, WAL, snapshot, protocol, and thread pool?',
-        'I would like to discuss this question: Why split the engine, WAL, snapshot, protocol, and thread pool?'
+        'I would like to discuss this question: Why split the engine, WAL, snapshot, protocol, and thread pool?',
       ],
-      keywords: ['modules', 'responsibilities', 'split', 'architecture', 'structure', 'layers']
+      keywords: ['modules', 'responsibilities', 'split', 'architecture', 'structure', 'layers'],
     },
     {
       project: 'VoltStore',
@@ -117,14 +117,14 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
         'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/wal.h',
-        'https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md'
+        'https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md',
       ],
       variants: [
         'What are the principal state invariants?',
         'Could you answer this question: What are the principal state invariants?',
-        'I would like to discuss this question: What are the principal state invariants?'
+        'I would like to discuss this question: What are the principal state invariants?',
       ],
-      keywords: ['invariants', 'properties', 'rules', 'consistency']
+      keywords: ['invariants', 'properties', 'rules', 'consistency'],
     },
     {
       project: 'VoltStore',
@@ -135,13 +135,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-004-index.md',
-        'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
       ],
       variants: [
         'Why choose `std::unordered_map` as the primary index?',
         'Could you answer this question: Why choose `std::unordered_map` as the primary index?',
-        'I would like to discuss this question: Why choose `std::unordered_map` as the primary index?'
-      ]
+        'I would like to discuss this question: Why choose `std::unordered_map` as the primary index?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -152,14 +152,14 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/storage_engine.h'
+        'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/storage_engine.h',
       ],
       variants: [
         'How are prefix scans bounded without sorting the full key space?',
         'Could you answer this question: How are prefix scans bounded without sorting the full key space?',
-        'I would like to discuss this question: How are prefix scans bounded without sorting the full key space?'
+        'I would like to discuss this question: How are prefix scans bounded without sorting the full key space?',
       ],
-      keywords: ['limit', 'prefix', 'bounded', 'sort', 'scan']
+      keywords: ['limit', 'prefix', 'bounded', 'sort', 'scan'],
     },
     {
       project: 'VoltStore',
@@ -172,14 +172,14 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/common.h',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/docs/storage-format.md'
+        'https://github.com/stepheneon/voltstore/blob/main/docs/storage-format.md',
       ],
       variants: [
         'Why store absolute expiration times rather than remaining TTL?',
         'Could you answer this question: Why store absolute expiration times rather than remaining TTL?',
-        'I would like to discuss this question: Why store absolute expiration times rather than remaining TTL?'
+        'I would like to discuss this question: Why store absolute expiration times rather than remaining TTL?',
       ],
-      keywords: ['absolute', 'deadline', 'TTL', 'expiration', 'restart', 'downtime']
+      keywords: ['absolute', 'deadline', 'TTL', 'expiration', 'restart', 'downtime'],
     },
     {
       project: 'VoltStore',
@@ -192,14 +192,14 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/lru_cache.cpp',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp',
       ],
       variants: [
         'What purpose does the LRU cache serve when the index is already in memory?',
         'Could you answer this question: What purpose does the LRU cache serve when the index is already in memory?',
-        'I would like to discuss this question: What purpose does the LRU cache serve when the index is already in memory?'
+        'I would like to discuss this question: What purpose does the LRU cache serve when the index is already in memory?',
       ],
-      keywords: ['LRU', 'cache', 'purpose', 'memory']
+      keywords: ['LRU', 'cache', 'purpose', 'memory'],
     },
     {
       project: 'VoltStore',
@@ -210,7 +210,7 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/src/lru_cache.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/src/lru_cache.cpp',
       ],
       variants: [
         'How does the design prevent stale cache values during concurrent access?',
@@ -220,7 +220,7 @@ export const research = {
         'How does your storage engine handle concurrency?',
         'How do you prevent race conditions in the storage engine?',
         'Could you answer this question: How does the design prevent stale cache values during concurrent access?',
-        'I would like to discuss this question: How does the design prevent stale cache values during concurrent access?'
+        'I would like to discuss this question: How does the design prevent stale cache values during concurrent access?',
       ],
       keywords: [
         'stale',
@@ -232,9 +232,9 @@ export const research = {
         'reader',
         'writer',
         'old',
-        'value'
+        'value',
       ],
-      topic: 'stale'
+      topic: 'stale',
     },
     {
       project: 'VoltStore',
@@ -246,7 +246,7 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-003-wal.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
       ],
       variants: [
         'Why did you choose write-ahead logging?',
@@ -257,10 +257,10 @@ export const research = {
         'How does your write-ahead log work?',
         'Could you answer this question: Why did you choose write-ahead logging?',
         'I would like to discuss this question: Why did you choose write-ahead logging?',
-        'Could you explain why you choose write-ahead logging?'
+        'Could you explain why you choose write-ahead logging?',
       ],
       keywords: ['why', 'WAL', 'logging', 'log', 'purpose', 'write', 'ahead'],
-      topic: 'wal'
+      topic: 'wal',
     },
     {
       project: 'VoltStore',
@@ -272,14 +272,14 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-003-wal.md'
+        'https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-003-wal.md',
       ],
       variants: [
         'Why append the WAL before publishing the in-memory mutation?',
         'Could you answer this question: Why append the WAL before publishing the in-memory mutation?',
-        'I would like to discuss this question: Why append the WAL before publishing the in-memory mutation?'
+        'I would like to discuss this question: Why append the WAL before publishing the in-memory mutation?',
       ],
-      keywords: ['log', 'ordering', 'index', 'visibility', 'append', 'first']
+      keywords: ['log', 'ordering', 'index', 'visibility', 'append', 'first'],
     },
     {
       project: 'VoltStore',
@@ -291,12 +291,12 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/storage_engine.h',
         'https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/src/server.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/src/server.cpp',
       ],
       variants: [
         'What does a successful `PUT` acknowledgment establish?',
         'Could you answer this question: What does a successful `PUT` acknowledgment establish?',
-        'I would like to discuss this question: What does a successful `PUT` acknowledgment establish?'
+        'I would like to discuss this question: What does a successful `PUT` acknowledgment establish?',
       ],
       keywords: [
         'acknowledgment',
@@ -311,9 +311,9 @@ export const research = {
         'write',
         'saved',
         'means',
-        'promise'
+        'promise',
       ],
-      topic: 'durability'
+      topic: 'durability',
     },
     {
       project: 'VoltStore',
@@ -325,14 +325,14 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/docs/storage-format.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/src/crc32.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/src/crc32.cpp',
       ],
       variants: [
         'Why does the on-disk record format carry a header and checksum?',
         'Could you answer this question: Why does the on-disk record format carry a header and checksum?',
-        'I would like to discuss this question: Why does the on-disk record format carry a header and checksum?'
+        'I would like to discuss this question: Why does the on-disk record format carry a header and checksum?',
       ],
-      keywords: ['log', 'record', 'header', 'format', 'checksum', 'VLT1']
+      keywords: ['log', 'record', 'header', 'format', 'checksum', 'VLT1'],
     },
     {
       project: 'VoltStore',
@@ -343,15 +343,15 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/wal.h'
+        'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/wal.h',
       ],
       variants: [
         'How are short writes and interrupted system calls handled?',
         'Could you answer this question: How are short writes and interrupted system calls handled?',
-        'I would like to discuss this question: How are short writes and interrupted system calls handled?'
+        'I would like to discuss this question: How are short writes and interrupted system calls handled?',
       ],
       keywords: ['partial', 'short', 'write', 'interrupted', 'syscall', 'EINTR'],
-      topic: 'short-write'
+      topic: 'short-write',
     },
     {
       project: 'VoltStore',
@@ -363,14 +363,14 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
         'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp',
       ],
       variants: [
         'What happens if the WAL append succeeds but index publication fails?',
         'What if a write fails after logging?',
         'What if the log succeeds but the index fails?',
         'Could you answer this question: What happens if the WAL append succeeds but index publication fails?',
-        'I would like to discuss this question: What happens if the WAL append succeeds but index publication fails?'
+        'I would like to discuss this question: What happens if the WAL append succeeds but index publication fails?',
       ],
       keywords: [
         'log',
@@ -386,9 +386,9 @@ export const research = {
         'after',
         'log',
         'before',
-        'index'
+        'index',
       ],
-      topic: 'publication-failure'
+      topic: 'publication-failure',
     },
     {
       project: 'VoltStore',
@@ -399,14 +399,14 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
       ],
       variants: [
         'How are WAL I/O errors different from post-WAL index errors?',
         'Could you answer this question: How are WAL I/O errors different from post-WAL index errors?',
-        'I would like to discuss this question: How are WAL I/O errors different from post-WAL index errors?'
+        'I would like to discuss this question: How are WAL I/O errors different from post-WAL index errors?',
       ],
-      keywords: ['WAL', 'IO', 'failure', 'difference', 'error', 'index']
+      keywords: ['WAL', 'IO', 'failure', 'difference', 'error', 'index'],
     },
     {
       project: 'VoltStore',
@@ -418,15 +418,15 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/snapshot.cpp',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/docs/storage-format.md'
+        'https://github.com/stepheneon/voltstore/blob/main/docs/storage-format.md',
       ],
       variants: [
         'Why introduce snapshots if WAL can replay every mutation?',
         'Could you answer this question: Why introduce snapshots if WAL can replay every mutation?',
-        'I would like to discuss this question: Why introduce snapshots if WAL can replay every mutation?'
+        'I would like to discuss this question: Why introduce snapshots if WAL can replay every mutation?',
       ],
       keywords: ['purpose', 'checkpoint', 'snapshot', 'reduce', 'restart', 'cost'],
-      topic: 'snapshots'
+      topic: 'snapshots',
     },
     {
       project: 'VoltStore',
@@ -438,14 +438,14 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/snapshot.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp',
       ],
       variants: [
         'Why write a temporary snapshot and rename it atomically?',
         'Could you answer this question: Why write a temporary snapshot and rename it atomically?',
-        'I would like to discuss this question: Why write a temporary snapshot and rename it atomically?'
+        'I would like to discuss this question: Why write a temporary snapshot and rename it atomically?',
       ],
-      keywords: ['atomic', 'rename', 'snapshot', 'temporary', 'file', 'fsync', 'directory']
+      keywords: ['atomic', 'rename', 'snapshot', 'temporary', 'file', 'fsync', 'directory'],
     },
     {
       project: 'VoltStore',
@@ -457,12 +457,12 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
         'https://github.com/stepheneon/voltstore/blob/main/src/snapshot.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp',
       ],
       variants: [
         'Why must WAL truncation follow successful snapshot publication?',
         'Could you answer this question: Why must WAL truncation follow successful snapshot publication?',
-        'I would like to discuss this question: Why must WAL truncation follow successful snapshot publication?'
+        'I would like to discuss this question: Why must WAL truncation follow successful snapshot publication?',
       ],
       keywords: [
         'truncate',
@@ -473,9 +473,9 @@ export const research = {
         'crash',
         'before',
         'after',
-        'checkpoint'
+        'checkpoint',
       ],
-      topic: 'truncation'
+      topic: 'truncation',
     },
     {
       project: 'VoltStore',
@@ -487,7 +487,7 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
         'https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/wal.h'
+        'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/wal.h',
       ],
       variants: [
         'How does restart reconstruct the visible index?',
@@ -496,7 +496,7 @@ export const research = {
         'How does recovery work?',
         'How do you recover after a crash?',
         'Could you answer this question: How does restart reconstruct the visible index?',
-        'I would like to discuss this question: How does restart reconstruct the visible index?'
+        'I would like to discuss this question: How does restart reconstruct the visible index?',
       ],
       keywords: [
         'crash',
@@ -528,9 +528,9 @@ export const research = {
         'startup',
         'interrupted',
         'reconstruction',
-        'recoverable'
+        'recoverable',
       ],
-      topic: 'restart'
+      topic: 'restart',
     },
     {
       project: 'VoltStore',
@@ -541,12 +541,12 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/wal.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp',
       ],
       variants: [
         'Why treat an incomplete log tail differently from a complete corrupt record?',
         'Could you answer this question: Why treat an incomplete log tail differently from a complete corrupt record?',
-        'I would like to discuss this question: Why treat an incomplete log tail differently from a complete corrupt record?'
+        'I would like to discuss this question: Why treat an incomplete log tail differently from a complete corrupt record?',
       ],
       keywords: [
         'WAL',
@@ -562,9 +562,9 @@ export const research = {
         'corrupt',
         'record',
         'cut',
-        'short'
+        'short',
       ],
-      topic: 'integrity'
+      topic: 'integrity',
     },
     {
       project: 'VoltStore',
@@ -575,15 +575,15 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/snapshot.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp',
       ],
       variants: [
         'How are malformed or inconsistent snapshots handled?',
         'Could you answer this question: How are malformed or inconsistent snapshots handled?',
-        'I would like to discuss this question: How are malformed or inconsistent snapshots handled?'
+        'I would like to discuss this question: How are malformed or inconsistent snapshots handled?',
       ],
       keywords: ['corrupt', 'truncated', 'invalid', 'snapshot', 'recovery'],
-      topic: 'invalid-checkpoint'
+      topic: 'invalid-checkpoint',
     },
     {
       project: 'VoltStore',
@@ -595,14 +595,14 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/docs/wal-recovery.md'
+        'https://github.com/stepheneon/voltstore/blob/main/docs/wal-recovery.md',
       ],
       variants: [
         'Why are replayed PUT and DELETE operations useful for recovery reasoning?',
         'Could you answer this question: Why are replayed PUT and DELETE operations useful for recovery reasoning?',
-        'I would like to discuss this question: Why are replayed PUT and DELETE operations useful for recovery reasoning?'
+        'I would like to discuss this question: Why are replayed PUT and DELETE operations useful for recovery reasoning?',
       ],
-      keywords: ['replay', 'idempotent', 'put', 'delete', 'overlap', 'log', 'snapshot', 'repeated', 'twice']
+      keywords: ['replay', 'idempotent', 'put', 'delete', 'overlap', 'log', 'snapshot', 'repeated', 'twice'],
     },
     {
       project: 'VoltStore',
@@ -614,15 +614,15 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/docs/adr/ADR-002-thread-pool.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/thread_pool.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp',
       ],
       variants: [
         'Why use a fixed-size thread pool with a bounded queue?',
         'Could you answer this question: Why use a fixed-size thread pool with a bounded queue?',
-        'I would like to discuss this question: Why use a fixed-size thread pool with a bounded queue?'
+        'I would like to discuss this question: Why use a fixed-size thread pool with a bounded queue?',
       ],
       keywords: ['workers', 'thread', 'pool', 'bounded', 'queue', 'overload'],
-      topic: 'workers'
+      topic: 'workers',
     },
     {
       project: 'VoltStore',
@@ -635,14 +635,14 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/storage_engine.h',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/src/lru_cache.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/src/lru_cache.cpp',
       ],
       variants: [
         "How do the engine's locks divide responsibility?",
         "Could you answer this question: How do the engine's locks divide responsibility?",
-        "I would like to discuss this question: How do the engine's locks divide responsibility?"
+        "I would like to discuss this question: How do the engine's locks divide responsibility?",
       ],
-      keywords: ['mutex', 'locks', 'order', 'shared', 'exclusive', 'lock', 'concurrency']
+      keywords: ['mutex', 'locks', 'order', 'shared', 'exclusive', 'lock', 'concurrency'],
     },
     {
       project: 'VoltStore',
@@ -653,14 +653,14 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/data_directory_lock.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
       ],
       variants: [
         'Why lock the data directory as well as the in-process index?',
         'Could you answer this question: Why lock the data directory as well as the in-process index?',
-        'I would like to discuss this question: Why lock the data directory as well as the in-process index?'
+        'I would like to discuss this question: Why lock the data directory as well as the in-process index?',
       ],
-      keywords: ['directory', 'lock', 'ownership', 'second', 'process']
+      keywords: ['directory', 'lock', 'ownership', 'second', 'process'],
     },
     {
       project: 'VoltStore',
@@ -672,14 +672,14 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/storage_engine.cpp',
         'https://github.com/stepheneon/voltstore/blob/main/src/lru_cache.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp',
       ],
       variants: [
         'What is the role of exception safety in the cache and index path?',
         'Could you answer this question: What is the role of exception safety in the cache and index path?',
-        'I would like to discuss this question: What is the role of exception safety in the cache and index path?'
+        'I would like to discuss this question: What is the role of exception safety in the cache and index path?',
       ],
-      keywords: ['exception', 'safety', 'allocation', 'cache', 'failure']
+      keywords: ['exception', 'safety', 'allocation', 'cache', 'failure'],
     },
     {
       project: 'VoltStore',
@@ -692,14 +692,14 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/server.cpp',
         'https://github.com/stepheneon/voltstore/blob/main/src/protocol.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/tests/test_protocol.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/tests/test_protocol.cpp',
       ],
       variants: [
         'How are TCP message boundaries and request sizes handled?',
         'Could you answer this question: How are TCP message boundaries and request sizes handled?',
-        'I would like to discuss this question: How are TCP message boundaries and request sizes handled?'
+        'I would like to discuss this question: How are TCP message boundaries and request sizes handled?',
       ],
-      keywords: ['line', 'limit', 'command', 'protocol', 'TCP', 'request', 'size', 'newline']
+      keywords: ['line', 'limit', 'command', 'protocol', 'TCP', 'request', 'size', 'newline'],
     },
     {
       project: 'VoltStore',
@@ -711,13 +711,13 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/src/server.cpp',
         'https://github.com/stepheneon/voltstore/blob/main/docs/protocol.md',
-        'https://github.com/stepheneon/voltstore/blob/main/tests/test_protocol.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/tests/test_protocol.cpp',
       ],
       variants: [
         'Why does SCAN escape output values while GET reports a byte count?',
         'Could you answer this question: Why does SCAN escape output values while GET reports a byte count?',
-        'I would like to discuss this question: Why does SCAN escape output values while GET reports a byte count?'
-      ]
+        'I would like to discuss this question: Why does SCAN escape output values while GET reports a byte count?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -729,13 +729,13 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/server.h',
         'https://github.com/stepheneon/voltstore/blob/main/src/server.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/docs/protocol.md'
+        'https://github.com/stepheneon/voltstore/blob/main/docs/protocol.md',
       ],
       variants: [
         "What controls the server's operational scope and connection lifecycle?",
         "Could you answer this question: What controls the server's operational scope and connection lifecycle?",
-        "I would like to discuss this question: What controls the server's operational scope and connection lifecycle?"
-      ]
+        "I would like to discuss this question: What controls the server's operational scope and connection lifecycle?",
+      ],
     },
     {
       project: 'VoltStore',
@@ -747,15 +747,15 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/include/voltstore/storage_engine.h',
         'https://github.com/stepheneon/voltstore/blob/main/tests/test_recovery.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp'
+        'https://github.com/stepheneon/voltstore/blob/main/tests/test_concurrency.cpp',
       ],
       variants: [
         'Why are fault-injection tests especially informative for this engine?',
         'Could you answer this question: Why are fault-injection tests especially informative for this engine?',
-        'I would like to discuss this question: Why are fault-injection tests especially informative for this engine?'
+        'I would like to discuss this question: Why are fault-injection tests especially informative for this engine?',
       ],
       keywords: ['fault', 'injection', 'storage', 'test', 'failure'],
-      topic: 'faults'
+      topic: 'faults',
     },
     {
       project: 'VoltStore',
@@ -767,7 +767,7 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/tests/crash_recovery.py',
         'https://github.com/stepheneon/voltstore/blob/main/tests/integration_server.py',
-        'https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md'
+        'https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md',
       ],
       variants: [
         'How do process-level crash tests complement component tests?',
@@ -777,10 +777,10 @@ export const research = {
         'How did you verify recovery?',
         'How do you test a crash?',
         'Could you answer this question: How do process-level crash tests complement component tests?',
-        'I would like to discuss this question: How do process-level crash tests complement component tests?'
+        'I would like to discuss this question: How do process-level crash tests complement component tests?',
       ],
       keywords: ['process', 'crash', 'test', 'SIGKILL', 'power', 'loss', 'difference'],
-      topic: 'process'
+      topic: 'process',
     },
     {
       project: 'VoltStore',
@@ -791,7 +791,7 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/docs/verification-results.md',
-        'https://github.com/stepheneon/voltstore/blob/main/CMakeLists.txt'
+        'https://github.com/stepheneon/voltstore/blob/main/CMakeLists.txt',
       ],
       variants: [
         'What does each verification method contribute?',
@@ -800,8 +800,8 @@ export const research = {
         'How do you test your software?',
         'How did you test your software?',
         'Could you answer this question: What does each verification method contribute?',
-        'I would like to discuss this question: What does each verification method contribute?'
-      ]
+        'I would like to discuss this question: What does each verification method contribute?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -812,15 +812,15 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/benchmarks/engine_benchmark.cpp',
-        'https://github.com/stepheneon/voltstore/blob/main/benchmarks/tcp_benchmark.py'
+        'https://github.com/stepheneon/voltstore/blob/main/benchmarks/tcp_benchmark.py',
       ],
       variants: [
         'How should throughput be evaluated without conflating different guarantees?',
         'Could you answer this question: How should throughput be evaluated without conflating different guarantees?',
-        'I would like to discuss this question: How should throughput be evaluated without conflating different guarantees?'
+        'I would like to discuss this question: How should throughput be evaluated without conflating different guarantees?',
       ],
       keywords: ['performance', 'benchmark', 'throughput', 'latency', 'measurements'],
-      topic: 'throughput'
+      topic: 'throughput',
     },
     {
       project: 'VoltStore',
@@ -832,13 +832,13 @@ export const research = {
         'https://github.com/stepheneon/voltstore/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/voltstore/blob/main/docs/recovery-model.md',
         'https://github.com/stepheneon/voltstore/blob/main/docs/concurrency-model.md',
-        'https://github.com/stepheneon/voltstore/blob/main/docs/benchmark-methodology.md'
+        'https://github.com/stepheneon/voltstore/blob/main/docs/benchmark-methodology.md',
       ],
       variants: [
         'What technical questions does this architecture invite next?',
         'Could you answer this question: What technical questions does this architecture invite next?',
-        'I would like to discuss this question: What technical questions does this architecture invite next?'
-      ]
+        'I would like to discuss this question: What technical questions does this architecture invite next?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -850,7 +850,7 @@ export const research = {
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/architecture.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/algorithms.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/structures.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/structures.py',
       ],
       variants: [
         'Why did you build CircuitToKernel?',
@@ -859,7 +859,7 @@ export const research = {
         'What did you build in CircuitToKernel?',
         'Could you answer this question: Why did you build CircuitToKernel?',
         'I would like to discuss this question: Why did you build CircuitToKernel?',
-        'Could you explain why you build CircuitToKernel?'
+        'Could you explain why you build CircuitToKernel?',
       ],
       keywords: [
         'CircuitToKernel',
@@ -871,9 +871,9 @@ export const research = {
         'goal',
         'purpose',
         'why',
-        'build'
+        'build',
       ],
-      topic: 'kernel'
+      topic: 'kernel',
     },
     {
       project: 'CircuitToKernel',
@@ -884,14 +884,14 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/architecture.md',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/CMakeLists.txt'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/CMakeLists.txt',
       ],
       variants: [
         'Why separate implementations by computing layer rather than language alone?',
         'Could you answer this question: Why separate implementations by computing layer rather than language alone?',
-        'I would like to discuss this question: Why separate implementations by computing layer rather than language alone?'
+        'I would like to discuss this question: Why separate implementations by computing layer rather than language alone?',
       ],
-      topic: 'layers'
+      topic: 'layers',
     },
     {
       project: 'CircuitToKernel',
@@ -902,13 +902,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_structures_contracts.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_structures_contracts.py',
       ],
       variants: [
         "How is 'correct result' distinguished from 'correct behavior'?",
         "Could you answer this question: How is 'correct result' distinguished from 'correct behavior'?",
-        "I would like to discuss this question: How is 'correct result' distinguished from 'correct behavior'?"
-      ]
+        "I would like to discuss this question: How is 'correct result' distinguished from 'correct behavior'?",
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -919,13 +919,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/searching.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py',
       ],
       variants: [
         'How are assumptions made visible to callers?',
         'Could you answer this question: How are assumptions made visible to callers?',
-        'I would like to discuss this question: How are assumptions made visible to callers?'
-      ]
+        'I would like to discuss this question: How are assumptions made visible to callers?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -936,13 +936,13 @@ export const research = {
       role: 'choice',
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/searching.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/searching.py',
       ],
       variants: [
         'Why implement both linear and binary search?',
         'Could you answer this question: Why implement both linear and binary search?',
-        'I would like to discuss this question: Why implement both linear and binary search?'
-      ]
+        'I would like to discuss this question: Why implement both linear and binary search?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -953,13 +953,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/sorting.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/algorithms/test_merge_sort.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/algorithms/test_merge_sort.py',
       ],
       variants: [
         'What design trade-offs become visible when comparing sorting algorithms?',
         'Could you answer this question: What design trade-offs become visible when comparing sorting algorithms?',
-        'I would like to discuss this question: What design trade-offs become visible when comparing sorting algorithms?'
-      ]
+        'I would like to discuss this question: What design trade-offs become visible when comparing sorting algorithms?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -970,15 +970,15 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/graph_traversal.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/algorithms/test_breadth_first_search.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/algorithms/test_breadth_first_search.py',
       ],
       variants: [
         'Why do BFS and DFS require different execution structures?',
         'Could you answer this question: Why do BFS and DFS require different execution structures?',
-        'I would like to discuss this question: Why do BFS and DFS require different execution structures?'
+        'I would like to discuss this question: Why do BFS and DFS require different execution structures?',
       ],
       keywords: ['BFS', 'DFS', 'compare', 'difference', 'queue', 'stack'],
-      topic: 'traversal'
+      topic: 'traversal',
     },
     {
       project: 'CircuitToKernel',
@@ -989,7 +989,7 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py',
       ],
       variants: [
         'How is shortest-path correctness protected against unsuitable input?',
@@ -999,10 +999,10 @@ export const research = {
         'How do you implement Dijkstra?',
         'How do you check shortest path correctness?',
         'Could you answer this question: How is shortest-path correctness protected against unsuitable input?',
-        'I would like to discuss this question: How is shortest-path correctness protected against unsuitable input?'
+        'I would like to discuss this question: How is shortest-path correctness protected against unsuitable input?',
       ],
       keywords: ['Dijkstra', 'validation', 'shortest', 'path', 'input'],
-      topic: 'shortest'
+      topic: 'shortest',
     },
     {
       project: 'CircuitToKernel',
@@ -1013,14 +1013,14 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/union_find.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/union_find.py',
       ],
       variants: [
         "Why is Kruskal's algorithm paired with Union-Find?",
         "Could you answer this question: Why is Kruskal's algorithm paired with Union-Find?",
-        "I would like to discuss this question: Why is Kruskal's algorithm paired with Union-Find?"
+        "I would like to discuss this question: Why is Kruskal's algorithm paired with Union-Find?",
       ],
-      keywords: ['Kruskal', 'MST', 'union', 'find']
+      keywords: ['Kruskal', 'MST', 'union', 'find'],
     },
     {
       project: 'CircuitToKernel',
@@ -1031,13 +1031,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/graph_traversal.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/algorithms/test_topological_sort.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/algorithms/test_topological_sort.py',
       ],
       variants: [
         'What makes topological ordering more than a traversal problem?',
         'Could you answer this question: What makes topological ordering more than a traversal problem?',
-        'I would like to discuss this question: What makes topological ordering more than a traversal problem?'
-      ]
+        'I would like to discuss this question: What makes topological ordering more than a traversal problem?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1048,13 +1048,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/optimization.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/algorithms/test_greedy_algorithms.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/algorithms/test_greedy_algorithms.py',
       ],
       variants: [
         'What determines whether a greedy strategy is appropriate?',
         'Could you answer this question: What determines whether a greedy strategy is appropriate?',
-        'I would like to discuss this question: What determines whether a greedy strategy is appropriate?'
-      ]
+        'I would like to discuss this question: What determines whether a greedy strategy is appropriate?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1066,13 +1066,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/string_matching.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/algorithms/test_knuth_morris_pratt.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/algorithms/test_knuth_morris_pratt.py',
       ],
       variants: [
         'Why does KMP maintain a prefix-function table?',
         'Could you answer this question: Why does KMP maintain a prefix-function table?',
-        'I would like to discuss this question: Why does KMP maintain a prefix-function table?'
-      ]
+        'I would like to discuss this question: Why does KMP maintain a prefix-function table?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1083,13 +1083,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/dynamic_array.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/data_structures/test_dynamic_array.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/data_structures/test_dynamic_array.py',
       ],
       variants: [
         "Why model a dynamic array's capacity explicitly?",
         "Could you answer this question: Why model a dynamic array's capacity explicitly?",
-        "I would like to discuss this question: Why model a dynamic array's capacity explicitly?"
-      ]
+        "I would like to discuss this question: Why model a dynamic array's capacity explicitly?",
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1100,13 +1100,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/singly_linked_list.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/doubly_linked_list.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/doubly_linked_list.py',
       ],
       variants: [
         'Why implement singly and doubly linked lists separately?',
         'Could you answer this question: Why implement singly and doubly linked lists separately?',
-        'I would like to discuss this question: Why implement singly and doubly linked lists separately?'
-      ]
+        'I would like to discuss this question: Why implement singly and doubly linked lists separately?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1118,13 +1118,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/hash_table.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/data_structures/test_hash_table.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/data_structures/test_hash_table.py',
       ],
       variants: [
         'How does the hash table handle collisions and growth?',
         'Could you answer this question: How does the hash table handle collisions and growth?',
-        'I would like to discuss this question: How does the hash table handle collisions and growth?'
-      ]
+        'I would like to discuss this question: How does the hash table handle collisions and growth?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1135,13 +1135,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/avl_tree.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/data_structures/test_avl_tree.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/data_structures/test_avl_tree.py',
       ],
       variants: [
         'Why does AVL insertion maintain heights and perform rotations?',
         'Could you answer this question: Why does AVL insertion maintain heights and perform rotations?',
-        'I would like to discuss this question: Why does AVL insertion maintain heights and perform rotations?'
-      ]
+        'I would like to discuss this question: Why does AVL insertion maintain heights and perform rotations?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1152,14 +1152,14 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/min_heap.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_failure_state_integrity.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_failure_state_integrity.py',
       ],
       variants: [
         'What is the rationale for preserving state when heap comparisons fail?',
         'Could you answer this question: What is the rationale for preserving state when heap comparisons fail?',
-        'I would like to discuss this question: What is the rationale for preserving state when heap comparisons fail?'
+        'I would like to discuss this question: What is the rationale for preserving state when heap comparisons fail?',
       ],
-      keywords: ['heap', 'comparator', 'failure', 'exception']
+      keywords: ['heap', 'comparator', 'failure', 'exception'],
     },
     {
       project: 'CircuitToKernel',
@@ -1170,13 +1170,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/priority_queue.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/data_structures/test_priority_queue.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/data_structures/test_priority_queue.py',
       ],
       variants: [
         'Why add a sequence number to priority-queue entries?',
         'Could you answer this question: Why add a sequence number to priority-queue entries?',
-        'I would like to discuss this question: Why add a sequence number to priority-queue entries?'
-      ]
+        'I would like to discuss this question: Why add a sequence number to priority-queue entries?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1187,13 +1187,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/union_find.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/data_structures/test_union_find.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/data_structures/test_union_find.py',
       ],
       variants: [
         'What does Union-Find demonstrate about amortized reasoning?',
         'Could you answer this question: What does Union-Find demonstrate about amortized reasoning?',
-        'I would like to discuss this question: What does Union-Find demonstrate about amortized reasoning?'
-      ]
+        'I would like to discuss this question: What does Union-Find demonstrate about amortized reasoning?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1205,13 +1205,13 @@ export const research = {
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/queue.py',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/graph.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/binary_search_tree.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/binary_search_tree.py',
       ],
       variants: [
         'How are representations chosen for queues, graphs, and search trees?',
         'Could you answer this question: How are representations chosen for queues, graphs, and search trees?',
-        'I would like to discuss this question: How are representations chosen for queues, graphs, and search trees?'
-      ]
+        'I would like to discuss this question: How are representations chosen for queues, graphs, and search trees?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1221,13 +1221,13 @@ export const research = {
       role: 'general',
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/native-interfaces.md'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/native-interfaces.md',
       ],
       variants: [
         'What changes when moving from container semantics to C memory?',
         'Could you answer this question: What changes when moving from container semantics to C memory?',
-        'I would like to discuss this question: What changes when moving from container semantics to C memory?'
-      ]
+        'I would like to discuss this question: What changes when moving from container semantics to C memory?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1240,13 +1240,13 @@ export const research = {
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/cpp/include/raii_resource.hpp',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/cpp/src/02_raii_resource.cpp',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/cpp/include/smart_pointer_tree.hpp'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/cpp/include/smart_pointer_tree.hpp',
       ],
       variants: [
         'What engineering role does RAII play in the C++ modules?',
         'Could you answer this question: What engineering role does RAII play in the C++ modules?',
-        'I would like to discuss this question: What engineering role does RAII play in the C++ modules?'
-      ]
+        'I would like to discuss this question: What engineering role does RAII play in the C++ modules?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1258,13 +1258,13 @@ export const research = {
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/cpp/include/strict_int_parser.hpp',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/cpp/src/07_exception_parse.cpp',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/c/src/05_file_cli_sum.c'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/c/src/05_file_cli_sum.c',
       ],
       variants: [
         'Why distinguish parsing validity from numeric range checking?',
         'Could you answer this question: Why distinguish parsing validity from numeric range checking?',
-        'I would like to discuss this question: Why distinguish parsing validity from numeric range checking?'
-      ]
+        'I would like to discuss this question: Why distinguish parsing validity from numeric range checking?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1277,13 +1277,13 @@ export const research = {
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/fork_wait_lab.c',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/process_thread_lab.c',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c',
       ],
       variants: [
         'What is the distinction between a process and a thread in these examples?',
         'Could you answer this question: What is the distinction between a process and a thread in these examples?',
-        'I would like to discuss this question: What is the distinction between a process and a thread in these examples?'
-      ]
+        'I would like to discuss this question: What is the distinction between a process and a thread in these examples?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1295,13 +1295,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/deadlock_avoidance_lab.c',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c',
       ],
       variants: [
         'Why is a consistent lock order a design decision?',
         'Could you answer this question: Why is a consistent lock order a design decision?',
-        'I would like to discuss this question: Why is a consistent lock order a design decision?'
-      ]
+        'I would like to discuss this question: Why is a consistent lock order a design decision?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1312,13 +1312,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/file_descriptor_lab.c',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/syscall_write_lab.c'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/syscall_write_lab.c',
       ],
       variants: [
         'What do file-descriptor examples reveal about partial operations?',
         'Could you answer this question: What do file-descriptor examples reveal about partial operations?',
-        'I would like to discuss this question: What do file-descriptor examples reveal about partial operations?'
-      ]
+        'I would like to discuss this question: What do file-descriptor examples reveal about partial operations?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1330,13 +1330,13 @@ export const research = {
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/assembly/sum_x86_64.s',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/assembly/sum_driver.c',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/assembly/generate_assembly.sh'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/assembly/generate_assembly.sh',
       ],
       variants: [
         'What does assembly contribute beyond a compiled high-level program?',
         'Could you answer this question: What does assembly contribute beyond a compiled high-level program?',
-        'I would like to discuss this question: What does assembly contribute beyond a compiled high-level program?'
-      ]
+        'I would like to discuss this question: What does assembly contribute beyond a compiled high-level program?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1348,13 +1348,13 @@ export const research = {
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/systems/endian_lab.c',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/systems/integer_overflow_lab.c',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/systems/memory_layout.c'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/systems/memory_layout.c',
       ],
       variants: [
         'How does examining integer representation improve software reasoning?',
         'Could you answer this question: How does examining integer representation improve software reasoning?',
-        'I would like to discuss this question: How does examining integer representation improve software reasoning?'
-      ]
+        'I would like to discuss this question: How does examining integer representation improve software reasoning?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1366,7 +1366,7 @@ export const research = {
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/networking/tcp_framing_lab.py',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/networking/echo_client.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/networking/echo_server.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/networking/echo_server.py',
       ],
       variants: [
         'Why does TCP framing belong in an application-level design?',
@@ -1374,10 +1374,10 @@ export const research = {
         'Why do you need message framing?',
         'How do you frame TCP messages?',
         'Could you answer this question: Why does TCP framing belong in an application-level design?',
-        'I would like to discuss this question: Why does TCP framing belong in an application-level design?'
+        'I would like to discuss this question: Why does TCP framing belong in an application-level design?',
       ],
       keywords: ['TCP', 'receive', 'fragmented', 'stream', 'packet', 'framing'],
-      topic: 'framing'
+      topic: 'framing',
     },
     {
       project: 'CircuitToKernel',
@@ -1388,13 +1388,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_networking_reliability.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/networking_integration.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/networking_integration.py',
       ],
       variants: [
         'How are networking tests made reproducible across local machines?',
         'Could you answer this question: How are networking tests made reproducible across local machines?',
-        'I would like to discuss this question: How are networking tests made reproducible across local machines?'
-      ]
+        'I would like to discuss this question: How are networking tests made reproducible across local machines?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1405,13 +1405,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/verification-results.md',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/build-and-test.md'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/build-and-test.md',
       ],
       variants: [
         'What do your project tests examine?',
         'Could you answer this question: What do your project tests examine?',
-        'I would like to discuss this question: What do your project tests examine?'
-      ]
+        'I would like to discuss this question: What do your project tests examine?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1423,13 +1423,13 @@ export const research = {
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/foundations.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/architecture.md',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_algorithm_oracles.py',
       ],
       variants: [
         'What connects these modules into one engineering approach?',
         'Could you answer this question: What connects these modules into one engineering approach?',
-        'I would like to discuss this question: What connects these modules into one engineering approach?'
-      ]
+        'I would like to discuss this question: What connects these modules into one engineering approach?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -1440,13 +1440,13 @@ export const research = {
       urls: [
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/docs/engineering-faq.md',
         'https://github.com/stepheneon/circuit-to-kernel/blob/main/tests/test_failure_state_integrity.py',
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/os-lab/thread_mutex_lab.c',
       ],
       variants: [
         'Which questions naturally follow from this foundation?',
         'Could you answer this question: Which questions naturally follow from this foundation?',
-        'I would like to discuss this question: Which questions naturally follow from this foundation?'
-      ]
+        'I would like to discuss this question: Which questions naturally follow from this foundation?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -1458,10 +1458,10 @@ export const research = {
       variants: [
         'How are writes coordinated with concurrent reads?',
         'Could you answer this question: How are writes coordinated with concurrent reads?',
-        'I would like to discuss this question: How are writes coordinated with concurrent reads?'
+        'I would like to discuss this question: How are writes coordinated with concurrent reads?',
       ],
       keywords: ['concurrent', 'read', 'and', 'write', 'reader', 'writer', 'waiting', 'shared', 'locking'],
-      topic: 'concurrent'
+      topic: 'concurrent',
     },
     {
       project: 'VoltStore',
@@ -1473,13 +1473,12 @@ export const research = {
       variants: [
         'Why use a newline-delimited command protocol?',
         'Could you answer this question: Why use a newline-delimited command protocol?',
-        'I would like to discuss this question: Why use a newline-delimited command protocol?'
-      ]
+        'I would like to discuss this question: Why use a newline-delimited command protocol?',
+      ],
     },
     {
       project: 'VoltStore',
-      title:
-        'What is the central architectural insight across indexing, logging, recovery, and concurrency?',
+      title: 'What is the central architectural insight across indexing, logging, recovery, and concurrency?',
       body: 'A write has several observable stages. The log may contain it before the index does, and a client may lose the reply after both stages succeed. I arrange the locks, recovery rules, and response path so I can explain what each reader will see at those boundaries.',
       terms: '',
       role: 'general',
@@ -1487,8 +1486,8 @@ export const research = {
       variants: [
         'What is the central architectural insight across indexing, logging, recovery, and concurrency?',
         'Could you answer this question: What is the central architectural insight across indexing, logging, recovery, and concurrency?',
-        'I would like to discuss this question: What is the central architectural insight across indexing, logging, recovery, and concurrency?'
-      ]
+        'I would like to discuss this question: What is the central architectural insight across indexing, logging, recovery, and concurrency?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -1500,9 +1499,9 @@ export const research = {
       variants: [
         'What problem were you trying to solve in fund prediction?',
         'Could you answer this question: What problem were you trying to solve in fund prediction?',
-        'I would like to discuss this question: What problem were you trying to solve in fund prediction?'
+        'I would like to discuss this question: What problem were you trying to solve in fund prediction?',
       ],
-      keywords: ['fund', 'prediction', 'objective', 'problem', 'goal']
+      keywords: ['fund', 'prediction', 'objective', 'problem', 'goal'],
     },
     {
       project: 'Fund prediction',
@@ -1515,9 +1514,9 @@ export const research = {
       variants: [
         'What is the prediction target and horizon?',
         'Could you answer this question: What is the prediction target and horizon?',
-        'I would like to discuss this question: What is the prediction target and horizon?'
+        'I would like to discuss this question: What is the prediction target and horizon?',
       ],
-      keywords: ['target', 'label', 'horizon', 'predict', 'next', 'twenty', 'days', 'benchmark']
+      keywords: ['target', 'label', 'horizon', 'predict', 'next', 'twenty', 'days', 'benchmark'],
     },
     {
       project: 'Fund prediction',
@@ -1529,10 +1528,10 @@ export const research = {
       variants: [
         'How is point-in-time data leakage prevented?',
         'Could you answer this question: How is point-in-time data leakage prevented?',
-        'I would like to discuss this question: How is point-in-time data leakage prevented?'
+        'I would like to discuss this question: How is point-in-time data leakage prevented?',
       ],
       keywords: ['fund', 'prediction', 'prevent', 'leakage', 'cutoff', 'data', 'future', 'lookahead'],
-      topic: 'leakage'
+      topic: 'leakage',
     },
     {
       project: 'Fund prediction',
@@ -1544,10 +1543,10 @@ export const research = {
       variants: [
         'Why not use DISTINCT to fix duplicate SQL joins?',
         'Could you answer this question: Why not use DISTINCT to fix duplicate SQL joins?',
-        'I would like to discuss this question: Why not use DISTINCT to fix duplicate SQL joins?'
+        'I would like to discuss this question: Why not use DISTINCT to fix duplicate SQL joins?',
       ],
       keywords: ['SQL', 'DISTINCT', 'duplicate', 'rows', 'join'],
-      topic: 'joins'
+      topic: 'joins',
     },
     {
       project: 'Fund prediction',
@@ -1563,10 +1562,10 @@ export const research = {
         'How does the drawdown algorithm work?',
         'How do you calculate drawdown?',
         'Could you answer this question: How is maximum drawdown calculated and what is its complexity?',
-        'I would like to discuss this question: How is maximum drawdown calculated and what is its complexity?'
+        'I would like to discuss this question: How is maximum drawdown calculated and what is its complexity?',
       ],
       keywords: ['drawdown', 'calculate', 'linear', 'complexity', 'peak'],
-      topic: 'drawdown'
+      topic: 'drawdown',
     },
     {
       project: 'Fund prediction',
@@ -1579,8 +1578,8 @@ export const research = {
         'How did you formulate the fund prediction problem?',
         'Could you answer this question: How did you formulate the fund prediction problem?',
         'I would like to discuss this question: How did you formulate the fund prediction problem?',
-        'Could you explain how you formulate the fund prediction problem?'
-      ]
+        'Could you explain how you formulate the fund prediction problem?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -1592,7 +1591,7 @@ export const research = {
       variants: [
         'What were the measured fund prediction results?',
         'Could you answer this question: What were the measured fund prediction results?',
-        'I would like to discuss this question: What were the measured fund prediction results?'
+        'I would like to discuss this question: What were the measured fund prediction results?',
       ],
       keywords: [
         'fund',
@@ -1604,9 +1603,9 @@ export const research = {
         'report',
         'speed',
         'held',
-        'out'
+        'out',
       ],
-      topic: 'accuracy'
+      topic: 'accuracy',
     },
     {
       project: 'Fund prediction',
@@ -1619,8 +1618,8 @@ export const research = {
       variants: [
         'How was the fund model evaluated chronologically?',
         'Could you answer this question: How was the fund model evaluated chronologically?',
-        'I would like to discuss this question: How was the fund model evaluated chronologically?'
-      ]
+        'I would like to discuss this question: How was the fund model evaluated chronologically?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -1633,7 +1632,7 @@ export const research = {
         'How did you trace the duplicate redemption?',
         'Could you answer this question: How did you trace the duplicate redemption?',
         'I would like to discuss this question: How did you trace the duplicate redemption?',
-        'Could you explain how you trace the duplicate redemption?'
+        'Could you explain how you trace the duplicate redemption?',
       ],
       keywords: [
         'duplicate',
@@ -1650,9 +1649,9 @@ export const research = {
         '820000',
         'double',
         'deduction',
-        'problem'
+        'problem',
       ],
-      topic: 'duplicate'
+      topic: 'duplicate',
     },
     {
       project: 'Transaction reconciliation',
@@ -1668,7 +1667,7 @@ export const research = {
         'How do you prevent duplicate transaction processing?',
         'How do you handle retries?',
         'Could you answer this question: How does business-effect idempotency work?',
-        'I would like to discuss this question: How does business-effect idempotency work?'
+        'I would like to discuss this question: How does business-effect idempotency work?',
       ],
       keywords: [
         'idempotency',
@@ -1682,9 +1681,9 @@ export const research = {
         'once',
         'prevent',
         'double',
-        'charge'
+        'charge',
       ],
-      topic: 'effects'
+      topic: 'effects',
     },
     {
       project: 'Transaction reconciliation',
@@ -1696,10 +1695,10 @@ export const research = {
       variants: [
         'How do atomic SQL updates prevent lost updates?',
         'Could you answer this question: How do atomic SQL updates prevent lost updates?',
-        'I would like to discuss this question: How do atomic SQL updates prevent lost updates?'
+        'I would like to discuss this question: How do atomic SQL updates prevent lost updates?',
       ],
       keywords: ['lost', 'update', 'race', 'SQL', 'atomic', 'delta', 'concurrent', 'prevent'],
-      topic: 'lost'
+      topic: 'lost',
     },
     {
       project: 'Transaction reconciliation',
@@ -1711,10 +1710,10 @@ export const research = {
       variants: [
         'How can interrupted batches resume safely?',
         'Could you answer this question: How can interrupted batches resume safely?',
-        'I would like to discuss this question: How can interrupted batches resume safely?'
+        'I would like to discuss this question: How can interrupted batches resume safely?',
       ],
       keywords: ['batch', 'restart', 'safely', 'interruption', 'checkpoint', 'resume'],
-      topic: 'resume'
+      topic: 'resume',
     },
     {
       project: 'Transaction reconciliation',
@@ -1727,9 +1726,9 @@ export const research = {
       variants: [
         'What are the reconciliation algorithm and complexity?',
         'Could you answer this question: What are the reconciliation algorithm and complexity?',
-        'I would like to discuss this question: What are the reconciliation algorithm and complexity?'
+        'I would like to discuss this question: What are the reconciliation algorithm and complexity?',
       ],
-      keywords: ['matching', 'reconciliation', 'algorithm', 'complexity', 'performance']
+      keywords: ['matching', 'reconciliation', 'algorithm', 'complexity', 'performance'],
     },
     {
       project: 'Transaction reconciliation',
@@ -1742,9 +1741,9 @@ export const research = {
       variants: [
         'What were the measured reconciliation outcomes?',
         'Could you answer this question: What were the measured reconciliation outcomes?',
-        'I would like to discuss this question: What were the measured reconciliation outcomes?'
+        'I would like to discuss this question: What were the measured reconciliation outcomes?',
       ],
-      keywords: ['reconciliation', 'result', 'impact', 'time', 'saving', '150', '25']
+      keywords: ['reconciliation', 'result', 'impact', 'time', 'saving', '150', '25'],
     },
     {
       project: 'Redemption warning',
@@ -1757,9 +1756,9 @@ export const research = {
       variants: [
         'How is five-day redemption intensity defined?',
         'Could you answer this question: How is five-day redemption intensity defined?',
-        'I would like to discuss this question: How is five-day redemption intensity defined?'
+        'I would like to discuss this question: How is five-day redemption intensity defined?',
       ],
-      keywords: ['intensity', 'five', 'days', 'redemption', 'formula', 'calculate', 'net', 'flow']
+      keywords: ['intensity', 'five', 'days', 'redemption', 'formula', 'calculate', 'net', 'flow'],
     },
     {
       project: 'Redemption warning',
@@ -1772,9 +1771,9 @@ export const research = {
       variants: [
         'How does the rolling-window algorithm work?',
         'Could you answer this question: How does the rolling-window algorithm work?',
-        'I would like to discuss this question: How does the rolling-window algorithm work?'
+        'I would like to discuss this question: How does the rolling-window algorithm work?',
       ],
-      keywords: ['rolling', 'sliding', 'window', 'update', 'queue', 'constant', 'cost']
+      keywords: ['rolling', 'sliding', 'window', 'update', 'queue', 'constant', 'cost'],
     },
     {
       project: 'Redemption warning',
@@ -1786,7 +1785,7 @@ export const research = {
       variants: [
         'Why are recall and precision more meaningful than accuracy?',
         'Could you answer this question: Why are recall and precision more meaningful than accuracy?',
-        'I would like to discuss this question: Why are recall and precision more meaningful than accuracy?'
+        'I would like to discuss this question: Why are recall and precision more meaningful than accuracy?',
       ],
       keywords: [
         'redemption',
@@ -1797,9 +1796,9 @@ export const research = {
         'warning',
         'results',
         'improvement',
-        'metric'
+        'metric',
       ],
-      topic: 'alerts'
+      topic: 'alerts',
     },
     {
       project: 'Redemption warning',
@@ -1812,9 +1811,9 @@ export const research = {
       variants: [
         'How are duplicate and stale alerts prevented?',
         'Could you answer this question: How are duplicate and stale alerts prevented?',
-        'I would like to discuss this question: How are duplicate and stale alerts prevented?'
+        'I would like to discuss this question: How are duplicate and stale alerts prevented?',
       ],
-      keywords: ['stale', 'duplicate', 'notifications', 'outbox', 'alerts']
+      keywords: ['stale', 'duplicate', 'notifications', 'outbox', 'alerts'],
     },
     {
       project: 'Redemption warning',
@@ -1826,8 +1825,8 @@ export const research = {
       variants: [
         'Is the 10% redemption scenario a prediction?',
         'Could you answer this question: Is the 10% redemption scenario a prediction?',
-        'I would like to discuss this question: Is the 10% redemption scenario a prediction?'
-      ]
+        'I would like to discuss this question: Is the 10% redemption scenario a prediction?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -1840,8 +1839,8 @@ export const research = {
       variants: [
         'How was equal-alert-volume evaluation conducted?',
         'Could you answer this question: How was equal-alert-volume evaluation conducted?',
-        'I would like to discuss this question: How was equal-alert-volume evaluation conducted?'
-      ]
+        'I would like to discuss this question: How was equal-alert-volume evaluation conducted?',
+      ],
     },
     {
       project: 'Professional cases',
@@ -1858,7 +1857,7 @@ export const research = {
         'Tell me about your professional experience',
         'What financial projects did you work on?',
         'Could you answer this question: What did you contribute to the three financial software projects?',
-        'I would like to discuss this question: What did you contribute to the three financial software projects?'
+        'I would like to discuss this question: What did you contribute to the three financial software projects?',
       ],
       keywords: [
         'role',
@@ -1870,8 +1869,8 @@ export const research = {
         'experience',
         'projects',
         'work',
-        'responsibilities'
-      ]
+        'responsibilities',
+      ],
     },
     {
       project: 'Design journey',
@@ -1887,10 +1886,10 @@ export const research = {
         'How did you get into systems engineering?',
         'Could you answer this question: How did you move from Python and SQL to systems engineering?',
         'I would like to discuss this question: How did you move from Python and SQL to systems engineering?',
-        'Could you explain how you move from Python and SQL to systems engineering?'
+        'Could you explain how you move from Python and SQL to systems engineering?',
       ],
       keywords: ['background', 'transition', 'python', 'SQL', 'journey', 'career'],
-      topic: 'background'
+      topic: 'background',
     },
     {
       project: 'Design journey',
@@ -1910,10 +1909,10 @@ export const research = {
         'Tell me about your research',
         'Could you answer this question: How do you approach an engineering research question?',
         'I would like to discuss this question: How do you approach an engineering research question?',
-        'How would you approach an engineering research question?'
+        'How would you approach an engineering research question?',
       ],
       keywords: ['research', 'question', 'method', 'approach'],
-      topic: 'method'
+      topic: 'method',
     },
     {
       project: 'Design journey',
@@ -1926,8 +1925,8 @@ export const research = {
         'How did you use university course materials in your self-directed study?',
         'Could you answer this question: How did you use university course materials in your self-directed study?',
         'I would like to discuss this question: How did you use university course materials in your self-directed study?',
-        'Could you explain how you use university course materials in your self-directed study?'
-      ]
+        'Could you explain how you use university course materials in your self-directed study?',
+      ],
     },
     {
       project: 'Design journey',
@@ -1939,9 +1938,9 @@ export const research = {
       variants: [
         'What would you investigate next in your two systems projects?',
         'Could you answer this question: What would you investigate next in your two systems projects?',
-        'I would like to discuss this question: What would you investigate next in your two systems projects?'
+        'I would like to discuss this question: What would you investigate next in your two systems projects?',
       ],
-      keywords: ['projects', 'future', 'extensions', 'plans', 'next', 'work']
+      keywords: ['projects', 'future', 'extensions', 'plans', 'next', 'work'],
     },
     {
       project: 'Design journey',
@@ -1954,8 +1953,8 @@ export const research = {
         'How did you connect your learning exercises to the final implementations?',
         'Could you answer this question: How did you connect your learning exercises to the final implementations?',
         'I would like to discuss this question: How did you connect your learning exercises to the final implementations?',
-        'Could you explain how you connect your learning exercises to the final implementations?'
-      ]
+        'Could you explain how you connect your learning exercises to the final implementations?',
+      ],
     },
     {
       project: 'Design journey',
@@ -1973,8 +1972,8 @@ export const research = {
         'How did you develop your own curriculum?',
         'Could you answer this question: How did you decide what to learn next?',
         'I would like to discuss this question: How did you decide what to learn next?',
-        'Could you explain how you decide what to learn next?'
-      ]
+        'Could you explain how you decide what to learn next?',
+      ],
     },
     {
       project: 'Design journey',
@@ -1993,8 +1992,8 @@ export const research = {
         'How do you compare alternatives?',
         'Could you answer this question: How did you choose among alternative designs?',
         'I would like to discuss this question: How did you choose among alternative designs?',
-        'Could you explain how you choose among alternative designs?'
-      ]
+        'Could you explain how you choose among alternative designs?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2013,8 +2012,8 @@ export const research = {
         'What did you read?',
         'Could you answer this question: How did you decide which research sources to trust?',
         'I would like to discuss this question: How did you decide which research sources to trust?',
-        'Could you explain how you decide which research sources to trust?'
-      ]
+        'Could you explain how you decide which research sources to trust?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2032,23 +2031,22 @@ export const research = {
         'How did you teach yourself computer science?',
         'Could you answer this question: How did you carry out literature research without a university instructor?',
         'I would like to discuss this question: How did you carry out literature research without a university instructor?',
-        'Could you explain how you carry out literature research without a university instructor?'
-      ]
+        'Could you explain how you carry out literature research without a university instructor?',
+      ],
     },
     {
       project: 'Design journey',
       title: 'How do you turn reading into implementation?',
       body: 'I try to turn a reading question into a program. For storage, I separate write progress from synchronization, study the Linux write and fsync interfaces, and compare logging approaches. A small append-and-replay program then makes the ordering problem concrete. From there I can examine the failure between a completed append and index publication and design a test for it.',
-      terms:
-        'Source to code|theory to practice|apply research|research integration|implementation reasoning',
+      terms: 'Source to code|theory to practice|apply research|research integration|implementation reasoning',
       role: 'implementation',
       urls: [],
       variants: [
         'How do you turn reading into implementation?',
         'Could you answer this question: How do you turn reading into implementation?',
         'I would like to discuss this question: How do you turn reading into implementation?',
-        'How would you turn reading into implementation?'
-      ]
+        'How would you turn reading into implementation?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2065,8 +2063,8 @@ export const research = {
         'How did you solve problems during development?',
         'Could you answer this question: How do you investigate an unexpected failure?',
         'I would like to discuss this question: How do you investigate an unexpected failure?',
-        'How would you investigate an unexpected failure?'
-      ]
+        'How would you investigate an unexpected failure?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2079,8 +2077,8 @@ export const research = {
         'How do you know when you understand a concept well enough?',
         'Could you answer this question: How do you know when you understand a concept well enough?',
         'I would like to discuss this question: How do you know when you understand a concept well enough?',
-        'How would you know when you understand a concept well enough?'
-      ]
+        'How would you know when you understand a concept well enough?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2092,8 +2090,8 @@ export const research = {
       variants: [
         'What distinguishes your engineering decisions from existing knowledge?',
         'Could you answer this question: What distinguishes your engineering decisions from existing knowledge?',
-        'I would like to discuss this question: What distinguishes your engineering decisions from existing knowledge?'
-      ]
+        'I would like to discuss this question: What distinguishes your engineering decisions from existing knowledge?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2109,8 +2107,8 @@ export const research = {
         'How do you use failure cases?',
         'Could you answer this question: How do you use counterexamples to test a design?',
         'I would like to discuss this question: How do you use counterexamples to test a design?',
-        'How would you use counterexamples to test a design?'
-      ]
+        'How would you use counterexamples to test a design?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2123,9 +2121,9 @@ export const research = {
       variants: [
         'Why did financial software lead you toward systems research?',
         'Could you answer this question: Why did financial software lead you toward systems research?',
-        'I would like to discuss this question: Why did financial software lead you toward systems research?'
+        'I would like to discuss this question: Why did financial software lead you toward systems research?',
       ],
-      keywords: ['financial', 'systems', 'interest', 'motivation', 'experience']
+      keywords: ['financial', 'systems', 'interest', 'motivation', 'experience'],
     },
     {
       project: 'Design journey',
@@ -2138,8 +2136,8 @@ export const research = {
       variants: [
         'How did the study of write and fsync lead to write-ahead logging?',
         'Could you answer this question: How did the study of write and fsync lead to write-ahead logging?',
-        'I would like to discuss this question: How did the study of write and fsync lead to write-ahead logging?'
-      ]
+        'I would like to discuss this question: How did the study of write and fsync lead to write-ahead logging?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2155,8 +2153,8 @@ export const research = {
         'How do you select experiments?',
         'Could you answer this question: How do you decide which experiments to run?',
         'I would like to discuss this question: How do you decide which experiments to run?',
-        'How would you decide which experiments to run?'
-      ]
+        'How would you decide which experiments to run?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2169,8 +2167,8 @@ export const research = {
         'How did you organize your learning and implementation records?',
         'Could you answer this question: How did you organize your learning and implementation records?',
         'I would like to discuss this question: How did you organize your learning and implementation records?',
-        'Could you explain how you organize your learning and implementation records?'
-      ]
+        'Could you explain how you organize your learning and implementation records?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2183,8 +2181,8 @@ export const research = {
         'How did you compare binary search and linear search?',
         'Could you answer this question: How did you compare binary search and linear search?',
         'I would like to discuss this question: How did you compare binary search and linear search?',
-        'Could you explain how you compare binary search and linear search?'
-      ]
+        'Could you explain how you compare binary search and linear search?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2197,8 +2195,8 @@ export const research = {
         'How did you approach independent validation of graph algorithms?',
         'Could you answer this question: How did you approach independent validation of graph algorithms?',
         'I would like to discuss this question: How did you approach independent validation of graph algorithms?',
-        'Could you explain how you approach independent validation of graph algorithms?'
-      ]
+        'Could you explain how you approach independent validation of graph algorithms?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2212,8 +2210,8 @@ export const research = {
         'How did you reason about crash-safe checkpoint ordering?',
         'Could you answer this question: How did you reason about crash-safe checkpoint ordering?',
         'I would like to discuss this question: How did you reason about crash-safe checkpoint ordering?',
-        'Could you explain how you reason about crash-safe checkpoint ordering?'
-      ]
+        'Could you explain how you reason about crash-safe checkpoint ordering?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2226,8 +2224,8 @@ export const research = {
         'How do you distinguish research questions from implementation details?',
         'Could you answer this question: How do you distinguish research questions from implementation details?',
         'I would like to discuss this question: How do you distinguish research questions from implementation details?',
-        'How would you distinguish research questions from implementation details?'
-      ]
+        'How would you distinguish research questions from implementation details?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2240,8 +2238,8 @@ export const research = {
         'How did you decide what evidence to report in benchmarks?',
         'Could you answer this question: How did you decide what evidence to report in benchmarks?',
         'I would like to discuss this question: How did you decide what evidence to report in benchmarks?',
-        'Could you explain how you decide what evidence to report in benchmarks?'
-      ]
+        'Could you explain how you decide what evidence to report in benchmarks?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -2254,8 +2252,8 @@ export const research = {
         'How did you design the fund prediction evaluation?',
         'Could you answer this question: How did you design the fund prediction evaluation?',
         'I would like to discuss this question: How did you design the fund prediction evaluation?',
-        'Could you explain how you design the fund prediction evaluation?'
-      ]
+        'Could you explain how you design the fund prediction evaluation?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -2267,10 +2265,10 @@ export const research = {
       variants: [
         'How much did report preparation time decrease?',
         'Could you answer this question: How much did report preparation time decrease?',
-        'I would like to discuss this question: How much did report preparation time decrease?'
+        'I would like to discuss this question: How much did report preparation time decrease?',
       ],
       keywords: ['report', 'time', 'preparation', 'cost', 'savings', 'reduction'],
-      topic: 'reporting'
+      topic: 'reporting',
     },
     {
       project: 'Transaction reconciliation',
@@ -2283,8 +2281,8 @@ export const research = {
         'Why did you select a stable business-effect identity?',
         'Could you answer this question: Why did you select a stable business-effect identity?',
         'I would like to discuss this question: Why did you select a stable business-effect identity?',
-        'Could you explain why you select a stable business-effect identity?'
-      ]
+        'Could you explain why you select a stable business-effect identity?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2300,8 +2298,8 @@ export const research = {
         'What papers did you read about checkpointing?',
         'How did you study checkpointing?',
         'Could you answer this question: Which sources informed your checkpoint design?',
-        'I would like to discuss this question: Which sources informed your checkpoint design?'
-      ]
+        'I would like to discuss this question: Which sources informed your checkpoint design?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2314,8 +2312,8 @@ export const research = {
         'Why did you organize your learning around dependencies?',
         'Could you answer this question: Why did you organize your learning around dependencies?',
         'I would like to discuss this question: Why did you organize your learning around dependencies?',
-        'Could you explain why you organize your learning around dependencies?'
-      ]
+        'Could you explain why you organize your learning around dependencies?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2327,8 +2325,8 @@ export const research = {
       variants: [
         'What first made you question the correctness of financial software?',
         'Could you answer this question: What first made you question the correctness of financial software?',
-        'I would like to discuss this question: What first made you question the correctness of financial software?'
-      ]
+        'I would like to discuss this question: What first made you question the correctness of financial software?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2340,8 +2338,8 @@ export const research = {
       variants: [
         'Which foundational resources help you study logical event processing?',
         'Could you answer this question: Which foundational resources help you study logical event processing?',
-        'I would like to discuss this question: Which foundational resources help you study logical event processing?'
-      ]
+        'I would like to discuss this question: Which foundational resources help you study logical event processing?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2355,9 +2353,9 @@ export const research = {
       variants: [
         'How would you demonstrate the difference between duplicate delivery and duplicate business effects?',
         'Could you answer this question: How would you demonstrate the difference between duplicate delivery and duplicate business effects?',
-        'I would like to discuss this question: How would you demonstrate the difference between duplicate delivery and duplicate business effects?'
+        'I would like to discuss this question: How would you demonstrate the difference between duplicate delivery and duplicate business effects?',
       ],
-      keywords: ['ledger', 'repeated', 'identity', 'example', '40', '7']
+      keywords: ['ledger', 'repeated', 'identity', 'example', '40', '7'],
     },
     {
       project: 'Design journey',
@@ -2370,8 +2368,8 @@ export const research = {
         'How do you decide between proof, documentation and experiments?',
         'Could you answer this question: How do you decide between proof, documentation and experiments?',
         'I would like to discuss this question: How do you decide between proof, documentation and experiments?',
-        'How would you decide between proof, documentation and experiments?'
-      ]
+        'How would you decide between proof, documentation and experiments?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2384,8 +2382,8 @@ export const research = {
         'How do you formulate search queries when learning a new systems concept?',
         'Could you answer this question: How do you formulate search queries when learning a new systems concept?',
         'I would like to discuss this question: How do you formulate search queries when learning a new systems concept?',
-        'How would you formulate search queries when learning a new systems concept?'
-      ]
+        'How would you formulate search queries when learning a new systems concept?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2398,8 +2396,8 @@ export const research = {
         'How do you find useful learning materials independently?',
         'Could you answer this question: How do you find useful learning materials independently?',
         'I would like to discuss this question: How do you find useful learning materials independently?',
-        'How would you find useful learning materials independently?'
-      ]
+        'How would you find useful learning materials independently?',
+      ],
     },
     {
       project: 'Design journey',
@@ -2412,8 +2410,8 @@ export const research = {
         'How do you replace feedback from an instructor?',
         'Could you answer this question: How do you replace feedback from an instructor?',
         'I would like to discuss this question: How do you replace feedback from an instructor?',
-        'How would you replace feedback from an instructor?'
-      ]
+        'How would you replace feedback from an instructor?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2426,8 +2424,8 @@ export const research = {
         'How do you reason about an off-by-one error in binary search?',
         'Could you answer this question: How do you reason about an off-by-one error in binary search?',
         'I would like to discuss this question: How do you reason about an off-by-one error in binary search?',
-        'How would you reason about an off-by-one error in binary search?'
-      ]
+        'How would you reason about an off-by-one error in binary search?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2439,8 +2437,8 @@ export const research = {
       variants: [
         'What test inputs help you validate binary search?',
         'Could you answer this question: What test inputs help you validate binary search?',
-        'I would like to discuss this question: What test inputs help you validate binary search?'
-      ]
+        'I would like to discuss this question: What test inputs help you validate binary search?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2452,8 +2450,8 @@ export const research = {
       variants: [
         'What resources would you use to investigate searching and sorting?',
         'Could you answer this question: What resources would you use to investigate searching and sorting?',
-        'I would like to discuss this question: What resources would you use to investigate searching and sorting?'
-      ]
+        'I would like to discuss this question: What resources would you use to investigate searching and sorting?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2466,8 +2464,8 @@ export const research = {
         'Why do you leave sorting to the caller of binary search?',
         'Could you answer this question: Why do you leave sorting to the caller of binary search?',
         'I would like to discuss this question: Why do you leave sorting to the caller of binary search?',
-        'Could you explain why you leave sorting to the caller of binary search?'
-      ]
+        'Could you explain why you leave sorting to the caller of binary search?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2479,8 +2477,8 @@ export const research = {
       variants: [
         'What happens if rehashing fails partway through resizing?',
         'Could you answer this question: What happens if rehashing fails partway through resizing?',
-        'I would like to discuss this question: What happens if rehashing fails partway through resizing?'
-      ]
+        'I would like to discuss this question: What happens if rehashing fails partway through resizing?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2492,8 +2490,8 @@ export const research = {
       variants: [
         'What reading informs your container design?',
         'Could you answer this question: What reading informs your container design?',
-        'I would like to discuss this question: What reading informs your container design?'
-      ]
+        'I would like to discuss this question: What reading informs your container design?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2506,8 +2504,8 @@ export const research = {
         'Why do you inspect a container after an operation fails?',
         'Could you answer this question: Why do you inspect a container after an operation fails?',
         'I would like to discuss this question: Why do you inspect a container after an operation fails?',
-        'Could you explain why you inspect a container after an operation fails?'
-      ]
+        'Could you explain why you inspect a container after an operation fails?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2519,8 +2517,8 @@ export const research = {
       variants: [
         'How did container exception safety influence your storage-engine design?',
         'Could you answer this question: How did container exception safety influence your storage-engine design?',
-        'I would like to discuss this question: How did container exception safety influence your storage-engine design?'
-      ]
+        'I would like to discuss this question: How did container exception safety influence your storage-engine design?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2533,8 +2531,8 @@ export const research = {
       variants: [
         'Why test negative edges outside the reachable component?',
         'Could you answer this question: Why test negative edges outside the reachable component?',
-        'I would like to discuss this question: Why test negative edges outside the reachable component?'
-      ]
+        'I would like to discuss this question: Why test negative edges outside the reachable component?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2546,8 +2544,8 @@ export const research = {
       variants: [
         'How do equal-distance paths affect the priority queue?',
         'Could you answer this question: How do equal-distance paths affect the priority queue?',
-        'I would like to discuss this question: How do equal-distance paths affect the priority queue?'
-      ]
+        'I would like to discuss this question: How do equal-distance paths affect the priority queue?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2559,8 +2557,8 @@ export const research = {
       variants: [
         'Which resources help you compare graph algorithms?',
         'Could you answer this question: Which resources help you compare graph algorithms?',
-        'I would like to discuss this question: Which resources help you compare graph algorithms?'
-      ]
+        'I would like to discuss this question: Which resources help you compare graph algorithms?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2572,8 +2570,8 @@ export const research = {
       variants: [
         'How would you independently check a minimum spanning tree?',
         'Could you answer this question: How would you independently check a minimum spanning tree?',
-        'I would like to discuss this question: How would you independently check a minimum spanning tree?'
-      ]
+        'I would like to discuss this question: How would you independently check a minimum spanning tree?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2586,8 +2584,8 @@ export const research = {
         'How do you decide whether a greedy solution is appropriate?',
         'Could you answer this question: How do you decide whether a greedy solution is appropriate?',
         'I would like to discuss this question: How do you decide whether a greedy solution is appropriate?',
-        'How would you decide whether a greedy solution is appropriate?'
-      ]
+        'How would you decide whether a greedy solution is appropriate?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2600,8 +2598,8 @@ export const research = {
         'Why did you move from Python to native execution?',
         'Could you answer this question: Why did you move from Python to native execution?',
         'I would like to discuss this question: Why did you move from Python to native execution?',
-        'Could you explain why you move from Python to native execution?'
-      ]
+        'Could you explain why you move from Python to native execution?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2613,8 +2611,8 @@ export const research = {
       variants: [
         'How would you demonstrate a dangling pointer?',
         'Could you answer this question: How would you demonstrate a dangling pointer?',
-        'I would like to discuss this question: How would you demonstrate a dangling pointer?'
-      ]
+        'I would like to discuss this question: How would you demonstrate a dangling pointer?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2627,8 +2625,8 @@ export const research = {
         'How do you avoid arithmetic overflow before allocating an array?',
         'Could you answer this question: How do you avoid arithmetic overflow before allocating an array?',
         'I would like to discuss this question: How do you avoid arithmetic overflow before allocating an array?',
-        'How would you avoid arithmetic overflow before allocating an array?'
-      ]
+        'How would you avoid arithmetic overflow before allocating an array?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2640,8 +2638,8 @@ export const research = {
       variants: [
         'Which resources would you use for native memory debugging?',
         'Could you answer this question: Which resources would you use for native memory debugging?',
-        'I would like to discuss this question: Which resources would you use for native memory debugging?'
-      ]
+        'I would like to discuss this question: Which resources would you use for native memory debugging?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2653,8 +2651,8 @@ export const research = {
       variants: [
         'Why is scope-based resource management useful in C++?',
         'Could you answer this question: Why is scope-based resource management useful in C++?',
-        'I would like to discuss this question: Why is scope-based resource management useful in C++?'
-      ]
+        'I would like to discuss this question: Why is scope-based resource management useful in C++?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2666,8 +2664,8 @@ export const research = {
       variants: [
         'What C++ references help you reason about resource ownership?',
         'Could you answer this question: What C++ references help you reason about resource ownership?',
-        'I would like to discuss this question: What C++ references help you reason about resource ownership?'
-      ]
+        'I would like to discuss this question: What C++ references help you reason about resource ownership?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2679,8 +2677,8 @@ export const research = {
       variants: [
         'Why study Java as well as C and C++?',
         'Could you answer this question: Why study Java as well as C and C++?',
-        'I would like to discuss this question: Why study Java as well as C and C++?'
-      ]
+        'I would like to discuss this question: Why study Java as well as C and C++?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2692,8 +2690,8 @@ export const research = {
       variants: [
         'Which Java resources would you consult?',
         'Could you answer this question: Which Java resources would you consult?',
-        'I would like to discuss this question: Which Java resources would you consult?'
-      ]
+        'I would like to discuss this question: Which Java resources would you consult?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2705,8 +2703,8 @@ export const research = {
       variants: [
         'What prompted your interest in processes and threads?',
         'Could you answer this question: What prompted your interest in processes and threads?',
-        'I would like to discuss this question: What prompted your interest in processes and threads?'
-      ]
+        'I would like to discuss this question: What prompted your interest in processes and threads?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2719,8 +2717,8 @@ export const research = {
         'How do you derive a lock-ordering rule?',
         'Could you answer this question: How do you derive a lock-ordering rule?',
         'I would like to discuss this question: How do you derive a lock-ordering rule?',
-        'How would you derive a lock-ordering rule?'
-      ]
+        'How would you derive a lock-ordering rule?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2732,8 +2730,8 @@ export const research = {
       variants: [
         'What operating-system reading supports your systems work?',
         'Could you answer this question: What operating-system reading supports your systems work?',
-        'I would like to discuss this question: What operating-system reading supports your systems work?'
-      ]
+        'I would like to discuss this question: What operating-system reading supports your systems work?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2746,8 +2744,8 @@ export const research = {
         'How do you turn a TCP byte stream into commands?',
         'Could you answer this question: How do you turn a TCP byte stream into commands?',
         'I would like to discuss this question: How do you turn a TCP byte stream into commands?',
-        'How would you turn a TCP byte stream into commands?'
-      ]
+        'How would you turn a TCP byte stream into commands?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -2760,8 +2758,8 @@ export const research = {
       variants: [
         'How would you test message framing over TCP?',
         'Could you answer this question: How would you test message framing over TCP?',
-        'I would like to discuss this question: How would you test message framing over TCP?'
-      ]
+        'I would like to discuss this question: How would you test message framing over TCP?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -2774,9 +2772,9 @@ export const research = {
         'How did you arrive at the idea of a small storage engine?',
         'Could you answer this question: How did you arrive at the idea of a small storage engine?',
         'I would like to discuss this question: How did you arrive at the idea of a small storage engine?',
-        'Could you explain how you arrive at the idea of a small storage engine?'
+        'Could you explain how you arrive at the idea of a small storage engine?',
       ],
-      keywords: ['storage', 'inspiration', 'motivation', 'initial', 'idea']
+      keywords: ['storage', 'inspiration', 'motivation', 'initial', 'idea'],
     },
     {
       project: 'VoltStore',
@@ -2789,9 +2787,9 @@ export const research = {
         'Why did you choose a hash index instead of an ordered tree?',
         'Could you answer this question: Why did you choose a hash index instead of an ordered tree?',
         'I would like to discuss this question: Why did you choose a hash index instead of an ordered tree?',
-        'Could you explain why you choose a hash index instead of an ordered tree?'
+        'Could you explain why you choose a hash index instead of an ordered tree?',
       ],
-      topic: 'hash'
+      topic: 'hash',
     },
     {
       project: 'VoltStore',
@@ -2803,8 +2801,8 @@ export const research = {
       variants: [
         'What reading helped you connect algorithms to persistent storage?',
         'Could you answer this question: What reading helped you connect algorithms to persistent storage?',
-        'I would like to discuss this question: What reading helped you connect algorithms to persistent storage?'
-      ]
+        'I would like to discuss this question: What reading helped you connect algorithms to persistent storage?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -2817,9 +2815,9 @@ export const research = {
         'Why do you separate write completion from synchronization?',
         'Could you answer this question: Why do you separate write completion from synchronization?',
         'I would like to discuss this question: Why do you separate write completion from synchronization?',
-        'Could you explain why you separate write completion from synchronization?'
+        'Could you explain why you separate write completion from synchronization?',
       ],
-      keywords: ['write', 'fsync', 'synchronization', 'difference', 'durability']
+      keywords: ['write', 'fsync', 'synchronization', 'difference', 'durability'],
     },
     {
       project: 'VoltStore',
@@ -2831,8 +2829,8 @@ export const research = {
       variants: [
         'How would you test a write-all loop?',
         'Could you answer this question: How would you test a write-all loop?',
-        'I would like to discuss this question: How would you test a write-all loop?'
-      ]
+        'I would like to discuss this question: How would you test a write-all loop?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -2844,8 +2842,8 @@ export const research = {
       variants: [
         'Which interface documentation helps you reason about durable writes?',
         'Could you answer this question: Which interface documentation helps you reason about durable writes?',
-        'I would like to discuss this question: Which interface documentation helps you reason about durable writes?'
-      ]
+        'I would like to discuss this question: Which interface documentation helps you reason about durable writes?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -2857,9 +2855,9 @@ export const research = {
       variants: [
         'Why distinguish an incomplete WAL tail from a corrupt complete record?',
         'Could you answer this question: Why distinguish an incomplete WAL tail from a corrupt complete record?',
-        'I would like to discuss this question: Why distinguish an incomplete WAL tail from a corrupt complete record?'
+        'I would like to discuss this question: Why distinguish an incomplete WAL tail from a corrupt complete record?',
       ],
-      keywords: ['tail', 'corruption', 'validation']
+      keywords: ['tail', 'corruption', 'validation'],
     },
     {
       project: 'VoltStore',
@@ -2872,8 +2870,8 @@ export const research = {
       variants: [
         'How would you test WAL corruption handling?',
         'Could you answer this question: How would you test WAL corruption handling?',
-        'I would like to discuss this question: How would you test WAL corruption handling?'
-      ]
+        'I would like to discuss this question: How would you test WAL corruption handling?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -2886,9 +2884,9 @@ export const research = {
         'Why do you publish a new snapshot before truncating the log?',
         'Could you answer this question: Why do you publish a new snapshot before truncating the log?',
         'I would like to discuss this question: Why do you publish a new snapshot before truncating the log?',
-        'Could you explain why you publish a new snapshot before truncating the log?'
+        'Could you explain why you publish a new snapshot before truncating the log?',
       ],
-      topic: 'retire'
+      topic: 'retire',
     },
     {
       project: 'VoltStore',
@@ -2900,9 +2898,9 @@ export const research = {
       variants: [
         'What materials help you reason about snapshot publication?',
         'Could you answer this question: What materials help you reason about snapshot publication?',
-        'I would like to discuss this question: What materials help you reason about snapshot publication?'
+        'I would like to discuss this question: What materials help you reason about snapshot publication?',
       ],
-      topic: 'resources'
+      topic: 'resources',
     },
     {
       project: 'VoltStore',
@@ -2914,8 +2912,8 @@ export const research = {
       variants: [
         'Why must cache publication follow the same synchronization rule as the index?',
         'Could you answer this question: Why must cache publication follow the same synchronization rule as the index?',
-        'I would like to discuss this question: Why must cache publication follow the same synchronization rule as the index?'
-      ]
+        'I would like to discuss this question: Why must cache publication follow the same synchronization rule as the index?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -2928,8 +2926,8 @@ export const research = {
       variants: [
         'How would you reproduce a stale-cache race deterministically?',
         'Could you answer this question: How would you reproduce a stale-cache race deterministically?',
-        'I would like to discuss this question: How would you reproduce a stale-cache race deterministically?'
-      ]
+        'I would like to discuss this question: How would you reproduce a stale-cache race deterministically?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -2942,8 +2940,8 @@ export const research = {
         'Why do you bound the worker queue?',
         'Could you answer this question: Why do you bound the worker queue?',
         'I would like to discuss this question: Why do you bound the worker queue?',
-        'Could you explain why you bound the worker queue?'
-      ]
+        'Could you explain why you bound the worker queue?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -2955,8 +2953,8 @@ export const research = {
       variants: [
         'Why configure timeouts on client connections?',
         'Could you answer this question: Why configure timeouts on client connections?',
-        'I would like to discuss this question: Why configure timeouts on client connections?'
-      ]
+        'I would like to discuss this question: Why configure timeouts on client connections?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -2969,8 +2967,8 @@ export const research = {
         'How do you reason about a failure between log append and index publication?',
         'Could you answer this question: How do you reason about a failure between log append and index publication?',
         'I would like to discuss this question: How do you reason about a failure between log append and index publication?',
-        'How would you reason about a failure between log append and index publication?'
-      ]
+        'How would you reason about a failure between log append and index publication?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -2983,9 +2981,9 @@ export const research = {
         'How do you test the recovery-required transition?',
         'Could you answer this question: How do you test the recovery-required transition?',
         'I would like to discuss this question: How do you test the recovery-required transition?',
-        'How would you test the recovery-required transition?'
+        'How would you test the recovery-required transition?',
       ],
-      keywords: ['test', 'injection', 'post', 'append', 'recovery', 'required']
+      keywords: ['test', 'injection', 'post', 'append', 'recovery', 'required'],
     },
     {
       project: 'VoltStore',
@@ -2997,8 +2995,8 @@ export const research = {
       variants: [
         'What literature helps you think about concurrent visibility?',
         'Could you answer this question: What literature helps you think about concurrent visibility?',
-        'I would like to discuss this question: What literature helps you think about concurrent visibility?'
-      ]
+        'I would like to discuss this question: What literature helps you think about concurrent visibility?',
+      ],
     },
     {
       project: 'Design journey',
@@ -3011,8 +3009,8 @@ export const research = {
         'How do you choose between sanitizers and invariant tests?',
         'Could you answer this question: How do you choose between sanitizers and invariant tests?',
         'I would like to discuss this question: How do you choose between sanitizers and invariant tests?',
-        'How would you choose between sanitizers and invariant tests?'
-      ]
+        'How would you choose between sanitizers and invariant tests?',
+      ],
     },
     {
       project: 'Design journey',
@@ -3024,8 +3022,8 @@ export const research = {
       variants: [
         'Which diagnostic references would you consult?',
         'Could you answer this question: Which diagnostic references would you consult?',
-        'I would like to discuss this question: Which diagnostic references would you consult?'
-      ]
+        'I would like to discuss this question: Which diagnostic references would you consult?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -3037,8 +3035,8 @@ export const research = {
       variants: [
         'What does a process-restart experiment tell you?',
         'Could you answer this question: What does a process-restart experiment tell you?',
-        'I would like to discuss this question: What does a process-restart experiment tell you?'
-      ]
+        'I would like to discuss this question: What does a process-restart experiment tell you?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -3051,9 +3049,9 @@ export const research = {
         'How do you design a meaningful storage benchmark?',
         'Could you answer this question: How do you design a meaningful storage benchmark?',
         'I would like to discuss this question: How do you design a meaningful storage benchmark?',
-        'How would you design a meaningful storage benchmark?'
+        'How would you design a meaningful storage benchmark?',
       ],
-      keywords: ['storage', 'benchmark', 'design', 'compare', 'throughput']
+      keywords: ['storage', 'benchmark', 'design', 'compare', 'throughput'],
     },
     {
       project: 'Design journey',
@@ -3066,8 +3064,8 @@ export const research = {
         'Why do you record architectural decisions?',
         'Could you answer this question: Why do you record architectural decisions?',
         'I would like to discuss this question: Why do you record architectural decisions?',
-        'Could you explain why you record architectural decisions?'
-      ]
+        'Could you explain why you record architectural decisions?',
+      ],
     },
     {
       project: 'Design journey',
@@ -3080,8 +3078,8 @@ export const research = {
         'How do you make project verification repeatable?',
         'Could you answer this question: How do you make project verification repeatable?',
         'I would like to discuss this question: How do you make project verification repeatable?',
-        'How would you make project verification repeatable?'
-      ]
+        'How would you make project verification repeatable?',
+      ],
     },
     {
       project: 'Design journey',
@@ -3093,8 +3091,8 @@ export const research = {
       variants: [
         'Which references help you design reproducible builds?',
         'Could you answer this question: Which references help you design reproducible builds?',
-        'I would like to discuss this question: Which references help you design reproducible builds?'
-      ]
+        'I would like to discuss this question: Which references help you design reproducible builds?',
+      ],
     },
     {
       project: 'Design journey',
@@ -3106,10 +3104,10 @@ export const research = {
       variants: [
         'What connects your two systems projects intellectually?',
         'Could you answer this question: What connects your two systems projects intellectually?',
-        'I would like to discuss this question: What connects your two systems projects intellectually?'
+        'I would like to discuss this question: What connects your two systems projects intellectually?',
       ],
       keywords: ['compare', 'projects', 'connect', 'relationship', 'CircuitToKernel', 'VoltStore'],
-      topic: 'connection'
+      topic: 'connection',
     },
     {
       project: 'Fund prediction',
@@ -3121,8 +3119,8 @@ export const research = {
       variants: [
         'What motivated you to look beyond trailing fund returns?',
         'Could you answer this question: What motivated you to look beyond trailing fund returns?',
-        'I would like to discuss this question: What motivated you to look beyond trailing fund returns?'
-      ]
+        'I would like to discuss this question: What motivated you to look beyond trailing fund returns?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -3135,8 +3133,8 @@ export const research = {
         'How do you calculate relative return?',
         'Could you answer this question: How do you calculate relative return?',
         'I would like to discuss this question: How do you calculate relative return?',
-        'How would you calculate relative return?'
-      ]
+        'How would you calculate relative return?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -3149,8 +3147,8 @@ export const research = {
         'How do you calculate annualized volatility?',
         'Could you answer this question: How do you calculate annualized volatility?',
         'I would like to discuss this question: How do you calculate annualized volatility?',
-        'How would you calculate annualized volatility?'
-      ]
+        'How would you calculate annualized volatility?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -3162,8 +3160,8 @@ export const research = {
       variants: [
         'Why use logistic regression to formulate the classification problem?',
         'Could you answer this question: Why use logistic regression to formulate the classification problem?',
-        'I would like to discuss this question: Why use logistic regression to formulate the classification problem?'
-      ]
+        'I would like to discuss this question: Why use logistic regression to formulate the classification problem?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -3176,8 +3174,8 @@ export const research = {
         'How did you test whether historical features use the correct revision?',
         'Could you answer this question: How did you test whether historical features use the correct revision?',
         'I would like to discuss this question: How did you test whether historical features use the correct revision?',
-        'Could you explain how you test whether historical features use the correct revision?'
-      ]
+        'Could you explain how you test whether historical features use the correct revision?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -3190,8 +3188,8 @@ export const research = {
         'How did you verify the running-peak drawdown algorithm?',
         'Could you answer this question: How did you verify the running-peak drawdown algorithm?',
         'I would like to discuss this question: How did you verify the running-peak drawdown algorithm?',
-        'Could you explain how you verify the running-peak drawdown algorithm?'
-      ]
+        'Could you explain how you verify the running-peak drawdown algorithm?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -3204,9 +3202,9 @@ export const research = {
         'How do you select the right historical observation in SQL?',
         'Could you answer this question: How do you select the right historical observation in SQL?',
         'I would like to discuss this question: How do you select the right historical observation in SQL?',
-        'How would you select the right historical observation in SQL?'
+        'How would you select the right historical observation in SQL?',
       ],
-      keywords: ['SQL', 'cutoff', 'eligible', 'select', 'latest', 'revision']
+      keywords: ['SQL', 'cutoff', 'eligible', 'select', 'latest', 'revision'],
     },
     {
       project: 'Fund prediction',
@@ -3218,8 +3216,8 @@ export const research = {
       variants: [
         'Why version the benchmark mapping?',
         'Could you answer this question: Why version the benchmark mapping?',
-        'I would like to discuss this question: Why version the benchmark mapping?'
-      ]
+        'I would like to discuss this question: Why version the benchmark mapping?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -3232,8 +3230,8 @@ export const research = {
         'How do you prevent leakage across training and test periods?',
         'Could you answer this question: How do you prevent leakage across training and test periods?',
         'I would like to discuss this question: How do you prevent leakage across training and test periods?',
-        'How would you prevent leakage across training and test periods?'
-      ]
+        'How would you prevent leakage across training and test periods?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -3246,8 +3244,8 @@ export const research = {
         'How do you handle invalid or incomplete financial inputs?',
         'Could you answer this question: How do you handle invalid or incomplete financial inputs?',
         'I would like to discuss this question: How do you handle invalid or incomplete financial inputs?',
-        'How would you handle invalid or incomplete financial inputs?'
-      ]
+        'How would you handle invalid or incomplete financial inputs?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -3260,9 +3258,9 @@ export const research = {
       variants: [
         'How many additional correct fund classifications did the revised method imply?',
         'Could you answer this question: How many additional correct fund classifications did the revised method imply?',
-        'I would like to discuss this question: How many additional correct fund classifications did the revised method imply?'
+        'I would like to discuss this question: How many additional correct fund classifications did the revised method imply?',
       ],
-      keywords: ['count', 'correct', 'classifications', '96', '612', '708']
+      keywords: ['count', 'correct', 'classifications', '96', '612', '708'],
     },
     {
       project: 'Fund prediction',
@@ -3275,8 +3273,8 @@ export const research = {
         'How did you connect the model to the reporting application?',
         'Could you answer this question: How did you connect the model to the reporting application?',
         'I would like to discuss this question: How did you connect the model to the reporting application?',
-        'Could you explain how you connect the model to the reporting application?'
-      ]
+        'Could you explain how you connect the model to the reporting application?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -3288,8 +3286,8 @@ export const research = {
       variants: [
         'Which data structures fit the analytical workflow?',
         'Could you answer this question: Which data structures fit the analytical workflow?',
-        'I would like to discuss this question: Which data structures fit the analytical workflow?'
-      ]
+        'I would like to discuss this question: Which data structures fit the analytical workflow?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3302,8 +3300,8 @@ export const research = {
         'How did you identify the cause of the reconciliation discrepancy?',
         'Could you answer this question: How did you identify the cause of the reconciliation discrepancy?',
         'I would like to discuss this question: How did you identify the cause of the reconciliation discrepancy?',
-        'Could you explain how you identify the cause of the reconciliation discrepancy?'
-      ]
+        'Could you explain how you identify the cause of the reconciliation discrepancy?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3316,10 +3314,10 @@ export const research = {
         'Why do you treat a timeout as an uncertain outcome?',
         'Could you answer this question: Why do you treat a timeout as an uncertain outcome?',
         'I would like to discuss this question: Why do you treat a timeout as an uncertain outcome?',
-        'Could you explain why you treat a timeout as an uncertain outcome?'
+        'Could you explain why you treat a timeout as an uncertain outcome?',
       ],
       keywords: ['ambiguous', 'outcome', 'timeout', 'retry', 'delayed', 'uncertain', 'response'],
-      topic: 'timeout'
+      topic: 'timeout',
     },
     {
       project: 'Transaction reconciliation',
@@ -3332,8 +3330,8 @@ export const research = {
         'How do you formulate the expected position mathematically?',
         'Could you answer this question: How do you formulate the expected position mathematically?',
         'I would like to discuss this question: How do you formulate the expected position mathematically?',
-        'How would you formulate the expected position mathematically?'
-      ]
+        'How would you formulate the expected position mathematically?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3346,8 +3344,8 @@ export const research = {
         'How did you test that retry safeguards preserve legitimate equal-sized transactions?',
         'Could you answer this question: How did you test that retry safeguards preserve legitimate equal-sized transactions?',
         'I would like to discuss this question: How did you test that retry safeguards preserve legitimate equal-sized transactions?',
-        'Could you explain how you test that retry safeguards preserve legitimate equal-sized transactions?'
-      ]
+        'Could you explain how you test that retry safeguards preserve legitimate equal-sized transactions?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3359,8 +3357,8 @@ export const research = {
       variants: [
         'What happens if processing fails before the database transaction commits?',
         'Could you answer this question: What happens if processing fails before the database transaction commits?',
-        'I would like to discuss this question: What happens if processing fails before the database transaction commits?'
-      ]
+        'I would like to discuss this question: What happens if processing fails before the database transaction commits?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3372,8 +3370,8 @@ export const research = {
       variants: [
         'Why must a checkpoint advance with the data changes?',
         'Could you answer this question: Why must a checkpoint advance with the data changes?',
-        'I would like to discuss this question: Why must a checkpoint advance with the data changes?'
-      ]
+        'I would like to discuss this question: Why must a checkpoint advance with the data changes?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3386,9 +3384,9 @@ export const research = {
         'How did you test batch recovery?',
         'Could you answer this question: How did you test batch recovery?',
         'I would like to discuss this question: How did you test batch recovery?',
-        'Could you explain how you test batch recovery?'
+        'Could you explain how you test batch recovery?',
       ],
-      keywords: ['batch', 'rollback', 'checkpoint', 'tests', 'recovery']
+      keywords: ['batch', 'rollback', 'checkpoint', 'tests', 'recovery'],
     },
     {
       project: 'Transaction reconciliation',
@@ -3401,8 +3399,8 @@ export const research = {
         'How did you reproduce a lost update?',
         'Could you answer this question: How did you reproduce a lost update?',
         'I would like to discuss this question: How did you reproduce a lost update?',
-        'Could you explain how you reproduce a lost update?'
-      ]
+        'Could you explain how you reproduce a lost update?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3414,8 +3412,8 @@ export const research = {
       variants: [
         'How would you choose a reconciliation matching algorithm?',
         'Could you answer this question: How would you choose a reconciliation matching algorithm?',
-        'I would like to discuss this question: How would you choose a reconciliation matching algorithm?'
-      ]
+        'I would like to discuss this question: How would you choose a reconciliation matching algorithm?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3427,8 +3425,8 @@ export const research = {
       variants: [
         'What do you do when reconciliation finds a discrepancy?',
         'Could you answer this question: What do you do when reconciliation finds a discrepancy?',
-        'I would like to discuss this question: What do you do when reconciliation finds a discrepancy?'
-      ]
+        'I would like to discuss this question: What do you do when reconciliation finds a discrepancy?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3441,8 +3439,8 @@ export const research = {
         'How do you choose a batch size and coordinate concurrent workers?',
         'Could you answer this question: How do you choose a batch size and coordinate concurrent workers?',
         'I would like to discuss this question: How do you choose a batch size and coordinate concurrent workers?',
-        'How would you choose a batch size and coordinate concurrent workers?'
-      ]
+        'How would you choose a batch size and coordinate concurrent workers?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3454,8 +3452,8 @@ export const research = {
       variants: [
         'What motivated your redemption-pressure signal?',
         'Could you answer this question: What motivated your redemption-pressure signal?',
-        'I would like to discuss this question: What motivated your redemption-pressure signal?'
-      ]
+        'I would like to discuss this question: What motivated your redemption-pressure signal?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3467,8 +3465,8 @@ export const research = {
       variants: [
         'Why use net outflow rather than gross redemption?',
         'Could you answer this question: Why use net outflow rather than gross redemption?',
-        'I would like to discuss this question: Why use net outflow rather than gross redemption?'
-      ]
+        'I would like to discuss this question: Why use net outflow rather than gross redemption?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3481,8 +3479,8 @@ export const research = {
         'How do you distinguish missing flow data from zero activity?',
         'Could you answer this question: How do you distinguish missing flow data from zero activity?',
         'I would like to discuss this question: How do you distinguish missing flow data from zero activity?',
-        'How would you distinguish missing flow data from zero activity?'
-      ]
+        'How would you distinguish missing flow data from zero activity?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3495,8 +3493,8 @@ export const research = {
         'How do you maintain a five-day sum efficiently?',
         'Could you answer this question: How do you maintain a five-day sum efficiently?',
         'I would like to discuss this question: How do you maintain a five-day sum efficiently?',
-        'How would you maintain a five-day sum efficiently?'
-      ]
+        'How would you maintain a five-day sum efficiently?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3508,8 +3506,8 @@ export const research = {
       variants: [
         'Why hold the alert volume constant in your comparison?',
         'Could you answer this question: Why hold the alert volume constant in your comparison?',
-        'I would like to discuss this question: Why hold the alert volume constant in your comparison?'
-      ]
+        'I would like to discuss this question: Why hold the alert volume constant in your comparison?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3521,9 +3519,9 @@ export const research = {
       variants: [
         'How did the confusion matrix change after revising the warning method?',
         'Could you answer this question: How did the confusion matrix change after revising the warning method?',
-        'I would like to discuss this question: How did the confusion matrix change after revising the warning method?'
+        'I would like to discuss this question: How did the confusion matrix change after revising the warning method?',
       ],
-      keywords: ['confusion', 'matrix', 'numbers']
+      keywords: ['confusion', 'matrix', 'numbers'],
     },
     {
       project: 'Redemption warning',
@@ -3536,9 +3534,9 @@ export const research = {
         'How do you calculate the F1 score from your warning results?',
         'Could you answer this question: How do you calculate the F1 score from your warning results?',
         'I would like to discuss this question: How do you calculate the F1 score from your warning results?',
-        'How would you calculate the F1 score from your warning results?'
+        'How would you calculate the F1 score from your warning results?',
       ],
-      keywords: ['F1', 'harmonic', 'mean']
+      keywords: ['F1', 'harmonic', 'mean'],
     },
     {
       project: 'Redemption warning',
@@ -3551,8 +3549,8 @@ export const research = {
         'How do you use a redemption shock in scenario analysis?',
         'Could you answer this question: How do you use a redemption shock in scenario analysis?',
         'I would like to discuss this question: How do you use a redemption shock in scenario analysis?',
-        'How would you use a redemption shock in scenario analysis?'
-      ]
+        'How would you use a redemption shock in scenario analysis?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3565,8 +3563,8 @@ export const research = {
         'How do you define the target event for redemption prediction?',
         'Could you answer this question: How do you define the target event for redemption prediction?',
         'I would like to discuss this question: How do you define the target event for redemption prediction?',
-        'How would you define the target event for redemption prediction?'
-      ]
+        'How would you define the target event for redemption prediction?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3578,8 +3576,8 @@ export const research = {
       variants: [
         'How would you standardize redemption intensity?',
         'Could you answer this question: How would you standardize redemption intensity?',
-        'I would like to discuss this question: How would you standardize redemption intensity?'
-      ]
+        'I would like to discuss this question: How would you standardize redemption intensity?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3591,8 +3589,8 @@ export const research = {
       variants: [
         'How large was the observed redemption intensity in your motivating case?',
         'Could you answer this question: How large was the observed redemption intensity in your motivating case?',
-        'I would like to discuss this question: How large was the observed redemption intensity in your motivating case?'
-      ]
+        'I would like to discuss this question: How large was the observed redemption intensity in your motivating case?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3604,8 +3602,8 @@ export const research = {
       variants: [
         'Why persist an assessment and its alert intent together?',
         'Could you answer this question: Why persist an assessment and its alert intent together?',
-        'I would like to discuss this question: Why persist an assessment and its alert intent together?'
-      ]
+        'I would like to discuss this question: Why persist an assessment and its alert intent together?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3618,8 +3616,8 @@ export const research = {
         'How do you stop an older assessment from replacing a newer one?',
         'Could you answer this question: How do you stop an older assessment from replacing a newer one?',
         'I would like to discuss this question: How do you stop an older assessment from replacing a newer one?',
-        'How would you stop an older assessment from replacing a newer one?'
-      ]
+        'How would you stop an older assessment from replacing a newer one?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3632,8 +3630,8 @@ export const research = {
         'How did you test the alert publication protocol?',
         'Could you answer this question: How did you test the alert publication protocol?',
         'I would like to discuss this question: How did you test the alert publication protocol?',
-        'Could you explain how you test the alert publication protocol?'
-      ]
+        'Could you explain how you test the alert publication protocol?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -3646,8 +3644,8 @@ export const research = {
         'How did you check the rolling-window arithmetic?',
         'Could you answer this question: How did you check the rolling-window arithmetic?',
         'I would like to discuss this question: How did you check the rolling-window arithmetic?',
-        'Could you explain how you check the rolling-window arithmetic?'
-      ]
+        'Could you explain how you check the rolling-window arithmetic?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3659,10 +3657,10 @@ export const research = {
       variants: [
         'What did the repeated processing messages tell you?',
         'Could you answer this question: What did the repeated processing messages tell you?',
-        'I would like to discuss this question: What did the repeated processing messages tell you?'
+        'I would like to discuss this question: What did the repeated processing messages tell you?',
       ],
       keywords: ['repeated', 'messages', '18400', '37', 'retries'],
-      topic: 'repeats'
+      topic: 'repeats',
     },
     {
       project: 'Transaction reconciliation',
@@ -3675,8 +3673,8 @@ export const research = {
         'How do you handle partial confirmations and corrections?',
         'Could you answer this question: How do you handle partial confirmations and corrections?',
         'I would like to discuss this question: How do you handle partial confirmations and corrections?',
-        'How would you handle partial confirmations and corrections?'
-      ]
+        'How would you handle partial confirmations and corrections?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3688,8 +3686,8 @@ export const research = {
       variants: [
         'Why define the precision of financial values explicitly?',
         'Could you answer this question: Why define the precision of financial values explicitly?',
-        'I would like to discuss this question: Why define the precision of financial values explicitly?'
-      ]
+        'I would like to discuss this question: Why define the precision of financial values explicitly?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -3701,8 +3699,8 @@ export const research = {
       variants: [
         'Which state do you repair after a discrepancy is identified?',
         'Could you answer this question: Which state do you repair after a discrepancy is identified?',
-        'I would like to discuss this question: Which state do you repair after a discrepancy is identified?'
-      ]
+        'I would like to discuss this question: Which state do you repair after a discrepancy is identified?',
+      ],
     },
     {
       project: 'Design journey',
@@ -3714,8 +3712,8 @@ export const research = {
       variants: [
         'What changed in your understanding during your initial algorithm studies?',
         'Could you answer this question: What changed in your understanding during your initial algorithm studies?',
-        'I would like to discuss this question: What changed in your understanding during your initial algorithm studies?'
-      ]
+        'I would like to discuss this question: What changed in your understanding during your initial algorithm studies?',
+      ],
     },
     {
       project: 'Design journey',
@@ -3727,8 +3725,8 @@ export const research = {
       variants: [
         'How did native programming change your mental model?',
         'Could you answer this question: How did native programming change your mental model?',
-        'I would like to discuss this question: How did native programming change your mental model?'
-      ]
+        'I would like to discuss this question: How did native programming change your mental model?',
+      ],
     },
     {
       project: 'Design journey',
@@ -3740,8 +3738,8 @@ export const research = {
       variants: [
         'How did your focus evolve when you began designing storage systems?',
         'Could you answer this question: How did your focus evolve when you began designing storage systems?',
-        'I would like to discuss this question: How did your focus evolve when you began designing storage systems?'
-      ]
+        'I would like to discuss this question: How did your focus evolve when you began designing storage systems?',
+      ],
     },
     {
       project: 'Design journey',
@@ -3753,8 +3751,8 @@ export const research = {
       variants: [
         'How did your verification approach evolve as the projects matured?',
         'Could you answer this question: How did your verification approach evolve as the projects matured?',
-        'I would like to discuss this question: How did your verification approach evolve as the projects matured?'
-      ]
+        'I would like to discuss this question: How did your verification approach evolve as the projects matured?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3767,8 +3765,8 @@ export const research = {
         'How do you implement linear search?',
         'Could you answer this question: How do you implement linear search?',
         'I would like to discuss this question: How do you implement linear search?',
-        'How would you implement linear search?'
-      ]
+        'How would you implement linear search?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3781,8 +3779,8 @@ export const research = {
         'How do you reason about recursive binary search?',
         'Could you answer this question: How do you reason about recursive binary search?',
         'I would like to discuss this question: How do you reason about recursive binary search?',
-        'How would you reason about recursive binary search?'
-      ]
+        'How would you reason about recursive binary search?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3794,8 +3792,8 @@ export const research = {
       variants: [
         'What does bubble sort teach you about early termination?',
         'Could you answer this question: What does bubble sort teach you about early termination?',
-        'I would like to discuss this question: What does bubble sort teach you about early termination?'
-      ]
+        'I would like to discuss this question: What does bubble sort teach you about early termination?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3807,8 +3805,8 @@ export const research = {
       variants: [
         'How does selection sort establish a sorted prefix?',
         'Could you answer this question: How does selection sort establish a sorted prefix?',
-        'I would like to discuss this question: How does selection sort establish a sorted prefix?'
-      ]
+        'I would like to discuss this question: How does selection sort establish a sorted prefix?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3820,8 +3818,8 @@ export const research = {
       variants: [
         'Why is insertion sort useful for nearly sorted input?',
         'Could you answer this question: Why is insertion sort useful for nearly sorted input?',
-        'I would like to discuss this question: Why is insertion sort useful for nearly sorted input?'
-      ]
+        'I would like to discuss this question: Why is insertion sort useful for nearly sorted input?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3834,8 +3832,8 @@ export const research = {
         'How do you derive the running time of merge sort?',
         'Could you answer this question: How do you derive the running time of merge sort?',
         'I would like to discuss this question: How do you derive the running time of merge sort?',
-        'How would you derive the running time of merge sort?'
-      ]
+        'How would you derive the running time of merge sort?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3847,8 +3845,8 @@ export const research = {
       variants: [
         'Why does your quicksort reject NaN and unordered values?',
         'Could you answer this question: Why does your quicksort reject NaN and unordered values?',
-        'I would like to discuss this question: Why does your quicksort reject NaN and unordered values?'
-      ]
+        'I would like to discuss this question: Why does your quicksort reject NaN and unordered values?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3860,8 +3858,8 @@ export const research = {
       variants: [
         'What determines the performance of your quicksort?',
         'Could you answer this question: What determines the performance of your quicksort?',
-        'I would like to discuss this question: What determines the performance of your quicksort?'
-      ]
+        'I would like to discuss this question: What determines the performance of your quicksort?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3874,8 +3872,8 @@ export const research = {
         'How do you establish a terminating recursive factorial?',
         'Could you answer this question: How do you establish a terminating recursive factorial?',
         'I would like to discuss this question: How do you establish a terminating recursive factorial?',
-        'How would you establish a terminating recursive factorial?'
-      ]
+        'How would you establish a terminating recursive factorial?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3888,8 +3886,8 @@ export const research = {
         'How do you derive the divide-and-conquer maximum subarray algorithm?',
         'Could you answer this question: How do you derive the divide-and-conquer maximum subarray algorithm?',
         'I would like to discuss this question: How do you derive the divide-and-conquer maximum subarray algorithm?',
-        'How would you derive the divide-and-conquer maximum subarray algorithm?'
-      ]
+        'How would you derive the divide-and-conquer maximum subarray algorithm?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3897,15 +3895,13 @@ export const research = {
       body: 'I treat the minimum count for each amount as a subproblem. A solution for amount x ending in coin c has cost one plus the best solution for x-c. Trying every positive denomination gives the recurrence, starting at zero coins for amount zero. Greedy selection can fail, for example with coins 1, 3 and 4 and amount 6. Dynamic programming finds two 3s rather than 4+1+1.',
       terms: 'coin change|dynamic programming|greedy counterexample',
       role: 'choice',
-      urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/optimization.py'
-      ],
+      urls: ['https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/optimization.py'],
       variants: [
         'Why do you use dynamic programming for minimum coin change?',
         'Could you answer this question: Why do you use dynamic programming for minimum coin change?',
         'I would like to discuss this question: Why do you use dynamic programming for minimum coin change?',
-        'Could you explain why you use dynamic programming for minimum coin change?'
-      ]
+        'Could you explain why you use dynamic programming for minimum coin change?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3913,14 +3909,12 @@ export const research = {
       body: 'I materialize the denominations once so an iterator can be reused at every step. I ignore nonpositive coins, initialize unavailable amounts to infinity and return -1 for a negative or unreachable amount. For amount A and m denominations the table costs O(Am) time and O(A) storage. That cost depends on the numerical amount, rather than only the number of digits needed to represent it.',
       terms: 'coin change|unreachable|generator|complexity',
       role: 'implementation',
-      urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/optimization.py'
-      ],
+      urls: ['https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/optimization.py'],
       variants: [
         'What are the edge cases and costs of your coin-change implementation?',
         'Could you answer this question: What are the edge cases and costs of your coin-change implementation?',
-        'I would like to discuss this question: What are the edge cases and costs of your coin-change implementation?'
-      ]
+        'I would like to discuss this question: What are the edge cases and costs of your coin-change implementation?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3928,14 +3922,12 @@ export const research = {
       body: 'I choose the compatible interval with the earliest finish time. In an optimal schedule, I can exchange its first activity for this one without reducing the time available for the remaining activities. Repeating the argument establishes the greedy rule for maximum-cardinality compatible intervals. Sorting by finish time costs O(n log n), followed by a linear scan.',
       terms: 'activity selection|earliest finish|exchange argument',
       role: 'choice',
-      urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/optimization.py'
-      ],
+      urls: ['https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/optimization.py'],
       variants: [
         'Why does the earliest-finishing activity rule work?',
         'Could you answer this question: Why does the earliest-finishing activity rule work?',
-        'I would like to discuss this question: Why does the earliest-finishing activity rule work?'
-      ]
+        'I would like to discuss this question: Why does the earliest-finishing activity rule work?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3947,8 +3939,8 @@ export const research = {
       variants: [
         'Why use a dynamic list for a stack?',
         'Could you answer this question: Why use a dynamic list for a stack?',
-        'I would like to discuss this question: Why use a dynamic list for a stack?'
-      ]
+        'I would like to discuss this question: Why use a dynamic list for a stack?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3960,8 +3952,8 @@ export const research = {
       variants: [
         'Why use a deque rather than a list for a FIFO queue?',
         'Could you answer this question: Why use a deque rather than a list for a FIFO queue?',
-        'I would like to discuss this question: Why use a deque rather than a list for a FIFO queue?'
-      ]
+        'I would like to discuss this question: Why use a deque rather than a list for a FIFO queue?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3973,8 +3965,8 @@ export const research = {
       variants: [
         'What operations distinguish a deque from a queue?',
         'Could you answer this question: What operations distinguish a deque from a queue?',
-        'I would like to discuss this question: What operations distinguish a deque from a queue?'
-      ]
+        'I would like to discuss this question: What operations distinguish a deque from a queue?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3983,14 +3975,14 @@ export const research = {
       terms: 'singly linked list|head|tail|remove',
       role: 'implementation',
       urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/singly_linked_list.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/singly_linked_list.py',
       ],
       variants: [
         'How do you maintain a singly linked list when removing an element?',
         'Could you answer this question: How do you maintain a singly linked list when removing an element?',
         'I would like to discuss this question: How do you maintain a singly linked list when removing an element?',
-        'How would you maintain a singly linked list when removing an element?'
-      ]
+        'How would you maintain a singly linked list when removing an element?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -3999,13 +3991,13 @@ export const research = {
       terms: 'doubly linked list|prev|pop left',
       role: 'implementation',
       urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/doubly_linked_list.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/doubly_linked_list.py',
       ],
       variants: [
         'Why maintain both forward and backward pointers?',
         'Could you answer this question: Why maintain both forward and backward pointers?',
-        'I would like to discuss this question: Why maintain both forward and backward pointers?'
-      ]
+        'I would like to discuss this question: Why maintain both forward and backward pointers?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4014,13 +4006,13 @@ export const research = {
       terms: 'binary search tree|skewed tree|recursion depth',
       role: 'failure',
       urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/binary_search_tree.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_structures/binary_search_tree.py',
       ],
       variants: [
         'Why use iterative traversal in your binary search tree?',
         'Could you answer this question: Why use iterative traversal in your binary search tree?',
-        'I would like to discuss this question: Why use iterative traversal in your binary search tree?'
-      ]
+        'I would like to discuss this question: Why use iterative traversal in your binary search tree?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4032,8 +4024,8 @@ export const research = {
       variants: [
         'How do rotations preserve AVL search ordering?',
         'Could you answer this question: How do rotations preserve AVL search ordering?',
-        'I would like to discuss this question: How do rotations preserve AVL search ordering?'
-      ]
+        'I would like to discuss this question: How do rotations preserve AVL search ordering?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4045,8 +4037,8 @@ export const research = {
       variants: [
         'Why choose a load-factor threshold for hash-table resizing?',
         'Could you answer this question: Why choose a load-factor threshold for hash-table resizing?',
-        'I would like to discuss this question: Why choose a load-factor threshold for hash-table resizing?'
-      ]
+        'I would like to discuss this question: Why choose a load-factor threshold for hash-table resizing?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4058,8 +4050,8 @@ export const research = {
       variants: [
         'How does your graph representation handle unusual edges?',
         'Could you answer this question: How does your graph representation handle unusual edges?',
-        'I would like to discuss this question: How does your graph representation handle unusual edges?'
-      ]
+        'I would like to discuss this question: How does your graph representation handle unusual edges?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4072,8 +4064,8 @@ export const research = {
         'How do you derive the practical cost of disjoint-set operations?',
         'Could you answer this question: How do you derive the practical cost of disjoint-set operations?',
         'I would like to discuss this question: How do you derive the practical cost of disjoint-set operations?',
-        'How would you derive the practical cost of disjoint-set operations?'
-      ]
+        'How would you derive the practical cost of disjoint-set operations?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4085,8 +4077,8 @@ export const research = {
       variants: [
         'Why represent a heap as an array?',
         'Could you answer this question: Why represent a heap as an array?',
-        'I would like to discuss this question: Why represent a heap as an array?'
-      ]
+        'I would like to discuss this question: Why represent a heap as an array?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4099,8 +4091,8 @@ export const research = {
         'How do you allocate an integer array without overflowing its byte count?',
         'Could you answer this question: How do you allocate an integer array without overflowing its byte count?',
         'I would like to discuss this question: How do you allocate an integer array without overflowing its byte count?',
-        'How would you allocate an integer array without overflowing its byte count?'
-      ]
+        'How would you allocate an integer array without overflowing its byte count?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4112,8 +4104,8 @@ export const research = {
       variants: [
         'What is the ownership contract of your heap-copy function?',
         'Could you answer this question: What is the ownership contract of your heap-copy function?',
-        'I would like to discuss this question: What is the ownership contract of your heap-copy function?'
-      ]
+        'I would like to discuss this question: What is the ownership contract of your heap-copy function?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4126,8 +4118,8 @@ export const research = {
         'How do you handle aliasing in a pointer-based swap?',
         'Could you answer this question: How do you handle aliasing in a pointer-based swap?',
         'I would like to discuss this question: How do you handle aliasing in a pointer-based swap?',
-        'How would you handle aliasing in a pointer-based swap?'
-      ]
+        'How would you handle aliasing in a pointer-based swap?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4140,8 +4132,8 @@ export const research = {
         'How do you define the result of an empty integer range?',
         'Could you answer this question: How do you define the result of an empty integer range?',
         'I would like to discuss this question: How do you define the result of an empty integer range?',
-        'How would you define the result of an empty integer range?'
-      ]
+        'How would you define the result of an empty integer range?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4154,8 +4146,8 @@ export const research = {
         'How do you distinguish an invalid numeric file from an I/O error?',
         'Could you answer this question: How do you distinguish an invalid numeric file from an I/O error?',
         'I would like to discuss this question: How do you distinguish an invalid numeric file from an I/O error?',
-        'How would you distinguish an invalid numeric file from an I/O error?'
-      ]
+        'How would you distinguish an invalid numeric file from an I/O error?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4168,8 +4160,8 @@ export const research = {
         'How do you define the mean of an integer vector?',
         'Could you answer this question: How do you define the mean of an integer vector?',
         'I would like to discuss this question: How do you define the mean of an integer vector?',
-        'How would you define the mean of an integer vector?'
-      ]
+        'How would you define the mean of an integer vector?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4182,8 +4174,8 @@ export const research = {
         'How do you enforce the balance invariant in your C++ example?',
         'Could you answer this question: How do you enforce the balance invariant in your C++ example?',
         'I would like to discuss this question: How do you enforce the balance invariant in your C++ example?',
-        'How would you enforce the balance invariant in your C++ example?'
-      ]
+        'How would you enforce the balance invariant in your C++ example?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4196,8 +4188,8 @@ export const research = {
         'How do you count word frequencies efficiently?',
         'Could you answer this question: How do you count word frequencies efficiently?',
         'I would like to discuss this question: How do you count word frequencies efficiently?',
-        'How would you count word frequencies efficiently?'
-      ]
+        'How would you count word frequencies efficiently?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4209,8 +4201,8 @@ export const research = {
       variants: [
         'Why use unique_ptr to own a binary tree?',
         'Could you answer this question: Why use unique_ptr to own a binary tree?',
-        'I would like to discuss this question: Why use unique_ptr to own a binary tree?'
-      ]
+        'I would like to discuss this question: Why use unique_ptr to own a binary tree?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4222,8 +4214,8 @@ export const research = {
       variants: [
         'What contract do you require for a generic clamp operation?',
         'Could you answer this question: What contract do you require for a generic clamp operation?',
-        'I would like to discuss this question: What contract do you require for a generic clamp operation?'
-      ]
+        'I would like to discuss this question: What contract do you require for a generic clamp operation?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4235,9 +4227,9 @@ export const research = {
       variants: [
         'Why compile native implementations separately from tests?',
         'Could you answer this question: Why compile native implementations separately from tests?',
-        'I would like to discuss this question: Why compile native implementations separately from tests?'
+        'I would like to discuss this question: Why compile native implementations separately from tests?',
       ],
-      keywords: ['separate', 'test', 'compilation']
+      keywords: ['separate', 'test', 'compilation'],
     },
     {
       project: 'CircuitToKernel',
@@ -4249,8 +4241,8 @@ export const research = {
       variants: [
         'What does unlinking an open file demonstrate?',
         'Could you answer this question: What does unlinking an open file demonstrate?',
-        'I would like to discuss this question: What does unlinking an open file demonstrate?'
-      ]
+        'I would like to discuss this question: What does unlinking an open file demonstrate?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4263,8 +4255,8 @@ export const research = {
         'How do you verify a child process completed correctly?',
         'Could you answer this question: How do you verify a child process completed correctly?',
         'I would like to discuss this question: How do you verify a child process completed correctly?',
-        'How would you verify a child process completed correctly?'
-      ]
+        'How would you verify a child process completed correctly?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4276,8 +4268,8 @@ export const research = {
       variants: [
         'Why does a shared counter require synchronization?',
         'Could you answer this question: Why does a shared counter require synchronization?',
-        'I would like to discuss this question: Why does a shared counter require synchronization?'
-      ]
+        'I would like to discuss this question: Why does a shared counter require synchronization?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4289,8 +4281,8 @@ export const research = {
       variants: [
         'Why study byte order before implementing storage formats?',
         'Could you answer this question: Why study byte order before implementing storage formats?',
-        'I would like to discuss this question: Why study byte order before implementing storage formats?'
-      ]
+        'I would like to discuss this question: Why study byte order before implementing storage formats?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4302,8 +4294,8 @@ export const research = {
       variants: [
         'What does the locality experiment teach you about algorithms?',
         'Could you answer this question: What does the locality experiment teach you about algorithms?',
-        'I would like to discuss this question: What does the locality experiment teach you about algorithms?'
-      ]
+        'I would like to discuss this question: What does the locality experiment teach you about algorithms?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4315,8 +4307,8 @@ export const research = {
       variants: [
         'Why examine compiler output and a calling convention?',
         'Could you answer this question: Why examine compiler output and a calling convention?',
-        'I would like to discuss this question: Why examine compiler output and a calling convention?'
-      ]
+        'I would like to discuss this question: Why examine compiler output and a calling convention?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4329,8 +4321,8 @@ export const research = {
         'How do you compare UDP and TCP in the networking exercises?',
         'Could you answer this question: How do you compare UDP and TCP in the networking exercises?',
         'I would like to discuss this question: How do you compare UDP and TCP in the networking exercises?',
-        'How would you compare UDP and TCP in the networking exercises?'
-      ]
+        'How would you compare UDP and TCP in the networking exercises?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4342,8 +4334,8 @@ export const research = {
       variants: [
         'What does the HTTP request exercise add to socket programming?',
         'Could you answer this question: What does the HTTP request exercise add to socket programming?',
-        'I would like to discuss this question: What does the HTTP request exercise add to socket programming?'
-      ]
+        'I would like to discuss this question: What does the HTTP request exercise add to socket programming?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4355,8 +4347,8 @@ export const research = {
       variants: [
         'Why include name resolution in the networking exercises?',
         'Could you answer this question: Why include name resolution in the networking exercises?',
-        'I would like to discuss this question: Why include name resolution in the networking exercises?'
-      ]
+        'I would like to discuss this question: Why include name resolution in the networking exercises?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4368,8 +4360,8 @@ export const research = {
       variants: [
         'How does discrete mathematics inform your programming work?',
         'Could you answer this question: How does discrete mathematics inform your programming work?',
-        'I would like to discuss this question: How does discrete mathematics inform your programming work?'
-      ]
+        'I would like to discuss this question: How does discrete mathematics inform your programming work?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -4381,10 +4373,10 @@ export const research = {
       variants: [
         'What verification results did you obtain for CircuitToKernel?',
         'Could you answer this question: What verification results did you obtain for CircuitToKernel?',
-        'I would like to discuss this question: What verification results did you obtain for CircuitToKernel?'
+        'I would like to discuss this question: What verification results did you obtain for CircuitToKernel?',
       ],
       keywords: ['CircuitToKernel', 'verification', 'test', 'results', 'counts'],
-      topic: 'kernel-tests'
+      topic: 'kernel-tests',
     },
     {
       project: 'VoltStore',
@@ -4396,8 +4388,8 @@ export const research = {
       variants: [
         'How is a mutation represented in your write-ahead log?',
         'Could you answer this question: How is a mutation represented in your write-ahead log?',
-        'I would like to discuss this question: How is a mutation represented in your write-ahead log?'
-      ]
+        'I would like to discuss this question: How is a mutation represented in your write-ahead log?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -4410,9 +4402,9 @@ export const research = {
       variants: [
         'Why use CRC32 for persistent records?',
         'Could you answer this question: Why use CRC32 for persistent records?',
-        'I would like to discuss this question: Why use CRC32 for persistent records?'
+        'I would like to discuss this question: Why use CRC32 for persistent records?',
       ],
-      keywords: ['CRC32', 'checksum', 'integrity', 'accidental', 'corruption']
+      keywords: ['CRC32', 'checksum', 'integrity', 'accidental', 'corruption'],
     },
     {
       project: 'VoltStore',
@@ -4426,8 +4418,8 @@ export const research = {
         'How do you represent a checkpoint on disk?',
         'Could you answer this question: How do you represent a checkpoint on disk?',
         'I would like to discuss this question: How do you represent a checkpoint on disk?',
-        'How would you represent a checkpoint on disk?'
-      ]
+        'How would you represent a checkpoint on disk?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -4439,8 +4431,8 @@ export const research = {
       variants: [
         'Why validate record lengths before allocating memory?',
         'Could you answer this question: Why validate record lengths before allocating memory?',
-        'I would like to discuss this question: Why validate record lengths before allocating memory?'
-      ]
+        'I would like to discuss this question: Why validate record lengths before allocating memory?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -4452,8 +4444,8 @@ export const research = {
       variants: [
         'Why do the API and TCP protocol have different input limits?',
         'Could you answer this question: Why do the API and TCP protocol have different input limits?',
-        'I would like to discuss this question: Why do the API and TCP protocol have different input limits?'
-      ]
+        'I would like to discuss this question: Why do the API and TCP protocol have different input limits?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -4466,8 +4458,8 @@ export const research = {
         'How do you represent an absent value through the engine API?',
         'Could you answer this question: How do you represent an absent value through the engine API?',
         'I would like to discuss this question: How do you represent an absent value through the engine API?',
-        'How would you represent an absent value through the engine API?'
-      ]
+        'How would you represent an absent value through the engine API?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -4480,10 +4472,10 @@ export const research = {
         'How do you derive the prefix-scan space and time costs?',
         'Could you answer this question: How do you derive the prefix-scan space and time costs?',
         'I would like to discuss this question: How do you derive the prefix-scan space and time costs?',
-        'How would you derive the prefix-scan space and time costs?'
+        'How would you derive the prefix-scan space and time costs?',
       ],
       keywords: ['prefix', 'scan', 'complexity', 'cost', 'runtime', 'space'],
-      topic: 'scan'
+      topic: 'scan',
     },
     {
       project: 'VoltStore',
@@ -4496,8 +4488,8 @@ export const research = {
         'How do you preserve the meaning of values in SCAN output?',
         'Could you answer this question: How do you preserve the meaning of values in SCAN output?',
         'I would like to discuss this question: How do you preserve the meaning of values in SCAN output?',
-        'How would you preserve the meaning of values in SCAN output?'
-      ]
+        'How would you preserve the meaning of values in SCAN output?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -4510,8 +4502,8 @@ export const research = {
         'How do you separate operational commands from storage mutations?',
         'Could you answer this question: How do you separate operational commands from storage mutations?',
         'I would like to discuss this question: How do you separate operational commands from storage mutations?',
-        'How would you separate operational commands from storage mutations?'
-      ]
+        'How would you separate operational commands from storage mutations?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -4523,8 +4515,8 @@ export const research = {
       variants: [
         'Why does VoltStore bind to loopback by default?',
         'Could you answer this question: Why does VoltStore bind to loopback by default?',
-        'I would like to discuss this question: Why does VoltStore bind to loopback by default?'
-      ]
+        'I would like to discuss this question: Why does VoltStore bind to loopback by default?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -4538,8 +4530,8 @@ export const research = {
         'How do you handle a failure to create the temporary snapshot?',
         'Could you answer this question: How do you handle a failure to create the temporary snapshot?',
         'I would like to discuss this question: How do you handle a failure to create the temporary snapshot?',
-        'How would you handle a failure to create the temporary snapshot?'
-      ]
+        'How would you handle a failure to create the temporary snapshot?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -4551,10 +4543,10 @@ export const research = {
       variants: [
         'What happens when recovery cannot read the WAL?',
         'Could you answer this question: What happens when recovery cannot read the WAL?',
-        'I would like to discuss this question: What happens when recovery cannot read the WAL?'
+        'I would like to discuss this question: What happens when recovery cannot read the WAL?',
       ],
       keywords: ['log', 'unreadable', 'startup', 'recovery', 'fails'],
-      topic: 'unreadable'
+      topic: 'unreadable',
     },
     {
       project: 'VoltStore',
@@ -4566,10 +4558,10 @@ export const research = {
       variants: [
         'What were the final VoltStore verification results?',
         'Could you answer this question: What were the final VoltStore verification results?',
-        'I would like to discuss this question: What were the final VoltStore verification results?'
+        'I would like to discuss this question: What were the final VoltStore verification results?',
       ],
       keywords: ['VoltStore', 'verification', 'test', 'results', 'passed', 'sanitizer'],
-      topic: 'verified'
+      topic: 'verified',
     },
     {
       project: 'VoltStore',
@@ -4582,8 +4574,8 @@ export const research = {
         'How do you organize resource lifetime in the server?',
         'Could you answer this question: How do you organize resource lifetime in the server?',
         'I would like to discuss this question: How do you organize resource lifetime in the server?',
-        'How would you organize resource lifetime in the server?'
-      ]
+        'How would you organize resource lifetime in the server?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -4595,9 +4587,9 @@ export const research = {
       variants: [
         'Why append the WAL outside the exclusive index lock?',
         'Could you answer this question: Why append the WAL outside the exclusive index lock?',
-        'I would like to discuss this question: Why append the WAL outside the exclusive index lock?'
+        'I would like to discuss this question: Why append the WAL outside the exclusive index lock?',
       ],
-      topic: 'visibility'
+      topic: 'visibility',
     },
     {
       project: 'VoltStore',
@@ -4609,10 +4601,10 @@ export const research = {
       variants: [
         'What determines the cost of WAL replay?',
         'Could you answer this question: What determines the cost of WAL replay?',
-        'I would like to discuss this question: What determines the cost of WAL replay?'
+        'I would like to discuss this question: What determines the cost of WAL replay?',
       ],
       keywords: ['recovery', 'time', 'cost', 'startup', 'replay', 'complexity', 'linear', 'WAL', 'bytes'],
-      topic: 'replay-cost'
+      topic: 'replay-cost',
     },
     {
       project: 'VoltStore',
@@ -4624,8 +4616,8 @@ export const research = {
       variants: [
         'How would you decide whether the LRU cache is worth its memory cost?',
         'Could you answer this question: How would you decide whether the LRU cache is worth its memory cost?',
-        'I would like to discuss this question: How would you decide whether the LRU cache is worth its memory cost?'
-      ]
+        'I would like to discuss this question: How would you decide whether the LRU cache is worth its memory cost?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -4637,8 +4629,8 @@ export const research = {
       variants: [
         'When would you replace the hash index with an ordered representation?',
         'Could you answer this question: When would you replace the hash index with an ordered representation?',
-        'I would like to discuss this question: When would you replace the hash index with an ordered representation?'
-      ]
+        'I would like to discuss this question: When would you replace the hash index with an ordered representation?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4650,8 +4642,8 @@ export const research = {
       variants: [
         'What observation led you to question return-based fund rankings?',
         'Could you answer this question: What observation led you to question return-based fund rankings?',
-        'I would like to discuss this question: What observation led you to question return-based fund rankings?'
-      ]
+        'I would like to discuss this question: What observation led you to question return-based fund rankings?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4663,9 +4655,9 @@ export const research = {
       variants: [
         'Why divide the return variance by n-1?',
         'Could you answer this question: Why divide the return variance by n-1?',
-        'I would like to discuss this question: Why divide the return variance by n-1?'
+        'I would like to discuss this question: Why divide the return variance by n-1?',
       ],
-      keywords: ['sample', 'variance', 'denominator', 'degrees', 'freedom', 'n', 'minus', 'one']
+      keywords: ['sample', 'variance', 'denominator', 'degrees', 'freedom', 'n', 'minus', 'one'],
     },
     {
       project: 'Fund prediction',
@@ -4678,8 +4670,8 @@ export const research = {
         "How do you calculate a fund's historical return?",
         "Could you answer this question: How do you calculate a fund's historical return?",
         "I would like to discuss this question: How do you calculate a fund's historical return?",
-        "How would you calculate a fund's historical return?"
-      ]
+        "How would you calculate a fund's historical return?",
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4691,8 +4683,8 @@ export const research = {
       variants: [
         'Why is running-peak drawdown different from a full sliding-window problem?',
         'Could you answer this question: Why is running-peak drawdown different from a full sliding-window problem?',
-        'I would like to discuss this question: Why is running-peak drawdown different from a full sliding-window problem?'
-      ]
+        'I would like to discuss this question: Why is running-peak drawdown different from a full sliding-window problem?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4705,8 +4697,8 @@ export const research = {
         'How did you validate your drawdown calculation with an independent oracle?',
         'Could you answer this question: How did you validate your drawdown calculation with an independent oracle?',
         'I would like to discuss this question: How did you validate your drawdown calculation with an independent oracle?',
-        'Could you explain how you validate your drawdown calculation with an independent oracle?'
-      ]
+        'Could you explain how you validate your drawdown calculation with an independent oracle?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4719,8 +4711,8 @@ export const research = {
         'How did you detect a one-to-many join disguised as a one-to-one relationship?',
         'Could you answer this question: How did you detect a one-to-many join disguised as a one-to-one relationship?',
         'I would like to discuss this question: How did you detect a one-to-many join disguised as a one-to-one relationship?',
-        'Could you explain how you detect a one-to-many join disguised as a one-to-one relationship?'
-      ]
+        'Could you explain how you detect a one-to-many join disguised as a one-to-one relationship?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4733,8 +4725,8 @@ export const research = {
         'How did you test a late NAV correction?',
         'Could you answer this question: How did you test a late NAV correction?',
         'I would like to discuss this question: How did you test a late NAV correction?',
-        'Could you explain how you test a late NAV correction?'
-      ]
+        'Could you explain how you test a late NAV correction?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4747,8 +4739,8 @@ export const research = {
         'How do you design the relational model for reproducible predictions?',
         'Could you answer this question: How do you design the relational model for reproducible predictions?',
         'I would like to discuss this question: How do you design the relational model for reproducible predictions?',
-        'How would you design the relational model for reproducible predictions?'
-      ]
+        'How would you design the relational model for reproducible predictions?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4760,8 +4752,8 @@ export const research = {
       variants: [
         'Why distinguish the effective date from the availability timestamp?',
         'Could you answer this question: Why distinguish the effective date from the availability timestamp?',
-        'I would like to discuss this question: Why distinguish the effective date from the availability timestamp?'
-      ]
+        'I would like to discuss this question: Why distinguish the effective date from the availability timestamp?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4773,8 +4765,8 @@ export const research = {
       variants: [
         'How does your binary classification formulation turn features into a score?',
         'Could you answer this question: How does your binary classification formulation turn features into a score?',
-        'I would like to discuss this question: How does your binary classification formulation turn features into a score?'
-      ]
+        'I would like to discuss this question: How does your binary classification formulation turn features into a score?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4786,8 +4778,8 @@ export const research = {
       variants: [
         'What does regularization contribute to the mathematical formulation?',
         'Could you answer this question: What does regularization contribute to the mathematical formulation?',
-        'I would like to discuss this question: What does regularization contribute to the mathematical formulation?'
-      ]
+        'I would like to discuss this question: What does regularization contribute to the mathematical formulation?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4799,8 +4791,8 @@ export const research = {
       variants: [
         'Why exclude training examples whose labels cross an evaluation boundary?',
         'Could you answer this question: Why exclude training examples whose labels cross an evaluation boundary?',
-        'I would like to discuss this question: Why exclude training examples whose labels cross an evaluation boundary?'
-      ]
+        'I would like to discuss this question: Why exclude training examples whose labels cross an evaluation boundary?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4812,8 +4804,8 @@ export const research = {
       variants: [
         'What information does your backend return to the reporting application?',
         'Could you answer this question: What information does your backend return to the reporting application?',
-        'I would like to discuss this question: What information does your backend return to the reporting application?'
-      ]
+        'I would like to discuss this question: What information does your backend return to the reporting application?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -4825,8 +4817,8 @@ export const research = {
       variants: [
         'How would you separate an algorithmic speed improvement from a workflow improvement?',
         'Could you answer this question: How would you separate an algorithmic speed improvement from a workflow improvement?',
-        'I would like to discuss this question: How would you separate an algorithmic speed improvement from a workflow improvement?'
-      ]
+        'I would like to discuss this question: How would you separate an algorithmic speed improvement from a workflow improvement?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -4839,8 +4831,8 @@ export const research = {
         'How do you represent transaction states when a response is delayed?',
         'Could you answer this question: How do you represent transaction states when a response is delayed?',
         'I would like to discuss this question: How do you represent transaction states when a response is delayed?',
-        'How would you represent transaction states when a response is delayed?'
-      ]
+        'How would you represent transaction states when a response is delayed?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -4852,9 +4844,9 @@ export const research = {
       variants: [
         'Why store the deduplication identity in the database rather than a cache?',
         'Could you answer this question: Why store the deduplication identity in the database rather than a cache?',
-        'I would like to discuss this question: Why store the deduplication identity in the database rather than a cache?'
+        'I would like to discuss this question: Why store the deduplication identity in the database rather than a cache?',
       ],
-      topic: 'stable'
+      topic: 'stable',
     },
     {
       project: 'Transaction reconciliation',
@@ -4866,8 +4858,8 @@ export const research = {
       variants: [
         'How does the SQL effect claim control whether a position is updated?',
         'Could you answer this question: How does the SQL effect claim control whether a position is updated?',
-        'I would like to discuss this question: How does the SQL effect claim control whether a position is updated?'
-      ]
+        'I would like to discuss this question: How does the SQL effect claim control whether a position is updated?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -4879,8 +4871,8 @@ export const research = {
       variants: [
         'Why is a duplicate identity with different content an error?',
         'Could you answer this question: Why is a duplicate identity with different content an error?',
-        'I would like to discuss this question: Why is a duplicate identity with different content an error?'
-      ]
+        'I would like to discuss this question: Why is a duplicate identity with different content an error?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -4892,8 +4884,8 @@ export const research = {
       variants: [
         'What happens if an expected position row is missing?',
         'Could you answer this question: What happens if an expected position row is missing?',
-        'I would like to discuss this question: What happens if an expected position row is missing?'
-      ]
+        'I would like to discuss this question: What happens if an expected position row is missing?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -4905,8 +4897,8 @@ export const research = {
       variants: [
         'Why acknowledge processing after the local transaction commits?',
         'Could you answer this question: Why acknowledge processing after the local transaction commits?',
-        'I would like to discuss this question: Why acknowledge processing after the local transaction commits?'
-      ]
+        'I would like to discuss this question: Why acknowledge processing after the local transaction commits?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -4919,8 +4911,8 @@ export const research = {
         'How did you reproduce a concurrent lost update?',
         'Could you answer this question: How did you reproduce a concurrent lost update?',
         'I would like to discuss this question: How did you reproduce a concurrent lost update?',
-        'Could you explain how you reproduce a concurrent lost update?'
-      ]
+        'Could you explain how you reproduce a concurrent lost update?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -4933,8 +4925,8 @@ export const research = {
       variants: [
         'What did your interrupted-batch experiment demonstrate?',
         'Could you answer this question: What did your interrupted-batch experiment demonstrate?',
-        'I would like to discuss this question: What did your interrupted-batch experiment demonstrate?'
-      ]
+        'I would like to discuss this question: What did your interrupted-batch experiment demonstrate?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -4946,8 +4938,8 @@ export const research = {
       variants: [
         'How would you prevent two workers from advancing the same checkpoint?',
         'Could you answer this question: How would you prevent two workers from advancing the same checkpoint?',
-        'I would like to discuss this question: How would you prevent two workers from advancing the same checkpoint?'
-      ]
+        'I would like to discuss this question: How would you prevent two workers from advancing the same checkpoint?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -4960,8 +4952,8 @@ export const research = {
         'How do you make two positions comparable during reconciliation?',
         'Could you answer this question: How do you make two positions comparable during reconciliation?',
         'I would like to discuss this question: How do you make two positions comparable during reconciliation?',
-        'How would you make two positions comparable during reconciliation?'
-      ]
+        'How would you make two positions comparable during reconciliation?',
+      ],
     },
     {
       project: 'Transaction reconciliation',
@@ -4974,10 +4966,10 @@ export const research = {
         'How did you calculate the provisional valuation discrepancy?',
         'Could you answer this question: How did you calculate the provisional valuation discrepancy?',
         'I would like to discuss this question: How did you calculate the provisional valuation discrepancy?',
-        'Could you explain how you calculate the provisional valuation discrepancy?'
+        'Could you explain how you calculate the provisional valuation discrepancy?',
       ],
       keywords: ['calculation', '923320', 'discrepancy', 'valuation', 'multiply'],
-      topic: 'amount'
+      topic: 'amount',
     },
     {
       project: 'Transaction reconciliation',
@@ -4989,8 +4981,8 @@ export const research = {
       variants: [
         'What was the operational impact of the reconciliation work?',
         'Could you answer this question: What was the operational impact of the reconciliation work?',
-        'I would like to discuss this question: What was the operational impact of the reconciliation work?'
-      ]
+        'I would like to discuss this question: What was the operational impact of the reconciliation work?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -5003,8 +4995,8 @@ export const research = {
         'How do you keep redemption-flow observations from different populations separate?',
         'Could you answer this question: How do you keep redemption-flow observations from different populations separate?',
         'I would like to discuss this question: How do you keep redemption-flow observations from different populations separate?',
-        'How would you keep redemption-flow observations from different populations separate?'
-      ]
+        'How would you keep redemption-flow observations from different populations separate?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -5016,8 +5008,8 @@ export const research = {
       variants: [
         'Why keep pending redemption requests separate from confirmed activity?',
         'Could you answer this question: Why keep pending redemption requests separate from confirmed activity?',
-        'I would like to discuss this question: Why keep pending redemption requests separate from confirmed activity?'
-      ]
+        'I would like to discuss this question: Why keep pending redemption requests separate from confirmed activity?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -5029,8 +5021,8 @@ export const research = {
       variants: [
         'Why divide by the position at the beginning of the five-day window?',
         'Could you answer this question: Why divide by the position at the beginning of the five-day window?',
-        'I would like to discuss this question: Why divide by the position at the beginning of the five-day window?'
-      ]
+        'I would like to discuss this question: Why divide by the position at the beginning of the five-day window?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -5042,8 +5034,8 @@ export const research = {
       variants: [
         'What do you do when the rolling intensity cannot be calculated?',
         'Could you answer this question: What do you do when the rolling intensity cannot be calculated?',
-        'I would like to discuss this question: What do you do when the rolling intensity cannot be calculated?'
-      ]
+        'I would like to discuss this question: What do you do when the rolling intensity cannot be calculated?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -5057,8 +5049,8 @@ export const research = {
         'How do you prevent leakage in the early-warning evaluation?',
         'Could you answer this question: How do you prevent leakage in the early-warning evaluation?',
         'I would like to discuss this question: How do you prevent leakage in the early-warning evaluation?',
-        'How would you prevent leakage in the early-warning evaluation?'
-      ]
+        'How would you prevent leakage in the early-warning evaluation?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -5070,8 +5062,8 @@ export const research = {
       variants: [
         'Why distinguish the event threshold from the alert threshold?',
         'Could you answer this question: Why distinguish the event threshold from the alert threshold?',
-        'I would like to discuss this question: Why distinguish the event threshold from the alert threshold?'
-      ]
+        'I would like to discuss this question: Why distinguish the event threshold from the alert threshold?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -5083,8 +5075,8 @@ export const research = {
       variants: [
         'What happens if you optimize accuracy in an imbalanced warning problem?',
         'Could you answer this question: What happens if you optimize accuracy in an imbalanced warning problem?',
-        'I would like to discuss this question: What happens if you optimize accuracy in an imbalanced warning problem?'
-      ]
+        'I would like to discuss this question: What happens if you optimize accuracy in an imbalanced warning problem?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -5096,8 +5088,8 @@ export const research = {
       variants: [
         'How do the four confusion-matrix entries explain the improvement?',
         'Could you answer this question: How do the four confusion-matrix entries explain the improvement?',
-        'I would like to discuss this question: How do the four confusion-matrix entries explain the improvement?'
-      ]
+        'I would like to discuss this question: How do the four confusion-matrix entries explain the improvement?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -5110,8 +5102,8 @@ export const research = {
         'How do you preserve the identity of a risk assessment across reruns?',
         'Could you answer this question: How do you preserve the identity of a risk assessment across reruns?',
         'I would like to discuss this question: How do you preserve the identity of a risk assessment across reruns?',
-        'How would you preserve the identity of a risk assessment across reruns?'
-      ]
+        'How would you preserve the identity of a risk assessment across reruns?',
+      ],
     },
     {
       project: 'Redemption warning',
@@ -5123,8 +5115,8 @@ export const research = {
       variants: [
         'How would you measure whether a warning arrives early enough?',
         'Could you answer this question: How would you measure whether a warning arrives early enough?',
-        'I would like to discuss this question: How would you measure whether a warning arrives early enough?'
-      ]
+        'I would like to discuss this question: How would you measure whether a warning arrives early enough?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5136,8 +5128,8 @@ export const research = {
       variants: [
         'How did your view of correctness evolve from algorithms to persistent systems?',
         'Could you answer this question: How did your view of correctness evolve from algorithms to persistent systems?',
-        'I would like to discuss this question: How did your view of correctness evolve from algorithms to persistent systems?'
-      ]
+        'I would like to discuss this question: How did your view of correctness evolve from algorithms to persistent systems?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5150,8 +5142,8 @@ export const research = {
         'Why did you investigate alternatives before settling on logging?',
         'Could you answer this question: Why did you investigate alternatives before settling on logging?',
         'I would like to discuss this question: Why did you investigate alternatives before settling on logging?',
-        'Could you explain why you investigate alternatives before settling on logging?'
-      ]
+        'Could you explain why you investigate alternatives before settling on logging?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5164,8 +5156,8 @@ export const research = {
         'How do you decide whether a technical source answers your research question?',
         'Could you answer this question: How do you decide whether a technical source answers your research question?',
         'I would like to discuss this question: How do you decide whether a technical source answers your research question?',
-        'How would you decide whether a technical source answers your research question?'
-      ]
+        'How would you decide whether a technical source answers your research question?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5178,8 +5170,8 @@ export const research = {
         'How did you handle research materials that require institutional access?',
         'Could you answer this question: How did you handle research materials that require institutional access?',
         'I would like to discuss this question: How did you handle research materials that require institutional access?',
-        'Could you explain how you handle research materials that require institutional access?'
-      ]
+        'Could you explain how you handle research materials that require institutional access?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5191,8 +5183,8 @@ export const research = {
       variants: [
         'What did studying Java add after your C and C++ work?',
         'Could you answer this question: What did studying Java add after your C and C++ work?',
-        'I would like to discuss this question: What did studying Java add after your C and C++ work?'
-      ]
+        'I would like to discuss this question: What did studying Java add after your C and C++ work?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5205,8 +5197,8 @@ export const research = {
         'Why do you design a small failure case before implementing a larger system?',
         'Could you answer this question: Why do you design a small failure case before implementing a larger system?',
         'I would like to discuss this question: Why do you design a small failure case before implementing a larger system?',
-        'Could you explain why you design a small failure case before implementing a larger system?'
-      ]
+        'Could you explain why you design a small failure case before implementing a larger system?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5219,8 +5211,8 @@ export const research = {
         'How do you connect research notes to a design decision?',
         'Could you answer this question: How do you connect research notes to a design decision?',
         'I would like to discuss this question: How do you connect research notes to a design decision?',
-        'How would you connect research notes to a design decision?'
-      ]
+        'How would you connect research notes to a design decision?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5232,8 +5224,8 @@ export const research = {
       variants: [
         'What concepts did you need before designing a recoverable storage engine?',
         'Could you answer this question: What concepts did you need before designing a recoverable storage engine?',
-        'I would like to discuss this question: What concepts did you need before designing a recoverable storage engine?'
-      ]
+        'I would like to discuss this question: What concepts did you need before designing a recoverable storage engine?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5245,9 +5237,9 @@ export const research = {
       variants: [
         'How would you extend your work toward distributed storage?',
         'Could you answer this question: How would you extend your work toward distributed storage?',
-        'I would like to discuss this question: How would you extend your work toward distributed storage?'
+        'I would like to discuss this question: How would you extend your work toward distributed storage?',
       ],
-      keywords: ['extension', 'distribution', 'replicate', 'distributed', 'storage']
+      keywords: ['extension', 'distribution', 'replicate', 'distributed', 'storage'],
     },
     {
       project: 'Design journey',
@@ -5259,8 +5251,8 @@ export const research = {
       variants: [
         'What role would a research supervisor play in your next stage?',
         'Could you answer this question: What role would a research supervisor play in your next stage?',
-        'I would like to discuss this question: What role would a research supervisor play in your next stage?'
-      ]
+        'I would like to discuss this question: What role would a research supervisor play in your next stage?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5273,8 +5265,8 @@ export const research = {
         'How do you use algorithm courses when deriving complexity?',
         'Could you answer this question: How do you use algorithm courses when deriving complexity?',
         'I would like to discuss this question: How do you use algorithm courses when deriving complexity?',
-        'How would you use algorithm courses when deriving complexity?'
-      ]
+        'How would you use algorithm courses when deriving complexity?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5286,8 +5278,8 @@ export const research = {
       variants: [
         'How do abstraction functions influence your approach to data structures?',
         'Could you answer this question: How do abstraction functions influence your approach to data structures?',
-        'I would like to discuss this question: How do abstraction functions influence your approach to data structures?'
-      ]
+        'I would like to discuss this question: How do abstraction functions influence your approach to data structures?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5299,8 +5291,8 @@ export const research = {
       variants: [
         'Why consult the Python standard library when implementing your own structures?',
         'Could you answer this question: Why consult the Python standard library when implementing your own structures?',
-        'I would like to discuss this question: Why consult the Python standard library when implementing your own structures?'
-      ]
+        'I would like to discuss this question: Why consult the Python standard library when implementing your own structures?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5313,8 +5305,8 @@ export const research = {
         'How do you study the operating-system boundary?',
         'Could you answer this question: How do you study the operating-system boundary?',
         'I would like to discuss this question: How do you study the operating-system boundary?',
-        'How would you study the operating-system boundary?'
-      ]
+        'How would you study the operating-system boundary?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5326,8 +5318,8 @@ export const research = {
       variants: [
         'What resources inform your use of C++ resource ownership?',
         'Could you answer this question: What resources inform your use of C++ resource ownership?',
-        'I would like to discuss this question: What resources inform your use of C++ resource ownership?'
-      ]
+        'I would like to discuss this question: What resources inform your use of C++ resource ownership?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5339,8 +5331,8 @@ export const research = {
       variants: [
         'How would you investigate the behavior of a Java interface?',
         'Could you answer this question: How would you investigate the behavior of a Java interface?',
-        'I would like to discuss this question: How would you investigate the behavior of a Java interface?'
-      ]
+        'I would like to discuss this question: How would you investigate the behavior of a Java interface?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5353,8 +5345,8 @@ export const research = {
         'How do you investigate a native memory problem using development tools?',
         'Could you answer this question: How do you investigate a native memory problem using development tools?',
         'I would like to discuss this question: How do you investigate a native memory problem using development tools?',
-        'How would you investigate a native memory problem using development tools?'
-      ]
+        'How would you investigate a native memory problem using development tools?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5366,8 +5358,8 @@ export const research = {
       variants: [
         'What resources connect high-level programs to machine execution?',
         'Could you answer this question: What resources connect high-level programs to machine execution?',
-        'I would like to discuss this question: What resources connect high-level programs to machine execution?'
-      ]
+        'I would like to discuss this question: What resources connect high-level programs to machine execution?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5379,8 +5371,8 @@ export const research = {
       variants: [
         'How did database course materials inform your storage-engine questions?',
         'Could you answer this question: How did database course materials inform your storage-engine questions?',
-        'I would like to discuss this question: How did database course materials inform your storage-engine questions?'
-      ]
+        'I would like to discuss this question: How did database course materials inform your storage-engine questions?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5393,9 +5385,9 @@ export const research = {
       variants: [
         "How would you compare VoltStore's recovery with ARIES?",
         "Could you answer this question: How would you compare VoltStore's recovery with ARIES?",
-        "I would like to discuss this question: How would you compare VoltStore's recovery with ARIES?"
+        "I would like to discuss this question: How would you compare VoltStore's recovery with ARIES?",
       ],
-      keywords: ['compare', 'ARIES', 'difference', 'log', 'recovery']
+      keywords: ['compare', 'ARIES', 'difference', 'log', 'recovery'],
     },
     {
       project: 'Design journey',
@@ -5407,8 +5399,8 @@ export const research = {
       variants: [
         'How do production database implementations help you think about logging?',
         'Could you answer this question: How do production database implementations help you think about logging?',
-        'I would like to discuss this question: How do production database implementations help you think about logging?'
-      ]
+        'I would like to discuss this question: How do production database implementations help you think about logging?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5420,8 +5412,8 @@ export const research = {
       variants: [
         'Which operating-system interfaces matter most to your recovery design?',
         'Could you answer this question: Which operating-system interfaces matter most to your recovery design?',
-        'I would like to discuss this question: Which operating-system interfaces matter most to your recovery design?'
-      ]
+        'I would like to discuss this question: Which operating-system interfaces matter most to your recovery design?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5433,8 +5425,8 @@ export const research = {
       variants: [
         'Why is filesystem research relevant to your checkpoint design?',
         'Could you answer this question: Why is filesystem research relevant to your checkpoint design?',
-        'I would like to discuss this question: Why is filesystem research relevant to your checkpoint design?'
-      ]
+        'I would like to discuss this question: Why is filesystem research relevant to your checkpoint design?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5446,8 +5438,8 @@ export const research = {
       variants: [
         'How does linearizability influence your thinking about concurrent objects?',
         'Could you answer this question: How does linearizability influence your thinking about concurrent objects?',
-        'I would like to discuss this question: How does linearizability influence your thinking about concurrent objects?'
-      ]
+        'I would like to discuss this question: How does linearizability influence your thinking about concurrent objects?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5459,8 +5451,8 @@ export const research = {
       variants: [
         'What network standards help you distinguish transport from application protocols?',
         'Could you answer this question: What network standards help you distinguish transport from application protocols?',
-        'I would like to discuss this question: What network standards help you distinguish transport from application protocols?'
-      ]
+        'I would like to discuss this question: What network standards help you distinguish transport from application protocols?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5473,8 +5465,8 @@ export const research = {
         'How do you organize reproducible tests for a large set of cases?',
         'Could you answer this question: How do you organize reproducible tests for a large set of cases?',
         'I would like to discuss this question: How do you organize reproducible tests for a large set of cases?',
-        'How would you organize reproducible tests for a large set of cases?'
-      ]
+        'How would you organize reproducible tests for a large set of cases?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5487,8 +5479,8 @@ export const research = {
         'How do you select a diagnostic technique for a particular failure?',
         'Could you answer this question: How do you select a diagnostic technique for a particular failure?',
         'I would like to discuss this question: How do you select a diagnostic technique for a particular failure?',
-        'How would you select a diagnostic technique for a particular failure?'
-      ]
+        'How would you select a diagnostic technique for a particular failure?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5500,8 +5492,8 @@ export const research = {
       variants: [
         'How do build and version-control tools support your engineering process?',
         'Could you answer this question: How do build and version-control tools support your engineering process?',
-        'I would like to discuss this question: How do build and version-control tools support your engineering process?'
-      ]
+        'I would like to discuss this question: How do build and version-control tools support your engineering process?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -5513,10 +5505,10 @@ export const research = {
       variants: [
         'How would you investigate group commit as an alternative to per-write synchronization?',
         'Could you answer this question: How would you investigate group commit as an alternative to per-write synchronization?',
-        'I would like to discuss this question: How would you investigate group commit as an alternative to per-write synchronization?'
+        'I would like to discuss this question: How would you investigate group commit as an alternative to per-write synchronization?',
       ],
       keywords: ['group', 'commit', 'batch', 'fsync'],
-      topic: 'group'
+      topic: 'group',
     },
     {
       project: 'VoltStore',
@@ -5529,9 +5521,9 @@ export const research = {
       variants: [
         'How would you redesign replay if the engine supported increments?',
         'Could you answer this question: How would you redesign replay if the engine supported increments?',
-        'I would like to discuss this question: How would you redesign replay if the engine supported increments?'
+        'I would like to discuss this question: How would you redesign replay if the engine supported increments?',
       ],
-      keywords: ['increments', 'idempotency', 'twice', 'replay', 'counter']
+      keywords: ['increments', 'idempotency', 'twice', 'replay', 'counter'],
     },
     {
       project: 'VoltStore',
@@ -5543,10 +5535,10 @@ export const research = {
       variants: [
         'What is the next architectural question if you replicate VoltStore?',
         'Could you answer this question: What is the next architectural question if you replicate VoltStore?',
-        'I would like to discuss this question: What is the next architectural question if you replicate VoltStore?'
+        'I would like to discuss this question: What is the next architectural question if you replicate VoltStore?',
       ],
       keywords: ['replication', 'leader', 'failure', 'replication', 'protocol'],
-      topic: 'replication'
+      topic: 'replication',
     },
     {
       project: 'Design journey',
@@ -5558,7 +5550,7 @@ export const research = {
       variants: [
         'What research questions interest you beyond local crash recovery?',
         'Could you answer this question: What research questions interest you beyond local crash recovery?',
-        'I would like to discuss this question: What research questions interest you beyond local crash recovery?'
+        'I would like to discuss this question: What research questions interest you beyond local crash recovery?',
       ],
       keywords: [
         'research',
@@ -5568,9 +5560,9 @@ export const research = {
         'distributed',
         'systems',
         'assumptions',
-        'limits'
+        'limits',
       ],
-      topic: 'research'
+      topic: 'research',
     },
     {
       project: 'CircuitToKernel',
@@ -5582,8 +5574,8 @@ export const research = {
       variants: [
         'What invariant proves your iterative binary search is correct?',
         'Could you answer this question: What invariant proves your iterative binary search is correct?',
-        'I would like to discuss this question: What invariant proves your iterative binary search is correct?'
-      ]
+        'I would like to discuss this question: What invariant proves your iterative binary search is correct?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -5595,8 +5587,8 @@ export const research = {
       variants: [
         'Does your binary search return the first occurrence of a duplicate key?',
         'Could you answer this question: Does your binary search return the first occurrence of a duplicate key?',
-        'I would like to discuss this question: Does your binary search return the first occurrence of a duplicate key?'
-      ]
+        'I would like to discuss this question: Does your binary search return the first occurrence of a duplicate key?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -5605,13 +5597,13 @@ export const research = {
       terms: 'BFS|shortest unweighted path|distance|visited',
       role: 'implementation',
       urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/graph_traversal.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/graph_traversal.py',
       ],
       variants: [
         'Why does breadth-first traversal discover vertices by distance?',
         'Could you answer this question: Why does breadth-first traversal discover vertices by distance?',
-        'I would like to discuss this question: Why does breadth-first traversal discover vertices by distance?'
-      ]
+        'I would like to discuss this question: Why does breadth-first traversal discover vertices by distance?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -5621,14 +5613,14 @@ export const research = {
       terms: 'Dijkstra|relaxation|nonnegative edge|heap|correctness',
       role: 'implementation',
       urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py',
       ],
       variants: [
         'Why does Dijkstra require nonnegative edge weights?',
         'Could you answer this question: Why does Dijkstra require nonnegative edge weights?',
-        'I would like to discuss this question: Why does Dijkstra require nonnegative edge weights?'
+        'I would like to discuss this question: Why does Dijkstra require nonnegative edge weights?',
       ],
-      keywords: ['Dijkstra', 'negative', 'weights', 'why']
+      keywords: ['Dijkstra', 'negative', 'weights', 'why'],
     },
     {
       project: 'CircuitToKernel',
@@ -5637,13 +5629,13 @@ export const research = {
       terms: 'Dijkstra|unreachable vertex|infinity|missing start',
       role: 'failure',
       urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py',
       ],
       variants: [
         'How do you represent an unreachable vertex in your shortest-path result?',
         'Could you answer this question: How do you represent an unreachable vertex in your shortest-path result?',
-        'I would like to discuss this question: How do you represent an unreachable vertex in your shortest-path result?'
-      ]
+        'I would like to discuss this question: How do you represent an unreachable vertex in your shortest-path result?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -5652,13 +5644,13 @@ export const research = {
       terms: 'Kruskal|disconnected graph|self loop|negative edge',
       role: 'implementation',
       urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/weighted_graphs.py',
       ],
       variants: [
         'How do you handle unusual inputs in the minimum spanning tree algorithm?',
         'Could you answer this question: How do you handle unusual inputs in the minimum spanning tree algorithm?',
-        'I would like to discuss this question: How do you handle unusual inputs in the minimum spanning tree algorithm?'
-      ]
+        'I would like to discuss this question: How do you handle unusual inputs in the minimum spanning tree algorithm?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -5667,13 +5659,13 @@ export const research = {
       terms: 'KMP|prefix function|fallback|empty pattern',
       role: 'implementation',
       urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/string_matching.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/string_matching.py',
       ],
       variants: [
         'How do you derive the KMP fallback when characters stop matching?',
         'Could you answer this question: How do you derive the KMP fallback when characters stop matching?',
-        'I would like to discuss this question: How do you derive the KMP fallback when characters stop matching?'
-      ]
+        'I would like to discuss this question: How do you derive the KMP fallback when characters stop matching?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -5682,13 +5674,13 @@ export const research = {
       terms: 'topological sort|cycle|precedence|test',
       role: 'validation',
       urls: [
-        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/graph_traversal.py'
+        'https://github.com/stepheneon/circuit-to-kernel/blob/main/src/ctk_algorithms/graph_traversal.py',
       ],
       variants: [
         'How would you test topological sorting without assuming one correct order?',
         'Could you answer this question: How would you test topological sorting without assuming one correct order?',
-        'I would like to discuss this question: How would you test topological sorting without assuming one correct order?'
-      ]
+        'I would like to discuss this question: How would you test topological sorting without assuming one correct order?',
+      ],
     },
     {
       project: 'CircuitToKernel',
@@ -5700,8 +5692,8 @@ export const research = {
       variants: [
         'How do you verify that a sorting algorithm has preserved its input elements?',
         'Could you answer this question: How do you verify that a sorting algorithm has preserved its input elements?',
-        'I would like to discuss this question: How do you verify that a sorting algorithm has preserved its input elements?'
-      ]
+        'I would like to discuss this question: How do you verify that a sorting algorithm has preserved its input elements?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -5713,8 +5705,8 @@ export const research = {
       variants: [
         'How do you validate a PUT before writing a log record?',
         'Could you answer this question: How do you validate a PUT before writing a log record?',
-        'I would like to discuss this question: How do you validate a PUT before writing a log record?'
-      ]
+        'I would like to discuss this question: How do you validate a PUT before writing a log record?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -5726,10 +5718,10 @@ export const research = {
       variants: [
         'How does expiration interact with WAL replay and cleanup?',
         'Could you answer this question: How does expiration interact with WAL replay and cleanup?',
-        'I would like to discuss this question: How does expiration interact with WAL replay and cleanup?'
+        'I would like to discuss this question: How does expiration interact with WAL replay and cleanup?',
       ],
       keywords: ['expiration', 'after', 'restart', 'replay', 'expired', 'keys', 'TTL', 'cleanup'],
-      topic: 'expiry'
+      topic: 'expiry',
     },
     {
       project: 'VoltStore',
@@ -5742,8 +5734,8 @@ export const research = {
       variants: [
         'What does the GET path do when it misses the LRU cache?',
         'Could you answer this question: What does the GET path do when it misses the LRU cache?',
-        'I would like to discuss this question: What does the GET path do when it misses the LRU cache?'
-      ]
+        'I would like to discuss this question: What does the GET path do when it misses the LRU cache?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -5755,8 +5747,8 @@ export const research = {
       variants: [
         'Why recheck expiry under the exclusive index lock?',
         'Could you answer this question: Why recheck expiry under the exclusive index lock?',
-        'I would like to discuss this question: Why recheck expiry under the exclusive index lock?'
-      ]
+        'I would like to discuss this question: Why recheck expiry under the exclusive index lock?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -5768,8 +5760,8 @@ export const research = {
       variants: [
         'When do you append a DELETE record?',
         'Could you answer this question: When do you append a DELETE record?',
-        'I would like to discuss this question: When do you append a DELETE record?'
-      ]
+        'I would like to discuss this question: When do you append a DELETE record?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -5781,8 +5773,8 @@ export const research = {
       variants: [
         'How do worker threads wait for incoming work?',
         'Could you answer this question: How do worker threads wait for incoming work?',
-        'I would like to discuss this question: How do worker threads wait for incoming work?'
-      ]
+        'I would like to discuss this question: How do worker threads wait for incoming work?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -5794,8 +5786,8 @@ export const research = {
       variants: [
         'How did you set a concrete bound on the worker pool?',
         'Could you answer this question: How did you set a concrete bound on the worker pool?',
-        'I would like to discuss this question: How did you set a concrete bound on the worker pool?'
-      ]
+        'I would like to discuss this question: How did you set a concrete bound on the worker pool?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -5807,8 +5799,8 @@ export const research = {
       variants: [
         'What happens if creating a worker thread fails during initialization?',
         'Could you answer this question: What happens if creating a worker thread fails during initialization?',
-        'I would like to discuss this question: What happens if creating a worker thread fails during initialization?'
-      ]
+        'I would like to discuss this question: What happens if creating a worker thread fails during initialization?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -5821,8 +5813,8 @@ export const research = {
       variants: [
         'Why copy the index during a snapshot rather than hold its lock throughout file I/O?',
         'Could you answer this question: Why copy the index during a snapshot rather than hold its lock throughout file I/O?',
-        'I would like to discuss this question: Why copy the index during a snapshot rather than hold its lock throughout file I/O?'
-      ]
+        'I would like to discuss this question: Why copy the index during a snapshot rather than hold its lock throughout file I/O?',
+      ],
     },
     {
       project: 'VoltStore',
@@ -5834,8 +5826,8 @@ export const research = {
       variants: [
         'What information do you expose for inspecting the running engine?',
         'Could you answer this question: What information do you expose for inspecting the running engine?',
-        'I would like to discuss this question: What information do you expose for inspecting the running engine?'
-      ]
+        'I would like to discuss this question: What information do you expose for inspecting the running engine?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -5847,8 +5839,8 @@ export const research = {
       variants: [
         'Why require at least three aligned NAV observations for your risk-feature routine?',
         'Could you answer this question: Why require at least three aligned NAV observations for your risk-feature routine?',
-        'I would like to discuss this question: Why require at least three aligned NAV observations for your risk-feature routine?'
-      ]
+        'I would like to discuss this question: Why require at least three aligned NAV observations for your risk-feature routine?',
+      ],
     },
     {
       project: 'Fund prediction',
@@ -5860,9 +5852,9 @@ export const research = {
       variants: [
         'What is the difference between the complexity of drawdown and the whole feature calculation?',
         'Could you answer this question: What is the difference between the complexity of drawdown and the whole feature calculation?',
-        'I would like to discuss this question: What is the difference between the complexity of drawdown and the whole feature calculation?'
+        'I would like to discuss this question: What is the difference between the complexity of drawdown and the whole feature calculation?',
       ],
-      topic: 'feature-cost'
+      topic: 'feature-cost',
     },
     {
       project: 'Design journey',
@@ -5874,8 +5866,8 @@ export const research = {
       variants: [
         'What makes an engineering anomaly worth investigating further?',
         'Could you answer this question: What makes an engineering anomaly worth investigating further?',
-        'I would like to discuss this question: What makes an engineering anomaly worth investigating further?'
-      ]
+        'I would like to discuss this question: What makes an engineering anomaly worth investigating further?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5887,8 +5879,8 @@ export const research = {
       variants: [
         'How do you avoid becoming attached to your first explanation of a bug?',
         'Could you answer this question: How do you avoid becoming attached to your first explanation of a bug?',
-        'I would like to discuss this question: How do you avoid becoming attached to your first explanation of a bug?'
-      ]
+        'I would like to discuss this question: How do you avoid becoming attached to your first explanation of a bug?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5900,8 +5892,8 @@ export const research = {
       variants: [
         'How do you decide which system features to leave out of an initial implementation?',
         'Could you answer this question: How do you decide which system features to leave out of an initial implementation?',
-        'I would like to discuss this question: How do you decide which system features to leave out of an initial implementation?'
-      ]
+        'I would like to discuss this question: How do you decide which system features to leave out of an initial implementation?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5913,8 +5905,8 @@ export const research = {
       variants: [
         'How would you explain your architecture to another researcher?',
         'Could you answer this question: How would you explain your architecture to another researcher?',
-        'I would like to discuss this question: How would you explain your architecture to another researcher?'
-      ]
+        'I would like to discuss this question: How would you explain your architecture to another researcher?',
+      ],
     },
     {
       project: 'Design journey',
@@ -5927,8 +5919,8 @@ export const research = {
       variants: [
         'What common intellectual question connects the financial and systems projects?',
         'Could you answer this question: What common intellectual question connects the financial and systems projects?',
-        'I would like to discuss this question: What common intellectual question connects the financial and systems projects?'
-      ]
-    }
-  ]
+        'I would like to discuss this question: What common intellectual question connects the financial and systems projects?',
+      ],
+    },
+  ],
 };

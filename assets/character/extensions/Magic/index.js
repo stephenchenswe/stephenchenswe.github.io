@@ -1,19 +1,18 @@
- 
 export const spells = Object.freeze([
   {
     id: 'folio',
     label: 'Gilded Pages',
-    load: () => import('./folio.js')
+    load: () => import('./folio.js'),
   },
   ...[
     ['quill', 'Illuminated Quill'],
     ['tree', 'Binary Grove'],
     ['orrery', 'Kepler’s Orrery'],
     ['prism', 'Crystal Prism'],
-    ['bloom', 'Fibonacci Bloom']
+    ['bloom', 'Fibonacci Bloom'],
   ].map(([id, label]) => ({
     id,
     label,
-    load: async () => (await import('./scholar.js')).academicPassage(id)
-  }))
+    load: async () => (await import('./scholar.js')).academicPassage(id),
+  })),
 ]);

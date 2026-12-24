@@ -1,7 +1,7 @@
-import { pose as starlightPose } from './Magic/starlight.js?v=181';
-import { connect } from './bridge.js?v=181';
+import { pose as starlightPose } from './Magic/starlight.js?v=193';
+import { connect } from './bridge.js?v=193';
 import { clampViewTilt } from './Algorithms/view.js';
-import { duration as durations } from './Animation/actions.js';
+import { duration as durations } from './Animation/actions.js?v=193';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
 const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
@@ -11,12 +11,12 @@ const smooth = (value) => {
   return t * t * (3 - 2 * t);
 };
 
- 
 export async function prepareRuntime(canvas, config, progress) {
   const display = canvas.getContext('2d', { alpha: true });
   if (!display) throw Error('Presentation surface unavailable');
   let session = await connect(config);
   progress(68);
+  let expressions=true,colorProfile=[1,1,1],paused = false,modeEpoch=0,stepWalker=null,walk=null;
   let active = false,
     closed = false,
     rendering = false,
@@ -32,7 +32,9 @@ export async function prepareRuntime(canvas, config, progress) {
     start = 0,
     duration = 0,
     direction = 1;
-  let lateralPixels=0, upwardPixels=0, fitting=false;
+  let lateralPixels = 0,
+    upwardPixels = 0,
+    fitting = false;
   let yaw = 0,
     pitch = 0,
     roll = 0,
@@ -51,17 +53,19 @@ export async function prepareRuntime(canvas, config, progress) {
   );
   function options() {
     const h = canvas.clientHeight || initialHeight;
+    const stage=/^(lab-|lecture-|paper$|review$)/.test(action)?canvas.getBoundingClientRect():null;
     return {
       w: canvas.clientWidth || Math.round(h * 1.2),
+      screenOrigin:stage?[stage.x+stage.width/2,stage.y+stage.height/2]:null,
       h,
       dpr: window.devicePixelRatio || 1,
       quality,
-      lighting,
+      lighting,expressions,colorProfile,
       yaw,
       pitch,
       roll,
       action,
-      t: clock - start,
+      t: clock - start,breathTime:clock,
       duration,
       direction,
       gaze,
@@ -112,8 +116,7 @@ export async function prepareRuntime(canvas, config, progress) {
       }
       if (index === poses.length - 1) {
         present(result);
-         
-         
+
         if (boot) {
           const { width: w, height: h } = canvas;
           const pixels = display.getImageData(0, 0, w, h).data;
@@ -132,7 +135,7 @@ export async function prepareRuntime(canvas, config, progress) {
     canvas.dataset.renderer = session.mode;
   } catch (error) {
     session.stop();
-     
+
     if (session.mode !== 'worker') throw error;
     session = await connect({ ...config, detached: true, attempt: config.attempt || 1 });
     try {
@@ -145,6 +148,7 @@ export async function prepareRuntime(canvas, config, progress) {
   }
 
   function play(key, spec = {}) {
+    if(paused && key!=='idle')return;
     action = key;
     start = clock;
     duration = spec.duration ?? durations[key] ?? 0;
@@ -177,6 +181,7 @@ export async function prepareRuntime(canvas, config, progress) {
       const fx = await module.prepare(canvas);
       if (closed || token !== castToken) {
         fx.dispose();
+        events.finish(true);
         return;
       }
       play('idle');
@@ -214,8 +219,6 @@ export async function prepareRuntime(canvas, config, progress) {
     ];
     if (!current.fieldError) {
       try {
-         
-         
         const tip =
           current.spell.id === 'starlight' && result.angle != null
             ? { ...state, angle: result.angle, length: result.length }
@@ -224,7 +227,7 @@ export async function prepareRuntime(canvas, config, progress) {
       } catch (error) {
         current.fieldError = true;
         fx.dispose();
-        (void 0);
+        void 0;
       }
     }
     events.onFrame?.(age, state, { x, y, H });
@@ -235,8 +238,7 @@ export async function prepareRuntime(canvas, config, progress) {
   async function recover(reason) {
     if (closed || recovering) return;
     recovering = true;
-     
-     
+
     play('idle');
     if (reason.message === 'CONTEXT_LOST') {
       for (let count = 0; count < 10 && !closed; count++) {
@@ -273,14 +275,12 @@ export async function prepareRuntime(canvas, config, progress) {
         replacement?.stop();
       }
     }
-     
+
     recovering = false;
     closed = true;
     if (cast) endCast(true);
   }
 
-   
-   
   function advancePassage(current, now) {
     const delta = current.previousTime ? Math.min(0.1, Math.max(0, (now - current.previousTime) / 1000)) : 0;
     current.previousTime = now;
@@ -307,22 +307,23 @@ export async function prepareRuntime(canvas, config, progress) {
       last = 0;
       return;
     }
+
+    const epoch=modeEpoch;
     const current = cast;
     let state = null;
     if (current) {
       try {
         state = advancePassage(current, now);
       } catch (error) {
-        (void 0);
+        void 0;
         endCast(true);
         return;
       }
       if (!state) return;
-       
-       
+
       if (state.opacity <= 0 && current.elapsed > 0.2 && !current.moved) return;
     }
-    if (recovering || rendering || (last && now - last < 1000 / 60 - .6)) return;
+    if (recovering || rendering || (last && now - last < 1000 / 60 - 0.6)) return;
     const elapsed = last ? clamp((now - last) / 1000, 0, 0.25) : 0;
     const dt = Math.min(elapsed, 0.1);
     last = now;
@@ -334,22 +335,25 @@ export async function prepareRuntime(canvas, config, progress) {
       gaze = gaze.map((v, i) => v + (target[i] - v) * (1 - Math.exp(-10 * dt)));
       dirty = true;
     }
+    const previousWalk=walk;
+    walk=stepWalker?.(dt)??null;
+    if(walk||previousWalk)dirty=true;
     if (dirty || cast || action !== 'idle' || lid) settle = clock + 1.12;
-    if (!fitting && !dirty && !cast && action === 'idle' && !lid && clock >= settle) return;
+    if (!fitting && !dirty && !cast && action === 'idle' && !lid && clock >= settle && (!outfit.look?.uniform||['graduate-student','senior-researcher'].includes(outfit.look.uniform))) return;
     const age = current?.elapsed || 0;
     rendering = true;
     dirty = false;
     try {
-      const params = { ...options(), dt, lid };
-      if(dt>0&&!current){
-        const speed=1.968/(params.h*dt);
-        params.slide=clamp(lateralPixels*speed,-3,3);
-        params.up=clamp(upwardPixels*speed,-2,2);
+      const params = { ...options(), dt, lid, walk };
+      if (dt > 0 && !current) {
+        const speed = 1.968 / (params.h * dt);
+        params.slide = clamp(lateralPixels * speed, -3, 3);
+        params.up = clamp(upwardPixels * speed, -2, 2);
       }
-      lateralPixels=upwardPixels=0;
-      if(fitting&&action==='idle'){
-        params.yaw+=1.8*Math.sin(clock*1.34);
-        params.gaze=[.06*Math.sin(clock*1.1),.04*Math.sin(clock*1.8)];
+      lateralPixels = upwardPixels = 0;
+      if (!paused&&fitting && action === 'idle') {
+
+        params.gaze = [0.06 * Math.sin(clock * 1.1), 0.04 * Math.sin(clock * 1.8)];
       }
       if (current) {
         params.state = state;
@@ -358,7 +362,7 @@ export async function prepareRuntime(canvas, config, progress) {
       }
       const result = await session.call('render', params);
       const oldSide = current?.moved && age < current.module.transfer;
-      if (closed || current !== cast || swapping || oldSide) {
+      if (closed || epoch!==modeEpoch || current !== cast || swapping || oldSide) {
         result.frame.close?.();
         return;
       }
@@ -367,7 +371,6 @@ export async function prepareRuntime(canvas, config, progress) {
       }
       present(result);
     } catch (error) {
-       
       void recover(error);
     } finally {
       rendering = false;
@@ -398,6 +401,19 @@ export async function prepareRuntime(canvas, config, progress) {
     dirty = true;
   }
   return {
+    setWalker(step){stepWalker=step},
+    get walking(){return !!walk},
+    setExpressions(enabled){expressions=!!enabled},
+    setColorProfile(values){colorProfile=values},
+    get paused(){return paused},
+    pause(value) {
+      paused=!!value;modeEpoch++;
+      if(paused){
+        if(cast)endCast(true);else castToken++;
+        play('idle');
+      }
+      last=0;dirty=true;
+    },
     get ready() {
       return !closed;
     },
@@ -433,8 +449,15 @@ export async function prepareRuntime(canvas, config, progress) {
       target = [clamp(x, -1, 1), clamp(y, -1, 1)];
       dirty = true;
     },
-    fitting(on){fitting=on;dirty=true;},
-    movedBy(dx,dy){lateralPixels+=dx;upwardPixels-=dy;dirty=true;},
+    fitting(on) {
+      fitting = on;
+      dirty = true;
+    },
+    movedBy(dx, dy) {
+      lateralPixels += dx;
+      upwardPixels -= dy;
+      dirty = true;
+    },
     setTilt(value) {
       tilt(value, roll);
     },

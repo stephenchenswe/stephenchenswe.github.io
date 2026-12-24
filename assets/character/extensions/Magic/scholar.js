@@ -1,5 +1,3 @@
- 
- 
 import { fade } from '../../core/Magic/timing.js';
 
 const { cos, sin, PI, min } = Math,
@@ -9,32 +7,32 @@ const patterns = {
     duration: 4.8,
     transfer: 2.42,
     paper: '#ffda86',
-    ink: '#835929'
+    ink: '#835929',
   },
   tree: {
     duration: 4.32,
     transfer: 2.13,
     paper: '#a0ffe5',
-    ink: '#187169'
+    ink: '#187169',
   },
   orrery: {
     duration: 4.9,
     transfer: 2.42,
     paper: '#ffe3aa',
-    ink: '#596995'
+    ink: '#596995',
   },
   prism: {
     duration: 4.25,
     transfer: 2.09,
     paper: '#c4efff',
-    ink: '#46609a'
+    ink: '#46609a',
   },
   bloom: {
     duration: 4.65,
     transfer: 2.28,
     paper: '#ffeec4',
-    ink: '#346758'
-  }
+    ink: '#346758',
+  },
 };
 
 function point(c, x, y, r, color) {
@@ -59,7 +57,6 @@ function trace(c, points, palette) {
 }
 
 function quill(c, u, x, y, p) {
-   
   c.save();
   c.translate(x, y);
   c.rotate(-0.41 + 0.3 * sin(7 * u));
@@ -68,7 +65,7 @@ function quill(c, u, x, y, p) {
     [
       [0, 0.054],
       [0, -0.09],
-      [0.046, -0.222]
+      [0.046, -0.222],
     ],
     p
   );
@@ -80,7 +77,7 @@ function quill(c, u, x, y, p) {
         c,
         [
           [t * 0.046, -0.09 - 0.132 * t],
-          [t * 0.046 + w * side, -0.09 - 0.132 * t - w]
+          [t * 0.046 + w * side, -0.09 - 0.132 * t - w],
         ],
         k % 4 ? p.paper : '#fffbea',
         0.0056
@@ -98,7 +95,7 @@ function quill(c, u, x, y, p) {
         d = sin(theta) * 0.028;
       path.push([
         -0.337 + 0.675 * t + 0.016 * cos(theta),
-        -0.82 + j * 0.157 + d * (1 + 0.5 * cos(theta * 2)) + 0.027 * sin(t * turn + 7 * u)
+        -0.82 + j * 0.157 + d * (1 + 0.5 * cos(theta * 2)) + 0.027 * sin(t * turn + 7 * u),
       ]);
     }
     trace(c, path, p);
@@ -145,11 +142,11 @@ function orrery(c, u, x, y, p) {
       r = (0.19 + 0.1 * j) * t;
     const at = (q) => [
       cx + r * (cos(q) * cos(a) - 0.39 * sin(q) * sin(a)),
-      cy + r * (cos(q) * sin(a) + 0.39 * sin(q) * cos(a))
+      cy + r * (cos(q) * sin(a) + 0.39 * sin(q) * cos(a)),
     ];
     const track = Array.from(
       {
-        length: 81
+        length: 81,
       },
       (_, i) => at((i * turn) / 80)
     );
@@ -216,7 +213,7 @@ export function academicPassage(id) {
       tree,
       orrery,
       prism,
-      bloom
+      bloom,
     }[id];
 
   function pose(t, direction) {
@@ -253,7 +250,7 @@ export function academicPassage(id) {
       curl: id === 'quill' ? 0.7 : 0.18,
       opacity: 1 - fade(u, 0.51, 0.85),
       start,
-      u
+      u,
     };
   }
 
@@ -296,13 +293,13 @@ export function academicPassage(id) {
       dispose() {
         layer.remove();
         layer.width = layer.height = 1;
-      }
+      },
     };
   }
   return {
     duration,
     transfer,
     pose,
-    prepare
+    prepare,
   };
 }

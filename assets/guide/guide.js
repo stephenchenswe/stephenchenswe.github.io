@@ -6,7 +6,6 @@ const header = document.querySelector('.top');
 const { lines } = language;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function initResearchGuide() {
-   
   const avatar = () =>
     `<span class="assistant-avatar loba-avatar" aria-hidden="true"><span class="loba-face"></span></span>`;
   const dock = document.querySelector('.utility-dock'),
@@ -42,8 +41,7 @@ function initResearchGuide() {
   const input = panel.querySelector('input'),
     history = panel.querySelector('.guide-history'),
     suggestions = panel.querySelector('.guide-suggestions');
-   
-   
+
   const overlayRoot = document.createElement('div');
   overlayRoot.id = 'portfolio-overlays';
   const chatHost = document.createElement('div');
@@ -65,7 +63,7 @@ function initResearchGuide() {
     if (panel.hidden) return;
     const view = viewport();
     const phone = isPhone();
-     
+
     if (!openHeight || Math.abs(openWidth - view.w) > 80) {
       openHeight = Math.max(view.h, document.documentElement.clientHeight);
       openWidth = view.w;
@@ -79,7 +77,7 @@ function initResearchGuide() {
       maxHeight: size.limit + 'px',
       left: size.x + 'px',
       top: size.y + 'px',
-      bottom: 'auto'
+      bottom: 'auto',
     });
   }
   function open(value, focus = false) {
@@ -119,7 +117,7 @@ function initResearchGuide() {
           care: 5,
           curious: 7,
           gratitude: 8,
-          farewell: 8
+          farewell: 8,
         }[value] ?? 0;
     guide.dataset.frame = chatHost.dataset.frame = String(base);
     if (reduceMotion.matches || document.hidden) return;
@@ -148,7 +146,7 @@ function initResearchGuide() {
             [
               [1, 65],
               [2, 95],
-              [1, 65]
+              [1, 65],
             ],
             blink
           ),
@@ -177,7 +175,7 @@ function initResearchGuide() {
   input.addEventListener('blur', () => {
     if (guide.dataset.mood === 'listening') mood('idle');
   });
-   
+
   const guideBody = panel.querySelector('.guide-body'),
     send = panel.querySelector('.guide-form button');
   let busy = false;
@@ -201,16 +199,11 @@ function initResearchGuide() {
   }
 
   function message(text, outgoing = false) {
-    const row = node(
-      'div',
-      '',
-      history,
-      'guide-message ' + (outgoing ? 'guide-outgoing' : 'guide-incoming')
-    );
+    const row = node('div', '', history, 'guide-message ' + (outgoing ? 'guide-outgoing' : 'guide-incoming'));
     const bubble = node('div', text, row, 'guide-chat-bubble');
     return {
       row,
-      bubble
+      bubble,
     };
   }
 
@@ -245,7 +238,7 @@ function initResearchGuide() {
             u
           )
         )
-      )
+      ),
     ];
     if (item.publication) {
       for (const link of item.urls || []) {
@@ -260,9 +253,7 @@ function initResearchGuide() {
           reference.href = source.href;
           reference.target = '_blank';
           reference.rel = 'noopener noreferrer';
-        } catch {
-           
-        }
+        } catch {}
       }
       return;
     }
@@ -310,7 +301,7 @@ function initResearchGuide() {
     deliver,
     revealResults,
     mood,
-    isBusy: () => busy
+    isBusy: () => busy,
   };
   let assistantEnginePromise = null,
     researchWarmPromise = null;
@@ -358,14 +349,13 @@ function initResearchGuide() {
         researchWarmPromise = null;
         const delay = researchRetryDelay;
         researchRetryDelay = Math.min(30000, researchRetryDelay * 2);
-        (void 0);
+        void 0;
         window.setTimeout(warmResearchIndex, delay);
         return false;
       });
     return researchWarmPromise;
   }
-   
-   
+
   panel.querySelector('form').addEventListener('submit', (event) => {
     if (window.__portfolioResearchEngineReady) return;
     event.preventDefault();
@@ -385,7 +375,7 @@ function initResearchGuide() {
       setBusy(false);
       pending.bubble.classList.remove('guide-typing');
       pending.bubble.textContent = lines.temporary;
-      (void 0);
+      void 0;
     });
   });
   panel.querySelector('.guide-examples').addEventListener('toggle', () => {
@@ -412,7 +402,7 @@ function initResearchGuide() {
       if (!panel.hidden) open(false, true);
     }
   });
-   
+
   panel.addEventListener('click', (e) => {
     if (
       e.target.closest('a[href], a[data-destination]') &&
@@ -429,29 +419,34 @@ function initResearchGuide() {
     [window, 'scroll'],
     [window, 'portfolio-route'],
     [window.visualViewport, 'resize'],
-    [window.visualViewport, 'scroll']
+    [window.visualViewport, 'scroll'],
   ]) {
     target?.addEventListener(event, placePanel, { passive: true });
   }
   if ('ResizeObserver' in window) new ResizeObserver(placePanel).observe(header);
   animateRobot('idle');
   void warmResearchIndex();
-   
+
   const host = { panel, open, channel, header, overlayRoot, language, reduceMotion };
-   
-  const startScene = import('../campus/start.js?v=181').catch(() => null);
+
+  const startScene = import('../campus/start.js?v=193').catch(() => null);
   async function launch() {
     const [{ boot }, { makeSettings }] = await Promise.all([
-      import('../companion.js?v=181'), import('../settings.js?v=181')
+      import('../companion.js?v=193'),
+      import('../settings.js?v=193'),
     ]);
-    const scene = await Promise.race([startScene, new Promise(r => setTimeout(r, 800, null))]);
+    const scene = await Promise.race([startScene, new Promise((r) => setTimeout(r, 800, null))]);
     const viewTools = scene?.viewTools || makeSettings(document.createDocumentFragment());
     await boot(host, {
       viewTools,
-      campus: scene?.campus || {reset(){ void startScene.then(s => s?.campus?.reset()); }},
-      sceneBusy: () => false
+      campus: scene?.campus || {
+        reset() {
+          void startScene.then((s) => s?.campus?.reset());
+        },
+      },
+      sceneBusy: () => false,
     });
   }
-  launch().catch(e => (void 0));
+  launch().catch((e) => void 0);
 }
 initResearchGuide();

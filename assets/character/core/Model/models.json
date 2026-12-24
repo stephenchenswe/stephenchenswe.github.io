@@ -1,1 +1,13 @@
-{"default":"scholar","models":[{"id":"scholar","label":"Scholar","rig":"savi-54-v1","file":"scholar.vrm","bytes":19503956,"sha256":"f668185dad70c8eca15eff44345a612c84867116bd443303e65121b938381a32"}]}
+{
+  "default": "scholar",
+  "models": [
+    {
+      "id": "scholar",
+      "label": "Scholar",
+      "rig": "savi-54-v1",
+      "file": "scholar.vrm",
+      "bytes": 19503956,
+      "sha256": "f668185dad70c8eca15eff44345a612c84867116bd443303e65121b938381a32"
+    }
+  ]
+}

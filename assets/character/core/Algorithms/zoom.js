@@ -1,5 +1,3 @@
- 
- 
 export function wheelFactor(event, height) {
   const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? Math.max(120, height) : 1;
   const dy = event.deltaY * unit;
@@ -12,7 +10,7 @@ export function wheelFactor(event, height) {
 export function attachZoom(target, read, write, cancelDrag = () => {}) {
   const fingers = new Map(),
     options = {
-      passive: false
+      passive: false,
     };
   let start = 0,
     startSpan = 0,
@@ -70,7 +68,7 @@ export function attachZoom(target, read, write, cancelDrag = () => {}) {
       if (e.pointerType !== 'touch' || !read()) return;
       fingers.set(e.pointerId, {
         x: e.clientX,
-        y: e.clientY
+        y: e.clientY,
       });
       if (fingers.size >= 2) {
         e.preventDefault();
@@ -90,7 +88,7 @@ export function attachZoom(target, read, write, cancelDrag = () => {}) {
       if (!fingers.has(e.pointerId)) return;
       fingers.set(e.pointerId, {
         x: e.clientX,
-        y: e.clientY
+        y: e.clientY,
       });
       if (blocked && fingers.size === 2) {
         e.preventDefault();
@@ -108,8 +106,7 @@ export function attachZoom(target, read, write, cancelDrag = () => {}) {
       startSpan = Math.max(1, distance());
     }
   }
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
-    target.addEventListener(type, end);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) target.addEventListener(type, end);
   window.addEventListener('blur', () => {
     fingers.clear();
     gesture = blocked = false;

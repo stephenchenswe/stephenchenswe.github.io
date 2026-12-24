@@ -1,6 +1,4 @@
- 
- 
 export const publications = {
   questions: [],
-  posts: []
+  posts: [],
 };

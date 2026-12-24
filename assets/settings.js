@@ -3,7 +3,6 @@ export function makeSettings(panel) {
   tools.className = 'scholar-view-tools';
   tools.innerHTML = `
     <section class="preferences">
-      <label class="scholar-model-row" hidden>Model<select class="scholar-model"></select></label>
       <div class="scholar-clothing-row">
         <span>Wardrobe Room</span>
         <button type="button" class="scholar-fitting" aria-label="Open 3D Wardrobe Room" aria-haspopup="dialog">
@@ -71,21 +70,17 @@ export function makeSettings(panel) {
       <div class="automatic">${[
         ['auto-action', 'Auto Action'],
         ['auto-move', 'Auto Move'],
-        ['mouse-follow', 'Mouse Follow']
+        ['mouse-follow', 'Eye Follow'],
+        ['expressions', 'Expressions'],
       ]
         .map(
           ([id, label]) =>
-            `<label>${label}<input type="checkbox" role="switch" class="scholar-${id}" ${id === 'auto-action' ? 'checked' : ''}></label>`
+            `<label>${label}<input type="checkbox" role="switch" class="scholar-${id}" ${id === 'auto-action' || id === 'expressions' ? 'checked' : ''}></label>`
         )
         .join('')}</div>
     </section>
     <section class="preferences">
-      <div class="spell-row"><span>Teleportation</span>
-        <div class="spell-switch" role="radiogroup" aria-label="Teleportation">
-          <label><input type="radio" name="spell" class="scholar-magic-on" checked>On</label>
-          <label>Off<input type="radio" name="spell" class="scholar-magic-off"></label>
-        </div>
-      </div>
+      <div class="automatic"><label>Teleportation<input type="checkbox" role="switch" class="scholar-magic-on" checked></label></div>
       <div class="with-button"><label>Magic type<select class="scholar-magic-type"></select></label>
         <button type="button" class="scholar-cast" disabled>Cast</button></div>
     </section>
@@ -95,7 +90,7 @@ export function makeSettings(panel) {
         ['Tilt', 'tilt', -30, 30, 0, '°'],
         ['Roll', 'roll', -30, 30, 0, '°'],
         ['Size', 'size', 60, 200, 90, '%'],
-        ['Lighting', 'light', 75, 115, 100, '%']
+        ['Lighting', 'light', 75, 115, 100, '%'],
       ]
         .map(
           ([label, id, min, max, v, unit]) =>

@@ -1,18 +1,22 @@
+import {faculty} from './Clothing/faculty.js';
+import {academicScene} from './Clothing/academic.js';
+import {bench} from "./Clothing/bench.js";
+import { makeAccessories } from './Clothing/accessories.js';
 import { createWand } from './Magic/wand.js';
 import * as T from './vendor/three/build/three.module.js';
 import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from './vendor/three-vrm/three-vrm.module.js';
-import { createPose } from './Animation/pose.js?v=181';
-import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=181';
-import { assetBytes, releaseBytes, verifyTextures } from './Algorithms/assets.js?v=181';
+
+import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=193';
+import { assetBytes, releaseBytes, verifyTextures } from './Algorithms/assets.js?v=193';
 import { orbitPosition, orbitUp } from './Algorithms/view.js';
-import { makeSeminar } from './Clothing/seminar.js?v=181';
+import { makeSeminar } from './Clothing/seminar.js?v=193';
 
 const degrees = Math.PI / 180;
 
 export async function createRenderer(canvas, { model: entry, chosen, attempt }) {
   const profile = entry.rig;
-  const source = new URL('./Model/' + entry.file + '?v=174', import.meta.url).href;
+  const source = new URL('./Model/' + entry.file + '?v=193', import.meta.url).href;
   const gl = canvas.getContext('webgl2', {
     alpha: true,
     antialias: !attempt,
@@ -42,6 +46,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
   });
   renderer.setClearColor(0, 0);
   renderer.outputColorSpace = T.SRGBColorSpace;
+  if('drawingBufferColorSpace' in gl)gl.drawingBufferColorSpace='srgb';
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 12),
     scene = new T.Scene(),
     turn = new T.Group();
@@ -64,16 +69,15 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     }
     VRMUtils.rotateVRM0(vrm);
     const { materials } = tuneSurfaces(vrm.scene, renderer);
-     
-     
+
     const hairSurfaces = new Map();
-     
-     
-    const hairDye = new T.Color(0x75675c);
-    const rootTint = new T.Color(0x62564c);
-    const strandTint = new T.Color(0x897467);
-    const glintTint = new T.Color(0x9b8479);
-    const hairMidtones = [0x646779,0x545868,0x565968,0x565968,0x525665,0x4c5261];
+
+
+    const hairDye = new T.Color(0xa3744d);
+    const rootTint = new T.Color(0x73503b);
+    const strandTint = new T.Color(0xb78960);
+    const glintTint = new T.Color(0xe1bb86);
+    const hairMidtones = [0x646779, 0x545868, 0x565968, 0x565968, 0x525665, 0x4c5261];
     for (const m of materials) {
       if (m.isOutline) {
         if (/_HAIR|_SKIN/.test(m.name)) m.visible = false;
@@ -82,30 +86,43 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       if (!m.color) continue;
       if (/_HAIR/.test(m.name) && m.map) {
         const newHair = new T.MeshStandardMaterial({
-          name: m.name, vertexColors: false,
-          map: m.map, normalMap: m.normalMap || null,
-          normalScale: new T.Vector2(.72, .72), side: m.side,
+          name: m.name,
+          vertexColors: false,
+          map: m.map,
+          normalMap: m.normalMap || null,
+          normalScale: new T.Vector2(0.72, 0.72),
+          side: m.side,
           color: hairDye,
-          alphaTest: Math.max(.38, m.alphaTest || 0),
-          roughness: .43, metalness: 0, alphaToCoverage: !attempt
+          alphaTest: Math.max(0.38, m.alphaTest || 0),
+          roughness: 0.43,
+          metalness: 0,
+          alphaToCoverage: !attempt,
         });
         const slot = /HairBack/.test(m.name) ? 0 : Number(m.name.match(/_HAIR_0([1-5])/)?.[1] || 1);
         const middle = new T.Color(hairMidtones[slot]);
-        const mid = .2126*middle.r + .7152*middle.g + .0722*middle.b;
-        newHair.onBeforeCompile = shader => {
+        const mid = 0.2126 * middle.r + 0.7152 * middle.g + 0.0722 * middle.b;
+        newHair.onBeforeCompile = (shader) => {
           Object.assign(shader.uniforms, {
-            hairMiddle:{value:mid}, rootTint:{value:rootTint},
-            strandTint:{value:strandTint},glintTint:{value:glintTint}
+            hairMiddle: { value: mid },
+            rootTint: { value: rootTint },
+            strandTint: { value: strandTint },
+            glintTint: { value: glintTint },
           });
-          shader.vertexShader = 'varying vec3 hairBind;\n' + shader.vertexShader.replace(
-            '#include <begin_vertex>', '#include <begin_vertex>\nhairBind = position;'
-          );
-          shader.fragmentShader = `uniform float hairMiddle;
+          shader.vertexShader =
+            'varying vec3 hairBind;\n' +
+            shader.vertexShader.replace(
+              '#include <begin_vertex>',
+              '#include <begin_vertex>\nhairBind = position;'
+            );
+          shader.fragmentShader =
+            `uniform float hairMiddle;
             uniform vec3 rootTint, strandTint, glintTint;
             varying vec3 hairBind;
-          ` + shader.fragmentShader.replace(
-            '#include <color_fragment>',
-            `#include <color_fragment>
+          ` +
+            shader.fragmentShader
+              .replace(
+                '#include <color_fragment>',
+                `#include <color_fragment>
             vec3 shade = diffuseColor.rgb / max(diffuse, vec3(.001));
             float level = dot(shade, vec3(.2126, .7152, .0722)) / hairMiddle;
             float grain = clamp(pow(max(level, .001), .61), .64, 1.72);
@@ -113,8 +130,10 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
             vec3 pigment = mix(mix(strandTint,diffuse,smoothstep(.0,.64,depth)),
                                rootTint, smoothstep(.6,1.,depth)*.82);
             diffuseColor.rgb = pigment * grain;`
-          ).replace('#include <opaque_fragment>',
-            `
+              )
+              .replace(
+                '#include <opaque_fragment>',
+                `
              vec3 N = normalize(normal);
              vec3 V = normalize(vViewPosition);
              vec3 down = normalize(vec3(.08,-1.,.07));
@@ -128,28 +147,27 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
              outgoingLight = mix(pigment*grain,outgoingLight,.48)
                 + glintTint*(coat*(.48+.52*grain)+.082*fresnelHair);
              #include <opaque_fragment>`
-          );
+              );
         };
         hairSurfaces.set(m, newHair);
       }
       if (/_SKIN/.test(m.name)) {
-        m.color.multiply(new T.Color(.965, .827, .753));
+        m.color.multiply(new T.Color(0.965, 0.827, 0.753));
         if (m.isMToonMaterial) {
-          m.shadingToonyFactor = .12;
-          m.shadingShiftFactor = .015;
-          m.shadeColorFactor.setRGB(.74,.595,.58);
-          m.matcapFactor?.multiplyScalar(.35);
-          m.normalScale?.set(.68,.68);
+          m.shadingToonyFactor = 0.12;
+          m.shadingShiftFactor = 0.015;
+          m.shadeColorFactor.setRGB(0.74, 0.595, 0.58);
+          m.matcapFactor?.multiplyScalar(0.35);
+          m.normalScale?.set(0.68, 0.68);
         }
       }
     }
-    vrm.scene.traverse(o => {
+    vrm.scene.traverse((o) => {
       if (!o.isMesh || !o.material) return;
-      const replace = m => {
+      const replace = (m) => {
         const surface = hairSurfaces.get(m);
         if (!surface) return m;
-         
-         
+
         surface.vertexColors = o.geometry.hasAttribute('color');
         return surface;
       };
@@ -167,19 +185,16 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
   };
 
   const { vrm, wardrobe } = await model();
+  const cast=faculty(turn,vrm,wardrobe,renderer,attempt);
+  const stage=new T.Group();scene.add(stage);
+  const accessories=makeAccessories(turn,wardrobe,cast),lab=bench(stage);
+  let anchor=null;
   let academic = null,
     wand = createWand(scene),
     lastSize = '';
-  const rig = createPose(vrm, turn),
-    seminar = await makeSeminar(turn, wardrobe, renderer, attempt),
-    smile = [];
-  vrm.scene.traverse((o) => {
-    const i = o.morphTargetDictionary?.Fcl_MTH_Fun;
-    if (Number.isInteger(i)) smile.push([o, i]);
-  });
-   
-   
-   
+  const seminar = await makeSeminar(turn, wardrobe, renderer, attempt),
+    academicProps=academicScene(stage);
+
   if (!attempt && renderer.extensions.has('KHR_parallel_shader_compile')) {
     await Promise.race([renderer.compileAsync(scene, camera), new Promise((r) => setTimeout(r, 6000))]);
   }
@@ -190,7 +205,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       vp[0],
       vp[1]
     );
-   
+
   function resize(w, h, devicePixelRatio, quality) {
     const key = [w, h, devicePixelRatio, quality].join('/');
     if (lastSize === key) return;
@@ -211,44 +226,6 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       Math.sqrt((quality === '4k' ? 12582912 : 6291456) / (w * h))
     );
     renderer.setSize(Math.round(w * scale), Math.round(h * scale), false);
-  }
-  let hairInitialized = false,
-    hairElapsed = 0;
-  const hair = vrm.springBoneManager;
-  const hairLimits = [];
-  for (const joint of hair?.joints || []) {
-    const node = joint.bone;
-    if (!node || !/^J_Sec_(Hair|Fringe|Temple|Side|Nape)/.test(node.name)) continue;
-     
-    const tip = /Tip|_03/.test(node.name);
-    const root = /Root|_01/.test(node.name);
-    const limit = (node.name.includes('Nape') ? .118 : node.name.includes('Fringe') ? .154 : .176)
-      * (root ? .68 : tip ? 1.38 : 1);
-    hairLimits.push({ node, bind: node.quaternion.clone(), limit });
-  }
-  function moveHair(dt) {
-    if (!hair) return;
-    if (!hairInitialized || !(dt > 0)) {
-      hair.reset();
-      hairInitialized = true;
-      hairElapsed = 0;
-      return;
-    }
-     
-    const step = 1 / 60;
-    hairElapsed = Math.min(hairElapsed + dt, 0.1);
-    while (hairElapsed + 1e-8 >= step) {
-      hair.update(step);
-      hairElapsed -= step;
-       
-      for (const { node, bind, limit } of hairLimits) {
-        const turnAngle = node.quaternion.angleTo(bind);
-        if (turnAngle > limit) {
-          node.quaternion.slerp(bind, 1 - limit / turnAngle);
-          node.updateMatrix();
-        }
-      }
-    }
   }
   const point = new T.Vector3(),
     worldGrip = new T.Vector3();
@@ -280,36 +257,59 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     rim.intensity = 1.36 * lighting;
     const view = 1 - (state?.view || 0);
     let grip = null;
-    const body = rig.apply({
+    const body = cast.rig.apply({
       key: action,
-      time: t,
+      time: t,breathTime:params.breathTime??t,
       duration,
       direction,
       gaze,
       spell: state,
-      book: ['doctoral', 'seminar'].includes(wardrobe.current),
+      walk: params.walk,
+      book: accessories.fit(),
     });
 
-    turn.rotation.y = body.yaw + (T.MathUtils.euclideanModulo(yaw + 180, 360) - 180) * degrees * view;
+    turn.rotation.y = body.yaw + (T.MathUtils.euclideanModulo(yaw + 180, 360) - 180) * degrees * view * (1-Math.abs(params.walk?.heading||0));
     turn.position.y = body.lift;
-    seminar.update(body, !!wardrobe.seminar, wardrobe.current === 'seminar' ? state?.book ?? 1 : 0);
-    academic?.update(body, wardrobe.current === 'doctoral', state?.book ?? 1, wardrobe.hat === 'doctoral',dt,params.slide||0);
-     
-     
-    const focus=params.detail;
-    const center=focus?.[0] ?? .918;
-    const hh = (focus?.[1] ?? .984) + Math.abs(Math.sin(roll * view * degrees)) * 0.03;
+    seminar.update(body, !!wardrobe.seminar, wardrobe.pieces.gadget ? body.bookAmount : 0);
+    academic?.update(
+      body,
+      wardrobe.current === 'doctoral',
+      0,
+      ['doctoral','graduate'].includes(wardrobe.hat) ? wardrobe.hat : false,
+      dt,
+      params.slide || 0
+    );
+
+    const focus = params.detail;
+    const production=action.startsWith('lecture-')||action.startsWith('lab-')||action==='paper'||action==='review';
+    const staging=production?1:0;
+    // Tables, chair and board keep their screen anchor when the actor turns
+    // or the floating canvas is dragged. The pen is held by the writing hand.
+    if(!production)anchor=null;
+    else if(!anchor||anchor.key!==action||anchor.time>t){
+      const [x,y]=params.screenOrigin||[0,0];
+      anchor={key:action,time:t,x,y,pitch,roll};
+    }
+    if(anchor)anchor.time=t;
+    const viewRoll=anchor?.roll??roll,viewPitch=anchor?.pitch??pitch;
+    const center = focus?.[0] ?? (0.918-((action==="paper"||action==="review")?.121:0));
+    const extent=wardrobe.pieces.gadget?({spruce:.595,cedar:.595,racket:.585,iron:.45}[wardrobe.pieces.gadget]||0):0;
+    const hh = Math.max(extent*h/w,focus?.[1] ?? (.984+staging*Math.max(0,.89*h/w-.984))) + Math.abs(Math.sin(viewRoll * view * degrees)) * 0.03;
     camera.left = (-hh * w) / h;
     camera.right = (hh * w) / h;
     camera.top = hh;
     camera.bottom = -hh;
-    camera.position.set(...orbitPosition(center, 5, pitch * view));
-    camera.up.set(...orbitUp(pitch * view, roll * view));
+    camera.position.set(...orbitPosition(center, 5, Math.min(30,viewPitch * view+((action==="paper"||action==="review")?9:0))));
+    camera.up.set(...orbitUp(Math.min(30,viewPitch * view+((action==="paper"||action==="review")?9:0)), viewRoll * view));
     camera.lookAt(0, center, 0);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
+    if(anchor&&params.screenOrigin){
+      const [x,y]=params.screenOrigin;
+      stage.position.set(anchor.x-x,y-anchor.y,0).multiplyScalar(2*hh/h).applyQuaternion(camera.quaternion);
+    }else stage.position.setScalar(0);
     turn.updateMatrixWorld(true);
-    vrm.humanoid.update();
+    cast.sync(body,params);
     turn.updateMatrixWorld(true);
 
     if (wand) wand.visible = false;
@@ -319,13 +319,13 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       grip = [point.x, point.y];
       if (params.wand && wand) wand.place(worldGrip, state, direction);
     }
-    moveHair(dt);
+    lab.update(action,t,duration);
+    academicProps.update(action,t,duration,body,turn.rotation.y);
+    accessories.update(body,dt,body.bookAmount,params.slide||0);
+
     seminar.flex(dt, turn.rotation.y, turn.position.y, dt <= 0, params.slide, params.up);
-    wardrobe.update(dt);
-    vrm.expressionManager?.setValue('blink', Math.max(lid, state?.eyes || 0));
-    vrm.expressionManager?.setValue('relaxed', 0.14);
-    vrm.expressionManager?.update();
-    for (const [o, i] of smile) o.morphTargetInfluences[i] = 0.68;
+    if(!cast.usingUniform)wardrobe.update(dt,turn.rotation.y,params.slide||0,params.up||0,body.joints[-1].wrist,body.step,params.colorProfile,body.sit,body.joints.legs);
+
     renderer.render(scene, camera);
 
     if (lost || gl.isContextLost()) throw Error('CONTEXT_LOST');
@@ -334,7 +334,6 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       throw Error('Frame rejected');
     }
     if (trial) {
-       
       const width = gl.drawingBufferWidth,
         height = gl.drawingBufferHeight;
       const rgba = new Uint8Array(width * height * 4);
@@ -355,8 +354,8 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
   return {
     render,
     async check(item) {
-      if ((item.id === 'doctoral' || item.look?.hat === 'doctoral') && !academic) {
-        const { makeRegalia } = await import('../extensions/Clothing/regalia.js?v=181');
+      if ((item.id === 'doctoral' || item.id === 'graduate' || ['graduate','doctoral'].includes(item.look?.hat)) && !academic) {
+        const { makeRegalia } = await import('../extensions/Clothing/regalia.js?v=193');
         academic = await makeRegalia(turn, renderer);
       }
       await wardrobe.check(item);
@@ -364,26 +363,30 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     },
     async wear({ item, params }) {
       try {
-        if ((item.id === 'doctoral' || item.look?.hat === 'doctoral') && !academic) {
-          const {makeRegalia} = await import('../extensions/Clothing/regalia.js?v=181');
-          academic = await makeRegalia(turn,renderer);
+        if ((item.id === 'doctoral' || item.id === 'graduate' || ['graduate','doctoral'].includes(item.look?.hat)) && !academic) {
+          const { makeRegalia } = await import('../extensions/Clothing/regalia.js?v=193');
+          academic = await makeRegalia(turn, renderer);
         }
+        const selected=await cast.prepare(item.look);
         if (!(await wardrobe.wear(item))) throw Error('Outfit superseded');
-        const result = render({ ...params, trial: true });
-        wardrobe.commit();
+        cast.install(selected);
+        const result = render({ ...params, trial: !params.studio });
+        wardrobe.commit();cast.commit();
         return result;
       } catch (error) {
-        wardrobe.rollback();
+        wardrobe.rollback();cast.rollback();
         throw error;
       }
     },
-    dispose() {
-      wardrobe.dispose();
+    dispose(releaseContext=true) {
+      accessories.dispose();
+      lab.dispose();academicProps.dispose();
+      cast.dispose();wardrobe.dispose();
       academic?.dispose();
       seminar.dispose();
       VRMUtils.deepDispose(vrm.scene);
       renderer.dispose();
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      if(releaseContext)gl.getExtension('WEBGL_lose_context')?.loseContext();
     },
   };
 }
