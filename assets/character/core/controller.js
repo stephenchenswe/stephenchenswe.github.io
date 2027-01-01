@@ -1300,6 +1300,8 @@ export async function prepare(host, scene, attempt) {
           drag || transferring || !menu.hidden || !autoAction.checked
         ) return;
         const [text, duration] = greetings[index];
+        if (index === greetings.length - 1)
+          idleSpeechNotBefore = performance.now() + duration + 60000;
         showCloud(text, duration, true, false,
           index + 1 < greetings.length ? () => showWelcome(index + 1) : null);
       };
@@ -1308,6 +1310,7 @@ export async function prepare(host, scene, attempt) {
     };
     requestAnimationFrame(greet);
   }
+  let idleSpeechNotBefore = 0;
   let quietSince = performance.now();
   const pauseReading = () => {
     quietSince = performance.now();
@@ -1373,7 +1376,8 @@ export async function prepare(host, scene, attempt) {
       !transferring &&
       !drag &&
       !loading &&
-      !reduceMotion.matches
+      !reduceMotion.matches &&
+      performance.now() >= idleSpeechNotBefore
     ) {
       const note = noteDeck.next();
       const home = document.querySelector('#home')?.getBoundingClientRect();
@@ -1386,7 +1390,11 @@ export async function prepare(host, scene, attempt) {
     }
     setTimeout(
       occasional,
-      spoke ? +studio.interval * 1000 * (1 + Math.random() * .45) : available && visible && quiet && clear ? 21000 : 3500
+      spoke
+        ? +studio.interval * 1000 * (1 + Math.random() * .45)
+        : available && visible && quiet && clear
+        ? Math.max(3500, Math.min(21000, idleSpeechNotBefore - performance.now()))
+        : 3500
     );
   }
   setTimeout(occasional, Math.min(+studio.interval * 1000, 24000 + Math.random() * 8000));

@@ -2,23 +2,19 @@ const clamp = (x, a, b) => Math.min(Math.max(x, a), Math.max(a, b));
 export function figureTouchesPanel(body, chat, hat = false) {
   if (!chat) return false;
 
-  const bands = [
-    [hat ? 0.03 : 0.061, 0.22, hat ? 0.175 : 0.276],
-    [0.22, 0.59, 0.095],
-    [0.59, 0.971, hat ? 0.26 : 0.33],
-  ];
-  return bands.some(
-    ([a, b, margin]) =>
-      intersection(
-        {
-          x: body.x + body.w * margin,
-          y: body.y + body.h * a,
-          w: body.w * (1 - 2 * margin),
-          h: body.h * (b - a),
-        },
-        chat
-      ) > 0
-  );
+  // Only the head region triggers relocation; a 1px tolerance catches edge contact.
+  const top = hat ? 0.03 : 0.061;
+  const margin = hat ? 0.175 : 0.276;
+  return intersection(
+    {
+      x: body.x + body.w * margin,
+      y: body.y + body.h * top,
+      w: body.w * (1 - 2 * margin),
+      h: body.h * (0.22 - top),
+    },
+    chat,
+    1
+  ) > 0;
 }
 
 export function intersection(a, b, g = 0) {

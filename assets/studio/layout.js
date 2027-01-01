@@ -11,7 +11,7 @@ globalThis.wardrobeLayout = {
     "rotation": "0",
     "tilt": "0",
     "roll": "0",
-    "size": "135",
+    "size": "120",
     "light": "100",
     "quality": "5k",
     "autoAction": "on",
