@@ -1,4 +1,4 @@
-import { fade } from '../../core/Magic/timing.js';
+import { fade } from '../../core/Magic/timing.js?v=777';
 
 const { cos, sin, PI, min } = Math,
   turn = 2 * PI;

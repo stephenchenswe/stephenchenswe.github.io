@@ -18,6 +18,7 @@
   let researchLoadPromise = null;
 
   function loadLocalResearchScript(file, attempt = 0) {
+    if(file.endsWith('catalog.js')&&globalThis.__localModules?.['guide/catalog.js'])return import(globalThis.__localModules['guide/catalog.js']);
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
       if (file.endsWith('catalog.js')) script.type = 'module';

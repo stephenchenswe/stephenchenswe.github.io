@@ -1,0 +1,8 @@
+736 vertex/fragment checks. Differences restricted to unused #define SHADER_NAME labels: 200
+670man 777man 11 material and geometry 0 []
+3072 x 3840 pixel differences 3701 [ 1443, 593, 1626, 759 ]
+670lady 777lady 119 material and geometry 0 []
+3072 x 3840 pixel differences 8519 [ 1451, 516, 1618, 684 ]
+670lady 777socks 119 material and geometry 0 []
+777lady 777restored 119 material and geometry 0 []
+3072 x 3840 pixel differences 0 

@@ -1,4 +1,4 @@
-import { createRenderer } from './renderer.js?v=193';
+import { createRenderer } from './renderer.js?v=777';
 
 let engine;
 self.onmessage = async ({ data: { id, method, args } }) => {

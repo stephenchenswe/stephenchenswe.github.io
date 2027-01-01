@@ -1,4 +1,4 @@
-import {studio} from "./studio.js";
+import {studio} from "./studio.js?v=777";
 export const presentation = {
   ...studio,
   premise: {

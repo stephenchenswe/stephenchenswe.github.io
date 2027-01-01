@@ -7,7 +7,7 @@ export function wheelFactor(event, height) {
   return Math.exp(direction * Math.max(-160, Math.min(160, dy)) * 0.0016);
 }
 
-export function attachZoom(target, read, write, cancelDrag = () => {}) {
+export function attachZoom(target, read, write, cancelDrag = () => {}, signal) {
   const fingers = new Map(),
     options = {
       passive: false,
@@ -27,7 +27,7 @@ export function attachZoom(target, read, write, cancelDrag = () => {}) {
       if (!e.deltaY || !read()) return;
       e.preventDefault();
       if (gesture || blocked || (e.ctrlKey && performance.now() - lastNative < 100)) return;
-      write(read() * wheelFactor(e, target.clientHeight));
+      write(read() * wheelFactor(e, target.clientHeight), e);
     },
     options
   );
@@ -48,7 +48,7 @@ export function attachZoom(target, read, write, cancelDrag = () => {}) {
     (e) => {
       if (!gesture) return;
       e.preventDefault();
-      if (Number.isFinite(e.scale) && e.scale > 0) write(start * e.scale);
+      if (Number.isFinite(e.scale) && e.scale > 0) write(start * e.scale, e);
     },
     options
   );
@@ -92,7 +92,11 @@ export function attachZoom(target, read, write, cancelDrag = () => {}) {
       });
       if (blocked && fingers.size === 2) {
         e.preventDefault();
-        write((start * distance()) / startSpan);
+        const [a, b] = fingers.values();
+        write((start * distance()) / startSpan, {
+          clientX: (a.x + b.x) / 2,
+          clientY: (a.y + b.y) / 2,
+        });
       }
     },
     options
@@ -106,10 +110,11 @@ export function attachZoom(target, read, write, cancelDrag = () => {}) {
       startSpan = Math.max(1, distance());
     }
   }
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) target.addEventListener(type, end);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    target.addEventListener(type, end);
   window.addEventListener('blur', () => {
     fingers.clear();
     gesture = blocked = false;
-  });
+  }, { signal });
   return () => blocked || gesture;
 }

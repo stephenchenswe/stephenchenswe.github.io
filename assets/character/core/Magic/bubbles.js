@@ -1,5 +1,5 @@
-import { pose } from './starlight.js?v=193';
-import { fade } from './timing.js';
+import { pose } from './starlight.js?v=777';
+import { fade } from './timing.js?v=777';
 const films = new WeakMap(),
   tau = Math.PI * 2;
 const pearls = [

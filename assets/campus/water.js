@@ -73,15 +73,15 @@ void main() {
 }`;
 
 let gl,
-  canvas,
-  program,
-  time,
-  bounds,
-  frame,
-  active = false,
-  elapsed = 0,
-  last = 0,
-  first = true;
+canvas,
+program,
+time,
+bounds,
+frame,
+active = false,
+elapsed = 0,
+last = 0,
+first = true;
 const fail = () => {
   active = false;
   self.postMessage('fallback');
@@ -94,6 +94,7 @@ function shader(type, text) {
   gl.attachShader(program, s);
   gl.deleteShader(s);
 }
+
 function init(data) {
   canvas = data.canvas;
   canvas.addEventListener('webglcontextlost', fail, { once: true });
@@ -103,7 +104,7 @@ function init(data) {
     depth: false,
     stencil: false,
     antialias: false,
-  });
+    });
   if (!gl || !self.requestAnimationFrame || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 3840)
     throw Error('Water surface unavailable');
   program = gl.createProgram();
@@ -124,6 +125,7 @@ function init(data) {
   gl.uniform1i(gl.getUniformLocation(program, 'night'), data.night ? 1 : 0);
   if (gl.getError() !== gl.NO_ERROR) throw Error('Water texture unavailable');
 }
+
 function draw(now) {
   if (!active) return;
   if (last) elapsed += Math.min(0.075, (now - last) * 0.001);

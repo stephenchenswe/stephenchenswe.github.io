@@ -1,10 +1,14 @@
-import { pick } from './greetings.js';
+import { pick } from './greetings.js?v=777';
 
 export { pick };
 export const lines = Object.freeze({
   welcome:
-    'Hello, and welcome! I’m Stephen. I love exploring new ideas and learning from others. Thanks for visiting, and have a wonderful day!',
-  shortWelcome: 'Welcome! I’m Stephen. Thanks for visiting!',
+    'Welcome! I’m Stephen. Thank you for visiting my website. I’m glad you’re here.',
+  shortWelcome: 'Welcome! I’m Stephen. Thank you for visiting my website. I’m glad you’re here.',
+  welcomeLibrary:
+    'I built the Library Engine as an interactive guide to my research, projects, and the ideas behind them. Feel free to explore it or ask me anything along the way.',
+  welcomeGame:
+    'I also designed and made a game demo. If you\'d like to experience it, feel free to click on me to visit the Wardrobe Room. I hope you enjoy it.',
   return: 'Welcome back. Please continue exploring my work.',
   'social-02': 'Thanks for asking! I’m ready to help. How is your day going?',
   'social-04': 'Glad to hear that! What would you like to explore today?',

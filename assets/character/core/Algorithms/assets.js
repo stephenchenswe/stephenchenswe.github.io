@@ -1,12 +1,19 @@
-import {decodeMesh,packed} from './geometry.js?v=193';
-const files = new Map(), warm=new Map();
-let retained=0;
-function forget(key){
-  if(warm.has(key)){retained-=warm.get(key);warm.delete(key)}
+import { compressed } from './transfers.js?v=777';
+import { decodeMesh, packed } from './geometry.js?v=777';
+const files = new Map(), warm = new Map();
+let retained = 0;
+function forget(key) {
+  if (warm.has(key)) {
+    retained -= warm.get(key);
+    warm.delete(key)
+  }
   files.delete(key);
 }
 
 const checksums = new Map([
+  ['57de115f30309753426c193bf171ca6fb152047ef7f122ecae66de477f40114f', 1185735713],
+  ['09613e3f1fbb582ca1e8f987c1a67917cb74031ffc9e478d2fbac1329f9a2fe4', 1058074537],
+  ['bcdc7d4a0cae6f81c8b761e491b76466c78c8b0bdfe582a718c40a2c7d1d9c3a', 165507598],
   ['7912d0a994cc9a87190fedf51562524033d40756817e80fdf04f5e2153ac2689', 2439908291],
   ['1296e991546084a3851cb262ad3a62515332107dc3f70f773a2230af60e195b4', 209030402],
   ['cafe7a3ae838387ccd42c3f2311c48757e617ea1fc7c2bb24949b8b56a435f93', 2461449862],
@@ -63,7 +70,7 @@ const checksums = new Map([
   ['5e62ae245e8118f138b2ece7a8cfb2e28768811a9e721e209ba4f365edc04d67', 389542183],
   ['17a9e18f49fc46dc2465285acb7797dfb7f003370865c9e571a92446e8f66739', 597531412],
   ['f668185dad70c8eca15eff44345a612c84867116bd443303e65121b938381a32', 1189537044],
-]);
+  ]);
 function verifyLocalCopy(bytes, digest) {
   if (!checksums.has(digest)) return;
   const table = new Uint32Array(256);
@@ -78,47 +85,53 @@ function verifyLocalCopy(bytes, digest) {
   if ((crc ^ 0xffffffff) >>> 0 !== checksums.get(digest)) throw Error('Damaged asset');
 }
 
+const decodeTimeout = url => /\.(glb|vrm)$/.test(url.pathname) ? 240000 : 30000;
 export function assetBytes(input, expected, digest, attempt = 0) {
   const url = new URL(input, import.meta.url);
-  if (url.origin !== location.origin && !(globalThis.localStudio && url.protocol==='file:')) throw Error('Nonlocal asset');
+  if (url.origin !== location.origin && !(globalThis.localStudio && url.protocol === 'file:')) throw Error('Nonlocal asset');
   const key = url.href;
-  if(attempt)forget(key);
+  if (attempt && warm.has(key)) forget(key);
   if (files.has(key)) {
-    if(warm.has(key)){const n=warm.get(key);warm.delete(key);warm.set(key,n)}
+    if (warm.has(key)) {
+      const n = warm.get(key);
+      warm.delete(key);
+      warm.set(key, n)
+    }
     return files.get(key);
   }
   if (attempt) url.searchParams.set('attempt', String(attempt));
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 45000);
-  const decode=packed && /[.](glb|vrm)$/.test(url.pathname);
-  if(decode)url.pathname+='.bin';
-  const task = fetch(url, {
+  const timer = setTimeout(() => controller.abort(), decodeTimeout(url));
+  const decode = packed && /[.](glb|vrm)$/.test(url.pathname);
+  if (decode) url.pathname += '.bin';
+  const task = (decode ? compressed(url, { reload: !!attempt }) : fetch(url, {
     priority: 'low',
     credentials: 'omit',
     redirect: 'error',
     signal: controller.signal,
     cache: attempt ? 'reload' : 'default',
-  })
+    }))
     .then(async (response) => {
-      if (!response.ok || /text\/html/i.test(response.headers.get('content-type') || ''))
-        throw Error('Unavailable asset ' + url.pathname);
-      const bytes = decode ? await decodeMesh(response) : await response.arrayBuffer();
-      if (!bytes.byteLength || (expected && bytes.byteLength !== expected)) throw Error('Incomplete asset');
-      if (digest && !globalThis.crypto?.subtle) verifyLocalCopy(bytes, digest);
-      else if (digest) {
-        const hash = await crypto.subtle.digest('SHA-256', bytes);
-        const actual = Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
-        if (actual !== digest) throw Error('Damaged asset ' + url.pathname);
-      }
-      if(/\.glb$/.test(new URL(key).pathname)&&files.get(key)===task){
-        warm.set(key,bytes.byteLength);retained+=bytes.byteLength;
-        while(retained>36*1024*1024&&warm.size>1)forget(warm.keys().next().value);
-      }
-      return bytes;
+    if (!response.ok || /text\/html/i.test(response.headers.get('content-type') || ''))
+      throw Error('Unavailable asset ' + url.pathname);
+    const bytes = decode ? await decodeMesh(response, chunk => compressed(chunk, { reload: !!attempt })) : await response.arrayBuffer();
+    if (!bytes.byteLength || (expected && bytes.byteLength !== expected)) throw Error('Incomplete asset');
+    if (digest && !globalThis.crypto?.subtle) verifyLocalCopy(bytes, digest);
+    else if (digest) {
+      const hash = await crypto.subtle.digest('SHA-256', bytes);
+      const actual = Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
+      if (actual !== digest) throw Error('Damaged asset ' + url.pathname);
+    }
+    if (/\.glb$/.test(new URL(key).pathname) && files.get(key) === task) {
+      warm.set(key, bytes.byteLength);
+      retained += bytes.byteLength;
+      while (retained > 36 * 1024 * 1024 && warm.size > 1) forget(warm.keys().next().value);
+    }
+    return bytes;
     })
-    .catch((error) => {
-      files.delete(key);
-      throw error;
+    .catch ((error) => {
+    files.delete(key);
+    throw error;
     })
     .finally(() => clearTimeout(timer));
   files.set(key, task);
@@ -136,8 +149,8 @@ export async function assetJSON(input, attempt = 0) {
 }
 
 export function releaseBytes(input) {
-  const key=new URL(input,import.meta.url).href;
-  if(!warm.has(key))forget(key);
+  const key = new URL(input, import.meta.url).href;
+  if (!warm.has(key)) forget(key);
 }
 
 export async function verifyTextures(parser, maxSize) {
@@ -145,6 +158,6 @@ export async function verifyTextures(parser, maxSize) {
   if (
     !maps.length ||
     maps.some((t) => !t?.image?.width || !t.image.height || Math.max(t.image.width, t.image.height) > maxSize)
-  )
+    )
     throw Error('Texture decode failed');
 }

@@ -1,6 +1,6 @@
-import { research } from './research.js';
-import { publications } from './publications.js';
-import { personal } from './personal.js';
+import { research } from './research.js?v=777';
+import { publications } from './publications.js?v=777';
+import { personal } from './personal.js?v=777';
 
 function record(entry, kind) {
   const authors = Array.isArray(entry.authors) ? entry.authors : [entry.authors].filter(Boolean);

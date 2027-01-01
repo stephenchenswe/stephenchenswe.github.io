@@ -1,0 +1,17 @@
+Connected grid at 0.35 m, clear radius 0.27 m. Door open. 143605
+OK 中央草坪 0 30
+OK 帆船海湾 13 144
+OK 彩窗礼堂 -19.9 12
+OK 钟楼拱门 18 8
+OK 东翼图书馆 30 11
+OK 跨海石桥 -42 100
+OK 海湾大教堂 -27 42
+OK 北庭院 0 -44
+OK 观海台 8 35
+OK 紫藤回廊 0 43.15
+Reachable activity types door fit glass bell sail pairs jet
+Door closed Z 38.49333333333319 door open Z 30.449999999999665
+1 simulated second, constant velocity 3.85 m
+1 simulated second, constant velocity 6.35 m
+1 simulated second, constant velocity 1.86 m
+PASS

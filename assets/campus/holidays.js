@@ -1,32 +1,41 @@
-import {defaults as windows} from '../preferences.js';
+import { defaults as windows } from '../preferences.js?v=777';
 const greetings = new Map([
   ['christmas', 'Merry Christmas'],
   ['eve', 'Happy New Year'],
   ['year', 'Happy New Year'],
   ['halloween', 'Happy Halloween'],
   ['thanks', 'Happy Thanksgiving'],
-]);
+  ]);
 function greeting(key) {
   return greetings.has(key) ? { key, text: greetings.get(key) } : null;
 }
-export function occasion(date = new Date(), selection = 'auto', config=windows) {
-  if(selection!=='auto')return greeting(selection);
-  const month=date.getMonth()+1,day=date.getDate(),today=month*100+day;
-  const standard={eve:today===1231,year:today===101,halloween:today===1031,
-    thanks:month===11&&date.getDay()===4&&day>=22&&day<=28,christmas:today===1225};
+
+export function occasion(date = new Date(), selection = 'auto', config = windows) {
+  if (selection !== 'auto') return greeting(selection);
+  const month = date.getMonth() + 1, day = date.getDate(), today = month * 100 + day;
+  const standard = {
+    eve: today === 1231,
+    year: today === 101,
+    halloween: today === 1031,
+    thanks: month === 11 && date.getDay() === 4 && day >= 22 && day <= 28,
+    christmas: today === 1225
+  };
   // A specific holiday keeps its day when a broad seasonal range overlaps it.
-  let best=null,span=1e6;
-  for(const [id,active] of Object.entries(standard)){
-    const a=config[id+'From'],b=config[id+'To'];
-    if(!/^\d\d-\d\d$/.test(a)||!/^\d\d-\d\d$/.test(b)){
-      if(active)return greeting(id);
+  let best = null, span = 1e6;
+  for (const [id, active] of Object.entries(standard)) {
+    const a = config[id + 'From'], b = config[id + 'To'];
+    if (!/^\d\d-\d\d$/.test(a) || !/^\d\d-\d\d$/.test(b)) {
+      if (active) return greeting(id);
       continue;
     }
-    const start=+a.replace('-',''),end=+b.replace('-','');
-    if(!(start<=end?today>=start&&today<=end:today>=start||today<=end))continue;
-    const ordinal=x=>Date.UTC(2000,Math.floor(x/100)-1,x%100)/86400000;
-    const days=(ordinal(end)-ordinal(start)+366)%366;
-    if(days<span){span=days;best=greeting(id)}
+    const start = +a.replace('-', ''), end = +b.replace('-', '');
+    if (!(start <= end ? today >= start && today <= end : today >= start || today <= end)) continue;
+    const ordinal = x => Date.UTC(2000, Math.floor(x / 100) - 1, x % 100) / 86400000;
+    const days = (ordinal(end) - ordinal(start) + 366) % 366;
+    if (days < span) {
+      span = days;
+      best = greeting(id)
+    }
   }
   return best;
 }
@@ -58,7 +67,7 @@ function fireworks(eve) {
   const rays = Array.from(
     { length: 12 },
     (_, i) =>
-      `<g transform="rotate(${i * 30} 24 23)" fill="${['#ffc885', '#f7f8ff', eve ? '#ed9da6' : '#94eaff'][i % 3]}"><path d="M23 19Q25 5 29 ${i % 2 ? 8 : 4}Q25 10 23 19Z"/><circle cx="29" cy="${i % 2 ? 7 : 3}" r="1.25"/></g>`
+    `<g transform="rotate(${i * 30} 24 23)" fill="${['#ffc885', '#f7f8ff', eve ? '#ed9da6' : '#94eaff'][i % 3]}"><path d="M23 19Q25 5 29 ${i % 2 ? 8 : 4}Q25 10 23 19Z"/><circle cx="29" cy="${i % 2 ? 7 : 3}" r="1.25"/></g>`
   ).join('');
   return `<circle cx="24" cy="24" r="19" fill="#243454" stroke="#ffe7ab"/><g class="fete-fire">${rays}</g>${sparkle(24, 23, 1.3)}${sparkle(42, 38, 0.6)}${sparkle(4, 14, 0.75)}`;
 }
@@ -71,7 +80,7 @@ function christmasPortrait(src) {
   const stars = many(
     4,
     (k) =>
-      `<g class="yuletide-lights" style="animation-delay:-${k * 0.69}s">${many(9, (i) => {
+    `<g class="yuletide-lights" style="animation-delay:-${k * 0.69}s">${many(9, (i) => {
         const j = 4 * i + k,
           a = (j * Math.PI) / 18,
           r = 23.4 + Math.sin(j * 9) * 0.86;
@@ -93,12 +102,13 @@ function christmasPortrait(src) {
       <ellipse rx="2.2" ry="1.8"/></g>
     ${sparkle(42, 10, 0.63)}${sparkle(6, 36, 0.66)}${sparkle(33, 45, 0.6)}${sparkle(8, 6, 0.42)}`;
 }
+
 function chandeliers(key) {
   const winter = key === 'christmas',
-    autumn = key === 'halloween' || key === 'thanks';
+  autumn = key === 'halloween' || key === 'thanks';
   const twig = many(28, (i) => {
     const n = i * 2.1,
-      w = Math.sin((Math.PI * (i + 0.5)) / 28) * 10 + 6;
+    w = Math.sin((Math.PI * (i + 0.5)) / 28) * 10 + 6;
     return (
       '<path d="M0 ' +
       n +
@@ -112,7 +122,7 @@ function chandeliers(key) {
       ['#134636', '#1e604b', '#4d7750', '#698853'][i % 4] +
       '" stroke-width="1.5"/>'
     );
-  });
+    });
   const blossom = (
     x,
     y,
@@ -128,7 +138,7 @@ function chandeliers(key) {
     [148, 79, 15],
   ]
     .map(
-      ([x, y, r], i) => `
+    ([x, y, r], i) => `
     <g transform="translate(${x} 5)"><g class="fete-sway" style="animation-delay:${-i * 1.8}s">
     <path d="M0 0V${y - r}" stroke="#b8893c"/>
     <rect x="-5" y="${y - r - 5}" width="10" height="8" rx="2" fill="#bc8f48"/>
@@ -136,17 +146,17 @@ function chandeliers(key) {
     <path d="M-${r} ${y}q${r} 11 ${2 * r} 0m-${2 * r} -5q${r} 11 ${2 * r} 0" stroke="#fce3a5" fill="none" stroke-width="1.25"/>
     ${sparkle(-r * 0.43, y - r * 0.45, 1.1)}
     </g></g>`
-    )
+  )
     .join('');
   const boughs = many(
     12,
     (i) =>
-      `<use href="#pine-needle" transform="translate(${i * 15} ${5 + Math.sin(i * 0.26) * 15}) rotate(${i % 2 ? 40 : -40}) scale(${0.51 + 0.15 * Math.cos(i * 2.9)})"/>`
+    `<use href="#pine-needle" transform="translate(${i * 15} ${5 + Math.sin(i * 0.26) * 15}) rotate(${i % 2 ? 40 : -40}) scale(${0.51 + 0.15 * Math.cos(i * 2.9)})"/>`
   );
   const leaves = many(
     14,
     (i) =>
-      `<g transform="translate(${15 + ((i * 53) % 153)} ${i * 11 + 5}) rotate(${i * 138}) scale(${0.31 + (i % 6) / 10})"><path d="M0 19l-5-8-12-3 5-3-12-12 12 2-3-12 9 6 6-15 6 15 9-6-3 12 12-2-12 12 5 3-12 3z" fill="${['#a44c2e', '#d08736', '#c0a052', '#934830'][i % 4]}"/><path d="M0 24V-18 M0 7L-14 -2 M0 7L14 -2" stroke="#ffdd89" fill="none"/></g>`
+    `<g transform="translate(${15 + ((i * 53) % 153)} ${i * 11 + 5}) rotate(${i * 138}) scale(${0.31 + (i % 6) / 10})"><path d="M0 19l-5-8-12-3 5-3-12-12 12 2-3-12 9 6 6-15 6 15 9-6-3 12 12-2-12 12 5 3-12 3z" fill="${['#a44c2e', '#d08736', '#c0a052', '#934830'][i % 4]}"/><path d="M0 24V-18 M0 7L-14 -2 M0 7L14 -2" stroke="#ffdd89" fill="none"/></g>`
   );
   return `<svg viewBox="0 0 180 183" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
    <defs>
@@ -172,19 +182,20 @@ function chandeliers(key) {
    }
   </svg>`;
 }
+
 export function decorate(top, selector) {
   const brand = top.querySelector('.brand'),
-    motion = matchMedia('(prefers-reduced-motion:reduce)');
+  motion = matchMedia('(prefers-reduced-motion:reduce)');
   if (!brand) return;
   let key = '',
-    badge,
-    decor,
-    film,
-    frame,
-    midnight,
-    home,
-    canPlay = false,
-    visible = false;
+  badge,
+  decor,
+  film,
+  frame,
+  midnight,
+  home,
+  canPlay = false,
+  visible = false;
   const url = (file) => new URL('./celebrations/' + file, import.meta.url).href;
   const refreshMedia = () => {
     const run = visible && !document.hidden && !motion.matches;
@@ -195,9 +206,9 @@ export function decorate(top, selector) {
       return;
     }
     if (!film.hasAttribute('src')) film.src = url(key + '.mp4');
-    film.play().catch(() => {
+    film.play().catch (() => {
       canPlay = false;
-    });
+      });
   };
   function fitMargins() {
     frame = 0;
@@ -232,7 +243,7 @@ export function decorate(top, selector) {
       free - 30,
       limits?.left || 0,
       document.documentElement.clientWidth - (limits?.right || innerWidth)
-    );
+      );
     const w = Math.floor(Math.min(265, gutter - 36, innerHeight * 0.33));
     decor.hidden = w < 92;
     decor.style.setProperty('--side-width', Math.max(0, w) + 'px');
@@ -252,7 +263,7 @@ export function decorate(top, selector) {
   }
   function refresh() {
     const now = new Date(),
-      o = occasion(now, selector?.value || 'auto');
+    o = occasion(now, selector?.value || 'auto');
     if ((o?.key || '') !== key) {
       clear();
       key = o?.key || '';

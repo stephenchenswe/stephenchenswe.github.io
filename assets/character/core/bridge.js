@@ -1,5 +1,5 @@
 function background(attempt) {
-  const url = new URL('./worker.js?v=193', import.meta.url);
+  const url = new URL('./worker.js?v=777', import.meta.url);
   if (attempt) url.searchParams.set('attempt', attempt);
   const worker = new Worker(url, { type: 'module', name: 'Scholar' });
   const pending = new Map();
@@ -37,7 +37,7 @@ function background(attempt) {
           pending.delete(id);
           reject(Error('Renderer timeout'));
         },
-        method === 'init' ? 32000 : args?.trial ? 15000 : 50000
+        method==='init'||method==='wear'||method==='preload'?300000:args?.trial?30000:60000
       );
       worker.postMessage({ id, method, args });
     }).finally(() => clearTimeout(timer));
@@ -71,9 +71,9 @@ export async function connect(config) {
     }
   }
 
-  const source = new URL('./renderer.js?v=193', import.meta.url);
+  const source = new URL('./renderer.js?v=777', import.meta.url);
   if (config.attempt) source.searchParams.set('attempt', config.attempt);
-  const { createRenderer } = await import(globalThis.localStudio?source.href.split('?')[0]:source.href);
+  const { createRenderer } = await import(globalThis.localStudio?globalThis.__localModules['character/core/renderer.js']:source.href);
   const canvas = document.createElement('canvas');
   let engine;
   try {

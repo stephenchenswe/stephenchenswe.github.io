@@ -1,10 +1,10 @@
-import { hangingStrip, support } from './inertia.js';
+import { hangingStrip, support } from './inertia.js?v=777';
 
 const backNormal = new T.Vector3(0, 0, 1).applyEuler(new T.Euler(-0.096, 0.038, -0.087));
 const backPlane = backNormal.dot(new T.Vector3(0.081, 1.201, 0.187)) - 0.0265;
 
 import * as T from '../vendor/three/build/three.module.js';
-import { v } from '../Animation/pose.js?v=193';
+import { v } from '../Animation/pose.js?v=777';
 
 function textile(kind) {
   const N = 256,
@@ -125,17 +125,34 @@ export function makeSeminar(parent, wardrobe) {
     lastLift = 0,
     garment = null,
     previousWrist = null;
-  let gesture=0,neck=null,bookAmount=0;
-  const drapes=new WeakMap();
-  function flex(dt,angle,lift,reset,slide=0,up=0){
-    if(!root.visible||!garment)return;
+  let gesture = 0,
+    neck = null,
+    bookAmount = 0;
+  const drapes = new WeakMap();
+  function flex(dt, angle, lift, reset, slide = 0, up = 0) {
+    if (!root.visible || !garment) return;
     // The hem solver in textiles.js owns the coat. This pass only updates ties.
-    if(lastAngle===undefined||reset||!(dt>0))neck?.(0,0,0,true,0,bookAmount);
+    if (lastAngle === undefined || reset || !(dt > 0)) neck?.(0, 0, 0, true, 0, bookAmount);
     else {
-      const omega=T.MathUtils.clamp(Math.atan2(Math.sin(angle-lastAngle),Math.cos(angle-lastAngle))/dt,-7,7);
-      neck?.(dt,omega,T.MathUtils.clamp((lift-lastLift)/dt+up,-2,2),false,Math.min(1,gesture/dt),bookAmount,slide,angle);
+      const omega = T.MathUtils.clamp(
+        Math.atan2(Math.sin(angle - lastAngle), Math.cos(angle - lastAngle)) / dt,
+        -7,
+        7
+      );
+      neck?.(
+        dt,
+        omega,
+        T.MathUtils.clamp((lift - lastLift) / dt + up, -2, 2),
+        false,
+        Math.min(1, gesture / dt),
+        bookAmount,
+        slide,
+        angle
+      );
     }
-    gesture=0;lastAngle=angle;lastLift=lift;
+    gesture = 0;
+    lastAngle = angle;
+    lastLift = lift;
   }
   return {
     update(body, visible, scale) {
@@ -164,7 +181,7 @@ export function makeSeminar(parent, wardrobe) {
             if (!drapes.has(panel)) drapes.set(panel, neckMotion(panel));
             motions.push(drapes.get(panel));
           }
-          neck = (...args) => motions.forEach(n => n(...args));
+          neck = (...args) => motions.forEach((n) => n(...args));
         }
       }
       if (!visible) return;

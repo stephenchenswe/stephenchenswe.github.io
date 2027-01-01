@@ -15,22 +15,23 @@ export async function yieldToPage(scene) {
 }
 
 export async function boot(host, scene) {
-  if (!/^https?:$/.test(location.protocol)) return;
+  if (!/^https?:$/.test(location.protocol)&&!globalThis.localStudio) return;
   let lastFailure;
   for (let attempt = 0; attempt <= 10; attempt++) {
     if (attempt) await sleep(Math.min(3000, 250 * 2 ** (attempt - 1)));
-    if (document.hidden) await yieldToPage(scene);
-    else await sleep(30);
+    await yieldToPage(scene);
     try {
-      const suffix = '?v=193&attempt=' + attempt;
-      const ui = await import('./character/core/controller.js' + suffix);
+      const ui = globalThis.localStudio
+        ? await import(globalThis.__localModules['character/core/controller.js'])
+        : await import('./character/core/controller.js?v=777' + (attempt?'&attempt='+attempt:''));
       const prepared = await ui.prepare(host, scene, attempt);
       return prepared.mount();
     } catch (error) {
       lastFailure = error;
+      console.warn('Avatar initialization',attempt,error.message,error.detail||error.stack);
 
       if (error.message === 'WEBGL2_UNAVAILABLE' && attempt >= 2) break;
     }
   }
-  void 0;
+  console.warn('Avatar unavailable',lastFailure?.message);
 }

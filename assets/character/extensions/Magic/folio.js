@@ -1,4 +1,4 @@
-import { fade } from '../../core/Magic/timing.js';
+import { fade } from '../../core/Magic/timing.js?v=777';
 
 export const duration = 3.9,
   transfer = 1.86;

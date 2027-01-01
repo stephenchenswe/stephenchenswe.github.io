@@ -5131,3 +5131,8 @@ html[data-theme='dark'] .casepage .casebody .formula.math-collection {
     overflow: visible;
   }
 }
+
+html[data-theme='dark'] .footer .theme-icon .theme-sun {
+  color:#ffcc64; filter:drop-shadow(0 0 3px #ffb731ba) drop-shadow(0 0 7px #ff952950);
+}
+html[data-theme='dark'] .footer .theme-icon .theme-sun circle {fill:#ffe59d}

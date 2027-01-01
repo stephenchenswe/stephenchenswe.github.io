@@ -1,7 +1,8 @@
-import { pose as starlightPose } from './Magic/starlight.js?v=193';
-import { connect } from './bridge.js?v=193';
-import { clampViewTilt } from './Algorithms/view.js';
-import { duration as durations } from './Animation/actions.js?v=193';
+import {maidClips,maidDuration} from './Animation/maid-catalog.js?v=777';
+import { pose as starlightPose } from './Magic/starlight.js?v=777';
+import { connect } from './bridge.js?v=777';
+import { clampViewTilt } from './Algorithms/view.js?v=777';
+import { duration as durations } from './Animation/actions.js?v=777';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
 const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
@@ -16,7 +17,7 @@ export async function prepareRuntime(canvas, config, progress) {
   if (!display) throw Error('Presentation surface unavailable');
   let session = await connect(config);
   progress(68);
-  let expressions=true,colorProfile=[1,1,1],paused = false,modeEpoch=0,stepWalker=null,walk=null;
+  let colorProfile=[1,1,1],paused = false,modeEpoch=0,stepWalker=null,walk=null;
   let active = false,
     closed = false,
     rendering = false,
@@ -39,7 +40,7 @@ export async function prepareRuntime(canvas, config, progress) {
     pitch = 0,
     roll = 0,
     lighting = 1,
-    quality = 'auto';
+    quality = 'native',coast=null,inspection=1,centerX=0,centerY=0,previewWalk=null;
   let gaze = [0, 0],
     target = [0, 0],
     cast = null,
@@ -60,7 +61,7 @@ export async function prepareRuntime(canvas, config, progress) {
       h,
       dpr: window.devicePixelRatio || 1,
       quality,
-      lighting,expressions,colorProfile,
+      lighting,colorProfile,coast,inspection,centerX,centerY,
       yaw,
       pitch,
       roll,
@@ -83,9 +84,11 @@ export async function prepareRuntime(canvas, config, progress) {
         canvas.height = image.height;
       }
       display.globalCompositeOperation = 'copy';
-      display.drawImage(image, 0, 0);
+      display.drawImage(image, 0, 0);canvas.dataset.renderPixels=image.width+"x"+image.height;
       canvas.dataset.outfit = result.outfit;
+      canvas.dataset.avatar=result.avatar;
       canvas.dataset.quality = quality;
+      if(coast)canvas.dataset.campus=result.campusReady?'ready':'loading';
       canvas.dataset.complete = 'true';
     } finally {
       image?.close?.();
@@ -148,10 +151,10 @@ export async function prepareRuntime(canvas, config, progress) {
   }
 
   function play(key, spec = {}) {
-    if(paused && key!=='idle')return;
+    if(paused && !spec.manual && key!=='idle')return;
     action = key;
     start = clock;
-    duration = spec.duration ?? durations[key] ?? 0;
+    duration = spec.duration ?? (maidClips.has(key)?maidDuration(maidClips.get(key)):durations[key]??0);
     direction = spec.direction || 1;
     canvas.dataset.action = key;
     dirty = true;
@@ -336,10 +339,10 @@ export async function prepareRuntime(canvas, config, progress) {
       dirty = true;
     }
     const previousWalk=walk;
-    walk=stepWalker?.(dt)??null;
+    walk=previewWalk??(coast?null:stepWalker?.(dt))??null;
     if(walk||previousWalk)dirty=true;
     if (dirty || cast || action !== 'idle' || lid) settle = clock + 1.12;
-    if (!fitting && !dirty && !cast && action === 'idle' && !lid && clock >= settle && (!outfit.look?.uniform||['graduate-student','senior-researcher'].includes(outfit.look.uniform))) return;
+    if (!fitting && !coast && !outfit.look?.gown && !outfit.look?.wrist && !outfit.look?.ears && !outfit.look?.neck && !outfit.look?.shoePiece && !dirty && !cast && action === 'idle' && !lid && clock >= settle && (!outfit.look?.uniform||['graduate-student','senior-researcher'].includes(outfit.look.uniform))) return;
     const age = current?.elapsed || 0;
     rendering = true;
     dirty = false;
@@ -371,6 +374,7 @@ export async function prepareRuntime(canvas, config, progress) {
       }
       present(result);
     } catch (error) {
+      console.warn("Render recovery",error.message,error.detail||error.stack);
       void recover(error);
     } finally {
       rendering = false;
@@ -397,13 +401,13 @@ export async function prepareRuntime(canvas, config, progress) {
     dirty = true;
   }
   function tilt(p, r) {
-    [pitch, roll] = clampViewTilt(p, r);
+    if(coast?.panorama){pitch=clamp(p,-72,72);roll=clamp(r,-30,30)}
+    else [pitch, roll] = clampViewTilt(p, r);
     dirty = true;
   }
   return {
     setWalker(step){stepWalker=step},
     get walking(){return !!walk},
-    setExpressions(enabled){expressions=!!enabled},
     setColorProfile(values){colorProfile=values},
     get paused(){return paused},
     pause(value) {
@@ -429,13 +433,18 @@ export async function prepareRuntime(canvas, config, progress) {
     get action() {
       return cast ? 'teleport' : action;
     },
+    preload: path=>session.call('preload',path),
+    pauseQueue: paused=>session.call('pauseQueue',paused).catch(()=>{}),
     get outfit() {
       return outfit.id;
     },
     activate,
     play,
     setRotation,
-    setViewTilt: tilt,
+    setViewTilt: tilt,setInspectionTilt:tilt,
+    inspect(val,x=0,y=0){inspection=clamp(val,1,32);centerX=x;centerY=y;dirty=true},
+    setCoast(c){if(!!c!==!!coast)modeEpoch++;coast=c;dirty=true},
+    setPreviewWalk(v){previewWalk=v;dirty=true},
     cast: performCast,
     setLighting(value) {
       lighting = value;

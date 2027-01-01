@@ -1,6 +1,6 @@
-import * as magic from './Magic/starlight.js?v=193';
-import { fade } from './Magic/timing.js';
-export { starlight, warm } from './Magic/starlight.js?v=193';
+import * as magic from './Magic/starlight.js?v=777';
+import { fade } from './Magic/timing.js?v=777';
+export { starlight, warm } from './Magic/starlight.js?v=777';
 
 export function createPicker(spells, random = Math.random) {
   let previous = '';
@@ -33,34 +33,34 @@ function segment(duration, sample, shape, stop = magic.duration) {
           dispose: field.dispose,
         };
       },
-    }),
+      }),
   };
 }
 
 export const entrance = segment(magic.duration - magic.transfer, (t) => magic.transfer + t);
-export { departure, bubbleReturn, prepareFilm } from './Magic/bubbles.js';
+export { departure, bubbleReturn, prepareFilm } from './Magic/bubbles.js?v=777';
 
 export const salute = segment(
   3.08,
   (t) => t,
   (t, s) => {
-    const rest = fade(t, 1.98, 3.03),
-      arm = 1 - rest;
-    return {
-      ...s,
-      salute: true,
-      opacity: 1,
-      fieldOpacity: 1 - fade(t, 1.99, 2.46),
-      weight: s.weight * arm,
-      view: s.view * arm,
-      book: Math.max(s.book, fade(t, 2.57, 3.02)),
-      length: s.length * (1 - fade(t, 2.05, 2.58)),
-      yaw: s.yaw * arm,
-      head: s.head * arm,
-      tilt: s.tilt * arm,
-      nod: s.nod * arm,
-      phase: t >= 2.55 ? 'settle' : t >= 1.98 ? 'release' : s.phase,
-    };
+  const rest = fade(t, 1.98, 3.03),
+  arm = 1 - rest;
+  return {
+    ...s,
+    salute: true,
+    opacity: 1,
+    fieldOpacity: 1 - fade(t, 1.99, 2.46),
+    weight: s.weight * arm,
+    view: s.view * arm,
+    book: Math.max(s.book, fade(t, 2.57, 3.02)),
+    length: s.length * (1 - fade(t, 2.05, 2.58)),
+    yaw: s.yaw * arm,
+    head: s.head * arm,
+    tilt: s.tilt * arm,
+    nod: s.nod * arm,
+    phase: t >= 2.55 ? 'settle' : t >= 1.98 ? 'release' : s.phase,
+  };
   },
   2.5
 );

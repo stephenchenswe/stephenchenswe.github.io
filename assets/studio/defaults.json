@@ -16,7 +16,6 @@
   "earShape": "auto",
   "tail": "auto",
   "skin": "auto",
-  "mood": "auto",
   "ears": "auto",
   "neck": "auto",
   "scarf": "auto",
@@ -29,7 +28,6 @@
   "holiday": "auto",
   "music": "off",
   "musicMode": "0",
-  "expressions": "on",
   "autoAction": "on",
   "autoMove": "off",
   "walkSteps": "auto",
@@ -44,7 +42,7 @@
   "roll": "0",
   "size": "135",
   "light": "100",
-  "quality": "auto",
+  "quality": "5k",
   "macBrightness": "100",
   "macSaturation": "100",
   "macWarmth": "100",
@@ -61,5 +59,7 @@
   "eveTo": "auto",
   "yearFrom": "auto",
   "yearTo": "auto",
-  "revision": "my1mws06-1k6lms8"
+  "revision": "v777",
+  "hairColor": "auto",
+  "briefs": "auto"
 }

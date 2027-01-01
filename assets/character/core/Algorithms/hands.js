@@ -2,21 +2,21 @@ import * as T from '../vendor/three/build/three.module.js';
 
 export function finishHands(mesh) {
   const g = mesh.geometry,
-    a = g.attributes,
-    pos = a.position,
-    norm = a.normal,
-    count = pos.count;
+  a = g.attributes,
+  pos = a.position,
+  norm = a.normal,
+  count = pos.count;
   const fields = Object.keys(a),
-    arrays = {},
-    edges = new Map(),
-    V = T.Vector3;
+  arrays = {},
+  edges = new Map(),
+  V = T.Vector3;
   for (const key of fields) arrays[key] = Array.from(a[key].array);
   const isHand = (i) => Math.abs(pos.getX(i)) > 0.646;
   const near = (i) => isHand(i) || pos.getY(i) < 0.17;
   const at = (attr, i) => new V().fromBufferAttribute(attr, i);
   const hand = [],
-    digit = [],
-    crease = [];
+  digit = [],
+  crease = [];
   for (let i = 0; i < count; i++) {
     if (!isHand(i)) continue;
     hand.push(i);
@@ -29,15 +29,15 @@ export function finishHands(mesh) {
 
   for (const i of hand) {
     const p = at(pos, i),
-      n = at(norm, i),
-      w = T.MathUtils.smoothstep(Math.abs(p.x), 0.645, 0.694);
+    n = at(norm, i),
+    w = T.MathUtils.smoothstep(Math.abs(p.x), 0.645, 0.694);
     let shade = 0;
     for (const j of hand) {
       if (digit[i] === digit[j]) continue;
       const x = pos.getX(j) - p.x,
-        y = pos.getY(j) - p.y,
-        z = pos.getZ(j) - p.z,
-        d = x * x + y * y + z * z;
+      y = pos.getY(j) - p.y,
+      z = pos.getZ(j) - p.z,
+      d = x * x + y * y + z * z;
       if (d < 1e-9 || d > 0.00059) continue;
       shade = Math.max(shade, ((x * n.x + y * n.y + z * n.z) / Math.sqrt(d)) * (1 - d / 0.00059));
     }
@@ -47,19 +47,19 @@ export function finishHands(mesh) {
   for (let i = 0; i < count; i++) if (pos.getY(i) < 0.17) foot.push(i);
   for (const i of foot) {
     const p = at(pos, i),
-      n = at(norm, i);
+    n = at(norm, i);
     let shade = 0;
     if (p.z < -0.072)
       for (const j of foot) {
-        const dx = pos.getX(j) - p.x,
-          dy = pos.getY(j) - p.y,
-          dz = pos.getZ(j) - p.z;
-        const d = dx * dx + dy * dy + dz * dz;
-        if (d < 1e-9 || d > 0.00019) continue;
-        shade = Math.max(shade, ((n.x * dx + n.y * dy + n.z * dz) / Math.sqrt(d)) * (1 - d / 0.00019));
-      }
+      const dx = pos.getX(j) - p.x,
+      dy = pos.getY(j) - p.y,
+      dz = pos.getZ(j) - p.z;
+      const d = dx * dx + dy * dy + dz * dz;
+      if (d < 1e-9 || d > 0.00019) continue;
+      shade = Math.max(shade, ((n.x * dx + n.y * dy + n.z * dz) / Math.sqrt(d)) * (1 - d / 0.00019));
+    }
     const arch = Math.max(n.y, 0),
-      z = p.z * 1000;
+    z = p.z * 1000;
     const tendon = arch * Math.exp(-(((z + 101) / 6) ** 2));
     const ankle = Math.exp(-(((p.y - 0.076) / 0.021) ** 2)) * 0.37;
     crease[i] = tendon + ankle;
@@ -73,26 +73,26 @@ export function finishHands(mesh) {
     const id = arrays.position.length / 3;
     edges.set(key, id);
     const p = at(pos, i),
-      q = at(pos, j),
-      u = at(norm, i),
-      v = at(norm, j);
+    q = at(pos, j),
+    u = at(norm, i),
+    v = at(norm, j);
     const delta = q.clone().sub(p),
-      n = u.clone().add(v).normalize();
+    n = u.clone().add(v).normalize();
     const lift = T.MathUtils.clamp(delta.dot(v.sub(u)) * 0.125, 0, 0.00072);
     const ridge = (crease[i] + crease[j]) * 0.5 * Math.max(0, n.y) * 0.00032;
     arrays.position.push(
       ...p
-        .lerp(q, 0.5)
-        .addScaledVector(n, lift + ridge)
-        .toArray()
-    );
+      .lerp(q, 0.5)
+      .addScaledVector(n, lift + ridge)
+      .toArray()
+      );
     arrays.normal.push(...n.toArray());
     const weights = new Map();
     for (const k of [i, j])
       for (let r = 0; r < 4; r++) {
-        const b = a.skinIndex.getComponent(k, r);
-        weights.set(b, (weights.get(b) || 0) + a.skinWeight.getComponent(k, r));
-      }
+      const b = a.skinIndex.getComponent(k, r);
+      weights.set(b, (weights.get(b) || 0) + a.skinWeight.getComponent(k, r));
+    }
     const best = Array.from(weights)
       .sort((x, y) => y[1] - x[1])
       .slice(0, 4);
@@ -104,7 +104,7 @@ export function finishHands(mesh) {
     for (const key of [...fields, 'handDetail']) {
       if (['position', 'normal', 'skinWeight', 'skinIndex'].includes(key)) continue;
       const size = a[key]?.itemSize || 3,
-        src = a[key]?.array || detail;
+      src = a[key]?.array || detail;
       for (let k = 0; k < size; k++) arrays[key].push((src[size * i + k] + src[size * j + k]) * 0.5);
     }
     return id;
@@ -113,16 +113,16 @@ export function finishHands(mesh) {
   for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
     if (!m.isMToonMaterial || m.isOutline) continue;
     const compile = m.onBeforeCompile.bind(m),
-      oldKey = m.customProgramCacheKey();
+    oldKey = m.customProgramCacheKey();
     m.customProgramCacheKey = () => oldKey + '-skin-v3';
     m.onBeforeCompile = (s, r) => {
       compile(s, r);
       s.vertexShader =
         'attribute vec3 handDetail; varying vec3 vFinger; varying vec3 skinPoint;\n' +
         s.vertexShader.replace(
-          '#include <begin_vertex>',
-          '#include <begin_vertex>\n vFinger=handDetail; skinPoint=position;'
-        );
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\n vFinger=handDetail; skinPoint=position;'
+      );
       s.fragmentShader =
         `varying vec3 vFinger; varying vec3 skinPoint;
         float nail(vec2 p,vec2 center,vec2 span){
@@ -151,33 +151,33 @@ export function finishHands(mesh) {
         }
       ` +
         s.fragmentShader
-          .replace('texture2D( map, mapUv )', 'skinTone(texture2D( map, mapUv ))')
-          .replace(
-            'texture2D( shadeMultiplyTexture, shadeMultiplyTextureUv )',
-            'skinTone(texture2D( shadeMultiplyTexture, shadeMultiplyTextureUv ))'
-          )
-          .replace(
-            'mapN.xy *= normalScale;',
-            'mapN.xy *= normalScale * (1.0 + 0.32*vFinger.x + 0.18*vFinger.z);'
-          )
-          .replaceAll(
-            'gl_FragColor = vec4( col, diffuseColor.a );',
-            `
+        .replace('texture2D( map, mapUv )', 'skinTone(texture2D( map, mapUv ))')
+        .replace(
+        'texture2D( shadeMultiplyTexture, shadeMultiplyTextureUv )',
+        'skinTone(texture2D( shadeMultiplyTexture, shadeMultiplyTextureUv ))'
+      )
+        .replace(
+        'mapN.xy *= normalScale;',
+        'mapN.xy *= normalScale * (1.0 + 0.32*vFinger.x + 0.18*vFinger.z);'
+      )
+        .replaceAll(
+        'gl_FragColor = vec4( col, diffuseColor.a );',
+        `
           {
             float grain = 0.61 + vFinger.z * .15;
             vec3 highlightDir = normalize(normalize(vViewPosition) + normalize(vec3(-.45,.74,.64)));
             float sheen = pow(max(0.,dot(normal,highlightDir)), 2.0 / pow(grain,4.));
             gl_FragColor=vec4(col*(1.-vFinger.y)+vec3(.018,.014,.012)*sheen*vFinger.x, diffuseColor.a);
           }`
-          );
+      );
     };
   }
   return (indices) => {
     const out = [];
     for (let k = 0; k < indices.length; k += 3) {
       let i = indices[k],
-        j = indices[k + 1],
-        l = indices[k + 2];
+      j = indices[k + 1],
+      l = indices[k + 2];
       const n = Number(near(i)) + Number(near(j)) + Number(near(l));
       if (n < 2) {
         out.push(i, j, l);
@@ -191,8 +191,8 @@ export function finishHands(mesh) {
         continue;
       }
       const x = mid(i, j),
-        y = mid(j, l),
-        z = mid(l, i);
+      y = mid(j, l),
+      z = mid(l, i);
       out.push(i, x, z, x, j, y, z, y, l, x, y, z);
     }
     if (length !== arrays.position.length / 3) {
@@ -202,7 +202,7 @@ export function finishHands(mesh) {
         g.setAttribute(
           key,
           new T.BufferAttribute(new old.array.constructor(arrays[key]), old.itemSize, old.normalized)
-        );
+          );
       }
       g.setAttribute('handDetail', new T.Float32BufferAttribute(arrays.handDetail, 3));
       length = arrays.position.length / 3;

@@ -1,5 +1,5 @@
-import {shuffleBag} from './Animation/bag.js';
-import {quiet} from './Animation/actions.js?v=193';
+import {shuffleBag} from './Animation/bag.js?v=777';
+import {quiet} from './Animation/actions.js?v=777';
 const line = (gesture, text) =>
   Object.freeze({
     gesture,

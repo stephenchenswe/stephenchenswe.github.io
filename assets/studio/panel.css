@@ -1,0 +1,73 @@
+#studio-shell {
+  --wine: #512238;
+  --gold: #92613b;
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: min(4vh, 28px) 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background:
+    linear-gradient(105deg, #2a12258c, #2920393b),
+    var(--studio-art, url('../atelier/rooms/1.webp')) center / cover;
+  color: var(--wine);
+  font: 14px/1.4 system-ui, sans-serif;
+  text-align: left;
+  color-scheme: light;
+}
+#studio-shell[hidden] { display: none; }
+#studio-shell * { box-sizing: border-box; }
+#studio-shell article {
+  width: min(640px, 100%);
+  padding: clamp(21px, 4vw, 40px);
+  border-radius: 25px;
+  outline: 1px solid #bc956476;
+  outline-offset: -9px;
+  box-shadow: 0 25px 80px #1f0c245c;
+  background: linear-gradient(120deg, #fffcf8f7, #fbf0e8f7);
+  backdrop-filter: blur(20px);
+  margin: auto;
+}
+#studio-shell header { position: static; background: none; padding: 0; }
+#studio-shell small { font: 600 10px/1.4 system-ui; letter-spacing: .23em; color: var(--gold); }
+#studio-shell h1 { font: normal 48px/1 Georgia, serif; letter-spacing: -.034em; margin: 8px 0; color: var(--wine); }
+#studio-shell p { color: #795865; margin: 10px 0 15px; font: 13px/1.5 system-ui; }
+#studio-shell button {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid #bda095;
+  border-radius: 10px;
+  padding: 11px;
+  color: var(--wine);
+  font: 600 13px/1.35 system-ui;
+}
+#studio-shell button:hover { background: #e8d0bf66; }
+#studio-shell button:focus-visible { outline: 2px solid #a9773d; outline-offset: 2px; }
+#studio-shell nav { display: flex; gap: 12px; margin-bottom: 18px; }
+#studio-shell nav button, #studio-shell .studio-save {
+  flex: 1;
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fef2d9;
+}
+#studio-shell nav button { font: 17px/1.25 Georgia, serif; padding: 19px 6px; }
+#studio-shell nav button:hover, #studio-shell .studio-save:hover { background: #78364e; }
+#studio-shell .studio-sections { border-block: 1px solid #d3b699; }
+#studio-shell details + details { border-top: 1px solid #c3a29966; }
+#studio-shell summary { padding: 11px 0; cursor: pointer; font-weight: 600; }
+#studio-shell summary::marker { color: var(--gold); }
+#studio-shell details > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 7px 19px; padding: 0 0 12px; }
+#studio-shell details p { grid-column: 1/-1; margin: 0; }
+#studio-shell label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 82px 24px;
+  gap: 5px;
+  font-size: 13px;
+}
+#studio-shell :is(input,select) { color: #52293a; border: 1px solid #d7beac; border-radius: 7px; background: white; font: inherit; padding: 6px; width: 100%; }
+#studio-shell output { display: block; margin: 15px 0; color: #7a525e; font: 12px/1.5 system-ui; }
+#studio-shell footer { display: flex; gap: 7px; flex-wrap: wrap; margin: 0; padding: 0; border: 0; }
+#studio-shell .studio-reset { color: #992941; }

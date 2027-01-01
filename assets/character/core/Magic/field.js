@@ -1,4 +1,4 @@
-import { fade } from './timing.js';
+import { fade } from './timing.js?v=777';
 
 const { sin, cos, PI, pow, min, max } = Math,
   tau = 2 * PI;

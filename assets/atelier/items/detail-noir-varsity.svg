@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="metal" x2="1" y2=".3">
+      <stop stop-color="#968473"/><stop offset=".2" stop-color="#fff5df"/><stop offset=".4" stop-color="#ae8a4e"/><stop offset=".7" stop-color="#fffcf2"/><stop offset="1" stop-color="#b29060"/>
+    </linearGradient>
+    <linearGradient id="face" x2="1" y2=".3">
+      <stop stop-color="#110f18"/><stop offset=".56" stop-color="#383748"/><stop offset="1" stop-color="#110f18"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(76 24) rotate(4)"><path d="M-20 2Q0 6 20 2L13 64Q19 79 11 106Q17 116 7 123L-29 140Q-44 145-47 134Q-50 127-37 120L-10 101C-8 84-18 78-14 58Z" stroke="#8891a4" fill="url(#face)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-17.666666666666668 12q17 3 35 0" stroke="#fafbff" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-16.77777777777778 20q17 3 33 0" stroke="#fafbff" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g transform="translate(132 14) rotate(8)"><path d="M-20 2Q0 6 20 2L13 64Q19 79 11 106Q17 116 7 123L-29 140Q-44 145-47 134Q-50 127-37 120L-10 101C-8 84-18 78-14 58Z" stroke="#8891a4" fill="url(#face)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-17.666666666666668 12q17 3 35 0" stroke="#fafbff" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-16.77777777777778 20q17 3 33 0" stroke="#fafbff" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

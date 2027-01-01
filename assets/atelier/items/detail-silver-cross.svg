@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="metal" x2="1" y2=".3">
+      <stop stop-color="#968473"/><stop offset=".2" stop-color="#fff5df"/><stop offset=".4" stop-color="#ae8a4e"/><stop offset=".7" stop-color="#fffcf2"/><stop offset="1" stop-color="#b29060"/>
+    </linearGradient>
+    <linearGradient id="face" x2="1" y2=".3">
+      <stop stop-color="#8a8798"/><stop offset=".56" stop-color="#d0cbd5"/><stop offset="1" stop-color="#8a8798"/>
+    </linearGradient>
+  </defs>
+  <path d="M109 86Q142 82 141 144H145L149 81Z" stroke="#827e84" fill="url(#metal)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 138Q59 130 75 110C101 80 116 77 150 75L152 82Q112 80 82 116Q55 153 16 144Z" stroke="#28232c" fill="url(#face)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 138Q55 135 75 110C101 80 116 77 150 75" stroke="url(#metal)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 37l46 12M145 48L119 82" stroke="#897d80" fill="none" stroke-width="9.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 37l46 12M145 48L119 82" stroke="#d0cbd5" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 37l46 12M145 48L119 82" stroke="#fff" fill="none" stroke-dasharray="1 4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 135Q38 107 63 128M46 132Q42 111 54 115L71 122" stroke="#897d80" fill="none" stroke-width="9.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 135Q38 107 63 128M46 132Q42 111 54 115L71 122" stroke="#d0cbd5" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 135Q38 107 63 128M46 132Q42 111 54 115L71 122" stroke="#fff" fill="none" stroke-dasharray="1 4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="white" transform="translate(143 47) scale(11)" d="M0-1Q.08-.09 .78 0Q.06 .11 0 1Q-.07 .11-.78 0Q-.08-.09 0-1"/>
+<path fill="white" transform="translate(45 117) scale(10)" d="M0-1Q.08-.09 .78 0Q.06 .11 0 1Q-.07 .11-.78 0Q-.08-.09 0-1"/>
+
+</svg>

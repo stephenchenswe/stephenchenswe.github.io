@@ -1,4 +1,4 @@
-import { presentation } from './presentation.js?v=193';
+import { presentation } from './presentation.js?v=777';
 
 const interludes=[
   ['poise','Take a confident stance'],['conviction','Make a personal point'],

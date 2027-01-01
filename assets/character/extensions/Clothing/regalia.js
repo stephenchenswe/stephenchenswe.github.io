@@ -1,6 +1,6 @@
-import {edgeSprings} from '../../core/Clothing/hem.js';
+import { edgeSprings } from '../../core/Clothing/hem.js?v=777';
 import * as T from '../../core/vendor/three/build/three.module.js';
-import { v, fade } from '../../core/Animation/pose.js?v=193';
+import { v, fade } from '../../core/Animation/pose.js?v=777';
 
 const tau = 2 * Math.PI,
   { sin, cos, abs, pow } = Math;
@@ -24,10 +24,12 @@ const satin = async (file, renderer) => {
 };
 
 export async function makeRegalia(parent, renderer) {
-  const fabric=await satin('satin-4k.webp',renderer);
-  const set=new T.Group(),hat=new T.Group(),guides=edgeSprings();
-  set.name='Doctoral robes';
-  hat.name='Mortarboard';
+  const fabric = await satin('satin-4k.webp', renderer);
+  const set = new T.Group(),
+    hat = new T.Group(),
+    guides = edgeSprings();
+  set.name = 'Doctoral robes';
+  hat.name = 'Mortarboard';
   set.add(hat);
   parent.add(set);
   const mat = (color, opts = {}) =>
@@ -132,18 +134,23 @@ export async function makeRegalia(parent, renderer) {
   const adjustDrape = panel(160, 52, navy, set, (u, t) => [u * 1.25, t]);
   const strips = [];
   // Apply the same six free edges to the robe and every piece of its trim.
-  for(const material of [navy,velvet,wine,gold,hem,burgundy,piping]){
-    material.customProgramCacheKey=()=> 'academic-hem-v1';
-    material.onBeforeCompile=shader=>{
-      shader.uniforms.robeTail={value:guides.out};
-      shader.vertexShader='uniform vec3 robeTail[6];\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+  for (const material of [navy, velvet, wine, gold, hem, burgundy, piping]) {
+    material.customProgramCacheKey = () => 'academic-hem-v1';
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.robeTail = { value: guides.out };
+      shader.vertexShader =
+        'uniform vec3 robeTail[6];\n' +
+        shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
         if(position.y<.64&&position.y>.23){
           float left=smoothstep(-.095,.095,position.x);
           float front=smoothstep(-.08,.08,position.z);
           vec3 d=mix(mix(robeTail[3],robeTail[0],left),mix(robeTail[4],robeTail[1],left),front);
           d=mix(d,mix(robeTail[5],robeTail[2],left),1.-smoothstep(.015,.165,abs(position.z)));
           transformed+=d*vec3(-1.,1.,-1.)*(1.-smoothstep(.29,.64,position.y));
-        }`);
+        }`
+        );
     };
   }
 
@@ -267,7 +274,8 @@ export async function makeRegalia(parent, renderer) {
           p.z -= 0.016 * fold;
         }
         let r = part === 0 ? 0.076 + 0.013 * t - 0.017 * fade(-t, 0, 0.17) : 0.087 + 0.01 * t;
-        const wave = 0.004 * cos(9 * a + t) + 0.003 * sin(6 * a - 0.4 * t * 5) + 0.003 * sin(23 * t + sin(a));
+        const wave =
+          0.004 * cos(9 * a + t) + 0.003 * sin(6 * a - 0.4 * t * 5) + 0.003 * sin(23 * t + sin(a));
         r += wave + extra;
         if (part === 2) r = 0.042 + 0.001 * sin(9 * a);
         const dx = r * cos(a),
@@ -322,7 +330,9 @@ export async function makeRegalia(parent, renderer) {
   }
   for (let i = 0; i < 8; i++) {
     const angle = (tau * (i + 0.5)) / 8;
-    const points = Array.from({ length: 12 }, (_, k) => cut(angle, 0.18 + (0.82 * k) / 11, 0.0005).toArray());
+    const points = Array.from({ length: 12 }, (_, k) =>
+      cut(angle, 0.18 + (0.82 * k) / 11, 0.0005).toArray()
+    );
     thread(points, 0.00072, ink, hat);
   }
 
@@ -388,7 +398,7 @@ export async function makeRegalia(parent, renderer) {
   let tracking = false;
 
   function moveTassel(dt, slide) {
-    anchor.copy(drop.position).applyQuaternion(hat.quaternion).add(hat.position);
+    anchor.copy(drop.position).multiply(hat.scale).applyQuaternion(hat.quaternion).add(hat.position);
     anchor.applyQuaternion(parent.quaternion).add(parent.position);
     if (!tracking || !(dt > 0)) {
       velocity.set(0, 0, 0);
@@ -419,28 +429,48 @@ export async function makeRegalia(parent, renderer) {
     drop.quaternion.setFromUnitVectors(down, localDown.normalize());
   }
 
-  const cant = new T.Quaternion(), offset = new T.Vector3();
-  const pivot = new T.Vector3(0,.159,-.014);
-  for(const o of hat.children) if(o===drop || o.geometry?.type==='TubeGeometry' && o.geometry.parameters?.radius===.0029)o.position.y+=.012;
+  const cant = new T.Quaternion(),
+    offset = new T.Vector3();
+  const pivot = new T.Vector3(0, 0.159, -0.014);
+  for (const o of hat.children)
+    if (o === drop || (o.geometry?.type === 'TubeGeometry' && o.geometry.parameters?.radius === 0.0029))
+      o.position.y += 0.012;
   let lastStep = 0;
   return {
     set,
-    update(body, enabled, book = 1, showHat = enabled, dt = 0, slide = 0) {
+    update(body, enabled, book = 1, showHat = enabled, dt = 0, slide = 0, crownHeight = 0.19) {
       if (!showHat) tracking = false;
       set.visible = enabled || showHat;
       if (!set.visible) return;
       for (const child of set.children) child.visible = child === hat ? showHat : enabled;
       const j = body.joints;
       hat.position.copy(j.head);
-      const classic=showHat==='graduate';
-      cant.setFromEuler(new T.Euler(classic?.287:.232,classic?-.065:.1,classic?.069:-.086,'YXZ'));
-      hat.scale.set(classic?.97:1,classic?.95:1,classic?.96:1);
+      const classic = showHat === 'graduate';
+      cant.setFromEuler(
+        new T.Euler(classic ? 0.287 : 0.232, classic ? -0.065 : 0.1, classic ? 0.069 : -0.086, 'YXZ')
+      );
+      hat.scale.setScalar(classic ? 0.353 : 0.379);
       hat.quaternion.copy(j.headQ).multiply(cant);
-      offset.copy(pivot).multiply(hat.scale).applyQuaternion(cant).negate().add(pivot).applyQuaternion(j.headQ);
+      offset
+        .copy(pivot)
+        .multiply(hat.scale)
+        .applyQuaternion(cant)
+        .negate()
+        .add(pivot)
+        .applyQuaternion(j.headQ);
       hat.position.add(offset);
+      hat.position.add(offset.set(0, crownHeight - 0.158, -0.006).applyQuaternion(j.headQ));
       if (showHat) moveTassel(dt, slide);
       if (!enabled) return;
-      guides.advance(dt,parent.rotation.y,slide,0,j[-1].wrist.y+.6*j[-1].wrist.x,body.step,j.legs);
+      guides.advance(
+        dt,
+        parent.rotation.y,
+        slide,
+        0,
+        j[-1].wrist.y + 0.6 * j[-1].wrist.x,
+        body.step,
+        j.legs
+      );
       sleeves[0](j[-1]);
       sleeves[1](j[1]);
       if (body.step !== lastStep) {

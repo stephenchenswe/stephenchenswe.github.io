@@ -2,7 +2,7 @@ export const spells = Object.freeze([
   {
     id: 'folio',
     label: 'Gilded Pages',
-    load: () => import('./folio.js'),
+    load: () => import('./folio.js?v=777'),
   },
   ...[
     ['quill', 'Illuminated Quill'],
@@ -13,6 +13,6 @@ export const spells = Object.freeze([
   ].map(([id, label]) => ({
     id,
     label,
-    load: async () => (await import('./scholar.js')).academicPassage(id),
+    load: async () => (await import('./scholar.js?v=777')).academicPassage(id),
   })),
 ]);

@@ -71,11 +71,10 @@ export function makeSettings(panel) {
         ['auto-action', 'Auto Action'],
         ['auto-move', 'Auto Move'],
         ['mouse-follow', 'Eye Follow'],
-        ['expressions', 'Expressions'],
       ]
         .map(
           ([id, label]) =>
-            `<label>${label}<input type="checkbox" role="switch" class="scholar-${id}" ${id === 'auto-action' || id === 'expressions' ? 'checked' : ''}></label>`
+            `<label>${label}<input type="checkbox" role="switch" class="scholar-${id}" ${id === 'auto-action' ? 'checked' : ''}></label>`
         )
         .join('')}</div>
     </section>
@@ -97,7 +96,7 @@ export function makeSettings(panel) {
             `<label>${label}<input type="range" class="scholar-${id}" min="${min}" max="${max}" value="${v}"><output data-unit="${unit}">${v}${unit}</output></label>`
         )
         .join('')}
-      <label>3D quality<select class="scholar-quality"><option value="auto">Auto</option><option value="native">Native / Retina</option><option value="2k">2K</option><option value="4k">4K</option></select></label>
+      <label>3D quality<select class="scholar-quality"><option value="auto">Auto</option><option value="native">Native / Retina</option><option value="2k">2K</option><option value="4k">4K</option><option value="5k">5K / Retina</option></select></label>
     </section>
     <button type="button" class="scholar-reset-view">Restore defaults</button>`;
   panel.append(tools);

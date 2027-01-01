@@ -1,4 +1,5 @@
-import { continuous } from './loop.js?v=193';
+import {remember as saveScene,recall as readScene} from '../preferences.js?v=777';
+import { continuous } from './loop.js?v=777';
 const { framing, illumination } = (() => {
   function framing(w, h, dark, season) {
     if (season === 'summer') {
@@ -545,7 +546,19 @@ const { addPanels } = (() => {
   const icons = {
     portrait: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1c0-4 3-6 7-6s7 2 7 6v1"/>',
     profile: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
-    hide: '<path d="m6 15 6-6 6 6"/>',
+    hide: `<g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M2 29Q17 27 34 32Q48 27 66 29L65 35Q48 33 38 37Q34 41 30 37Q18 33 3 35Z" fill="#65233b" stroke="#e7b369" stroke-width="1.5"/>
+      <path d="M5 21Q21 18 34 29Q47 18 63 21L64 31Q47 29 34 35Q21 29 4 31Z" fill="#ffe8b8" stroke="#ad742d" stroke-width="1.2"/>
+      <path d="M5 25Q20 22 34 32Q47 22 63 25M5 28Q20 25 34 33Q48 25 63 28" fill="none" stroke="#cb934a" stroke-width=".9"/>
+      <path d="M7 17Q25 16 34 30Q45 16 61 17L63 24Q46 23 34 33Q20 23 5 24Z" fill="#fffbeb" stroke="#ce9347" stroke-width="1.2"/>
+      <g fill="#fff9d9" stroke="#dca350" stroke-width="1.1">
+        <path class="folio-leaf" d="M34 31Q43 17 61 17L61 21Q45 21 34 32Z"/>
+        <path class="folio-leaf" d="M34 31Q43 13 58 14L60 18Q44 18 34 32Z"/>
+        <path class="folio-leaf" d="M34 31Q42 15 60 15L61 19Q45 19 34 32Z"/>
+      </g>
+      <path d="M34 33l4 8-3-1-2 3-2-10" fill="#bc5260" stroke="#e8b776" stroke-width=".8"/>
+      <path class="folio-dust" d="M19 5l1.3 4.4L25 11l-4.7 1.4L19 17l-1.3-4.6L13 11l4.7-1.6ZM47 1l1.2 3.7L52 6l-3.8 1L47 11l-1-4-4-1 4-1.3Z" fill="#ffe393" stroke="#fff8d0" stroke-width=".7"/>
+    </g>`,
   };
 
   function button(name, icon, cls) {
@@ -554,9 +567,10 @@ const { addPanels } = (() => {
     el.className = cls;
     el.setAttribute('aria-label', name);
     el.innerHTML =
-      '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">' +
-      icons[icon] +
-      '</svg>';
+    (icon === 'hide' ? '<svg viewBox="0 0 68 44" aria-hidden="true">' :
+    '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">') +
+    icons[icon] +
+    '</svg>';
     return el;
   }
 
@@ -1296,7 +1310,7 @@ export function paintOverlay(ctx, { w, h, shown, elapsed, bayClock, still, live 
   }
 }
 
-import {defaults as studio} from '../preferences.js';
+import {defaults as studio} from '../preferences.js?v=777';
 export function campusSettings(tools) {
   let settleFirstFrame;
   const ready = new Promise((resolve) => {
@@ -1371,13 +1385,13 @@ export function campusSettings(tools) {
     }
     if (
       waterFallback ||
-      !globalThis.Worker ||
+      globalThis.localStudio || !globalThis.Worker ||
       !globalThis.createImageBitmap ||
       !HTMLCanvasElement.prototype.transferControlToOffscreen
     )
       return false;
     try {
-      const worker = new Worker(new URL('./water.js?v=193', import.meta.url), { name: 'Campus water' });
+      const worker = new Worker(new URL('./water.js?v=777', import.meta.url), { name: 'Campus water' });
       const canvas = document.createElement('canvas');
       canvas.className = 'campus-water';
       canvas.style.opacity = '0';
@@ -1731,7 +1745,7 @@ export function campusSettings(tools) {
     ctx = null;
     latest = null;
     painting = false;
-    if (typeof Worker !== 'undefined' && air.transferControlToOffscreen && !reduced.matches) {
+    if (!globalThis.localStudio && typeof Worker !== 'undefined' && air.transferControlToOffscreen && !reduced.matches) {
       const fallback = () => {
         painter?.terminate();
         painter = null;
@@ -1744,7 +1758,7 @@ export function campusSettings(tools) {
         render();
       };
       try {
-        const job = (painter = new Worker(new URL('./atmosphere.js?v=193', import.meta.url), {
+        const job = (painter = new Worker(new URL('./atmosphere.js?v=777', import.meta.url), {
           type: 'module',
         }));
         job.onerror = (e) => {
@@ -1920,10 +1934,14 @@ export function campusSettings(tools) {
     render();
   }
 
+  function saveWeather(){
+    saveScene('weather',enabled.checked?'on':'off');
+    for(const name of ['season','daylight','climate','holiday'])saveScene(name,field(name).value);
+  }
   function reset() {
     enabled.checked = studio.weather==='on';
     season.value=studio.season;light.value=studio.daylight;field('holiday').value=studio.holiday==='none'?'auto':studio.holiday;
-    weather.value=studio.climate;
+    weather.value=studio.climate;saveWeather();
     const holiday = field('holiday');
     if (holiday) {
       holiday.value=studio.holiday==='none'?'auto':studio.holiday;
@@ -1932,6 +1950,7 @@ export function campusSettings(tools) {
     clock.restart(...inputs());
     render();
   }
+  for(const el of [enabled,season,light,weather,field('holiday')])el?.addEventListener('change',saveWeather);
   for (const control of [enabled, season, light, weather]) control.addEventListener('change', render);
   window.addEventListener('resize', mount, {
     passive: true,
@@ -1948,6 +1967,11 @@ export function campusSettings(tools) {
   enabled.checked = studio.weather==='on';
   season.value=studio.season;light.value=studio.daylight;field('holiday').value=studio.holiday==='none'?'auto':studio.holiday;
   weather.value=studio.climate;
+  enabled.checked=readScene('weather',studio.weather)==='on';
+  for(const key of ['season','daylight','climate','holiday']){
+    const el=field(key),value=readScene(key,el.value);
+    if([...el.options].some(o=>o.value===value))el.value=value;
+  }
   mount();
   return {
     ready,

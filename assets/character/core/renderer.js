@@ -1,16 +1,21 @@
-import {faculty} from './Clothing/faculty.js';
-import {academicScene} from './Clothing/academic.js';
-import {bench} from "./Clothing/bench.js";
-import { makeAccessories } from './Clothing/accessories.js';
-import { createWand } from './Magic/wand.js';
+import {sampleMaid,loadMaid} from './Animation/maid.js?v=777';
+import {seaside} from './seaside.js?v=777';
+import {climate,rainGear} from './weather.js?v=777';
+import { prefetch, pauseTransfers } from './Algorithms/transfers.js?v=777';
+import { member, native } from '../../atelier/faculty.js?v=777';
+import { faculty } from './Clothing/faculty.js?v=777';
+import { academicScene } from './Clothing/academic.js?v=777';
+import { bench } from "./Clothing/bench.js?v=777";
+import { makeAccessories } from './Clothing/accessories.js?v=777';
+import { createWand } from './Magic/wand.js?v=777';
 import * as T from './vendor/three/build/three.module.js';
 import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from './vendor/three-vrm/three-vrm.module.js';
 
-import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=193';
-import { assetBytes, releaseBytes, verifyTextures } from './Algorithms/assets.js?v=193';
-import { orbitPosition, orbitUp } from './Algorithms/view.js';
-import { makeSeminar } from './Clothing/seminar.js?v=193';
+import { wardrobeFor, tuneSurfaces } from './Algorithms/wardrobe.js?v=777';
+import { assetBytes, releaseBytes, verifyTextures } from './Algorithms/assets.js?v=777';
+import { orbitPosition, orbitUp } from './Algorithms/view.js?v=777';
+import { makeSeminar } from './Clothing/seminar.js?v=777';
 
 const degrees = Math.PI / 180;
 
@@ -23,36 +28,37 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     powerPreference: 'default',
     preserveDrawingBuffer: typeof canvas.transferToImageBitmap !== 'function',
     failIfMajorPerformanceCaveat: false,
-  });
+    });
   if (!gl) throw Error('WEBGL2_UNAVAILABLE');
   const renderer = new T.WebGLRenderer({
     canvas,
     context: gl,
     alpha: true,
     antialias: !attempt,
-  });
+    });
 
   let shaderError = false;
-  renderer.debug.onShaderError = () => {
+  renderer.debug.onShaderError = (gl,pr,v,f) => {
+    console.error('Shader build',gl.getProgramInfoLog(pr),gl.getShaderInfoLog(v),gl.getShaderInfoLog(f));
     shaderError = true;
   };
   let lost = false;
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
     lost = true;
-  });
+    });
   canvas.addEventListener('webglcontextrestored', () => {
     lost = false;
-  });
+    });
   renderer.setClearColor(0, 0);
   renderer.outputColorSpace = T.SRGBColorSpace;
-  if('drawingBufferColorSpace' in gl)gl.drawingBufferColorSpace='srgb';
+  if ('drawingBufferColorSpace' in gl) gl.drawingBufferColorSpace = 'srgb';
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 12),
-    scene = new T.Scene(),
-    turn = new T.Group();
+  scene = new T.Scene(),
+  turn = new T.Group();
   const soft = new T.HemisphereLight(0xf3f7ff, 0xc2b1ae, 1.17),
-    key = new T.DirectionalLight(0xfff6ee, 1.72),
-    rim = new T.DirectionalLight(0xc9ddff, 0.82);
+  key = new T.DirectionalLight(0xfff6ee, 1.72),
+  rim = new T.DirectionalLight(0xc9ddff, 0.82);
   key.position.set(-3.3, 4.1, 4.2);
   rim.position.set(3, 2.6, -3.2);
   scene.add(soft, key, rim, turn);
@@ -62,6 +68,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     const gltf = await load.parseAsync(data, new URL('.', source).href);
     releaseBytes(source);
     const vrm = gltf.userData.vrm;
+    if(vrm)vrm.__expressionNames=gltf.parser?.json?.meshes?.map(m=>({extras:{targetNames:m.extras?.targetNames||m.primitives?.[0]?.extras?.targetNames}}));
     if (!vrm || gltf.parser.json.extras.saviRig !== profile) throw Error('Unknown avatar rig');
     await verifyTextures(gltf.parser, renderer.capabilities.maxTextureSize);
     for (const bone of ['head', 'hips', 'spine', 'leftHand', 'rightHand', 'leftFoot', 'rightFoot']) {
@@ -71,7 +78,6 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     const { materials } = tuneSurfaces(vrm.scene, renderer);
 
     const hairSurfaces = new Map();
-
 
     const hairDye = new T.Color(0xa3744d);
     const rootTint = new T.Color(0x73503b);
@@ -97,7 +103,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
           roughness: 0.43,
           metalness: 0,
           alphaToCoverage: !attempt,
-        });
+          });
         const slot = /HairBack/.test(m.name) ? 0 : Number(m.name.match(/_HAIR_0([1-5])/)?.[1] || 1);
         const middle = new T.Color(hairMidtones[slot]);
         const mid = 0.2126 * middle.r + 0.7152 * middle.g + 0.0722 * middle.b;
@@ -107,22 +113,22 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
             rootTint: { value: rootTint },
             strandTint: { value: strandTint },
             glintTint: { value: glintTint },
-          });
+            });
           shader.vertexShader =
             'varying vec3 hairBind;\n' +
             shader.vertexShader.replace(
-              '#include <begin_vertex>',
-              '#include <begin_vertex>\nhairBind = position;'
-            );
+            '#include <begin_vertex>',
+            '#include <begin_vertex>\nhairBind = position;'
+          );
           shader.fragmentShader =
             `uniform float hairMiddle;
             uniform vec3 rootTint, strandTint, glintTint;
             varying vec3 hairBind;
           ` +
             shader.fragmentShader
-              .replace(
-                '#include <color_fragment>',
-                `#include <color_fragment>
+            .replace(
+            '#include <color_fragment>',
+            `#include <color_fragment>
             vec3 shade = diffuseColor.rgb / max(diffuse, vec3(.001));
             float level = dot(shade, vec3(.2126, .7152, .0722)) / hairMiddle;
             float grain = clamp(pow(max(level, .001), .61), .64, 1.72);
@@ -130,10 +136,10 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
             vec3 pigment = mix(mix(strandTint,diffuse,smoothstep(.0,.64,depth)),
                                rootTint, smoothstep(.6,1.,depth)*.82);
             diffuseColor.rgb = pigment * grain;`
-              )
-              .replace(
-                '#include <opaque_fragment>',
-                `
+          )
+            .replace(
+            '#include <opaque_fragment>',
+            `
              vec3 N = normalize(normal);
              vec3 V = normalize(vViewPosition);
              vec3 down = normalize(vec3(.08,-1.,.07));
@@ -147,7 +153,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
              outgoingLight = mix(pigment*grain,outgoingLight,.48)
                 + glintTint*(coat*(.48+.52*grain)+.082*fresnelHair);
              #include <opaque_fragment>`
-              );
+          );
         };
         hairSurfaces.set(m, newHair);
       }
@@ -172,7 +178,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
         return surface;
       };
       o.material = Array.isArray(o.material) ? o.material.map(replace) : replace(o.material);
-    });
+      });
     for (const old of hairSurfaces.keys()) old.dispose();
     turn.add(vrm.scene);
     turn.updateMatrixWorld(true);
@@ -184,51 +190,65 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     };
   };
 
+  const id = chosen.look?.model;
+  if (native(id)) {
+    const p = member(id), path = new URL('../extensions/Faculty/' + p.file, import.meta.url);
+    path.searchParams.set('v', p.sha256.slice(0, 12));
+    // Start the actual Studio portrait before the required internal skeleton.
+    // cast.prepare will join this same request, including validation.
+    void assetBytes(path, p.bytes, p.sha256, attempt).catch (() => {});
+  }
   const { vrm, wardrobe } = await model();
-  const cast=faculty(turn,vrm,wardrobe,renderer,attempt);
-  const stage=new T.Group();scene.add(stage);
-  const accessories=makeAccessories(turn,wardrobe,cast),lab=bench(stage);
-  let anchor=null;
+  let bay,umbrella;
+  const weather=climate();
+  await loadMaid();
+  const cast = faculty(turn, vrm, wardrobe, renderer, attempt);
+  const stage = new T.Group();
+  scene.add(stage);
+  const accessories = makeAccessories(turn, wardrobe, cast), lab = bench(stage);
+  let anchor = null;
   let academic = null,
-    wand = createWand(scene),
-    lastSize = '';
+  wand = createWand(scene),
+  lastSize = '';
   const seminar = await makeSeminar(turn, wardrobe, renderer, attempt),
-    academicProps=academicScene(stage);
+  academicProps = academicScene(stage);
 
+  if (chosen.look) {
+    if (['doctoral', 'graduate'].includes(chosen.id) || ['doctoral', 'graduate'].includes(chosen.look.hat)) {
+      const { makeRegalia } = await import('../extensions/Clothing/regalia.js?v=777');
+      academic = await makeRegalia(turn, renderer);
+    }
+    cast.install(await cast.prepare(chosen.look));
+    cast.commit();
+    wardrobe.commit();
+  }
   if (!attempt && renderer.extensions.has('KHR_parallel_shader_compile')) {
     await Promise.race([renderer.compileAsync(scene, camera), new Promise((r) => setTimeout(r, 6000))]);
   }
   const vp = gl.getParameter(gl.MAX_VIEWPORT_DIMS),
-    limit = Math.min(
-      renderer.capabilities.maxTextureSize,
-      gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),
-      vp[0],
-      vp[1]
-    );
+  limit = Math.min(
+    renderer.capabilities.maxTextureSize,
+    gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),
+    vp[0],
+    vp[1]
+  );
 
   function resize(w, h, devicePixelRatio, quality) {
     const key = [w, h, devicePixelRatio, quality].join('/');
     if (lastSize === key) return;
     lastSize = key;
     const dpr = Math.max(1, devicePixelRatio || 1);
-    const edge =
-      quality === 'native'
-        ? h * dpr
-        : quality === '4k'
-          ? 3840
-          : quality === '2k'
-            ? 2048
-            : Math.min(1200, h * Math.max(attempt ? 1.25 : 2, dpr));
-    const scale = Math.min(
-      edge / h,
-      limit / w,
-      limit / h,
-      Math.sqrt((quality === '4k' ? 12582912 : 6291456) / (w * h))
-    );
-    renderer.setSize(Math.round(w * scale), Math.round(h * scale), false);
+    const large=Math.max(dpr,3840/Math.max(w,h),Math.min(3840/h,Math.sqrt(12582912/(w*h))));
+    const edge=quality==='game'?devicePixelRatio:quality==='native'?dpr:quality==='2k'?2048/h:quality==='4k'?large:Math.max(large,5120/Math.max(w,h));
+    const scale=Math.min(edge,limit/w,limit/h),width=Math.round(w*scale),height=Math.round(h*scale);
+    renderer.setSize(width,height,false);
+    if(gl.drawingBufferWidth&&gl.drawingBufferHeight&&(gl.drawingBufferWidth<width||gl.drawingBufferHeight<height)){
+      const z=Math.min(gl.drawingBufferWidth/w,gl.drawingBufferHeight/h);
+      renderer.setSize(Math.floor(w*z),Math.floor(h*z),false)
+    }
   }
   const point = new T.Vector3(),
-    worldGrip = new T.Vector3();
+  worldGrip = new T.Vector3();
 
   function render(params) {
     if (lost || gl.isContextLost()) throw Error('CONTEXT_LOST');
@@ -251,65 +271,80 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       lid,
       trial,
     } = params;
-    resize(w, h, dpr, quality);
+    const area=w*h;
+    const goal=params.coast?.panorama?8294400:3584000;
+    resize(w,h,params.coast?Math.min(Math.max(2,dpr),Math.sqrt(goal/area)):dpr,params.coast?'game':quality);
     soft.intensity = 1.17 * lighting;
     key.intensity = 1.98 * lighting;
     rim.intensity = 1.36 * lighting;
     const view = 1 - (state?.view || 0);
     let grip = null;
+    const rain=weather(params);
     const body = cast.rig.apply({
+      rain,maid:!state&&!params.walk?.campus?sampleMaid(action,t,duration,params.walk):null,
       key: action,
-      time: t,breathTime:params.breathTime??t,
+      time: t,
+      breathTime: params.breathTime ?? t,
       duration,
       direction,
       gaze,
       spell: state,
       walk: params.walk,
       book: accessories.fit(),
-    });
+      });
 
-    turn.rotation.y = body.yaw + (T.MathUtils.euclideanModulo(yaw + 180, 360) - 180) * degrees * view * (1-Math.abs(params.walk?.heading||0));
-    turn.position.y = body.lift;
+    turn.rotation.y = body.yaw + (T.MathUtils.euclideanModulo(yaw + 180, 360) - 180) * degrees * view * (1 - Math.abs(params.walk?.heading ||
+      0));
+    if(params.walk?.facing!=null)turn.rotation.y=params.walk.facing;
+    const bearing=params.coast?turn.rotation.y:0;
+    if(params.coast)turn.rotation.y=0;
+    turn.position.y = body.lift + (cast.fit?.rise || 0) * cast.bodyHeight / 1.57517;
     seminar.update(body, !!wardrobe.seminar, wardrobe.pieces.gadget ? body.bookAmount : 0);
     academic?.update(
       body,
       wardrobe.current === 'doctoral',
       0,
-      ['doctoral','graduate'].includes(wardrobe.hat) ? wardrobe.hat : false,
+      ['doctoral', 'graduate'].includes(wardrobe.hat) ? wardrobe.hat : false,
       dt,
-      params.slide || 0
+      params.slide || 0,cast.crownHeight
     );
 
     const focus = params.detail;
-    const production=action.startsWith('lecture-')||action.startsWith('lab-')||action==='paper'||action==='review';
-    const staging=production?1:0;
+    const production = action.startsWith('lecture-') || action.startsWith('lab-') || action === 'paper' ||
+      action === 'review';
+    const staging = production ? 1 : 0;
     // Tables, chair and board keep their screen anchor when the actor turns
     // or the floating canvas is dragged. The pen is held by the writing hand.
-    if(!production)anchor=null;
-    else if(!anchor||anchor.key!==action||anchor.time>t){
-      const [x,y]=params.screenOrigin||[0,0];
-      anchor={key:action,time:t,x,y,pitch,roll};
+    if (!production) anchor = null;
+    else if (!anchor || anchor.key !== action || anchor.time > t) {
+      const [x, y] = params.screenOrigin || [0, 0];
+      anchor = { key: action, time: t, x, y, pitch, roll };
     }
-    if(anchor)anchor.time=t;
-    const viewRoll=anchor?.roll??roll,viewPitch=anchor?.pitch??pitch;
-    const center = focus?.[0] ?? (0.918-((action==="paper"||action==="review")?.121:0));
-    const extent=wardrobe.pieces.gadget?({spruce:.595,cedar:.595,racket:.585,iron:.45}[wardrobe.pieces.gadget]||0):0;
-    const hh = Math.max(extent*h/w,focus?.[1] ?? (.984+staging*Math.max(0,.89*h/w-.984))) + Math.abs(Math.sin(viewRoll * view * degrees)) * 0.03;
-    camera.left = (-hh * w) / h;
-    camera.right = (hh * w) / h;
-    camera.top = hh;
-    camera.bottom = -hh;
-    camera.position.set(...orbitPosition(center, 5, Math.min(30,viewPitch * view+((action==="paper"||action==="review")?9:0))));
-    camera.up.set(...orbitUp(Math.min(30,viewPitch * view+((action==="paper"||action==="review")?9:0)), viewRoll * view));
+    if (anchor) anchor.time = t;
+    const viewRoll = anchor?.roll ?? roll, viewPitch = anchor?.pitch ?? pitch;
+    const framing = focus ? 1 : Math.max(1, (cast.frameTop + .052) / 1.902);
+    const center = focus?.[0] ?? (0.918 * framing - ((action === "paper" || action === "review") ? .121 : 0));
+    const extent = wardrobe.pieces.gadget ? ({ spruce: .595, cedar: .595, racket: .585, iron: .45 }[wardrobe.pieces.gadget] ||
+      0) : 0;
+    const half = Math.max(extent * h / w, focus?.[1] ?? (.984 * framing + staging * Math.max(0, .89 * h / w - .984))) + Math.abs(Math.sin(viewRoll * view * degrees)) * 0.03;
+    const hh=half/(params.inspection||1),dx=(params.centerX||0)*half*w/h,dy=(params.centerY||0)*half;
+    camera.left = dx-hh*w/h;
+    camera.right=dx+hh*w/h;
+    camera.top=dy+hh;
+    camera.bottom=dy-hh;
+    camera.position.set(...orbitPosition(center, 5, Math.min(30, viewPitch * view + ((action === "paper" ||
+      action === "review") ? 9 : 0))));
+    camera.up.set(...orbitUp(Math.min(30, viewPitch * view + ((action === "paper" || action === "review") ? 9 : 0)),
+      viewRoll * view));
     camera.lookAt(0, center, 0);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
-    if(anchor&&params.screenOrigin){
-      const [x,y]=params.screenOrigin;
-      stage.position.set(anchor.x-x,y-anchor.y,0).multiplyScalar(2*hh/h).applyQuaternion(camera.quaternion);
-    }else stage.position.setScalar(0);
+    if (anchor && params.screenOrigin) {
+      const [x, y] = params.screenOrigin;
+      stage.position.set(anchor.x - x, y - anchor.y, 0).multiplyScalar(2 * hh / h).applyQuaternion(camera.quaternion);
+    } else stage.position.setScalar(0);
     turn.updateMatrixWorld(true);
-    cast.sync(body,params);
+    cast.sync(body, params);
     turn.updateMatrixWorld(true);
 
     if (wand) wand.visible = false;
@@ -319,14 +354,23 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       grip = [point.x, point.y];
       if (params.wand && wand) wand.place(worldGrip, state, direction);
     }
-    lab.update(action,t,duration);
-    academicProps.update(action,t,duration,body,turn.rotation.y);
-    accessories.update(body,dt,body.bookAmount,params.slide||0);
+    lab.update(action, t, duration);
+    academicProps.update(action, t, duration, body, turn.rotation.y);
+    if(params.coast&&!bay)bay=seaside(scene,renderer,turn,key,soft,rim);
+    if(bay)bay.group.visible=!!params.coast;
+    if(rain?.u&&!umbrella)umbrella=rainGear(turn);
+    umbrella?.update(rain,body);
+    const lens=params.coast?bay.update(params,viewPitch,viewRoll,center,rain):camera;
+    accessories.update(body,dt,body.bookAmount,params.slide||0,lens,key);
 
     seminar.flex(dt, turn.rotation.y, turn.position.y, dt <= 0, params.slide, params.up);
-    if(!cast.usingUniform)wardrobe.update(dt,turn.rotation.y,params.slide||0,params.up||0,body.joints[-1].wrist,body.step,params.colorProfile,body.sit,body.joints.legs);
+    if (!cast.usingUniform) wardrobe.update(dt, turn.rotation.y, params.slide || 0, params.up || 0, body.joints[-1].wrist,
+      body.step, params.colorProfile, body.sit, body.joints.legs);
 
-    renderer.render(scene, camera);
+    const loc=turn.position.clone();
+    if(params.coast){turn.rotation.y=bearing;turn.position.add(new T.Vector3(params.coast.x,bay.height,params.coast.z));turn.visible=!params.coast.covered&&!bay.hideHero;bay.draw(params.coast)}
+    else if(bay){key.position.set(-3.3,4.1,4.2);key.color.set(0xfff6ee);rim.position.set(3,2.6,-3.2)}
+    try{renderer.render(scene,lens)}finally{if(params.coast)turn.rotation.y=0;turn.visible=true;turn.position.copy(loc);turn.updateMatrixWorld(true)}
 
     if (lost || gl.isContextLost()) throw Error('CONTEXT_LOST');
     if (shaderError || renderer.info.render.calls === 0 || gl.getError() !== gl.NO_ERROR) {
@@ -335,7 +379,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     }
     if (trial) {
       const width = gl.drawingBufferWidth,
-        height = gl.drawingBufferHeight;
+      height = gl.drawingBufferHeight;
       const rgba = new Uint8Array(width * height * 4);
       gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
       const bands = [0, 0, 0];
@@ -348,14 +392,17 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     }
     const frame =
       typeof canvas.transferToImageBitmap === 'function' ? canvas.transferToImageBitmap() : canvas;
-    return { frame, hh, grip, outfit: wardrobe.current };
+    return { frame, hh, grip, campusReady:bay?.loaded, outfit: wardrobe.current, avatar: cast.portrait.id };
   }
 
   return {
     render,
+    preload: prefetch,
+    pauseQueue: pauseTransfers,
     async check(item) {
-      if ((item.id === 'doctoral' || item.id === 'graduate' || ['graduate','doctoral'].includes(item.look?.hat)) && !academic) {
-        const { makeRegalia } = await import('../extensions/Clothing/regalia.js?v=193');
+      if ((item.id === 'doctoral' || item.id === 'graduate' || ['graduate', 'doctoral'].includes(item.look?.hat)) &&
+        !academic) {
+        const { makeRegalia } = await import('../extensions/Clothing/regalia.js?v=777');
         academic = await makeRegalia(turn, renderer);
       }
       await wardrobe.check(item);
@@ -363,30 +410,35 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     },
     async wear({ item, params }) {
       try {
-        if ((item.id === 'doctoral' || item.id === 'graduate' || ['graduate','doctoral'].includes(item.look?.hat)) && !academic) {
-          const { makeRegalia } = await import('../extensions/Clothing/regalia.js?v=193');
+        if ((item.id === 'doctoral' || item.id === 'graduate' || ['graduate', 'doctoral'].includes(item.look?.hat)) &&
+          !academic) {
+          const { makeRegalia } = await import('../extensions/Clothing/regalia.js?v=777');
           academic = await makeRegalia(turn, renderer);
         }
-        const selected=await cast.prepare(item.look);
+        const selected = await cast.prepare(item.look);
         if (!(await wardrobe.wear(item))) throw Error('Outfit superseded');
         cast.install(selected);
         const result = render({ ...params, trial: !params.studio });
-        wardrobe.commit();cast.commit();
+        wardrobe.commit();
+        cast.commit();
         return result;
       } catch (error) {
-        wardrobe.rollback();cast.rollback();
+        wardrobe.rollback();
+        cast.rollback();
         throw error;
       }
     },
-    dispose(releaseContext=true) {
-      accessories.dispose();
-      lab.dispose();academicProps.dispose();
-      cast.dispose();wardrobe.dispose();
+    dispose(releaseContext = true) {
+      bay?.dispose();umbrella?.dispose();accessories.dispose();
+      lab.dispose();
+      academicProps.dispose();
+      cast.dispose();
+      wardrobe.dispose();
       academic?.dispose();
       seminar.dispose();
       VRMUtils.deepDispose(vrm.scene);
       renderer.dispose();
-      if(releaseContext)gl.getExtension('WEBGL_lose_context')?.loseContext();
+      if (releaseContext) gl.getExtension('WEBGL_lose_context')?.loseContext();
     },
   };
 }

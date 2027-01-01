@@ -1,13 +1,14 @@
 // All shapes are additive on the existing face. The VRM manager owns eyelid closure.
-export function expressionTrack(vrm){
+export function expressionTrack(vrm,sourceMeshes=[]){
   const channels=[];
   const keys=['BRW_Joy','BRW_Fun','BRW_Surprised','EYE_Joy','EYE_Fun','EYE_Surprised',
     'MTH_Fun','MTH_Joy','MTH_Surprised','MTH_A','MTH_O','MTH_U','MTH_I','MTH_E'];
   vrm.scene.traverse(o=>{
     if(!o.morphTargetDictionary||!o.morphTargetInfluences)return;
+    const labels=sourceMeshes.map(m=>m.extras?.targetNames||m.primitives?.[0]?.extras?.targetNames).find(n=>n?.length===o.morphTargetInfluences.length&&n.some(s=>s.endsWith('Fcl_MTH_A')));
     keys.forEach((key,j)=>{
-      const k=o.morphTargetDictionary['Fcl_'+key];
-      if(Number.isInteger(k))channels.push([o.morphTargetInfluences,k,j]);
+      const k=o.morphTargetDictionary['Fcl_'+key]??labels?.findIndex(n=>n.endsWith('Fcl_'+key));
+      if(Number.isInteger(k)&&k>=0)channels.push([o.morphTargetInfluences,k,j]);
     });
   });
   const ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
@@ -39,6 +40,7 @@ export function expressionTrack(vrm){
       if(mood==='wonder'){weights[2]=.63;weights[5]=.61*open;weights[8]=.47;weights[10]+=.13}
       if(mood==='calm'){weights[6]=.23;weights[4]=.08*open}
     }
+    weights[3]=0;
     if(!channels.length&&vrm.expressionManager){
       // Non-VRoid exports keep their own expression bindings and lip shapes.
       for(const [name,value] of [['happy',weights[3]],['relaxed',weights[6]*.52],['surprised',weights[2]],

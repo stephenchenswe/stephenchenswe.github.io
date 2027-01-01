@@ -1,16 +1,19 @@
-import {defaults as studio,remember,recall} from '../../preferences.js';
-import { fittingRoom } from '../../atelier/room.js?v=193';
-import {lowerCorner} from './Algorithms/idle.js';
-import {walker} from './Algorithms/walk.js';
-import { figureTouchesPanel, intersection, stageScale, findPlace } from './Algorithms/layout.js';
-import { addGlass } from './Algorithms/speech.js';
-import { attachZoom } from './Algorithms/zoom.js';
-import { assetJSON } from './Algorithms/assets.js?v=193';
-import { createDeck } from './notebook.js?v=193';
-import * as actions from './Animation/actions.js?v=193';
-import { prepareRuntime } from './runtime.js?v=193';
-import { viewport, isPhone } from '../../guide/layout.js';
-import { yieldToPage } from '../../companion.js?v=193';
+import {allowed} from '../../atelier/motions.js?v=777';
+import {current} from '../../atelier/layout.js?v=777';
+import {member} from '../../atelier/faculty.js?v=777';
+import { author, defaults as studio, remember, recall } from '../../preferences.js?v=777';
+import { firstLook, fittingRoom } from '../../atelier/room.js?v=777';
+import { lowerCorner } from './Algorithms/idle.js?v=777';
+import { walker } from './Algorithms/walk.js?v=777';
+import { figureTouchesPanel, intersection, stageScale, findPlace } from './Algorithms/layout.js?v=777';
+import { addGlass } from './Algorithms/speech.js?v=777';
+import { attachZoom } from './Algorithms/zoom.js?v=777';
+import { assetJSON } from './Algorithms/assets.js?v=777';
+import { createDeck } from './notebook.js?v=777';
+import * as actions from './Animation/actions.js?v=777';
+import { prepareRuntime } from './runtime.js?v=777';
+import { viewport, isPhone } from '../../guide/layout.js?v=777';
+import { yieldToPage } from '../../companion.js?v=777';
 import {
   departure,
   bubbleReturn,
@@ -19,19 +22,19 @@ import {
   entrance,
   createPicker,
   warm,
-} from './passage.js?v=193';
+} from './passage.js?v=777';
 
 export async function prepare(host, scene, attempt) {
   const { panel, open, channel, header, overlayRoot, language, reduceMotion } = host;
   const { campus, viewTools } = scene;
   const { lines } = language;
   const manifest = (path) => assetJSON(new URL(path, import.meta.url), attempt);
-  const [models, clothes] = await Promise.all([
+  const [models, clothes, extension] = await Promise.all([
     manifest('Model/models.json?v=193'),
     manifest('Clothing/outfits.json?v=193'),
-    warm(attempt),
-  ]);
-  const model=models.models.find(m=>m.id===studio.model&&m.rig===clothes.outfits[0].rig)||models.models[0];
+    manifest('../extensions/Clothing/outfits.json?v=193'),
+    ]);
+  const model = models.models.find(m => m.id === studio.model && m.rig === clothes.outfits[0].rig) || models.models[0];
   const chosen = clothes.outfits.find((o) => o.id === clothes.default);
   if (
     !model?.file || !/^[a-zA-Z0-9_-]+[.]vrm$/.test(model.file) ||
@@ -68,37 +71,42 @@ export async function prepare(host, scene, attempt) {
   restore.textContent = 'Show avatar';
   restore.hidden = true;
   const character = scholar.querySelector('.scholar-character'),
-    bubble = scholar.querySelector('.scholar-bubble'),
-    bubbleCopy = scholar.querySelector('.scholar-bubble-copy');
+  bubble = scholar.querySelector('.scholar-bubble'),
+  bubbleCopy = scholar.querySelector('.scholar-bubble-copy');
   scholar.hidden = true;
   restore.hidden = true;
   const menu = scholar.querySelector('.scholar-controls'),
-    canvas = scholar.querySelector('canvas');
+  canvas = scholar.querySelector('canvas');
 
   const progress = (n) => {
     scholar.dataset.progress = String(n);
   };
   prepareFilm(canvas);
   progress(12);
-  const runtime = await prepareRuntime(canvas, { model, chosen, attempt }, progress);
+  const catalogIndex = new Map([...clothes.outfits, ...extension.outfits]
+    .filter(o => o.rig === chosen.rig && o.slots && o.sha256 && /^[a-z0-9-]+[.]glb$/.test(o.file))
+    .map(o => [o.id, o]));
+  const initial = firstLook(catalogIndex, chosen, attempt > 0);
+  const runtime = await prepareRuntime(canvas, { model, chosen: initial, attempt }, progress);
+  void Promise.resolve().then(() => warm(attempt)).catch (() => {});
   let bubbleTimer = 0,
-    customPosition = null,
-    drag = null,
-    suppressClick = false,
-    dismissed = false,
-    transferring = false,
-    transferEpoch = 0,
-    avoidTimer = 0;
+  customPosition = null,
+  drag = null,
+  suppressClick = false,
+  dismissed = false,
+  transferring = false,
+  transferEpoch = 0,
+  avoidTimer = 0;
   let automaticMove = false;
 
   let chatReadyAt = 0,
-    dockedByChat = false;
+  dockedByChat = false;
 
   let guideEngaged = !panel.hidden,
-    welcomed = false;
+  welcomed = false;
 
   let loading = false,
-    selected = chosen.id;
+  selected = initial.id;
 
   const spells = [starlight];
   const chooseSpell = createPicker(spells);
@@ -153,7 +161,7 @@ export async function prepare(host, scene, attempt) {
         idle.reset();
         done();
       },
-    });
+      });
   }
 
   function showAgain(focus = false) {
@@ -202,7 +210,7 @@ export async function prepare(host, scene, attempt) {
         scholar.dataset.magicPhase = phase;
       },
       finish,
-    });
+      });
   }
 
   async function connectExtensions() {
@@ -212,7 +220,7 @@ export async function prepare(host, scene, attempt) {
       while (transferring || loading || document.hidden) await new Promise((r) => setTimeout(r, 350));
     };
     async function effects() {
-      const module = await import('../extensions/Magic/index.js');
+      const module = await import('../extensions/Magic/index.js?v=777');
       for (const item of module.spells) {
         await queue();
         try {
@@ -233,7 +241,7 @@ export async function prepare(host, scene, attempt) {
           }
           spells.push(item);
           magic.add(new Option(item.label, item.id));
-          if(studio.effect===item.id&&magic.value==='random')magic.value=item.id;
+          if (studio.effect === item.id && magic.value === 'random') magic.value = item.id;
           magic.closest('.preferences').hidden = false;
           field('auto-move').closest('label').hidden = false;
           syncMagic();
@@ -241,29 +249,36 @@ export async function prepare(host, scene, attempt) {
       }
     }
     async function music() {
-      const { installMusic } = await import('../extensions/music.js?v=193');
+      const { installMusic } = await import('../extensions/music.js?v=777');
       await installMusic(viewTools);
     }
     await Promise.allSettled([effects(), music()]);
   }
-  const defaultZoom = Number(studio.size)/100;
-  let zoom = defaultZoom;
-  scholar.style.setProperty('--scholar-zoom', String(defaultZoom));
+  const defaultZoom = Number(studio.size) / 100;
+  const number = (key, value, min, max) => {
+    const n = Number(recall(key, value));
+    return Number.isFinite(n) && n >= min && n <= max ? n : Number(value);
+  };
+  let zoom = number('zoom', defaultZoom, .6, 2);
+  try {
+    const pos = JSON.parse(recall('position', 'null'));
+    const v = viewport();
+    if (pos && [pos.x, pos.y].every(n => Number.isFinite(n) && n >= 0 && n <= 1)) customPosition = { x: pos.x * v.w,
+      y: pos.y * v.h };
+  } catch {}
+  scholar.style.setProperty('--scholar-zoom', String(zoom));
   const actionChoices = actions.choices;
   wardrobe.append(viewTools);
   const updateScroll = settingsRail(wardrobe, viewTools);
   const field = (key) => viewTools.querySelector('.scholar-' + key);
   const fittingButton = field('fitting');
-  const profile=/Macintosh|Mac OS X/.test(navigator.userAgent)?'mac':'win';
-  runtime.setColorProfile(['Brightness','Saturation','Warmth'].map(k=>Math.max(.8,Math.min(1.2,(Number(studio[profile+k])||100)/100))));
-  const expressions=field('expressions');
-  expressions.addEventListener('change',()=>{
-    runtime.setExpressions(expressions.checked);remember('expressions',expressions.checked?'on':'off');
-  });
+  const profile = /Macintosh|Mac OS X/.test(navigator.userAgent) ? 'mac' : 'win';
+  runtime.setColorProfile(['Brightness', 'Saturation', 'Warmth'].map(k => Math.max(.8, Math.min(1.2, (Number(studio[profile + k]) ||
+    100) / 100))));
   const autoAction = field('auto-action'),
-    follow = field('mouse-follow'),
-    magic = field('magic-type'),
-    cast = field('cast');
+  follow = field('mouse-follow'),
+  magic = field('magic-type'),
+  cast = field('cast');
 
   const magicEnabled = () => !!spells.length && field('magic-on').checked;
   magic.closest('.preferences').hidden = false;
@@ -279,61 +294,67 @@ export async function prepare(host, scene, attempt) {
     }
   };
 
-  function updateAutomatic(){
-    const off=!autoAction.checked;
+  function updateAutomatic() {
+    const off = !autoAction.checked;
     runtime.pause(off);
-    for(const key of ['play-motion','motion-select'])field(key).disabled=off;
-    if(off){hideBubble();clearTimeout(avoidTimer);greetingExpires=0;}
+    for (const key of ['play-motion', 'motion-select']) field(key).disabled = off;
+    if (off) {
+      hideBubble();
+      clearTimeout(avoidTimer);
+      greetingExpires = 0;
+    }
     syncMagic();
   }
-  function defaults(saved=false) {
-    expressions.checked=(saved?recall('expressions',studio.expressions):studio.expressions)==='on';
-    runtime.setExpressions(expressions.checked);
-    autoAction.checked=(saved?recall('automatic',studio.autoAction):studio.autoAction)==='on';
-    follow.checked=(saved?recall('mouse',studio.mouseFollow):studio.mouseFollow)==='on';
-    automaticMove=field('auto-move').checked=(saved?recall('move',studio.autoMove):studio.autoMove)==='on';
-    field('magic-on').checked=(saved?recall('magic',studio.magic):studio.magic)==='on';
-    magic.value=spells.some(s=>s.id===studio.effect)?studio.effect:'random';
+  function defaults(saved = false) {
+    autoAction.checked = !author && (saved ? recall('automatic', studio.autoAction) : studio.autoAction) === 'on';
+    follow.checked = (saved ? recall('mouse', studio.mouseFollow) : studio.mouseFollow) === 'on';
+    automaticMove = field('auto-move').checked = (saved ? recall('move', studio.autoMove) : studio.autoMove) === 'on';
+    field('magic-on').checked = (saved ? recall('magic', studio.magic) : studio.magic) === 'on';
+    magic.value = spells.some(s => s.id === studio.effect) ? studio.effect : 'random';
     syncMagic();
   }
   defaults(true);
   field('magic-on').addEventListener('change', () => {
-    remember('magic',field('magic-on').checked?'on':'off');syncMagic();
-  });
+    remember('magic', field('magic-on').checked ? 'on' : 'off');
+    syncMagic();
+    });
   autoAction.addEventListener('change', () => {
-    remember('automatic',autoAction.checked?'on':'off');
+    remember('automatic', autoAction.checked ? 'on' : 'off');
     updateAutomatic();
-    if(autoAction.checked)welcomed=true;
-  });
+    if (autoAction.checked) welcomed = true;
+    });
   cast.addEventListener('click', () => {
     if (!magicEnabled() || !runtime?.ready || loading) return;
     if (!panel.hidden) open(false);
     toggleWardrobe(false);
     relocateTo(
       destination({
-        manual: true,
+      manual: true,
       }),
       true
     );
-  });
+    });
   const resetGaze = () => runtime?.setGaze(0, 0);
-  follow.addEventListener('change',()=>{remember('mouse',follow.checked?'on':'off');resetGaze()});
+  follow.addEventListener('change', () => {
+    remember('mouse', follow.checked ? 'on' : 'off');
+    resetGaze()
+    });
   window.addEventListener(
     'pointermove',
     (e) => {
-      if (reduceMotion.matches || !follow.checked || !runtime?.ready || e.pointerType === 'touch') return;
-      if (drag || transferring || dismissed || document.hidden || !wardrobe.hidden) {
-        resetGaze();
-        return;
-      }
-      const r = character.getBoundingClientRect();
-      runtime.setGaze(
-        (e.clientX - r.left - r.width / 2) / Math.max(180, innerWidth * 0.42),
-        (e.clientY - r.top - r.height * 0.12) / Math.max(180, innerHeight * 0.48)
+    if (reduceMotion.matches || !follow.checked || !runtime?.ready || e.pointerType === 'touch') return;
+    if (drag || transferring || dismissed || document.hidden || !wardrobe.hidden) {
+      resetGaze();
+      return;
+    }
+    const r = character.getBoundingClientRect();
+    runtime.setGaze(
+      (e.clientX - r.left - r.width / 2) / Math.max(180, innerWidth * 0.42),
+      (e.clientY - r.top - r.height * 0.12) / Math.max(180, innerHeight * 0.48)
       );
     },
     {
-      passive: true,
+    passive: true,
     }
   );
   document.addEventListener('pointerleave', resetGaze);
@@ -344,32 +365,51 @@ export async function prepare(host, scene, attempt) {
   const qualityInput = viewTools.querySelector('.scholar-quality');
   qualityInput.addEventListener('change', () => runtime?.setQuality?.(qualityInput.value));
   const tiltInput = viewTools.querySelector('.scholar-tilt'),
-    rollInput = viewTools.querySelector('.scholar-roll');
+  rollInput = viewTools.querySelector('.scholar-roll');
   tiltInput.addEventListener('input', () => {
     runtime?.setTilt(Number(tiltInput.value));
     syncRotation();
-  });
+    });
   rollInput.addEventListener('input', () => {
     runtime?.setRoll(Number(rollInput.value));
     syncRotation();
-  });
+    });
   const rotationInput = viewTools.querySelector('.scholar-rotation'),
-    sizeInput = viewTools.querySelector('.scholar-size'),
-    motionSelect = viewTools.querySelector('.scholar-motion-select');
+  sizeInput = viewTools.querySelector('.scholar-size'),
+  motionSelect = viewTools.querySelector('.scholar-motion-select');
   for (const [value, label] of actionChoices) {
     const o = document.createElement('option');
     o.value = value;
     o.textContent = label;
     motionSelect.append(o);
   }
-  function restoreView(){
-    runtime.setRotation(+studio.rotation);runtime.setViewTilt(+studio.tilt,+studio.roll);
-    field('light').value=studio.light;runtime.setLighting(+studio.light/100);
-    qualityInput.value=studio.quality;runtime.setQuality(studio.quality);
-    motionSelect.value=studio.action;sizeInput.value=studio.size;syncRotation();
+  function restoreView() {
+    runtime.setRotation(+studio.rotation);
+    runtime.setViewTilt(+studio.tilt, +studio.roll);
+    field('light').value = studio.light;
+    runtime.setLighting(+studio.light / 100);
+    qualityInput.value = studio.quality;
+    runtime.setQuality(studio.quality);
+    motionSelect.value = studio.action;
+    sizeInput.value = studio.size;
+    syncRotation();
   }
   restoreView();
-
+  field('light').value = number('light', studio.light, +field('light').min, +field('light').max);
+  runtime.setLighting(+field('light').value / 100);
+  const quality = recall('quality', studio.quality);
+  if ([...qualityInput.options].some(o => o.value === quality)) qualityInput.value = quality;
+  runtime.setQuality(location.hash==="#campus"?"native":qualityInput.value);
+  sizeInput.value = Math.round(zoom * 100);
+  runtime.setRotation(number('rotation', studio.rotation, -360, 360));
+  runtime.setViewTilt(number('tilt', studio.tilt, -90, 90), number('roll', studio.roll, -180, 180));
+  syncRotation();
+  function rememberView() {
+    for (const [key, input] of Object.entries({ rotation: rotationInput, tilt: tiltInput, roll: rollInput,
+      light: field('light'), quality: qualityInput })) remember(key, input.value);
+  }
+  for (const input of [rotationInput, tiltInput, rollInput, field('light'), qualityInput]) input.addEventListener('change',
+    rememberView);
   function syncRotation() {
     if (runtime?.ready) {
       rotationInput.value = Math.round(runtime.rotation) % 360;
@@ -382,15 +422,16 @@ export async function prepare(host, scene, attempt) {
   function setZoom(value) {
     if (transferring) return;
     const r = scholar.getBoundingClientRect(),
-      v = viewport();
+    v = viewport();
     const prev = Number(scholar.style.getPropertyValue('--scholar-zoom')) || 1,
-      baseW = r.width / prev,
-      baseH = r.height / prev;
+    baseW = r.width / prev,
+    baseH = r.height / prev;
     const max = Math.min(2, (v.w - 24) / baseW, (v.h - 24) / baseH);
     zoom = Math.max(0.6, Math.min(max, value));
     fittedViewport = '';
     scholar.style.setProperty('--scholar-zoom', String(zoom));
     sizeInput.value = Math.round(zoom * 100);
+    remember('zoom', String(zoom));
     viewTools.refresh();
     if (customPosition) {
       const next = scholar.getBoundingClientRect();
@@ -422,7 +463,7 @@ export async function prepare(host, scene, attempt) {
     if (loading || transferring || !runtime?.ready) return;
     const start = runtime.rotation;
     let elapsed = 0,
-      previous = 0;
+    previous = 0;
     preview.textContent = 'Stop turn';
     preview.setAttribute('aria-pressed', 'true');
     function rotate(now) {
@@ -443,52 +484,61 @@ export async function prepare(host, scene, attempt) {
       orbit = requestAnimationFrame(rotate);
     }
     orbit = requestAnimationFrame(rotate);
-  });
+    });
   rotationInput.addEventListener('input', () => {
     cancelOrbit();
     runtime?.setRotation(Number(rotationInput.value));
-  });
+    });
   sizeInput.addEventListener('input', () => setZoom(Number(sizeInput.value) / 100));
   field('reset-view').addEventListener('click', async () => {
     cancelOrbit();
     if (transferring) return;
     const home = lowerCorner(viewport(), readBox(scholar), false);
-    defaults();remember('magic',studio.magic);remember('expressions',studio.expressions);remember('mouse',studio.mouseFollow);remember('move',studio.autoMove);remember('automatic',studio.autoAction);updateAutomatic();
+    defaults();
+    remember('magic', studio.magic);
+    remember('mouse', studio.mouseFollow);
+    remember('move', studio.autoMove);
+    remember('automatic', studio.autoAction);
+    updateAutomatic();
     campus.reset();
     resetGaze();
     restoreView();
     runtime?.play('idle');
     syncRotation();
     setZoom(defaultZoom);
+    rememberView();
+    remember('position', 'null');
     const corner = lowerCorner(viewport(), readBox(scholar), false);
-    await room.defaults().catch(() => {});
+    await room.defaults().catch (() => {});
     if (customPosition && Math.hypot(home.x - customPosition.x, home.y - customPosition.y) > 3) {
       toggleWardrobe(false);
       if (magicEnabled() && !reduceMotion.matches) relocateTo(corner, true);
       else customPosition = null;
     }
     placeScholar();
-  });
+    });
   field('auto-move').addEventListener('change', (e) => {
-    automaticMove = e.target.checked;remember('move',automaticMove?'on':'off');
+    automaticMove = e.target.checked;
+    remember('move', automaticMove ? 'on' : 'off');
 
     scheduleAvoid();
-  });
+    });
   field('play-motion').addEventListener('click', () => {
     if (!runtime?.ready || loading) return;
-    if (transferring || !autoAction.checked) return;
-
+    if(transferring)return;
+    if(motionSelect.value.startsWith('maid-')){toggleWardrobe(false);runtime.play(motionSelect.value,{manual:true});return}
+    if(!autoAction.checked)return;
     toggleWardrobe(false);
     const key = motionSelect.value;
     playSelectedAction(key);
     if (key !== 'idle')
       showCloud(
-        key === 'wave' ? language.pick('salutation') : noteDeck.forGesture(key).text,
-        7200,
-        false,
-        true
-      );
-  });
+      key === 'wave' ? language.pick('salutation') : noteDeck.forGesture(key).text,
+      7200,
+      false,
+      true
+    );
+    });
 
   let menuTimer = 0;
 
@@ -504,14 +554,14 @@ export async function prepare(host, scene, attempt) {
       if (menu.contains(document.activeElement)) character.focus({ preventScroll: true });
       menu.hidden = true;
       scheduleAvoid();
-    }, 7000);
+      }, 7000);
   }
   function clamp(n, min, max) {
     return Math.max(min, Math.min(Math.max(min, max), n));
   }
   function placeScholar() {
     const v = viewport(),
-      gap = 8;
+    gap = 8;
     if (dismissed || scholar.hidden) {
       toggleMenu(false);
 
@@ -522,14 +572,14 @@ export async function prepare(host, scene, attempt) {
       const r = scholar.getBoundingClientRect();
       const { x, y } =
         customPosition ??
-        lowerCorner(
-          v,
-          {
-            w: r.width,
-            h: r.height,
-          },
-          false
-        );
+      lowerCorner(
+        v,
+        {
+        w: r.width,
+        h: r.height,
+        },
+        false
+      );
       scholar.style.left = clamp(x, v.x + gap, v.x + v.w - r.width - gap) + 'px';
       scholar.style.top = clamp(y, v.y + gap, v.y + v.h - r.height - gap) + 'px';
     }
@@ -576,7 +626,7 @@ export async function prepare(host, scene, attempt) {
     return boxes;
   }
   const glass = addGlass(bubble),
-    noteDeck = createDeck();
+  noteDeck = createDeck();
 
   const readBox = (el) => boxOf(el.getBoundingClientRect());
   const headerEdge = () => Math.max(0, header.getBoundingClientRect().bottom);
@@ -591,7 +641,7 @@ export async function prepare(host, scene, attempt) {
     if (sizeKey === fittedViewport) return;
     fittedViewport = sizeKey;
     const style = getComputedStyle(scholar),
-      rail = parseFloat(style.getPropertyValue('--scholar-rail-reserve')) || 20;
+    rail = parseFloat(style.getPropertyValue('--scholar-rail-reserve')) || 20;
     const applied = parseFloat(scholar.style.getPropertyValue('--scholar-zoom')) || 1;
     const base = scholar.getBoundingClientRect().height / applied;
     const size = stageScale(v, null, base, rail, zoom, headerEdge());
@@ -602,13 +652,13 @@ export async function prepare(host, scene, attempt) {
     const boxes = textObstacles(v);
     for (const el of document.querySelectorAll(
       'main img:not(.campus-art),main video:not(.campus-motion),main canvas:not(.campus-air,.campus-water),main svg,main input,main button,main .btn,main summary,.top'
-    )) {
+      )) {
       if (el.closest('.campus-folded,.campus-minimize')) continue;
       const o = readBox(el);
       if (o.w && o.h && o.y < v.y + v.h && o.y + o.h > v.y)
         boxes.push({
-          ...o,
-          weight: el.matches('.hero-portrait img') ? 0.45 : 1.8,
+        ...o,
+        weight: el.matches('.hero-portrait img') ? 0.45 : 1.8,
         });
     }
     return boxes;
@@ -616,8 +666,8 @@ export async function prepare(host, scene, attempt) {
 
   function destination({ manual = false, note = null, near = false, anchor = null, side, obstacles } = {}) {
     const r = readBox(scholar),
-      v = viewport(),
-      chat = chatBox();
+    v = viewport(),
+    chat = chatBox();
     return findPlace({
       v,
       header: headerEdge(),
@@ -633,7 +683,7 @@ export async function prepare(host, scene, attempt) {
       near,
       manual,
       side: side || (chat || (manual && r.x + r.w * 0.5 > v.x + v.w * 0.5) ? 'left' : 'right'),
-    });
+      });
   }
 
   let greetingExpires = 0;
@@ -699,7 +749,7 @@ export async function prepare(host, scene, attempt) {
           greetingExpires = 0;
           scheduleAvoid();
         }
-      });
+        });
     }
 
     runtime.cast(spell, {
@@ -709,7 +759,7 @@ export async function prepare(host, scene, attempt) {
         scholar.dataset.magicPhase = phase;
       },
       finish,
-    });
+      });
   }
 
   function avoidPanel() {
@@ -736,33 +786,33 @@ export async function prepare(host, scene, attempt) {
   function placeBubble() {
     if (bubble.hidden || scholar.hidden) return;
     const v = viewport(),
-      r = readBox(character),
-      note = readBox(bubble),
-      w = note.w,
-      h = note.h;
+    r = readBox(character),
+    note = readBox(bubble),
+    w = note.w,
+    h = note.h;
     const center = r.x + r.w / 2,
-      hair = r.y + r.h * (selected === 'doctoral' ? 0.031 : 0.061);
+    hair = r.y + r.h * (selected === 'doctoral' ? 0.031 : 0.061);
     const tail = clamp(r.h * 0.078, 17, 28),
-      gap = clamp(r.h * 0.035, 8, 13);
+    gap = clamp(r.h * 0.035, 8, 13);
     let x = clamp(center - w / 2, v.x + 10, v.x + v.w - w - 10);
     let y = hair - h - tail - gap,
-      orientation = 'above',
-      tip = center - x;
+    orientation = 'above',
+    tip = center - x;
     const chat = chatBox(),
-      top = Math.max(headerEdge() + 6, v.y + 8);
+    top = Math.max(headerEdge() + 6, v.y + 8);
     if (
       chat &&
       intersection(
-        {
-          x,
-          y,
-          w,
-          h,
-        },
-        chat,
-        5
+      {
+      x,
+      y,
+      w,
+      h,
+      },
+      chat,
+      5
       )
-    ) {
+      ) {
       if (center < chat.x) x = Math.max(v.x + 8, chat.x - w - 9);
       else if (center > chat.x + chat.w) x = Math.min(v.x + v.w - w - 8, chat.x + chat.w + 9);
       tip = center - x;
@@ -770,17 +820,17 @@ export async function prepare(host, scene, attempt) {
     if (
       y < top ||
       (chat &&
-        intersection(
-          {
-            x,
-            y,
-            w,
-            h,
-          },
-          chat,
-          2
-        ))
-    ) {
+      intersection(
+      {
+      x,
+      y,
+      w,
+      h,
+      },
+      chat,
+      2
+      ))
+      ) {
       const side = center > v.x + v.w / 2 ? -1 : 1;
       const edge = center + side * (r.w * 0.235 + gap + tail);
       const sx = side < 0 ? edge - w : edge;
@@ -789,16 +839,16 @@ export async function prepare(host, scene, attempt) {
         sx >= v.x + 5 &&
         sx + w <= v.x + v.w - 5 &&
         (!chat ||
-          !intersection(
-            {
-              x: sx,
-              y: sy,
-              w,
-              h,
-            },
-            chat
-          ))
-      ) {
+        !intersection(
+        {
+        x: sx,
+        y: sy,
+        w,
+        h,
+        },
+        chat
+        ))
+        ) {
         x = sx;
         y = sy;
         orientation = side < 0 ? 'left' : 'right';
@@ -820,11 +870,11 @@ export async function prepare(host, scene, attempt) {
   function hideBubble() {
     clearTimeout(bubbleTimer);
     bubble.hidden = true;
-    bubbleCopy.textContent='';
+    bubbleCopy.textContent = '';
   }
 
-  function showCloud(text, ms = 7200, first = false, requested = false) {
-    if(!autoAction.checked)return;
+  function showCloud(text, ms = 7200, first = false, requested = false, nextWelcome = null) {
+    if (!autoAction.checked) return;
     if (
       dismissed ||
       scholar.hidden ||
@@ -838,13 +888,13 @@ export async function prepare(host, scene, attempt) {
     bubbleCopy.textContent = text;
     bubble.hidden = false;
     const v = viewport(),
-      chat = chatBox();
+    chat = chatBox();
     const width = Math.min(
       clamp(v.w * 0.155, 186, 238),
       v.w - 20,
       chat && readBox(character).x < chat.x ? Math.max(156, chat.x - v.x - 20) : Infinity
     );
-    if (first && v.h - headerEdge() < 220) bubbleCopy.textContent = lines.shortWelcome;
+    if (first && text === lines.welcome && v.h - headerEdge() < 220) bubbleCopy.textContent = lines.shortWelcome;
     bubble.dataset.compact = String(width < 208);
     bubble.style.width = width + 'px';
     bubble.style.setProperty('--note-min', Math.round(width * 0.54) + 'px');
@@ -854,7 +904,10 @@ export async function prepare(host, scene, attempt) {
       hideBubble();
       return;
     }
-    bubbleTimer = setTimeout(hideBubble, ms);
+    bubbleTimer = setTimeout(nextWelcome ? () => {
+      hideBubble();
+      bubbleTimer = setTimeout(nextWelcome, 250);
+    } : hideBubble, ms);
   }
 
   function say(text, gesture = 'welcome') {
@@ -864,18 +917,18 @@ export async function prepare(host, scene, attempt) {
   function placeWardrobe() {
     if (wardrobe.hidden) return;
     const r = scholar.getBoundingClientRect(),
-      v = viewport(),
-      w = Math.min(338, v.w - 24);
+    v = viewport(),
+    w = Math.min(338, v.w - 24);
     wardrobe.style.width = w + 'px';
     wardrobe.style.maxHeight = Math.max(60, Math.min(492, v.h * 0.73, v.h - 24)) + 'px';
     const h = wardrobe.getBoundingClientRect().height;
     updateScroll();
     const x =
       r.left - w - 12 >= v.x + 12
-        ? r.left - w - 12
-        : r.right + w + 24 <= v.x + v.w
-          ? r.right + 12
-          : v.x + (v.w - w) / 2;
+      ? r.left - w - 12
+      : r.right + w + 24 <= v.x + v.w
+      ? r.right + 12
+      : v.x + (v.w - w) / 2;
     const y =
       w + r.width + 38 > v.w && r.top - h - 10 > v.y + 12 ? r.top - h - 10 : r.top + (r.height - h) / 2;
     wardrobe.style.left = clamp(x, v.x + 12, v.x + v.w - w - 12) + 'px';
@@ -900,11 +953,22 @@ export async function prepare(host, scene, attempt) {
 
   function labelLook(id) {
     selected = id;
+    scholar.dataset.avatar = canvas.dataset.avatar;
     scholar.dataset.outfit = id;
     motionSelect.options[0].textContent = 'At rest';
+    motionSelect.querySelector('optgroup[data-maid]')?.remove();
+    const clips=allowed(current(),member(canvas.dataset.avatar).sex);
+    if(clips.length){
+      const menu=document.createElement('optgroup');menu.dataset.maid='true';menu.label='Maid';
+      for(const c of clips)menu.append(new Option(c.name,c.id));
+      motionSelect.append(menu);
+      field('play-motion').disabled=motionSelect.disabled=false;
+    }
   }
   const room = fittingRoom({
-    button: fittingButton,
+    button: fittingButton, author,
+    initial,
+    catalogIndex,
     chosen,
     canvas,
     runtime,
@@ -923,7 +987,7 @@ export async function prepare(host, scene, attempt) {
       return true;
     },
     after() {
-      toggleWardrobe(true);
+      if(author)window.dispatchEvent(new Event('studio-return'));else toggleWardrobe(false);
       syncRotation();
       idle.reset();
       scheduleAvoid();
@@ -939,9 +1003,9 @@ export async function prepare(host, scene, attempt) {
         loading = false;
       }
     },
-  });
-  labelLook(chosen.id);
-  canvas.addEventListener('outfit-reset', () => labelLook(chosen.id));
+    });
+  labelLook(initial.id);
+  canvas.addEventListener('outfit-reset', () => labelLook(initial.id));
   function nextAction() {
     if (transferring) return;
     toggleMenu(menu.hidden);
@@ -955,41 +1019,41 @@ export async function prepare(host, scene, attempt) {
   scholar.querySelector('.scholar-talk').addEventListener('click', () => {
     toggleMenu(false);
     open(true, true);
-  });
+    });
   wardrobeButton.addEventListener('click', () => toggleWardrobe(wardrobe.hidden));
   wardrobe.querySelector('.wardrobe-close').addEventListener('click', () => toggleWardrobe(false));
   document.addEventListener('pointerdown', (e) => {
     if (!room.active && !scholar.contains(e.target)) toggleMenu(false);
-  });
+    });
   scholar.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       toggleMenu(false);
       hideBubble();
       character.focus({
         preventScroll: true,
-      });
+        });
     }
-  });
+    });
 
   scholar.querySelector('.scholar-close').addEventListener('click', () => {
     if (transferring) return;
     dockedByChat = false;
     dismiss(true);
-  });
+    });
   restore.addEventListener('click', () => {
     if (transferring) return;
     if (isPhone() && !panel.hidden) open(false);
     showAgain(true);
-  });
+    });
   attachZoom(menu, () => (runtime?.ready ? zoom : 0), setZoom);
   const zooming = attachZoom(
     character,
     () => (runtime?.ready ? zoom : 0),
     setZoom,
     () => {
-      drag = null;
-      suppressClick = true;
-      clearTimeout(avoidTimer);
+    drag = null;
+    suppressClick = true;
+    clearTimeout(avoidTimer);
     }
   );
   character.addEventListener('pointerdown', (e) => {
@@ -1002,7 +1066,7 @@ export async function prepare(host, scene, attempt) {
       x: e.clientX,
       y: e.clientY,
       lastX: e.clientX,
-      rotateAt:e.timeStamp-10,
+      rotateAt: e.timeStamp - 10,
       lastY: e.clientY,
       left: r.left,
       top: r.top,
@@ -1011,57 +1075,61 @@ export async function prepare(host, scene, attempt) {
       mode: !runtime?.ready
         ? 'move'
         : e.pointerType === 'touch'
-          ? 'move'
-          : e.button === 2
-            ? e.altKey
-              ? 'tilt'
-              : 'rotate'
-            : 'move',
+        ? 'move'
+        : e.button === 2
+        ? e.altKey
+        ? 'tilt'
+        : 'rotate'
+        : 'move',
     };
     character.setPointerCapture(e.pointerId);
-  });
+    });
   character.addEventListener('pointermove', (e) => {
     if (!drag || drag.id !== e.pointerId) return;
     const dx = e.clientX - drag.x,
-      dy = e.clientY - drag.y;
+    dy = e.clientY - drag.y;
     if (Math.hypot(dx, dy) > 5) drag.moved = true;
     if (drag.moved) {
       hideBubble();
       if (drag.mode === 'move') {
         const oldX = parseFloat(scholar.style.left),
-          oldY = parseFloat(scholar.style.top);
+        oldY = parseFloat(scholar.style.top);
         customPosition = {
           x: drag.left + dx,
           y: drag.top + dy,
         };
         placeScholar();
         const mx = parseFloat(scholar.style.left) - oldX,
-          my = parseFloat(scholar.style.top) - oldY;
+        my = parseFloat(scholar.style.top) - oldY;
         if (Number.isFinite(mx + my)) runtime.movedBy(mx, my);
       } else if (drag.mode === 'tilt') {
         runtime?.tiltViewBy((e.clientY - drag.lastY) * 0.45, (e.clientX - drag.lastX) * 0.45);
         syncRotation();
       } else {
-        const cap=+studio.turnLimit>0?Math.max(0,e.timeStamp-drag.rotateAt)*Number(studio.turnLimit)/1000:Infinity;
-        drag.rotateAt=e.timeStamp;
-        runtime?.rotateBy(Math.max(-cap,Math.min(cap,(e.clientX-drag.lastX)*1.1)));
-        runtime?.tiltBy(Math.max(-cap*.4,Math.min(cap*.4,(e.clientY-drag.lastY)*.45)));
+        const cap = +studio.turnLimit > 0 ? Math.max(0, e.timeStamp - drag.rotateAt) * Number(studio.turnLimit) / 1000 : Infinity;
+        drag.rotateAt = e.timeStamp;
+        runtime?.rotateBy(Math.max(-cap, Math.min(cap, (e.clientX - drag.lastX) * 1.1)));
+        runtime?.tiltBy(Math.max(-cap * .4, Math.min(cap * .4, (e.clientY - drag.lastY) * .45)));
         syncRotation();
       }
       drag.lastX = e.clientX;
       drag.lastY = e.clientY;
     }
-  });
+    });
 
   function endDrag(e) {
     if (!drag || drag.id !== e.pointerId) return;
     suppressClick = drag.moved || drag.button !== 0 || e.type !== 'pointerup';
-    if (drag.moved && drag.mode === 'move') idle.reset();
+    if (drag.moved && drag.mode === 'move') {
+      idle.reset();
+      const r = readBox(scholar), v = viewport();
+      remember('position', JSON.stringify({ x: r.x / v.w, y: r.y / v.h }));
+    } else if (drag.moved) rememberView();
     drag = null;
 
     setTimeout(() => {
       suppressClick = false;
-    }, 0);
+      }, 0);
     scheduleAvoid();
   }
   character.addEventListener('pointerup', endDrag);
@@ -1072,7 +1140,7 @@ export async function prepare(host, scene, attempt) {
     if (e.button === 0 && !suppressClick && !transferring) {
       nextAction();
     }
-  });
+    });
   character.addEventListener('keydown', (e) => {
     if (transferring) return;
     if (e.key === '+' || e.key === '=') {
@@ -1124,7 +1192,7 @@ export async function prepare(host, scene, attempt) {
       placeScholar();
       scheduleAvoid();
     }
-  });
+    });
   function animateMood(value) {
     scholar.dataset.mood = value;
     const key = actions.inConversation[value];
@@ -1136,12 +1204,12 @@ export async function prepare(host, scene, attempt) {
       return;
     }
 
-    if (runtime.action === 'idle' || value !== 'thinking' || runtime.action === 'wave') runtime.play(value==='welcome'?'wave':noteDeck.gesture());
+    if (runtime.action === 'idle' || value !== 'thinking' || runtime.action === 'wave') runtime.play(value === 'welcome' ? 'wave' : noteDeck.gesture());
   }
 
   function autoMoveAvailable() {
     return (
-      automaticMove &&
+      automaticMove && !room.active &&
       !reduceMotion.matches &&
       !document.hidden &&
       !dismissed &&
@@ -1152,7 +1220,7 @@ export async function prepare(host, scene, attempt) {
   }
 
   function readerBusy() {
-    if(transferring||drag||loading||runtime.action!=='idle'||!wardrobe.hidden||!menu.hidden||!bubble.hidden)return true;
+    if (transferring || drag || loading || runtime.action !== 'idle' || !wardrobe.hidden || !menu.hidden || !bubble.hidden) return true;
 
     const editing = document.activeElement?.matches('input,select,textarea,[contenteditable=true]');
     return (
@@ -1170,12 +1238,12 @@ export async function prepare(host, scene, attempt) {
 
     avoidTimer = setTimeout(
       () => {
-        if (!document.hidden && !dismissed && !loading && wardrobe.hidden) {
-          avoidPanel();
-        }
+      if (!document.hidden && !dismissed && !loading && wardrobe.hidden) {
+        avoidPanel();
+      }
       },
       Math.max(80, chatReadyAt - performance.now())
-    );
+      );
   }
 
   function playSelectedAction(key) {
@@ -1188,7 +1256,7 @@ export async function prepare(host, scene, attempt) {
     runtime?.play('idle');
     resetGaze();
     scheduleAvoid();
-  });
+    });
   function autoWelcome() {
     if (
       transferring ||
@@ -1199,7 +1267,7 @@ export async function prepare(host, scene, attempt) {
       !runtime?.ready ||
       document.hidden ||
       document.activeElement?.matches('input,textarea,select,[contenteditable=true]')
-    )
+      )
       return;
     welcomed = true;
     const greet = () => {
@@ -1221,7 +1289,21 @@ export async function prepare(host, scene, attempt) {
         return;
       }
       if (!reduceMotion.matches) runtime.play('wave');
-      showCloud(lines.welcome, 12000, true);
+      const greetings = [
+        [lines.welcome, 7000],
+        [lines.welcomeLibrary, 12000],
+        [lines.welcomeGame, 15000],
+      ];
+      const showWelcome = (index) => {
+        if (
+          guideEngaged || dismissed || !runtime?.ready || document.hidden ||
+          drag || transferring || !menu.hidden || !autoAction.checked
+        ) return;
+        const [text, duration] = greetings[index];
+        showCloud(text, duration, true, false,
+          index + 1 < greetings.length ? () => showWelcome(index + 1) : null);
+      };
+      showWelcome(0);
       idle.reset();
     };
     requestAnimationFrame(greet);
@@ -1232,26 +1314,31 @@ export async function prepare(host, scene, attempt) {
   };
   for (const name of ['scroll', 'pointerdown', 'keydown', 'visibilitychange'])
     window.addEventListener(name, pauseReading, {
-      passive: true,
+    passive: true,
     });
 
-  const idle=walker({
-    enabled:autoMoveAvailable,steps:Number(studio.walkSteps),
-    canWalk:()=>!readerBusy(),
-    locate(){
-      const stage=readBox(scholar);
-      const pieces=room.look;
-      const long=['bamboo','sakura','wisteria','frost','matsuri','kimono','doctoral','graduate'];
-      return {view:viewport(),stage,height:canvas.getBoundingClientRect().height||stage.h,
-        short:long.includes(pieces.bottom)||long.includes(pieces.top)};
+  const idle = walker({
+    enabled: autoMoveAvailable,
+    steps: Number(studio.walkSteps),
+    canWalk: () => !readerBusy(),
+    locate() {
+      const stage = readBox(scholar);
+      const pieces = room.look;
+      const long = ['bamboo', 'sakura', 'wisteria', 'frost', 'matsuri', 'kimono', 'doctoral', 'graduate'];
+      return {
+        view: viewport(),
+        stage,
+        height: canvas.getBoundingClientRect().height || stage.h,
+        short: long.includes(pieces.bottom) || long.includes(pieces.top)
+      };
     },
-    place(x){
-      const r=readBox(scholar);
-      customPosition={x,y:r.y};
-      scholar.style.left=x+'px';
-      runtime.movedBy(x-r.x,0);
+    place(x) {
+      const r = readBox(scholar);
+      customPosition = { x, y: r.y };
+      scholar.style.left = x + 'px';
+      runtime.movedBy(x - r.x, 0);
     }
-  });
+    });
   runtime.setWalker(idle.tick);
 
   function restartIdle() {
@@ -1269,7 +1356,7 @@ export async function prepare(host, scene, attempt) {
 
   function occasional() {
     const typing = document.activeElement?.matches('input,select,textarea,[contenteditable=true]');
-    const available = autoAction.checked && runtime?.action === 'idle' && !runtime.walking && runtime.ready;
+    const available = !room.active && autoAction.checked && runtime?.action === 'idle' && !runtime.walking && runtime.ready;
     const visible =
       !dismissed &&
       !scholar.hidden &&
@@ -1299,14 +1386,14 @@ export async function prepare(host, scene, attempt) {
     }
     setTimeout(
       occasional,
-      spoke ? +studio.interval*1000*(1+Math.random()*.45) : available && visible && quiet && clear ? 21000 : 3500
+      spoke ? +studio.interval * 1000 * (1 + Math.random() * .45) : available && visible && quiet && clear ? 21000 : 3500
     );
   }
-  setTimeout(occasional, Math.min(+studio.interval*1000,24000+Math.random()*8000));
+  setTimeout(occasional, Math.min(+studio.interval * 1000, 24000 + Math.random() * 8000));
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) autoWelcome();
     else resetGaze();
-  });
+    });
 
   function reposition() {
     if (dockedByChat && !isPhone() && !transferring) showAgain();
@@ -1316,7 +1403,8 @@ export async function prepare(host, scene, attempt) {
   }
   function bind() {
     scholar.dataset.outfit = selected;
-    scholar.dataset.model = 'vrm';scholar.dataset.avatar=model.id;
+    scholar.dataset.model = 'vrm';
+    scholar.dataset.avatar = canvas.dataset.avatar;
     dockedByChat = isPhone() && !panel.hidden;
     dismissed = dockedByChat;
     if (dismissed) welcomed = true;
@@ -1335,13 +1423,13 @@ export async function prepare(host, scene, attempt) {
         idle.reset();
       }
       scheduleAvoid();
-    });
+      });
     for (const [target, event] of [
       [window, 'resize'],
       [window, 'portfolio-route'],
       [window.visualViewport, 'resize'],
       [window.visualViewport, 'scroll'],
-    ]) {
+      ]) {
       target?.addEventListener(event, reposition, { passive: true });
     }
     window.addEventListener('scroll', scheduleAvoid, { passive: true });
@@ -1350,14 +1438,15 @@ export async function prepare(host, scene, attempt) {
     }
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') hideBubble();
-    });
+      });
   }
   updateAutomatic();
-  await room.restore();
+
   return {
     mount() {
       try {
-        if (!runtime.ready || canvas.dataset.complete !== 'true' || canvas.dataset.outfit !== selected)
+        if (!runtime.ready || canvas.dataset.complete !== 'true' || canvas.dataset.outfit !== selected ||
+          canvas.dataset.avatar !== (initial.look.model || 'scholar'))
           throw Error('Incomplete avatar');
         bind();
         progress(100);
@@ -1365,8 +1454,18 @@ export async function prepare(host, scene, attempt) {
         canvas.hidden = false;
         syncAvatarVisibility();
         placeScholar();
-        if (!dismissed) arrive();
-        void connectExtensions();
+        if(author){
+          dismissed=false;scholar.hidden=false;toggleWardrobe(false);
+          void import('../../studio/panel.js?v=777').then(({studioPanel})=>studioPanel(room)).catch(error=>globalThis.studioFailure?.(error))
+         }else if(location.hash==='#campus'){
+          dismissed=false;scholar.hidden=false;runtime.activate(true);void room.open()
+        }else if(!dismissed)arrive();
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          performance.mark('portfolio-avatar-visible');
+          void connectExtensions();
+          void import('../../preload.js?v=777').then(({ background }) => background(scene, room, runtime, () => loading ||
+            transferring || !!drag)).catch (() => {});
+          }));
       } catch (error) {
         scholar.remove();
         restore.remove();
@@ -1380,15 +1479,15 @@ export async function prepare(host, scene, attempt) {
 function settingsRail(box, content) {
   const heading = box.querySelector('header');
   const track = document.createElement('div'),
-    thumb = document.createElement('i');
+  thumb = document.createElement('i');
   track.className = 'settings-rail';
   track.setAttribute('aria-hidden', 'true');
   track.append(thumb);
   heading.append(track);
   let max = 0,
-    travel = 0,
-    grab = 0,
-    dragId = null;
+  travel = 0,
+  grab = 0,
+  dragId = null;
   function position() {
     thumb.style.transform =
       'translateY(' + travel * Math.max(0, Math.min(1, box.scrollTop / (max || 1))) + 'px)';
@@ -1396,7 +1495,7 @@ function settingsRail(box, content) {
   function update() {
     if (box.hidden) return;
     const h = box.clientHeight,
-      top = heading.offsetHeight;
+    top = heading.offsetHeight;
     const extent = Math.max(0, h - top - 18);
     max = Math.max(0, box.scrollHeight - h);
     track.hidden = !max || extent < 35;
@@ -1420,11 +1519,11 @@ function settingsRail(box, content) {
     const r = thumb.getBoundingClientRect();
     grab = e.clientY >= r.top && e.clientY <= r.bottom ? e.clientY - r.top : r.height / 2;
     seek(e);
-  });
+    });
   track.addEventListener('pointermove', seek);
   track.addEventListener('lostpointercapture', () => {
     dragId = null;
-  });
+    });
   box.addEventListener('scroll', position, { passive: true });
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(update);

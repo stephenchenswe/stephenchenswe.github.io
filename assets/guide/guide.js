@@ -1,5 +1,5 @@
-import * as language from './dialogue.js';
-import { chatBounds, isPhone, viewport } from './layout.js';
+import * as language from './dialogue.js?v=777';
+import { chatBounds, isPhone, viewport } from './layout.js?v=777';
 
 const portfolioAssetRoot = new URL('../../', import.meta.url);
 const header = document.querySelector('.top');
@@ -68,7 +68,10 @@ function initResearchGuide() {
       openHeight = Math.max(view.h, document.documentElement.clientHeight);
       openWidth = view.w;
     }
-    const size = chatBounds(view, header.getBoundingClientRect().bottom, phone, openHeight);
+    const keyboard=phone&&openHeight-view.h>100&&view.w>0;
+    header.toggleAttribute('data-chat-phone',phone);
+    header.style.setProperty('--chat-top',keyboard?view.y+'px':'0px');
+    const size = chatBounds(view,phone?header.offsetHeight:header.getBoundingClientRect().bottom,phone,openHeight);
     panel.classList.toggle('phone-sheet', phone);
     panel.classList.toggle('guide-short', size.limit < 270);
     Object.assign(panel.style, {
@@ -91,6 +94,8 @@ function initResearchGuide() {
       revealResults();
       void warmResearchIndex();
     } else {
+      header.removeAttribute('data-chat-phone');
+      header.style.removeProperty('--chat-top');
       openHeight = 0;
       notify('chat', false);
       mood('idle');
@@ -429,13 +434,15 @@ function initResearchGuide() {
 
   const host = { panel, open, channel, header, overlayRoot, language, reduceMotion };
 
-  const startScene = import('../campus/start.js?v=193').catch(() => null);
+  const startScene = import('../campus/start.js?v=777').catch(() => null);
   async function launch() {
     const [{ boot }, { makeSettings }] = await Promise.all([
-      import('../companion.js?v=193'),
-      import('../settings.js?v=193'),
+      import('../companion.js?v=777'),
+      import('../settings.js?v=777'),
     ]);
-    const scene = await Promise.race([startScene, new Promise((r) => setTimeout(r, 800, null))]);
+    const scene = await startScene;
+    await scene?.basePainted?.catch(()=>{});
+    performance.mark('portfolio-base-painted');
     const viewTools = scene?.viewTools || makeSettings(document.createDocumentFragment());
     await boot(host, {
       viewTools,
@@ -444,7 +451,7 @@ function initResearchGuide() {
           void startScene.then((s) => s?.campus?.reset());
         },
       },
-      sceneBusy: () => false,
+      sceneBusy: scene?.sceneBusy || (()=>false),
     });
   }
   launch().catch((e) => void 0);
