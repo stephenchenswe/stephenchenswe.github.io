@@ -1,5 +1,6 @@
 import * as T from '../character/core/vendor/three/build/three.module.js';
 import {sea} from '../atelier/shore.js?v=777';
+import {cachedFetch} from '../character/core/Algorithms/transfers.js?v=777';
 const shared=`
 uniform vec3 sun,hero;
 uniform float day,dusk,tick,storm,kind,tide,jet,ringing,shadowPitch,focus,reflectionReady;
@@ -309,7 +310,8 @@ export function environment(field){
     vec4 pos=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*pos;gl_PointSize=clamp(19./-pos.z,1.,5.);
     }`,{transparent:true,depthWrite:false})};
  async function read(name){
-  const res=await fetch(new URL(name,import.meta.url));if(!res.ok)throw Error('Campus material '+name);
+  const url=new URL(name,import.meta.url);url.searchParams.set('v','777');
+  const res=await cachedFetch(url);if(!res.ok)throw Error('Campus material '+name);
   return res
  }
  async function load(slot,path){

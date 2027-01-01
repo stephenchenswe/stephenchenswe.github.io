@@ -823,5 +823,829 @@
     "items/garnet-set.webp?v=672",
     "items/nocturneLace-set.webp?v=672",
     "items/vesper-set.webp?v=672"
-  ]
+  ],
+  "game": [
+    {
+      "path": "../../../world/relief4096.bin?v=777",
+      "bytes": 15465008,
+      "core": true
+    },
+    {
+      "path": "../../../world/materials/surface.png?v=777",
+      "bytes": 4018589,
+      "core": true
+    },
+    {
+      "path": "../../../world/materials/masonry.png?v=777",
+      "bytes": 3976147,
+      "core": true
+    },
+    {
+      "path": "../../../world/materials/sky.png?v=777",
+      "bytes": 1950781,
+      "core": true
+    },
+    {
+      "path": "../../../world/materials/canopy.png?v=777",
+      "bytes": 2761235,
+      "core": true
+    },
+    {
+      "path": "../../../world/soil/-1_2.bin?v=777",
+      "bytes": 3211264,
+      "core": true
+    },
+    {
+      "path": "../../../world/soil/-1_3.bin?v=777",
+      "bytes": 3211264,
+      "core": true
+    },
+    {
+      "path": "../../../world/soil/0_2.bin?v=777",
+      "bytes": 3211264,
+      "core": true
+    },
+    {
+      "path": "../../../world/soil/0_3.bin?v=777",
+      "bytes": 3211264,
+      "core": true
+    },
+    {
+      "path": "../../../world/soil/-1_4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_0.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_0.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_0.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_0.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_0.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_0.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_-1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_-1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_-1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_-1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_0.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_0.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_-1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_-1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_-2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_-2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_-2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_-2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_-1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_-1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_7.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_0.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_0.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_-2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_-2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_-3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_-3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_7.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_-1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_-1.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_-2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_-2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_-3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_-3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_8.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_-3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_-3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_7.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_-2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_-2.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_9.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_9.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_8.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_-3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_-3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_9.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_9.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_-4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_-4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_-4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_-4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_9.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_9.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_-4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_-4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_8.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_-3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_-3.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_9.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_9.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_10.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_10.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_-4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_-4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_10.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_10.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_-5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_-5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_-5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_-5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_10.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_10.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_9.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_9.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_-4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_-4.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_-5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_-5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_10.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_10.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_-5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_-5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_11.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_11.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_11.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_11.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/0_-6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-1_-6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_10.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_10.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/1_-6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-2_-6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_11.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_11.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_-5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_-5.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/2_-6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-3_-6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_11.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_11.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-4_-6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/3_-6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_11.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_11.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/-5_-6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    },
+    {
+      "path": "../../../world/soil/4_-6.bin?v=777",
+      "bytes": 3211264,
+      "core": false
+    }
+  ],
+  "gameBytes": 538762736,
+  "gameResourceCount": 164
 }

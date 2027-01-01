@@ -810,7 +810,11 @@
       substantive.length === 1
     )
       add('wal');
-    if (has('precision', 'recall', 'f1') && has('alert', 'redeem') && !has('calculate', 'harmonic', 'matrix'))
+    if (
+      has('precision', 'recall', 'f1') &&
+      has('alert', 'redeem') &&
+      !has('calculate', 'harmonic', 'matrix')
+    )
       add('alerts');
     const candidates = new Set();
     const queryTerms = fixed.filter((t) => inverted.has(t));
@@ -854,7 +858,8 @@
         if (!freq) continue;
         matched += weight;
         score +=
-          weight * ((2.2 * freq) / (freq + norm) + (main.has(term) ? 1.25 : 0) + (tags.has(term) ? 1.06 : 0));
+          weight *
+          ((2.2 * freq) / (freq + norm) + (main.has(term) ? 1.25 : 0) + (tags.has(term) ? 1.06 : 0));
         if (!projects.has(term) && !weak.has(term)) {
           evidence++;
           if (main.has(term) || tags.has(term) || freq >= 3) topical++;
@@ -901,7 +906,8 @@
       return direct(first.item);
     let suggestions = scores.filter((x) => x.score >= first.score * 0.29 && x.topical).map((x) => x.item);
     if (!suggestions.length && project) suggestions = scores.slice(0, 3).map((x) => x.item);
-    if (!suggestions.length && node) return guided([topic('kernel'), topic('layers'), topic('kernel-tests')]);
+    if (!suggestions.length && node)
+      return guided([topic('kernel'), topic('layers'), topic('kernel-tests')]);
     if (!suggestions.length && store) return guided([topic('store'), topic('restart'), topic('wal')]);
     if (!suggestions.length) return general();
     if (suggestions.length === 1 && scores.length > 1) {
@@ -1163,7 +1169,9 @@
       .filter((hit) => !requestYear || String(hit.item.year) === requestYear)
       .sort(
         (a, b) =>
-          b.coverage - a.coverage || b.score - a.score || Number(b.item.year || 0) - Number(a.item.year || 0)
+          b.coverage - a.coverage ||
+          b.score - a.score ||
+          Number(b.item.year || 0) - Number(a.item.year || 0)
       );
     const [a, b] = hits;
     if (!a || (parameters.length && !a.score))

@@ -102,8 +102,12 @@ export async function prepare(host, scene, attempt) {
   let chatReadyAt = 0,
   dockedByChat = false;
 
+  const welcomeSessionKey = 'portfolio-welcome-sequence-v1';
+  const hasWelcomeInSession = () => {
+    try { return sessionStorage.getItem(welcomeSessionKey) === '1'; } catch { return false; }
+  };
   let guideEngaged = !panel.hidden,
-  welcomed = false;
+  welcomed = hasWelcomeInSession();
 
   let loading = false,
   selected = initial.id;
@@ -1300,8 +1304,10 @@ export async function prepare(host, scene, attempt) {
           drag || transferring || !menu.hidden || !autoAction.checked
         ) return;
         const [text, duration] = greetings[index];
-        if (index === greetings.length - 1)
+        if (index === greetings.length - 1) {
           idleSpeechNotBefore = performance.now() + duration + 60000;
+          try { sessionStorage.setItem(welcomeSessionKey, '1'); } catch {}
+        }
         showCloud(text, duration, true, false,
           index + 1 < greetings.length ? () => showWelcome(index + 1) : null);
       };

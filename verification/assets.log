@@ -1,5 +1,0 @@
-Character data files compared byte for byte with supplied V777 (JS, CSS, HTML excluded) 211 OK
-Local loader entries 380
-Offline resource payloads all match their source bytes
-Ground tiles 159 distinct, 896 x 896 x 4 bytes each
-PASS

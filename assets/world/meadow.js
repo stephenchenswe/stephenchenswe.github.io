@@ -1,5 +1,6 @@
 import * as T from '../character/core/vendor/three/build/three.module.js';
 import {rng,inside} from '../atelier/shore.js?v=777';
+import {cachedFetch} from '../character/core/Algorithms/transfers.js?v=777';
 // Each 14 m square has its own relief and wear. Keep four adjacent pages
 // resident and use documented layer updates instead of re-uploading a whole atlas.
 export function soil(u){
@@ -13,7 +14,8 @@ export function soil(u){
   if(target.get(index)!==id||closed)return;
   working++;busy.add(id);
   try{
-   const r=await fetch(new URL('soil/'+id+'.bin',import.meta.url));
+   const url=new URL('soil/'+id+'.bin?v=777',import.meta.url);
+   const r=await cachedFetch(url);
    if(!r.ok)throw Error('Missing cell '+id);
    const page=await r.arrayBuffer();
    if(page.byteLength!==bytes)throw Error('Invalid cell '+id);
