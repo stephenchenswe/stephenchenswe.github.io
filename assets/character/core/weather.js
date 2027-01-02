@@ -7,9 +7,9 @@ export function climate(){
   const w=p.coast;
   if(!w){progress=0;epoch=undefined;override=null;rain=0;last=0;return null}
   const now=p.breathTime??p.t;epoch??=now;
-  const time=now-epoch,season=time%310,indoor=inside(w.x,w.z);
+  const time=now-epoch,season=time%310,indoor=inside(w.x,w.z)||w.roofed||w.onWater||w.subsea;
   const dt=Math.min(.25,Math.max(0,p.dt||0)),forced=w.storm||0;
-  if(forced!==(last??0)){override={wet:override&&time<override.until?!override.wet:rain<.5,until:Infinity};last=forced}
+  if(forced!==(last??0)){override={wet:!!(forced%2),until:Infinity};last=forced}
   const manual=override&&time<override.until,wet=manual?override.wet:false;
   rain=T.MathUtils.clamp(rain+(wet?dt:-dt)/(manual?1.35:4.7),0,1);
   const wanted=!indoor&&wet&&w.panorama&&!p.state&&p.action==='idle';

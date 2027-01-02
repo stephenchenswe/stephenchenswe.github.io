@@ -32,7 +32,7 @@ export const factoryDefaults = Object.freeze({
   "autoAction": "on",
   "autoMove": "off",
   "walkSteps": "auto",
-  "interval": "90",
+  "interval": "34",
   "mouseFollow": "off",
   "action": "idle",
   "magic": "on",

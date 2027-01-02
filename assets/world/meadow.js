@@ -14,10 +14,11 @@ export function soil(u){
   if(target.get(index)!==id||closed)return;
   working++;busy.add(id);
   try{
-   const url=new URL('soil/'+id+'.bin?v=777',import.meta.url);
+   const url=new URL('soil/'+id+'.bin?v=804',import.meta.url);
    const r=await cachedFetch(url);
    if(!r.ok)throw Error('Missing cell '+id);
-   const page=await r.arrayBuffer();
+   const packet=await r.arrayBuffer();
+   const page=packet.byteLength===bytes?packet:await new Response(new Blob([packet]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
    if(page.byteLength!==bytes)throw Error('Invalid cell '+id);
    if(!closed&&target.get(index)===id){
     data.set(new Uint8Array(page),index*bytes);u.cells.value[index].set(x,z);
@@ -29,7 +30,7 @@ export function soil(u){
  function pump(){while(queue.length&&working<2&&!closed)load(...queue.shift())}
  let prev='';
  return {tick(w){
-   if(inside(w.x,w.z)||closed)return;
+   if(inside(w.x,w.z)||closed||Math.abs(w.x)>70||w.z>162||w.z< -82)return;
    const i=Math.round(w.x/14),j=Math.round(w.z/14),key=i+'/'+j;
    if(key===prev)return;prev=key;queue.length=0;
    for(const x of [i-1,i])for(const z of [j-1,j]){

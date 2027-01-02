@@ -1,3 +1,4 @@
+import {mainland} from '../gardens/terrain.js';
 import * as T from '../character/core/vendor/three/build/three.module.js';
 const {sin}=Math;
 import {halls,blocks,towers,archways,land,lamps,trees,shrubs,bend,rng,benches} from '../atelier/shore.js?v=777';
@@ -51,21 +52,11 @@ export function landscape(){
  return t
 }
 export function terrainGroup(parent,mat){
- const chunks=[];
- for(let i=-2;i<=1;i++)for(let j=-2;j<=2;j++){
-  const x=72*i+36,z=72*j+36;
-  const n=j==0||j==1?120:20;
-  const geom=new T.PlaneGeometry(72,72,n,n);
-  geom.rotateX(-Math.PI/2);geom.translate(x,0,z);
-  const p=geom.attributes.position;
-  for(let k=0;k<p.count;k++)p.setY(k,land(p.getX(k),p.getZ(k)));
-  geom.computeVertexNormals();
-  const o=new T.Mesh(geom,mat);parent.add(o);chunks.push(o)
- }
+ const chunks=mainland(parent,mat,land);
  const rand=rng(772),mountains=new T.PlaneGeometry(1,1,294,16),p=mountains.attributes.position;
  for(let i=0;i<p.count;i++){
   const u=i%295,v=Math.floor(i/295)/16,a=(u%294)*Math.PI*2/294;
-  const r=169+v*115+sin(a*12)*17;
+  const r=2590+v*115+sin(a*12)*17;
   const h=(32+20*sin(a*4)+8*sin(a*18)+3*sin(a*38)+rand()*4)*Math.sin(v*2.5);
   p.setXYZ(i,Math.sin(a)*r,h-20,37+Math.cos(a)*r)
  }

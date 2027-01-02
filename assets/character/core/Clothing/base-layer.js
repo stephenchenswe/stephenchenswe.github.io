@@ -130,7 +130,7 @@ vec3 finishLayer(vec3 lit, vec3 diffuse, vec3 p, vec2 st){
     vec3 sampleNail=texture2D(maidNails,local).rgb;
     float detail=dot(sampleNail,vec3(.2126,.7152,.0722));
     // Neutral ivory, keeping the original tip highlights and cuticle gradient.
-    return vec3(1.,.967,.957)*clamp(.47+.62*detail,.52,1.)*light;
+    return vec3(.904,.637,.596)*clamp(.58+.34*detail,.54,.91)*min(light,1.);
   }
   vec4 panel=jersey(p);
   return panel.a>.5?panel.rgb*mix(1.,light,.65):lit;

@@ -1,3 +1,6 @@
+import {seabed} from '../voyage/shelf.js';
+import {campus,ports,portEdge,pierAt,pierY,plank,plankY} from '../gardens/plan.js';
+import {islandGround,remote,allowed,extra} from '../gardens/chart.js';
 // Coordinates are in metres. North is -Z. The renderer and the two
 // control schemes use exactly the same plan and height functions.
 export const TAU=Math.PI*2,sea=-14.25;
@@ -26,25 +29,30 @@ export function bank(x,z){
  const north=70+2.8*sin(x*.085)+1.1*sin(x*.27),south=134+2.4*sin(x*.11);
  return min(z-north,south-z,x+56+sin(z*.13)*3);
 }
-export function land(x,z){
+export function land(x,z){return seabed(beforeShelf(x,z))}
+function beforeShelf(x,z){
  const t=smooth((z-38)/30),d=bank(x,z);
  const slope=-12.9*t;
  const rough=sin(x*.33+.08*z)*cos(z*.44)+.53*cos(x*.87+.33*z);
- const beach=-12.9-min(4,max(0,1.33+d*.28));
+ const beach=-12.9-min(5.8,max(0,1.33+d*.44));
  const extra=smooth((z-142)/18)*(2.2+rough*.55)+smooth((-x-63)/12)*2;
- return min(slope,beach+12.9*(1-t))+.24*rough*smooth((z-39)/12)*(1-smooth((z-53)/15))+extra;
+ return campus(x,z,min(slope,beach+12.9*(1-t))+.24*rough*smooth((z-39)/12)*(1-smooth((z-53)/15))+extra);
 }
 export function deck(z){return -12.93+1.89*sin(Math.PI*(z-62)/80)}
 export const onBridge=(x,z)=>z>=62&&z<=142&&abs(x-bridgeX)<2.55;
 export function floor(x,z){
+ if(plank(x,z))return plankY(z,x);
+ const pier=pierAt(x,z);
+ if(pier)return pierY(pier,x);
+ if(remote(x,z))return islandGround(x,z);
  if(roomAt(x,z))return .028;
  if(onBridge(x,z))return max(deck(z),land(x,z));
  return land(x,z)
 }
 export const waypoints=[
- [0,30,0,'Central Quad'],[13,144,.084,'Sailboat Bay'],[-19.9,12,0,'Stained Glass Chapel'],
+ [0,30,0,'Central Quad'],[13,144,.084,'Rowboat Bay'],[-19.9,12,0,'Stained Glass Chapel'],
  [18,8,0,'Bell Tower Archway'],[30,11,0,'East Wing Library'],[-42,100,.04,'Stone Bridge'],
- [-27,42,0,'Bay Cathedral'],[0,-44,0,'North Courtyard'],[8,35,Math.PI,'Ocean Overlook'],[0,43.15,0,'Wisteria Cloister']
+ [-27,42,0,'Bay Cathedral'],[0,-44,0,'North Courtyard'],[8,35,Math.PI,'Ocean Overlook'],[0,43.15,0,'Wisteria Cloister'],...extra
 ];
 export const lamps=[],trees=[],benches=[],shrubs=[];
 export const bend=z=>6.25+2.58*sin((z-3)*.168);
@@ -74,6 +82,7 @@ for(const [x,z] of [[-6.9,23],[10,24],[-12,10],[13,10],[-5,0],[10,-4],[-8,-25],[
  for(let i=0;i<12;i++){const a=rand()*TAU,r=rand()*2.2;shrubs.push([x+cos(a)*r,z+sin(a)*r,.55+rand()*.83])}
 }
 for(const h of halls)for(let j=2.5;j<h.w;j+=.7)for(const s of [-1,1])shrubs.push([h.x+s*j,h.z+.91,.8+rand()*.7]);
+for(let i=trees.length-1;i>=0;i--)if(trees[i][1]>=39||trees[i][3]===2)trees.splice(i,1);
 export const fountain=[-22,-36], skiff=[17.5,137.1];
 const walls=[],posts=[];
 const box=(x,z,w,d)=>walls.push([x-w/2,x+w/2,z-d/2,z+d/2]);
@@ -104,8 +113,10 @@ for(const [x,z,n,d,s] of archways)for(let j=0;j<=n;j++)posts.push([x+(s?0:j*d),z
 for(const [x,z,s] of benches)box(x,z,s?.68:2.28,s?2.28:.68);
 for(const [x,z,h,f] of trees)posts.push([x,z,h*(f===2?.032:.033)]);
 for(const [x,z] of lamps)posts.push([x,z,.17]);
-posts.push([...fountain,2.55]);box(...skiff,3.7,1.8);
+posts.push([...fountain,2.55]);
 export function clear(x,z,season=1,r=.25){
+ if(pierAt(x,z,r)||plank(x,z,r))return true;
+ if(remote(x,z))return allowed(x,z,r);
  if(abs(x)>66-r||z< -73+r||z>155-r)return false;
  if(z>62&&z<142){
    const q=abs(x-bridgeX);
@@ -121,7 +132,7 @@ export function puzzle(x,z){
  if(roomAt(x,z)&&hypot(x+3.35,z-44.42)<2.6)return 'fit';
  for(const h of halls)if(hypot(x-h.x,z-(h.z-h.d+3.7))<3.4)return h.id==='library'?'pairs':'glass';
  if(hypot(x-skiff[0],z-skiff[1])<4.8)return 'sail';
- if(hypot(x+42,z-65)<4.3)return 'sail';
+ if(hypot(x+36.5,z-66)<2.3)return 'sail';
  if(hypot(x-18,z+.5)<3.25)return 'bell';
  if(hypot(x+22,z+36)<5.3)return 'jet';
  return ''
@@ -129,7 +140,7 @@ export function puzzle(x,z){
 export function district(x,z){
  if(roomAt(x,z))return 'Wisteria Cloister';
  const h=halls.find(h=>abs(x-h.x)<h.w&&z<h.z&&z>h.z-h.d);
- return h?.name??(z>130?'Sailboat Bay':z>66?onBridge(x,z)?'Stone Bridge':'West Cape Promenade':z>39?'Foothill Garden':z>31?'Ocean Overlook':z< -41?'North Courtyard':x< -9?'West Cloister':x>12?'Bell Tower Courtyard':'Central Quad')
+ return h?.name??(z>130?'Rowboat Bay':z>66?onBridge(x,z)?'Stone Bridge':'West Cape Promenade':z>39?'Foothill Garden':z>31?'Ocean Overlook':z< -41?'North Courtyard':x< -9?'West Cloister':x>12?'Bell Tower Courtyard':'Central Quad')
 }
 export function move(w,dx,dz,dt,run){
  const len=hypot(dx,dz)||1,a=w.az,m=(typeof run==='number'?run:run?6.35:3.85)*dt/len;

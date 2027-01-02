@@ -272,7 +272,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       trial,
     } = params;
     const area=w*h;
-    const goal=params.coast?.panorama?8294400:3584000;
+    const goal=({low:921600,medium:2073600,high:3686400,ultra:8294400})[params.coast?.graphics]||8294400;
     resize(w,h,params.coast?Math.min(Math.max(2,dpr),Math.sqrt(goal/area)):dpr,params.coast?'game':quality);
     soft.intensity = 1.17 * lighting;
     key.intensity = 1.98 * lighting;
@@ -280,6 +280,7 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
     const view = 1 - (state?.view || 0);
     let grip = null;
     const rain=weather(params);
+    if(params.walk?.garden && rain){rain.u=rain.grasp=rain.lower=0}
     const body = cast.rig.apply({
       rain,maid:!state&&!params.walk?.campus?sampleMaid(action,t,duration,params.walk):null,
       key: action,
@@ -368,9 +369,22 @@ export async function createRenderer(canvas, { model: entry, chosen, attempt }) 
       body.step, params.colorProfile, body.sit, body.joints.legs);
 
     const loc=turn.position.clone();
-    if(params.coast){turn.rotation.y=bearing;turn.position.add(new T.Vector3(params.coast.x,bay.height,params.coast.z));turn.visible=!params.coast.covered&&!bay.hideHero;bay.draw(params.coast)}
+    if(params.coast){
+      const w=params.coast,b=params.walk?.garden;
+      turn.rotation.y=bearing;
+      turn.position.add(new T.Vector3(w.x,bay.height,w.z));
+      if(b?.sag!=null&&body.joints.campusHip){
+        turn.rotation.set(b.pitch||0,bearing,b.roll||0,'YXZ');
+        const h=body.joints.campusHip.clone().applyQuaternion(turn.quaternion);
+        const f=b.blend??1;
+        turn.position.x-=h.x*f;turn.position.z-=h.z*f;
+        turn.position.y=T.MathUtils.lerp(turn.position.y,bay.height+b.sag+(b.onSeat?body.joints.seatPad||.136:0)-h.y,f);
+      }
+      turn.visible=!w.covered&&!bay.hideHero;
+      bay.place(w,turn,body);bay.draw(w)
+    }
     else if(bay){key.position.set(-3.3,4.1,4.2);key.color.set(0xfff6ee);rim.position.set(3,2.6,-3.2)}
-    try{renderer.render(scene,lens)}finally{if(params.coast)turn.rotation.y=0;turn.visible=true;turn.position.copy(loc);turn.updateMatrixWorld(true)}
+    try{renderer.render(scene,lens)}finally{if(params.coast)turn.rotation.set(0,0,0,'XYZ');turn.visible=true;turn.position.copy(loc);turn.updateMatrixWorld(true)}
 
     if (lost || gl.isContextLost()) throw Error('CONTEXT_LOST');
     if (shaderError || renderer.info.render.calls === 0 || gl.getError() !== gl.NO_ERROR) {

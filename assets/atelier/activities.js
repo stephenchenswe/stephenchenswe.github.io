@@ -76,7 +76,7 @@ export function activities(dialog,tool,runtime,w,go,stop,post){
  }
  for(const [i,d] of seasonIcons.entries())button(map,['Spring','Summer','Autumn','Winter'][i],'',svg(d),()=>go(i+1));
  button(map,'Campus','',svg(school),()=>go(5));
- button(map,'Sky','',svg(moon),()=>{w.jump++;post()});
+ button(map,'Sky','',svg(moon),()=>{w.sunJump++;post()});
  button(map,'Rain','',svg(drops),()=>{w.storm++;post()});
  function fill(){
    strip.replaceChildren();

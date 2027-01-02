@@ -314,20 +314,30 @@ export function fittingRoom({
     const cover=author?curtains(silk,reduce):null;
     const transition=fn=>view.change(cover,fn);
 
-    const view = inspection(stage, canvas, runtime, current().angles, () => busy||!!picker,reduce,author);
+    let picker;
+    const view = inspection(stage, canvas, runtime, current().angles, () => busy||!!picker,reduce,author,{
+      look:()=>({...live}),exit:()=>close(false,true),show:()=>el('camera').click(),
+      async restore(saved){if(!saved)return;await catalog();await apply(saved);baseline={...live};sex=collection(live);view.setSex(member(live.model).sex);store();draw()},
+      async swim(on){
+        if(on)await catalog();
+        const id=member(live.model).sex==='f'?'fellow-blossom':'shoreline';
+        const next=on?normalize(asOutfit(live,id,index),index):live;
+        if(on)delete next.gadget;
+        if(!await change(resolve(next)))throw Error('Wardrobe unavailable');return on?id:true;
+      }
+    });
     const observer = new ResizeObserver(view.fit);
     observer.observe(stage);
     const ui = layoutTools(dialog, editing, draw, () => ({ sex, tab }), view.reset);
     const saved = swatches(prefix + (author ? 'author-' : '') + 'colours');
-    let picker;
     el('camera').onclick=()=>{
       if(busy||picker)return;
       if(author)return view.camera();
       if(view.isCamera()){baseline={...live};view.camera();draw()}
     };
     if(!author){
-      view.camera();
-      dialog.querySelector('.world-exit').onclick=()=>close(false,true)
+      view.fit();
+      dialog.querySelector('.world-exit').textContent='Menu'
     }
     if (author && !editing && !motionMode) {
       el('title').querySelector('h2').textContent = 'Default Outfit';
@@ -731,7 +741,9 @@ export function fittingRoom({
     }
     async function close(save,exit=false) {
       if (busy || picker) return;
+      if(!author&&!exit&&!save&&!view.system.entered){view.system.open();return}
       if(author&&view.isCamera())view.camera();
+      if(exit&&view.isCamera()&&view.endTrip)await view.endTrip();
       if(!view.isCamera())view.reset();
       if(motionMode) runtime.play("idle");
       if (save) ui.flush();
@@ -775,7 +787,7 @@ export function fittingRoom({
         sex=collection(live);
         for(const k of Object.keys(collections))delete collections[k];
         lock(false);
-        if(!view.isCamera())view.camera();
+        if(!view.isCamera())view.camera();view.system.enter();
         view.setSex(member(live.model).sex);
         return;
       }
@@ -802,7 +814,7 @@ export function fittingRoom({
       e.preventDefault();
       if (picker) return picker.back();
       if(author&&view.isCamera())return view.camera();
-      if(!view.closeStrip())void close(false,view.isCamera());
+      if(!view.closeStrip()){if(!author)view.system.handleEscape();else void close(false,view.isCamera())}
     };
     el('actions').onclick = (e) => {
       const act = e.target.closest('button')?.dataset.do;
@@ -835,7 +847,7 @@ export function fittingRoom({
       if (dialog) draw();
     } catch {
       if (dialog) status.textContent = 'Some outfits are unavailable.';
-    }
+    }finally{if(!author&&dialog)view.system.ready()}
     return true;
   }
   button.addEventListener('click', () => open());

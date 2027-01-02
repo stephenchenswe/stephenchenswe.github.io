@@ -43,6 +43,7 @@ function weatherFX(group,u){
  const rain=particles(true),air=particles(false);
  return {update(w,r){rain.visible=!r.indoor&&r.rain>.003;air.visible=!r.indoor&&w.season!==2&&w.z<27&&r.rain<.08&&!w.reduced},dispose(){for(const o of [rain,air]){o.material.dispose();o.geometry.dispose()}}}
 }
+import {gardens} from '../../gardens/scene.js';
 import {landscape,terrainGroup} from '../../world/terrain.js';
 import {environment} from '../../world/light.js';
 import {soil,meadow} from '../../world/meadow.js';
@@ -59,13 +60,13 @@ function depthMap(size,width,near,far){
  }}
 }
 export function seaside(scene,renderer,turn,key,soft,rim){
- const outer=new T.Group(),group=new T.Group(),campus=new T.Group(),camera=new T.PerspectiveCamera(54,1,.038,415);
+ const outer=new T.Group(),group=new T.Group(),campus=new T.Group(),camera=new T.PerspectiveCamera(54,1,.067,1690);
  scene.add(outer);outer.add(group);group.add(campus);
  const materials=environment(landscape()),{u}=materials,units=college(campus,materials),ground=terrainGroup(group,materials.ground),booth=fitting(outer);
- const pages=soil(u),blades=meadow(group,u);
- const fx=weatherFX(group,u),dome=new T.Mesh(new T.SphereGeometry(368,44,24),materials.sky);
+ const park=gardens(group,campus,materials,renderer,scene),pages=soil(u),blades=meadow(group,u);
+ const fx=weatherFX(group,u),dome=new T.Mesh(new T.SphereGeometry(1620,44,24),materials.sky);
  dome.renderOrder=3;dome.frustumCulled=false;group.add(dome);
- const water=new T.Mesh(new T.PlaneGeometry(238,85),materials.sea);
+ const water=new T.Mesh(new T.PlaneGeometry(6900,5400),materials.sea);
  water.rotation.x=-pi/2;water.position.set(55,sea,102);group.add(water);
  const echo=new T.WebGLRenderTarget(768,432,{minFilter:T.LinearFilter}),mirror=camera.clone();
  const size=Math.min(renderer.capabilities.maxTextureSize,3072),staticDepth=depthMap(size,69,.1,260);
@@ -76,8 +77,15 @@ export function seaside(scene,renderer,turn,key,soft,rim){
   // One cached depth pass for the masonry and trees, a separate near pass
   // for the moving skinned character. Transparent foliage casts cutout shadows.
   const center=u.hero.value;
-  if(ready&&(old.distanceTo(center)>17||oldSeason!==w.season||lastPhase<0||(!w.frozen&&Math.abs(lastPhase-solar)>1.55))){
-   const hidden=[];
+  if(ready&&(old.distanceTo(center)>17||oldSeason!==w.season||lastPhase<0||(!w.frozen&&Math.abs(lastPhase-solar)>.023))){
+   const hidden=[],extra=[];
+   // Only stationary opaque batches join the cached architecture depth pass.
+   for(const wing of [park.east,park.west])if(wing.visible){
+    for(const o of wing.children)if(o.isInstancedMesh&&o.material===materials.solid){
+      extra.push([o,wing])
+    }
+   }
+   for(const [o] of extra)campus.add(o);
    for(const b of campus.children){
     if(b.material===materials.solid)b.material=materials.shade;
     else if(b.material===materials.plant)b.material=materials.leafShade;
@@ -92,6 +100,7 @@ export function seaside(scene,renderer,turn,key,soft,rim){
     else if(b.material===materials.leafShade)b.material=materials.plant
    }
    for(const b of hidden)b.visible=true;
+   for(const [o,g] of extra)g.add(o);
    u.shadowTex.value=staticDepth.tex.depthTexture;
    old.copy(center);lastPhase=solar;oldSeason=w.season
   }
@@ -104,7 +113,7 @@ export function seaside(scene,renderer,turn,key,soft,rim){
   }
  }
  function surface(w){
-  const active=w.z>27&&w.panorama&&ready&&(w.z>53||Math.cos(w.az)<.2);
+  const active=w.panorama&&ready&&!w.subsea&&(w.z>53||Math.abs(w.x)>62||w.z< -50||w.z>27&&Math.cos(w.az)<.2);
   water.visible=active;
   if(!active)return;
   const dir=camera.getWorldDirection(V());
@@ -116,7 +125,7 @@ export function seaside(scene,renderer,turn,key,soft,rim){
   water.visible=false;u.reflection.value=null;
   // Remove the underwater part of the reflected terrain from the mirror.
   const temp=ground.chunks.map(b=>b.visible);
-  ground.chunks.forEach((b,i)=>b.visible=(i%5)<2);
+  ground.chunks.forEach(b=>b.visible=false);
   dome.position.copy(mirror.position);
   try{renderer.setRenderTarget(echo);renderer.render(group,mirror)}
   finally{renderer.setRenderTarget(null);water.visible=true;dome.position.copy(camera.position);ground.chunks.forEach((b,i)=>b.visible=temp[i])}
@@ -124,17 +133,17 @@ export function seaside(scene,renderer,turn,key,soft,rim){
   refresh=false;refreshedAt=u.tick.value
  }
  let alive=true,solar=0,lastClock=0;
- return {group:outer,units,ready:materials.ready.then(()=>{ready=true;return true}).catch(e=>{console.error('Campus textures',e);return false}),
+ return {place:park.place,group:outer,units,ready:Promise.all([materials.ready,park.ready]).then(()=>{ready=true;return true}).catch(e=>{console.error('Campus textures',e);return false}),
   get loaded(){return ready},
-  draw(w){if(!alive||!group.visible)return;shadows(w);surface(w)},
+  draw(w){if(!alive||!group.visible)return;shadows(w);park.shade(w);surface(w)},
   update(p,elev,roll,center,rain){
    const w=p.coast,{x,z,az=0,season,panorama,fit,cx,cy,reduced}=w,{time,rain:wet}=rain;
-   this.height=floor(x,z,season);
-   group.visible=!w.backdrop;pages.tick(w);blades.tick(w);units.update(w,p.dt||0);fx.update(w,rain);booth.update(w);
+   this.height=(w.rideY??floor(x,z,season))+(w.hopHeight||0);
+   group.visible=!w.backdrop;pages.tick(w);blades.tick(w);units.update(w,p.dt||0);fx.update(w,w.subsea||w.roofed?{...rain,indoor:true}:rain);booth.update(w);
    if(!w.frozen)solar+=Math.max(0,time-lastClock);
    lastClock=time;
    const t=solar/336+.144;
-   if(jump!==w.jump){shift=(Math.sin(tau*(t+shift))>.148?.69:.155)-t;jump=w.jump;lastPhase=-100;refresh=true}
+   if(jump!==(w.sunJump??w.jump)){shift=(Math.sin(tau*(t+shift))>.148?.69:.155)-t;jump=w.sunJump??w.jump;lastPhase=-100;refresh=true}
    const phase=tau*(t+shift),e=Math.sin(phase),bright=S(e,-.173,.365),warm=Math.exp(-43*(e-.156)**2);
    const beach=S(z,36,122);
    u.sun.value.set(-Math.cos(phase)*(1.02-beach*2.15),.126+.772*Math.abs(e),-.67).normalize();
@@ -157,34 +166,52 @@ export function seaside(scene,renderer,turn,key,soft,rim){
    key.intensity=(.4+1.27*a)*trans*(1-wet*.65)*(rain.indoor&&panorama?.45:1)*p.lighting;
    soft.intensity=(.4+.81*a)*p.lighting;rim.intensity=(.29+.54*a)*p.lighting;
    rim.position.set(1.9,3.7,2.45);
-   const aspect=p.w/p.h,first=w.first&&panorama,zoom=p.inspection||1;
-   const angle=T.MathUtils.clamp(elev+(panorama&&!first?6:0),first?-76:panorama?-13:-8,panorama?76:10)*rad;
+   const aspect=p.w/p.h,first=false,zoom=p.inspection||1;
+   park.update(w,time);u.skiff.value.set(w.boat?.x??-31,w.boat?.z??74.8,Math.sin(w.boat?.angle||0),Math.cos(w.boat?.angle||0));
+   const angle=T.MathUtils.clamp(panorama?(w.followPitch??3)+6+(w.cameraTilt||0):elev,panorama?-20:-8,panorama?20:10)*rad;
    camera.aspect=aspect;
    camera.fov=panorama?(first?69:Math.max(55,69-aspect*4.7)):35;
-   const baseDistance=panorama?Math.max(3.72,1.6/aspect):4.03;
+   const baseDistance=panorama?Math.max(3.41,1.6/aspect):4.03;
    if(!panorama)camera.fov=2*Math.atan(1.36/(fit||1)/baseDistance)/rad;
-   const aimY=this.height+(first?1.565:panorama?1.11:1.032);
+   const aimY=this.height+(w.eyeLift||0)+(first?1.565:panorama?1.11:1.032);
    const target=V(x,aimY,z),offset=V(Math.cos(angle)*Math.sin(az),Math.sin(angle),Math.cos(angle)*Math.cos(az));
    if(first){
     camera.position.copy(target);target.sub(offset)
    }else{
-    let d=baseDistance;
-    if(panorama)for(let j=.13;j<d;j+=.095){
+    let d=Math.max(1.65,(w.travelDistance??baseDistance)*(panorama?w.range||1:1));
+    if(panorama){target.x+=.265*Math.cos(az);target.z-=.265*Math.sin(az);target.y-=(w.hopHeight||0)*.8}
+    camera.near=.067;
+    if(panorama&&(!w.freeLens||w.gallery)&&!w.onWater&&!w.inCabin)for(let j=.13;j<d;j+=.095){
      const px=x+offset.x*j,pz=z+offset.z*j;
-     if((!w.door&&Math.abs(px)<1.5&&Math.abs(pz-38)<.2)||!clear(px,pz,season,.085)||aimY+offset.y*j<floor(px,pz)+.15){d=Math.max(.21,j-.125);break}
+     if((!w.door&&Math.abs(px)<1.5&&Math.abs(pz-38)<.2)||!clear(px,pz,season,.085)||aimY+offset.y*j<floor(px,pz)+.15){d=Math.max(1.72,j-.125);camera.near=Math.max(.067,Math.min(d-.57,d-j+.18));break}
+    }
+    if(w.onWater&&w.poolBounds){
+     const [cx,cz,rx,rz,,,oval]=w.poolBounds;
+     for(let j=.12;j<d;j+=.12){
+      const X=(target.x+offset.x*j-cx)/(rx-.23),Z=(target.z+offset.z*j-cz)/(rz-.23);
+      if(oval?X*X+Z*Z>1:Math.max(Math.abs(X),Math.abs(Z))>1){
+       d=Math.max(1.78,j-.12);camera.near=Math.max(.067,Math.min(d-.56,d-j+.29));break
+      }
+     }
     }
     camera.position.copy(target).addScaledVector(offset,d);
-    if(panorama&&d<1.13)u.focus.value=0;
+    
    }
-   camera.up.set(...orbitUp(angle/rad,roll)).applyAxisAngle(Y,az);camera.lookAt(target);
+   if(w.diveDepth>.15){
+    camera.position.y=T.MathUtils.clamp(camera.position.y,this.height-.18,this.height+.25);
+    target.y=this.height+.085
+   }else if(w.panorama&&!w.subsea&&!first&&!w.onWater&&!w.inCabin){
+    const minY=park.cameraFloor(camera.position,w);camera.position.y=Math.max(camera.position.y,minY);
+   }
+   camera.up.set(...orbitUp(angle/rad,panorama?0:roll)).applyAxisAngle(Y,az);camera.lookAt(target);
    camera.zoom=zoom;camera.updateProjectionMatrix();
    camera.projectionMatrix.elements[8]+=1-2*(cx??.5)+(p.centerX||0)*zoom;
    camera.projectionMatrix.elements[9]+=2*(cy??.5)-1+(panorama?(first?.07:.234):0)+(p.centerY||0)*zoom;
    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();camera.updateMatrixWorld(true);
-   dome.position.copy(camera.position);this.hideHero=panorama&&u.focus.value<.5;counter++;
+   dome.position.copy(camera.position);this.hideHero=false;counter++;
    return camera
   },dispose(){
-   alive=false;pages.dispose();blades.dispose();fx.dispose();ground.dispose();units.dispose();booth.dispose();materials.dispose();
+   alive=false;park.dispose();pages.dispose();blades.dispose();fx.dispose();ground.dispose();units.dispose();booth.dispose();materials.dispose();
    dome.geometry.dispose();water.geometry.dispose();staticDepth.tex.dispose();actor.tex.dispose();echo.dispose();depth.dispose();outer.removeFromParent()
   }
  }

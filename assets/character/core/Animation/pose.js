@@ -1,3 +1,5 @@
+import {culturalPose} from '../../../gardens/motion.js';
+import {alpinePose} from '../../../isles/alpine/gestures.js';
 import {retarget} from './maid.js?v=777';
 import { gestureAt } from './seminar.js?v=777';
 import * as T from '../vendor/three/build/three.module.js';
@@ -39,7 +41,7 @@ export function createPose(vrm, turn) {
     node.updateWorldMatrix(false, true);
   }
 
-  function poseArm(s, target, pole, hand, curl, point = 0, peace = false, grip = 0) {
+  function poseArm(s, target, pole, hand, curl, point = 0, peace = false, grip = 0, frames = null) {
     const side = s === 1 ? 'left' : 'right',
     a = side + 'UpperArm',
     f = side + 'LowerArm',
@@ -47,6 +49,11 @@ export function createPose(vrm, turn) {
     const shoulder = position(a),
     A = bone(f).position.length() * bone(a).getWorldScale(v()).y,
     B = bone(w).position.length() * bone(f).getWorldScale(v()).y;
+    let elbow;
+    if(frames){
+      orient(a,frames[0]);orient(f,frames[1]);orient(w,hand);
+      elbow=position(f)
+    }else{
     const axis = target.clone().sub(shoulder),
     dist = T.MathUtils.clamp(axis.length(), Math.abs(A - B) + 0.018, A + B - 0.002);
     axis.normalize();
@@ -56,7 +63,7 @@ export function createPose(vrm, turn) {
     if (plane.lengthSq() < 1e-7) plane.crossVectors(axis, Math.abs(axis.x) < 0.9 ? X : Y);
     plane.normalize();
     const reach = (A * A - B * B + dist * dist) / (2 * dist);
-    const elbow = shoulder
+    elbow = shoulder
       .clone()
       .addScaledVector(axis, reach)
       .addScaledVector(plane, Math.sqrt(Math.max(0, A * A - reach * reach)));
@@ -70,6 +77,7 @@ export function createPose(vrm, turn) {
     orient(a, q0);
     orient(f, q1.slerp(aligned, grip > .5 ? .5 : vrm.scene.userData.wristSpace ? .39 : .64));
     orient(w, hand);
+    }
     for (const [j, finger] of ['Index', 'Middle', 'Ring', 'Little'].entries()) {
       const bend = curl * (1 + grip * [-.18, -.09, .025, .08][j]) * (j === 0 || (peace && j === 1) ? 1 - point : 1);
       for (const [k, seg] of ['Proximal', 'Intermediate', 'Distal'].entries()) {
@@ -343,7 +351,7 @@ export function createPose(vrm, turn) {
       }
     }
     root.updateWorldMatrix(true, true);
-    if(walk?.campus){
+    if(walk?.garden)lift=(walk.garden.alpine?alpinePose:culturalPose)(walk.garden,bone,position,root,poseArm,pos,look);else if(walk?.campus){
       const running=walk.running, cadence=walk.cycle, strength=walk.stride;
       const s0=Math.cos(cadence), forward=running?.104:.037;
       const trunk=bone('chest')||bone('spine');
@@ -434,8 +442,8 @@ export function createPose(vrm, turn) {
     }
     return {
       joints: pos,
-      sit,
-      bookAmount:bookAmount*(1-(rain?.lower||0)),
+      sit:walk?.garden?.sit??sit,
+      bookAmount:(walk?.garden?0:bookAmount)*(1-(rain?.lower||0)),
       still:still*(1-(rain?.grasp||0)),
       track,
       yaw,

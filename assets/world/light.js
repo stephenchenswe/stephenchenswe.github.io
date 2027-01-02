@@ -17,7 +17,9 @@ vec3 fogColor(){return mix(mix(vec3(.065,.11,.235),vec3(.79,.883,.958),day),vec3
 vec3 haze(vec3 c,vec3 offset){
  float d=length(offset);
  float h=1.-exp(-pow(max(d-6.,.0)*(.0048+.0078*storm),1.59));
- return mix(c,fogColor(),h*.91);
+ float facingSun=pow(max(0.,dot(offset/max(d,.001),sun)),5.);
+ float glow=day*(1.-storm)*facingSun*smoothstep(5.,42.,d);
+ return mix(c,fogColor(),h*.91)+vec3(.16,.093,.041)*glow;
 }
 vec3 atmosphere(vec3 a){
  float y=max(0.,a.y);
@@ -119,6 +121,7 @@ void main(){
  vec2 wall=vec2(abs(n.x)>.68?P.z:P.x,P.y);
  vec2 xy=mix(wall,P.xz,step(.69,abs(n.y)));
  vec3 a=matId.rgb;float g=noise(xy*.143),h=noise(xy*1.42),ao=.98,shine=.04,glass=0.;
+ if(code==16){gl_FragColor=vec4(haze(matId.rgb*(1.16-.23*day)+vec3(.118,.078,.023),P-cameraPosition),1.);return;}
  if(code==0||code==1){
    vec3 tex=rock(xy*vec2(.278,.354));
    a*=code==0?tex*vec3(1.035,1.059,1.13):mix(tex,vec3(.96,.886,.788),.66);
@@ -195,6 +198,8 @@ vec4 leaf(){
  return t;
 }
 void main(){
+ float eyeDist=distance(P,cameraPosition);
+ if(eyeDist<1.48 || (eyeDist<2.65 && eyeDist<1.48+1.17*hsh(floor(gl_FragCoord.xy))))discard;
  vec4 t=leaf();
  vec3 a=t.rgb*matId.rgb*vec3(1.06,1.057,1.01);
  float y=lum(a),k=fract(sin(dot(floor(P.xz*.18),vec2(127.1,311.7)))*317.77);
@@ -232,6 +237,13 @@ void main(){
  }
  if(kind==4.)turf=vec3(.861,.91,.967)*(.78+.13*g+.198*f);
  vec3 a=mix(stone,turf,grassness);
+ if(P.z>260.){
+   float peak=smoothstep(3.,18.,P.y+g*4.)*step(100.,P.x);
+   float crag=smoothstep(.13,.54,1.-n.y);
+   a=mix(turf,vec3(.39,.418,.425)*(.66+.45*g+.32*j),crag);
+   a=mix(a,vec3(.94,.965,1.)*(.84+.065*j+.146*f),peak*(1.-.59*crag));
+   if(P.x<0.&&P.y>0.)a=mix(vec3(.35,.304,.295)*(.77+.27*g+.34*f),vec3(.94,.956,1.),smoothstep(26.,50.,P.y+6.*g)*step(3.5,kind));
+ }
  float beach=smoothstep(10.8,13.2,-P.y);
  vec3 sand=vec3(.911,.785,.583)*(.61+.34*f+.35*j+.081*v);
  float wet=1.-smoothstep(-14.23,-13.64,P.y-.06*tide);
@@ -259,8 +271,15 @@ void main(){
  gl_FragColor=vec4(finishColor(c),1.);
 }`;
 const seaFrag=`
+uniform vec4 skiff;
 void main(){
  vec2 p=P.xz;
+ // The Japanese garden pond floors sit just below sea level.
+ if(abs(p.x+232.)<7.1&&abs(p.y-752.5)<10.1)discard;
+ if(length((p-vec2(-264.,702.5))/vec2(7.9,13.))<1.02||length((p-vec2(-280.,602.5))/vec2(3.91,4.64))<1.02)discard;
+ vec2 r=p-skiff.xy;
+ vec2 hull=vec2(dot(r,vec2(skiff.w,-skiff.z)),dot(r,skiff.zw));
+ if(abs(hull.y)<1.96&&abs(hull.x)<.712*(1.-.982*pow(abs(hull.y)/2.26,2.29))) discard;
  vec3 v=normalize(cameraPosition-P);
  float a=noise(p*.113+tick*vec2(.007,.029)),b=noise(p*vec2(.16,.32)+tick*vec2(-.024,.055));
  float wave=.016*sin(dot(p,vec2(.844,3.893))+.99*tick)+.049*a+.026*b+.019*noise(p*.85-tick*.04);
@@ -273,9 +292,23 @@ void main(){
  vec3 reflectionColor=texture2D(reflection,clamp(uv,.002,.998)).rgb;
  vec3 reflected=mix(sky,reflectionColor,reflectionReady*.88);
  float dist=min(P.z-(70.+2.8*sin(P.x*.085)+1.1*sin(P.x*.27)),134.+2.4*sin(P.x*.11)-P.z);
+ if(P.z<58.||P.z>145.||abs(P.x)>70.)dist=13.;
  vec3 deep=mix(vec3(.076,.632,.59),vec3(.021,.285,.447),smoothstep(0.,12.,dist));
  vec3 color=mix(deep*(.19+.84*day)*(.74+.43*a),reflected,.17+.676*f);
+ if(cameraPosition.y<P.y-.035){
+   float shafts=pow(.5+.5*sin(p.x*2.1+p.y*1.14+a*8.+tick*.36),7.);
+   gl_FragColor=vec4(mix(vec3(.018,.227,.282),vec3(.38,.83,.82),abs(v.y)*.81+.12*shafts)*(.3+.7*day),1.);
+   return;
+ }
+ // Ripples break the sun and reflected lanterns into narrow glints.
  float spark=pow(max(dot(ray,sun),0.),266.);
+ float grazing=pow(max(dot(normalize(ray.xz+vec2(.0001)),normalize(sun.xz)),0.),32.);
+ float path=pow(max(0.,1.-abs(ray.y-sun.y)),6.);
+ color+=vec3(1.,.61,.28)*(.18+.51*dusk)*day*(1.-storm)*grazing*path*smoothstep(.46,.87,a+.21*b);
+ if(P.z>65.&&P.z<140.&&abs(P.x)<65.){
+  float glow=pow(max(0.,reflected.r-.45),2.)*(1.-.82*day);
+  color+=vec3(1.,.51,.136)*glow*(.6+1.6*a);
+ }
  color+=vec3(1.,.917,.72)*spark*(1.1+day)*(1.-storm);
  color+=vec3(.85,.92,1.)*(1.-smoothstep(.15,.75,abs(dist-.63+.25*sin(tick*2.)+.48*tide-.43*b)))*(.09+.28*day);
  gl_FragColor=vec4(haze(color,P-cameraPosition),1.);
@@ -285,7 +318,7 @@ export function environment(field){
  for(const [k,v] of Object.entries({
   day:1,storm:0,tick:0,kind:1,jet:1,tide:0,dusk:0,ringing:0,focus:1,shadowPitch:1/2048,reflectionReady:0,
   sun:new T.Vector3(-.8,.67,-.42).normalize(),hero:new T.Vector3(),shadowVP:new T.Matrix4(),actorVP:new T.Matrix4(),mirrorVP:new T.Matrix4(),
-  skyMap:null,surf:null,canopy:null,masonry:null,shadowTex:null,actorTex:null,detail:null,reflection:null,
+  skiff:new T.Vector4(-31,74.8,0,1),skyMap:null,surf:null,canopy:null,masonry:null,shadowTex:null,actorTex:null,detail:null,reflection:null,
   lawn:field,screen:new T.Vector2()
  }))u[k]=uni(v);
  let disposed=false;const textures=[],list=[];

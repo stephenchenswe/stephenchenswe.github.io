@@ -1,3 +1,4 @@
+import {keycap} from '../voyage/keys.js';
 import {waypoints} from './shore.js?v=777';
 const icons={
  eye:'M2 12Q12-3 22 12Q12 27 2 12ZM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
@@ -9,12 +10,12 @@ export function walkbar({dialog,bar,map,strip,w,go,post,stop,tool,closeAll,add,b
  const canvas=dialog.querySelector('.scholar-canvas');
  const stage=dialog.querySelector('.atelier-stage');
  const toast=add(dialog,'output','campus-toast'),loc=add(dialog,'button','campus-place',svg(icons.place)+'<span></span>');
- const hint=add(dialog,'div','campus-hint','<kbd>W A S D</kbd> Move  <kbd>Shift</kbd> Sprint  Drag to look around  <kbd>V</kbd> First-person view');
+ const hint=add(dialog,'div','campus-hint','<kbd>W A S D</kbd> Move  <kbd>Shift</kbd> Sprint  Move mouse to look  <kbd>V</kbd> Recenter');
  const load=add(dialog,'div','campus-load','<div><i></i>Entering Wisteria Cloister...</div>');
  const observer=new MutationObserver(loaded);
  function loaded(){if(canvas.dataset.campus==='ready'){load.remove();observer.disconnect();hint.classList.add('fade')}}
  observer.observe(canvas,{attributes:true,attributeFilter:['data-campus']});loaded();
- const eyeButton=button(bar,'First-person view / Third-person view (V)','campus-eye',svg(icons.eye),eye);
+ const eyeButton=button(bar,'Recenter (V)','campus-eye',svg(icons.eye),eye);
  const photo=button(bar,'Take Screenshot (P)','campus-photo',svg(icons.photo),snap);
  const video=button(bar,'Start or Stop Recording (B)','campus-video',svg(icons.video),record);
  const rec=add(dialog,'button','campus-rec','●  Stop Recording');rec.hidden=true;rec.onclick=record;
@@ -56,12 +57,15 @@ export function walkbar({dialog,bar,map,strip,w,go,post,stop,tool,closeAll,add,b
    announce('Recording in progress · B Stop')
   }catch(e){recorder=null;stream?.getTracks().forEach(t=>t.stop());announce('Unable to start recording.')}
  }
- function clean(){dialog.classList.toggle('clean-lens');closeAll();if(dialog.classList.contains('clean-lens'))announce('Press F to show the HUD')}
+ function clean(){dialog.classList.toggle('clean-lens');closeAll();}
  let section=add(map,'div','map-title','Campus Exploration');
  const items=[...map.querySelectorAll('button')];
  const locations=add(map,'div','walk-destinations');
+ locations.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
  for(const [i,[x,z,a,label]] of waypoints.entries()){
-  const b=button(locations,label,'','<i>'+String(i+1).padStart(2,'0')+'</i>'+label,()=>go(i+10));b.dataset.go=i
+  const b=button(locations,label,'','<i>'+String(i+1).padStart(2,'0')+'</i>'+label,()=>go(i+10));b.dataset.go=i;
+  b.style.cssText='white-space:nowrap;min-width:0;gap:5px;padding:0 6px;font-size:12px';
+  if(label.length>15)b.style.gridColumn='1/-1'
  }
  const sky=add(map,'div','map-title','Seasons & Lighting');
  const seasons=add(map,'div','walk-seasons');
@@ -73,10 +77,10 @@ export function walkbar({dialog,bar,map,strip,w,go,post,stop,tool,closeAll,add,b
  const more=add(map,'div','walk-options');
  button(more,'Time','', 'Pause Time',function(){w.frozen=!w.frozen;this.textContent=w.frozen?'Resume Time':'Pause Time';post()});
  w.ultra = true;
- add(map,'div','map-help','Arrow Keys / WASD Move · Space: Walk · E Interact<br>V Toggle View · P Take Screenshot · B Record · F Hide HUD<br>H Return to Wardrobe · C Go to Quad · M Map');
+ add(map,'div','map-help','Arrow Keys / WASD Move · Space: Jump / Surface · E Interact<br>V Recenter · P Take Screenshot · B Record · F Hide HUD<br>H Return to Wardrobe · C Dive · M Map');
  function showMap(){compassButton.click()}
- loc.onclick=showMap;
- const verbs={door:'Open Courtyard Door',sail:'Take Boat Across',bell:'Ring Bell Tower Bell',jet:'Toggle Fountain',pairs:'Library Memory Game',glass:'Stained Glass Puzzle',fit:'Open Wardrobe'};
+ loc.onclick=()=>compassButton.click();
+ const verbs={door:'Open Courtyard Door',sail:'Board rowboat',bell:'Ring Bell Tower Bell',jet:'Toggle Fountain',pairs:'Library Memory Game',glass:'Stained Glass Puzzle',fit:'Open Wardrobe'};
  function locate(place){
   if(previous!==place){previous=place;loc.querySelector('span').textContent=place}
   eyeButton.setAttribute('aria-pressed',String(w.first));
@@ -85,7 +89,7 @@ export function walkbar({dialog,bar,map,strip,w,go,post,stop,tool,closeAll,add,b
  }
  function nearby(mode){
   const label=mode==='door'&&w.door?'Close Courtyard Door':verbs[mode];
-  if(label&&spark.title!==label){spark.title=label;spark.setAttribute('aria-label',label);spark.innerHTML='<kbd>E</kbd> '+label}
+  if(label&&(spark.title!==label||spark.dataset.key!==keycap(w,'E'))){spark.title=label;spark.setAttribute('aria-label',label);spark.dataset.key=keycap(w,'E');spark.innerHTML='<kbd>'+spark.dataset.key+'</kbd> '+label}
  }
  function ring(){
   try{
@@ -107,9 +111,9 @@ export function walkbar({dialog,bar,map,strip,w,go,post,stop,tool,closeAll,add,b
   if(mode==='jet'){w.jetOff=!w.jetOff;post();announce(w.jetOff?'Fountain turned off':'Fountain turned on');return true}
   if(mode==='bell'){ring();return true}
   if(mode==='sail'){
-   const far=w.z>100;go(far?15:11);
-   if(far){w.x=-42;w.z=65;w.az=0;post()}
-   announce('Arrived at '+(far?'North Shore Dock':'Sailboat Bay'));return true
+   w.launchTender?.(w.z>100?2:1);
+   
+   return true
   }
   return false
  }

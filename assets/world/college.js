@@ -240,17 +240,6 @@ export function college(group,materials){
  }
  const [fx,fz]=fountain;
  for(const [y,r,h,t] of [[.13,2.54,.26,1],[.39,2.24,.37,0],[.6,2.28,.12,1],[.68,2.05,.04,4],[1.25,.41,1.29,1],[1.89,1.06,.11,1],[2,.87,.14,0],[2.38,.2,.82,1],[2.8,.51,.1,1]])rod(fx,y,fz,r,h,t,t===4?0x508f92:0xffffff);
- const [bx,bz]=skiff,by=land(bx,bz)-.048;
- for(let j=0;j<6;j++){
-  const w=.48+j*.084;
-  for(const s of [-1,1])for(let i=0;i<10;i++){
-   const p=a=>V(bx+(1.49+j*.069)*a,by+.072+j*.112+.26*Math.pow(a,4),bz+s*w*(1-a*a));
-   line(p(i*.2-1),p((i+1)*.2-1),.125,10,j%2?0xc5843b:0x94511e,'wall')
-  }
- }
- for(let i=-1;i<=1;i++)box(bx+i,by+.52,bz,.36,.096,1.48-i*i*.46,10,0xbb813c);
- rod(bx-.44,by+1.9,bz,.058,3.7,10,0xbb823b);
- for(const s of [-1,1])line(V(bx-.44,by+3.71,bz),V(bx+s*1.79,by+.77,bz),.012,10,0xe8c898);
  // The Wisteria Cloister shares a real threshold and the same world matrix.
  const ivory=0xfff5e8, brass=0xc39b52, lilac=0xbda0c8;
  const outdoors=new T.Group();group.add(outdoors);
@@ -408,13 +397,6 @@ export function college(group,materials){
   if(abs(x-bridgeX)<4||abs(x-9)<3.65||abs(x+27)<3)continue;
   const width=.5+rand()*2.47;
   put('orb',0xb3a891,11,x,land(x,z)-.61,z,width,.38+.46*width,.54+.5*width,[rand()*.43,rand()*2,rand()*.41])
- }
- // Distant tree belts: each crossed pair stands on the actual terrain.
- for(let j=0;j<410;j++){
-  const a=rand()*TAU,x=cos(a)*(86+rand()*38),z=33+sin(a)*(133+rand()*28);
-  if(z>63&&z<147&&x>0)continue;
-  const y=land(x,z),h=9+rand()*14;
-  for(let i=0;i<2;i++)tuft(x,y+h*.455,z,h*1.18,h,0,a+i*PI/2,0xaaba86)
  }
  const batches=[];
  for(const {shape,rows} of pool.values()){

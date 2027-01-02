@@ -144,7 +144,7 @@ export function finishHands(mesh) {
           vec3 tone=mix(vec3(.884,.666,.562),vec3(.955,.810,.733),top);
           float toes=smoothstep(98.,123.,p.y);
           tone+=toes*vec3(.031,.013,.017);
-          tone=mix(tone,vec3(.984,.787,.746),plate*.83);
+          tone=mix(tone,vec3(.897,.636,.599),plate*.77);
           float skin=smoothstep(.55,.86,base.r)*(1.-smoothstep(.79,.89,base.g))*base.a;
           tone=mix(tone,base.rgb,skin*.24*(1.-plate));
           return mix(vec4(tone,1.),base,smoothstep(.164,.205,skinPoint.y));
